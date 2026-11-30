@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Stress Lab · Phonics Fun</title>
+<meta name="description" content="IELTS pronunciation practice: word stress, silent letters and words with two pronunciations, with British audio.">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: a station map of the book's 8 units, then one focused task card at a time.
+   Signature: syllables as "beats" with dictionary-style stress dots (O = stressed, o = weak). */
+:root{
+  --paper:#eef1f6; --card:#ffffff; --ink:#18203a; --muted:#5b6582; --line:#d5dbe7;
+  --stress:#b3245a; --stress-soft:#f7dce6; --beat:#e3e8f2; --ok:#1f7a55; --ok-soft:#d9f0e5; --bad:#b5452c; --bad-soft:#f8e0d9;
+  --gold:#d59a1c;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --ipa:"Noto Sans", "Segoe UI", "Lucida Sans Unicode", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11162a; --card:#1b2240; --ink:#e7eaf4; --muted:#9aa3c2; --line:#2e3758;
+  --stress:#ff6f9e; --stress-soft:#3d1e33; --beat:#28304f; --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11162a; --card:#1b2240; --ink:#e7eaf4; --muted:#9aa3c2; --line:#2e3758;
+  --stress:#ff6f9e; --stress-soft:#3d1e33; --beat:#28304f; --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--stress);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand h1{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.brand h1 .o{color:var(--stress)}
+.brand p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.total{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:20px}
+.star{width:22px;height:22px;fill:var(--line)}
+.star.on{fill:var(--gold)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:-8px 0 18px}
+.legend b{font-family:var(--display);color:var(--stress);letter-spacing:.05em}
+/* station map */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--stress)}
+.unit{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card h3{font-size:20px;line-height:1.15}
+.card .sub{color:var(--muted);font-size:14px;margin-top:-4px}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.card .foot .star{width:18px;height:18px}
+.card .n{font-size:13px;color:var(--muted)}
+.motif{display:flex;gap:5px;align-items:center;height:26px}
+.motif i{display:block;border-radius:99px;background:var(--beat)}
+.motif i.s{background:var(--stress)}
+/* play */
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.back:hover{border-color:var(--stress);color:var(--stress)}
+.bar .title{font-family:var(--display);font-weight:700;font-size:18px}
+.bar .score{margin-left:auto;font-family:var(--display);font-weight:700}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.dots span{width:22px;height:6px;border-radius:9px;background:var(--line)}
+.dots span.ok{background:var(--ok)} .dots span.bad{background:var(--bad)} .dots span.cur{background:var(--stress)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,34px);display:flex;flex-direction:column;gap:20px}
+.ask{color:var(--muted);font-size:15px;font-weight:700;letter-spacing:.02em}
+.sent{font-size:clamp(19px,2.6vw,24px);line-height:1.45}
+.sent b{font-weight:700;color:var(--muted)}
+.sent b.hl{color:var(--stress);background:var(--stress-soft);padding:0 6px;border-radius:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 20px;font-weight:700;font-size:17px}
+.chip:hover{border-color:var(--stress)}
+.chip.sel{border-color:var(--stress);background:var(--stress-soft)}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.chip.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.step{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.beats{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.beat{display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid var(--line);background:var(--beat);border-radius:14px;padding:12px 16px 10px;min-width:64px;font-family:var(--display);font-size:clamp(24px,4vw,34px);font-weight:700;line-height:1;transition:transform .2s}
+.beat:hover:not(:disabled){border-color:var(--stress);transform:translateY(-3px)}
+.beat .dot{width:8px;height:8px;border-radius:99px;background:var(--muted);opacity:.5;transition:all .25s}
+.beat.st{background:var(--stress-soft);border-color:var(--stress);color:var(--stress);transform:scale(1.08)}
+.beat.st .dot{width:18px;height:18px;background:var(--stress);opacity:1}
+.beat.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.beat:disabled{cursor:default}
+.beats.locked .beat{opacity:.45}
+.letters{display:flex;gap:4px;flex-wrap:wrap}
+.let{width:clamp(38px,8vw,52px);height:clamp(50px,10vw,64px);border:2px solid var(--line);border-radius:10px;background:var(--beat);font-family:var(--display);font-size:clamp(24px,5vw,34px);font-weight:700;display:grid;place-items:center;position:relative}
+.let:hover:not(:disabled){border-color:var(--stress)}
+.let.sel{border-color:var(--stress);color:var(--stress);background:var(--stress-soft);text-decoration:line-through;text-decoration-thickness:3px}
+.let.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);text-decoration:line-through;text-decoration-thickness:3px}
+.let.miss{border-color:var(--bad);border-style:dashed;color:var(--bad)}
+.let.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.let:disabled{cursor:default}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+.opt .pick{flex:1;text-align:left;background:none;border:0;padding:0;display:flex;flex-direction:column;gap:2px;min-width:0}
+.opt .ipa{font-family:var(--ipa);font-size:24px;font-weight:600}
+.opt .gl{color:var(--muted);font-size:15px}
+.opt:hover{border-color:var(--stress)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.words{display:flex;gap:8px;flex-wrap:wrap}
+.wd{border:2px solid var(--line);background:var(--beat);border-radius:12px;padding:10px 14px;font-family:var(--display);font-weight:700;font-size:clamp(20px,3.4vw,28px);line-height:1}
+.wd:hover:not(:disabled){border-color:var(--stress)}
+.wd.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.wd.st{border-color:var(--stress);background:var(--stress-soft);color:var(--stress)}
+.wd.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.wd:disabled{cursor:default}
+.spk{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px 7px 11px;font-weight:700;font-size:15px}
+.spk:hover{border-color:var(--stress);color:var(--stress)}
+.spk svg{width:18px;height:18px;fill:currentColor}
+.go{background:var(--stress);color:#fff;border:0;border-radius:99px;padding:11px 26px;font-family:var(--display);font-weight:700;font-size:18px}
+.go:disabled{opacity:.4;cursor:default}
+.fb{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)}
+.fb .head{font-family:var(--display);font-weight:800;font-size:20px}
+.fb.ok .head{color:var(--ok)} .fb.bad .head{color:var(--bad)}
+.fb .ans{font-family:var(--display);font-size:22px;font-weight:700}
+.fb .ans .S{color:var(--stress)}
+.fb .ans .pat{font-family:var(--ipa);color:var(--muted);font-size:16px;font-weight:400;margin-left:8px}
+.fb p{margin:0}
+.rule{background:var(--beat);border-radius:12px;padding:12px 14px;font-size:15px}
+.rule b{color:var(--stress)}
+.done{text-align:center;align-items:center}
+.done .big{font-family:var(--display);font-size:56px;font-weight:800;line-height:1}
+.done .stars .star{width:44px;height:44px}
+.src{margin-top:28px;color:var(--muted);font-size:13px}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.15)}100%{transform:scale(1.08)}}
+.beat.st{animation:pop .35s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Stress<span class="o">·</span>Lab</h1>
+      <p>Pronunciation practice from <i>IELTS for Academic Purposes</i>, Units 1–8</p>
+    </div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--stress);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--stress)}</style>
+    <div class="total" id="total"></div>
+  </header>
+  <main id="app"></main>
+  <p class="src">Words and sentences come from the Pronunciation boxes in each unit, plus a few extra words for practice. British English audio.</p>
+</div>
+
+<script>
+const STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const SPK = '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>';
+
+const st = (s, hl, w, syl, stI, pos, a, sa, note) => ({s, hl, w, syl, st: stI, pos, a, sa, note});
+const UNITS = [
+ {n:1, topic:'The Arts', title:'Stress changes 1', sub:'Verbs and nouns', type:'stress', pos:['verb','noun'],
+  rule:'When one two-syllable word is both a noun and a verb, the <b>noun</b> is usually stressed on the <b>first</b> syllable (a <b>SUS</b>pect) and the <b>verb</b> on the <b>second</b> (to sus<b>PECT</b>).',
+  items:[
+   st('I *suspect* the main character will be a *suspect*.',0,'suspect',['sus','pect'],1,'verb','suspect_v','s1_1'),
+   st('I *suspect* the main character will be a *suspect*.',1,'suspect',['sus','pect'],0,'noun','suspect_n','s1_1'),
+   st('What means of *transport* will they use to *transport* the paintings?',0,'transport',['trans','port'],0,'noun','transport_n','s1_2'),
+   st('What means of *transport* will they use to *transport* the paintings?',1,'transport',['trans','port'],1,'verb','transport_v','s1_2'),
+   st('When you *extract* some words from a text, you have an *extract*.',0,'extract',['ex','tract'],1,'verb','extract_v','s1_3'),
+   st('When you *extract* some words from a text, you have an *extract*.',1,'extract',['ex','tract'],0,'noun','extract_n','s1_3'),
+   st('Shall I keep a *record*? We need to *record* all the results.',0,'record',['re','cord'],0,'noun','record_n','s1_4'),
+   st('Shall I keep a *record*? We need to *record* all the results.',1,'record',['re','cord'],1,'verb','record_v','s1_4'),
+  ]},
+ {n:2, topic:'Societies', title:'Phrasal stress 1', sub:'Giving your opinion', type:'phrase',
+  rule:'In fixed opinion phrases, the strongest stress usually falls on the <b>last important word</b>: as far as I\'m con<b>CERNED</b>, in my o<b>PIN</b>ion.',
+  items:[
+   {s:'As far as I\'m concerned,', st:4, a:'p2_1'},
+   {s:'From my point of view,', st:4, a:'p2_2'},
+   {s:'In my opinion,', st:2, a:'p2_3'},
+   {s:'In my view,', st:2, a:'p2_4'},
+   {s:'To be honest,', st:2, a:'p2_5'},
+  ]},
+ {n:3, topic:'Futures', title:'Same spelling', sub:'Different pronunciation', type:'pick',
+  rule:'Some words have <b>one spelling but two pronunciations</b>. The meaning in the sentence tells you which one to say.',
+  items:(() => {
+    const P = {
+     read:[['/riːd/','now or future: I\'ll read it','read_present'],['/red/','past: I have read it','read_past']],
+     present:[['/prɪˈzent/','verb: to give or show','present_v'],['/ˈpreznt/','noun: a gift','present_n']],
+     content:[['/kənˈtent/','adjective: happy, satisfied','content_adj'],['/ˈkɒntent/','noun: what is inside','content_n']],
+     live:[['/laɪv/','adverb: in front of an audience','live_adj'],['/lɪv/','verb: to be alive','live_v']],
+     minute:[['/maɪˈnjuːt/','adjective: very, very small','minute_adj'],['/ˈmɪnɪt/','noun: sixty seconds','minute_n']],
+     bow:[['/baʊ/','bending your body forward','bow_bend'],['/bəʊ/','a knot with two loops','bow_knot']],
+    };
+    const S = [['I haven\'t *read* my horoscope yet but I\'ll *read* it in a minute.','read',[1,0],'s3_1'],
+     ['When are they going to *present* the leaving *present*?','present',[0,1],'s3_2'],
+     ['Are you *content* with the *content* of the article?','content',[0,1],'s3_3'],
+     ['I hope I\'ll be performing *live* for as long as I *live*.','live',[0,1],'s3_4'],
+     ['We\'ll look at these *minute* particles through a microscope in a *minute*.','minute',[0,1],'s3_5'],
+     ['When the clown takes a *bow*, his *bow* tie will fall off!','bow',[0,1],'s3_6']];
+    const out = [];
+    S.forEach(([s,w,ans,sa]) => ans.forEach((k,hl) => out.push({s, hl, w, sa, opts:P[w].map(([ipa,gl,a]) => ({ipa,gl,a})), ans:k})));
+    return out;
+  })()},
+ {n:4, topic:'Environments', title:'Silent letters 1', sub:'Letters you write but don\'t say', type:'silent',
+  rule:'Many English words have letters you <b>write but don\'t say</b>: the b in clim<b>b</b>, the k in <b>k</b>nee, the gh in toni<b>gh</b>t.',
+  items:[
+   {w:'climb', sil:[4], s:'It took ages to climb to the top of the hill.', sa:'s4_1'},
+   {w:'doubt', sil:[3], s:'I doubt it\'ll snow tonight.', sa:'s4_2'},
+   {w:'tonight', sil:[4,5], s:'I doubt it\'ll snow tonight.', sa:'s4_2'},
+   {w:'knowledge', sil:[0,6], s:'There aren\'t any good beaches around here to my knowledge.', sa:'s4_3'},
+   {w:'foreign', sil:[5], s:'Have you ever lived in a foreign country?', sa:'s4_4'},
+   {w:'knee', sil:[0], x:1}, {w:'wrist', sil:[0], x:1}, {w:'thumb', sil:[4], x:1},
+   {w:'debt', sil:[2], x:1}, {w:'honest', sil:[0], x:1}, {w:'hour', sil:[0], x:1}, {w:'island', sil:[1], x:1},
+  ]},
+ {n:5, topic:'Sciences', title:'Silent letters 2', sub:'Science words and -ten / -stle', type:'silent',
+  rule:'Words from Greek often start with a <b>silent p</b> (<b>p</b>sychology, <b>p</b>neumonia). The <b>t</b> is silent in lis<b>t</b>en, fas<b>t</b>en, sof<b>t</b>en and cas<b>t</b>le.',
+  items:[
+   {w:'psychology', sil:[0]}, {w:'pneumonia', sil:[0]}, {w:'psychiatry', sil:[0]},
+   {w:'listen', sil:[3]}, {w:'fasten', sil:[3]}, {w:'soften', sil:[3]},
+   {w:'castle', sil:[3], x:1}, {w:'autumn', sil:[5], x:1}, {w:'column', sil:[5], x:1},
+   {w:'receipt', sil:[5], x:1}, {w:'design', sil:[4], x:1}, {w:'answer', sil:[2], x:1},
+  ]},
+ {n:6, topic:'The Media', title:'Phrasal stress 2', sub:'Linking phrases', type:'phrase',
+  rule:'In linking phrases, stress the word that <b>carries the meaning</b>: on the <b>ONE</b> hand, on the <b>OTH</b>er hand, in com<b>PAR</b>ison with.',
+  items:[
+   {s:'On the one hand, some older people are confused by new media.', p:4, st:2, a:'p6_1'},
+   {s:'On the other hand, many older people are comfortable with new media.', p:4, st:2, a:'p6_2'},
+   {s:'In comparison with older people, young people tend to read blogs more often.', p:3, st:1, a:'p6_3'},
+   {s:'In contrast to young people, older people often prefer more traditional media.', p:3, st:1, a:'p6_4'},
+   {s:'As a result, more people now get their news online.', p:3, st:2, a:'p6_5', x:1},
+   {s:'In addition, many people listen to podcasts.', p:2, st:1, a:'p6_6', x:1},
+   {s:'For example, some newspapers are now only online.', p:2, st:1, a:'p6_7', x:1},
+   {s:'At the same time, television is still very popular.', p:4, st:3, a:'p6_8', x:1},
+  ]},
+ {n:7, topic:'Languages', title:'Stress changes 2', sub:'Verbs and adjectives', type:'stress', pos:['verb','adjective'],
+  rule:'In <b>present</b> and <b>perfect</b>, the adjective is stressed first and the verb second. In <b>-ate</b> words, the verb ends /eɪt/ and the adjective ends /ət/. <b>Alternate</b> moves its stress too: <b>AL</b>ternate (verb), al<b>TER</b>nate (adjective).',
+  items:[
+   st('Let\'s *separate* the phrases into two *separate* groups.',0,'separate',['sep','a','rate'],0,'verb','separate_v','s7_1','The stress stays on SEP. The verb ends /eɪt/: /ˈsepəreɪt/.'),
+   st('Let\'s *separate* the phrases into two *separate* groups.',1,'separate',['sep','a','rate'],0,'adjective','separate_adj','s7_1','The stress stays on SEP. The adjective ends /ət/ and is often said in two syllables: /ˈseprət/.'),
+   st('If we *alternate*, we\'ll make an *alternate* point each.',0,'alternate',['al','ter','nate'],0,'verb','alternate_v','s7_2'),
+   st('If we *alternate*, we\'ll make an *alternate* point each.',1,'alternate',['al','ter','nate'],1,'adjective','alternate_adj','s7_2'),
+   st('When you *approximate*, you work out the *approximate* number.',0,'approximate',['ap','prox','i','mate'],1,'verb','approximate_v','s7_3','The stress stays on PROX. The verb ends /eɪt/.'),
+   st('When you *approximate*, you work out the *approximate* number.',1,'approximate',['ap','prox','i','mate'],1,'adjective','approximate_adj','s7_3','The stress stays on PROX. The adjective ends /ət/.'),
+   st('Who\'s going to be *present* when I *present* the findings?',0,'present',['pres','ent'],0,'adjective','present_adj','s7_4'),
+   st('Who\'s going to be *present* when I *present* the findings?',1,'present',['pres','ent'],1,'verb','present_v','s7_4'),
+   st('If you *perfect* something, you make it *perfect*.',0,'perfect',['per','fect'],1,'verb','perfect_v','s7_5'),
+   st('If you *perfect* something, you make it *perfect*.',1,'perfect',['per','fect'],0,'adjective','perfect_adj','s7_5'),
+  ]},
+ {n:8, topic:'Histories', title:'Stress changes 3', sub:'Word families', type:'stress',
+  rule:'Endings move the stress. With <b>-ic</b>, <b>-ical</b> and <b>-ically</b>, stress the syllable just before -ic (his<b>TOR</b>ic, scien<b>TIF</b>ic). Before <b>-y</b> and <b>-er</b> it often jumps back (e<b>CON</b>omy, pho<b>TOG</b>rapher).',
+  items:[
+   ['history',['his','to','ry'],0],['historic',['his','tor','ic'],1],['historical',['his','tor','i','cal'],1],
+   ['economy',['e','con','o','my'],1],['economic',['e','co','nom','ic'],2],['economical',['e','co','nom','i','cal'],2],
+   ['photograph',['pho','to','graph'],0],['photographic',['pho','to','graph','ic'],2],['photographer',['pho','tog','ra','pher'],1],
+   ['scientific',['sci','en','tif','ic'],2],['scientist',['sci','en','tist'],0],['scientifically',['sci','en','tif','i','cal','ly'],2],
+  ].map(([w,syl,s]) => ({w, syl, st:s, a:w, fam:true}))},
+];
+
+// ---------- state ----------
+let best = {};
+try { best = JSON.parse(localStorage.getItem('stresslab-best') || '{}') || {}; } catch (e) { best = {}; }
+const saveBest = () => { try { localStorage.setItem('stresslab-best', JSON.stringify(best)); } catch (e) {} };
+let S = null;   // {u, i, results[], picked, answered}
+const $app = document.getElementById('app');
+const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stars = (sc, tot) => { const p = tot ? sc / tot : 0; return p >= .9 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0; };
+const starRow = n => [0,1,2].map(k => STAR.replace('class="star"', `class="star${k < n ? ' on' : ''}"`)).join('');
+
+// ---------- sound ----------
+let AC = null;
+function tone(f, d, type='sine', v=.08, f2) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const good = () => { tone(660, .12, 'triangle', .09); setTimeout(() => tone(990, .18, 'triangle', .08), 90); };
+const bad = () => tone(220, .25, 'sawtooth', .05, 150);
+let cur = null;
+function play(id, fallback) {
+  if (cur) { cur.pause(); cur = null; }
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const a = new Audio('audio/' + id + '.mp3'); cur = a;
+  a.play().catch(() => speak(fallback));
+  a.onerror = () => speak(fallback);
+}
+function speak(t) {
+  if (!t) return;
+  try { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
+}
+const spkBtn = (id, label, text) => `<button class="spk" data-a="${id}" data-t="${esc(text || '')}">${SPK}${label}</button>`;
+
+// ---------- home ----------
+function motif(type) {
+  const pats = {stress:[[10,10],[22,22,1],[10,10]], phrase:[[30,8],[18,8],[44,14,1]], pick:[[24,12,1],[8,8],[24,12]], silent:[[14,14],[14,14],[14,14,2],[14,14]]};
+  return '<div class="motif" aria-hidden="true">' + pats[type].map(([w,h,s]) =>
+    `<i style="width:${w}px;height:${h}px;${s === 2 ? 'background:none;border:2px dashed var(--muted)' : ''}" class="${s === 1 ? 's' : ''}"></i>`).join('') + '</div>';
+}
+function home() {
+  S = null;
+  let tot = 0; UNITS.forEach(u => tot += best[u.n] || 0);
+  document.getElementById('total').innerHTML = STAR.replace('class="star"', 'class="star on"') + `${tot} / 24`;
+  $app.innerHTML = `<div class="legend"><span>Pick a unit to practise.</span><span>Stress dots: <b>O</b> stressed, <b>o</b> weak</span></div>
+  <div class="grid">${UNITS.map(u => `<button class="card" data-u="${u.n}">
+    <span class="unit">Unit ${u.n} · ${u.topic}</span>${motif(u.type)}
+    <h3>${u.title}</h3><span class="sub">${u.sub}</span>
+    <span class="foot"><span>${starRow(best[u.n] || 0)}</span><span class="n">${u.items.length} items</span></span></button>`).join('')}</div>`;
+  $app.querySelectorAll('.card').forEach(b => b.onclick = () => start(+b.dataset.u));
+}
+
+// ---------- play ----------
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function start(n, keep) {
+  const u = UNITS.find(x => x.n === n);
+  S = keep || {n, order: u.type === 'pick' || u.type === 'silent' ? shuffle(u.items.map((_, k) => k)) : u.items.map((_, k) => k), i: 0, results: []};
+  render();
+}
+const unit = () => UNITS.find(x => x.n === S.n);
+const item = () => unit().items[S.order[S.i]];
+function sentence(s, hl) {
+  let k = -1;
+  return esc(s).replace(/\*(.+?)\*/g, (_, w) => { k++; return `<b class="${k === hl ? 'hl' : ''}">${w}</b>`; });
+}
+function header() {
+  const u = unit(), score = S.results.filter(Boolean).length;
+  return `<div class="bar"><button class="back" id="back">← All units</button>
+    <span class="title">Unit ${u.n} · ${u.title}</span><span class="score">${score} / ${u.items.length}</span></div>
+    <div class="dots">${u.items.map((_, k) => `<span class="${k < S.results.length ? (S.results[k] ? 'ok' : 'bad') : k === S.i ? 'cur' : ''}"></span>`).join('')}</div>`;
+}
+function stressWord(syl, s) { return syl.map((x, k) => k === s ? `<span class="S">${x.toUpperCase()}</span>` : x).join('·'); }
+function pattern(syl, s) { return syl.map((_, k) => k === s ? 'O' : 'o').join(''); }
+
+function render() {
+  const u = unit(), it = item();
+  S.answered = false; S.picked = null;
+  let body = '';
+  if (u.type === 'stress') {
+    const ask = u.pos ? `Is <b>${it.w}</b> a ${u.pos.join(' or ')} here? Then tap the stressed syllable.` : `Tap the stressed syllable.`;
+    body = `<div class="ask">${ask}</div>
+      ${it.s ? `<div class="sent">${sentence(it.s, it.hl)}</div>` : `<div class="sent"><b class="hl">${it.w}</b></div>`}
+      ${u.pos ? `<div class="step">1 · Part of speech</div><div class="row" id="pos">${u.pos.map(p => `<button class="chip" data-p="${p}">${p}</button>`).join('')}</div>
+      <div class="step">2 · Stressed syllable</div>` : ''}
+      <div class="beats ${u.pos ? 'locked' : ''}" id="beats">${it.syl.map((x, k) => `<button class="beat" data-k="${k}" ${u.pos ? 'disabled' : ''}>${x}<span class="dot"></span></button>`).join('')}</div>`;
+  } else if (u.type === 'phrase') {
+    const words = it.s.replace(/[,.]$/, '').split(' ');
+    const n = it.p || words.length;
+    const ph = words.slice(0, n), rest = it.s.split(' ').slice(n).join(' ');
+    body = `<div class="ask">Tap the word with the strongest stress in the ${it.p ? 'linking phrase' : 'phrase'}.</div>
+      <div class="words" id="words">${ph.map((w, k) => `<button class="wd" data-k="${k}">${esc(w.replace(/,$/, ''))}</button>`).join('')}</div>
+      ${rest ? `<div class="sent" style="color:var(--muted)">… ${esc(rest)}</div>` : ''}`;
+  } else if (u.type === 'pick') {
+    body = `<div class="ask">How do you say the highlighted <b>${it.w}</b>? Listen to both, then choose.</div>
+      <div class="sent">${sentence(it.s, it.hl)}</div>
+      <div class="opts" id="opts">${it.opts.map((o, k) => `<div class="opt" data-k="${k}"><button class="pick" data-k="${k}"><span class="ipa">${o.ipa}</span><span class="gl">${esc(o.gl)}</span></button>${spkBtn(o.a, '', it.w)}</div>`).join('')}</div>`;
+  } else if (u.type === 'silent') {
+    body = `<div class="ask">Tap every letter you <b>don't</b> say, then press Check.</div>
+      ${it.s ? `<div class="sent" style="font-size:19px;color:var(--muted)">${esc(it.s)}</div>` : ''}
+      <div class="letters" id="letters">${[...it.w].map((c, k) => `<button class="let" data-k="${k}" aria-pressed="false">${c}</button>`).join('')}</div>
+      <div class="row"><button class="go" id="check" disabled>Check</button></div>`;
+  }
+  $app.innerHTML = header() + `<section class="task" id="task">${body}<div id="fb"></div></section>`;
+  wire();
+}
+
+function wire() {
+  const u = unit(), it = item();
+  document.getElementById('back').onclick = home;
+  $app.querySelectorAll('.spk').forEach(b => b.onclick = e => { e.stopPropagation(); play(b.dataset.a, b.dataset.t); });
+  if (u.type === 'stress') {
+    const beats = document.getElementById('beats');
+    if (u.pos) $app.querySelectorAll('#pos .chip').forEach(c => c.onclick = () => {
+      if (S.answered) return;
+      $app.querySelectorAll('#pos .chip').forEach(x => x.classList.toggle('sel', x === c));
+      S.picked = c.dataset.p; beats.classList.remove('locked');
+      beats.querySelectorAll('.beat').forEach(b => b.disabled = false);
+      tone(520, .06, 'triangle', .05);
+    });
+    beats.querySelectorAll('.beat').forEach(b => b.onclick = () => {
+      if (S.answered) return;
+      const k = +b.dataset.k, posOk = !u.pos || S.picked === it.pos, ok = k === it.st && posOk;
+      beats.querySelectorAll('.beat').forEach((x, j) => { x.disabled = true; if (j === it.st) x.classList.add('st'); else if (j === k) x.classList.add('wrong'); });
+      if (u.pos) $app.querySelectorAll('#pos .chip').forEach(x => { x.disabled = true; x.classList.remove('sel'); if (x.dataset.p === it.pos) x.classList.add('ok'); else if (x.dataset.p === S.picked) x.classList.add('bad'); });
+      let msg = '';
+      if (!ok) msg = !posOk && k !== it.st ? `Here <b>${it.w}</b> is a <b>${it.pos}</b>, and the stress is on <b>${it.syl[it.st].toUpperCase()}</b>.`
+        : !posOk ? `Right syllable, but here <b>${it.w}</b> is a <b>${it.pos}</b>.` : `The stress is on <b>${it.syl[it.st].toUpperCase()}</b>.`;
+      finish(ok, `<div class="ans">${stressWord(it.syl, it.st)}<span class="pat">${pattern(it.syl, it.st)}${it.pos ? ' · ' + it.pos : ''}</span></div>
+        ${msg ? `<p>${msg}</p>` : ''}${it.note ? `<p>${it.note}</p>` : ''}`,
+        [spkBtn(it.a, 'Word', it.w)].concat(it.sa ? [spkBtn(it.sa, 'Sentence', it.s.replace(/\*/g, ''))] : []), it.a, it.w);
+    });
+  } else if (u.type === 'phrase') {
+    $app.querySelectorAll('#words .wd').forEach(b => b.onclick = () => {
+      if (S.answered) return;
+      const k = +b.dataset.k, ok = k === it.st;
+      $app.querySelectorAll('#words .wd').forEach((x, j) => { x.disabled = true; if (j === it.st) x.classList.add(ok ? 'ok' : 'st'); else if (j === k) x.classList.add('bad'); });
+      const words = it.s.replace(/[,.]$/, '').split(' ').slice(0, it.p || 99).map(w => w.replace(/,$/, ''));
+      const shown = words.map((w, j) => j === it.st ? `<span class="S">${w.toUpperCase()}</span>` : w).join(' ');
+      finish(ok, `<div class="ans">${shown}</div>`, [spkBtn(it.a, 'Listen', it.s)], it.a, it.s);
+    });
+  } else if (u.type === 'pick') {
+    $app.querySelectorAll('#opts .pick').forEach(b => b.onclick = () => {
+      if (S.answered) return;
+      const k = +b.dataset.k, ok = k === it.ans, right = it.opts[it.ans];
+      $app.querySelectorAll('#opts .opt').forEach((x, j) => { if (j === it.ans) x.classList.add('ok'); else if (j === k) x.classList.add('bad'); });
+      $app.querySelectorAll('#opts .pick').forEach(x => x.disabled = true);
+      finish(ok, `<div class="ans">${it.w} <span class="pat" style="font-size:20px;color:var(--ink)">${right.ipa}</span></div><p>Here it means: ${esc(right.gl)}.</p>`,
+        [spkBtn(right.a, 'Word', it.w), spkBtn(it.sa, 'Sentence', it.s.replace(/\*/g, ''))], right.a, it.w);
+    });
+  } else if (u.type === 'silent') {
+    const sel = new Set(), chk = document.getElementById('check');
+    $app.querySelectorAll('#letters .let').forEach(b => b.onclick = () => {
+      if (S.answered) return;
+      const k = +b.dataset.k; sel.has(k) ? sel.delete(k) : sel.add(k);
+      b.classList.toggle('sel', sel.has(k)); b.setAttribute('aria-pressed', sel.has(k));
+      chk.disabled = !sel.size; tone(sel.has(k) ? 600 : 420, .05, 'triangle', .05);
+    });
+    chk.onclick = () => {
+      if (S.answered) return;
+      const ok = sel.size === it.sil.length && it.sil.every(k => sel.has(k));
+      $app.querySelectorAll('#letters .let').forEach((b, k) => {
+        b.disabled = true; b.classList.remove('sel');
+        if (it.sil.includes(k)) b.classList.add(sel.has(k) ? 'ok' : 'miss'); else if (sel.has(k)) b.classList.add('bad');
+      });
+      chk.hidden = true;
+      const shown = [...it.w].map((c, k) => it.sil.includes(k) ? `<span class="S" style="text-decoration:line-through">${c}</span>` : c).join('');
+      const letters = it.sil.map(k => it.w[k]).join(it.sil.length === 2 && it.sil[1] === it.sil[0] + 1 ? '' : ' and ');
+      finish(ok, `<div class="ans">${shown}</div><p>The <b>${letters}</b> ${it.sil.length > 1 && letters.includes(' and ') ? 'are' : 'is'} silent.${it.x ? ' <i>(extra practice word)</i>' : ''}</p>`,
+        [spkBtn(it.w, 'Word', it.w)].concat(it.sa ? [spkBtn(it.sa, 'Sentence', it.s)] : []), it.w, it.w);
+    };
+  }
+}
+
+function finish(ok, html, btns, autoA, autoT) {
+  S.answered = true; S.results.push(ok);
+  ok ? good() : bad();
+  setTimeout(() => play(autoA, autoT), 350);
+  const u = unit(), last = S.i === u.items.length - 1;
+  document.getElementById('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="head">${ok ? 'Correct!' : 'Not quite.'}</div>${html}
+    <div class="row">${btns.join('')}<button class="go" id="next" style="margin-left:auto">${last ? 'See results' : 'Next'}</button></div>
+    ${ok ? '' : `<div class="rule">${u.rule}</div>`}</div>`;
+  document.getElementById('fb').querySelectorAll('.spk').forEach(b => b.onclick = () => play(b.dataset.a, b.dataset.t));
+  const nx = document.getElementById('next'); nx.focus({preventScroll: true});
+  nx.onclick = () => { if (last) results(); else { S.i++; render(); } };
+  const dots = $app.querySelectorAll('.dots span'); dots[S.i].className = ok ? 'ok' : 'bad';
+  $app.querySelector('.bar .score').textContent = `${S.results.filter(Boolean).length} / ${u.items.length}`;
+}
+
+function results() {
+  const u = unit(), sc = S.results.filter(Boolean).length, n = stars(sc, u.items.length);
+  if (n > (best[u.n] || 0)) { best[u.n] = n; saveBest(); }
+  const nextU = UNITS.find(x => x.n === u.n + 1);
+  [523, 659, 784, 1047].forEach((f, k) => setTimeout(() => tone(f, .25, 'triangle', .07), k * 110));
+  $app.innerHTML = header() + `<section class="task done"><div class="stars">${starRow(n)}</div>
+    <div class="big">${sc} / ${u.items.length}</div>
+    <p>${n === 3 ? 'Excellent pronunciation awareness!' : n === 2 ? 'Good work. One more try for three stars?' : 'Keep practising. Read the tip and try again.'}</p>
+    <div class="rule" style="text-align:left;max-width:620px">${u.rule}</div>
+    <div class="row" style="justify-content:center"><button class="chip" id="again">Try again</button>${nextU ? `<button class="go" id="nextu">Unit ${nextU.n}: ${nextU.title}</button>` : `<button class="go" id="home2">All units</button>`}</div></section>`;
+  document.getElementById('back').onclick = home;
+  document.getElementById('again').onclick = () => start(u.n);
+  if (nextU) document.getElementById('nextu').onclick = () => start(nextU.n); else document.getElementById('home2').onclick = home;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && S && S.answered) { const nx = document.getElementById('next'); if (nx && document.activeElement !== nx) nx.click(); }
+});
+
+// keep progress across live updates of the page
+window.claude?.hot?.snapshot?.(() => (S && !S.answered ? {S: {n: S.n, order: S.order, i: S.i, results: S.results}} : {S: S && {n: S.n, order: S.order, i: S.i + (S.answered ? 1 : 0), results: S.results}}));
+function boot(data) {
+  const s = data && data.S;
+  const u = s && UNITS.find(x => x.n === s.n);
+  if (u && s.i < u.items.length && s.order.length === u.items.length) start(s.n, s); else home();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+</script>
+
+</body>
+</html>

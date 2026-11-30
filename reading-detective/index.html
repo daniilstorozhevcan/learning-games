@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading Detective · IELTS · Phonics Fun</title>
+<meta name="description" content="IELTS Academic Reading practice: find the evidence in the passage, answer, and learn to spot paraphrases.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap">
+<style>
+/* Layout: case files. The passage on the left, the question card on the right (stacked on phones).
+   Signature: every answer needs evidence. Students tap the sentence that proves it, and it gets a yellow highlighter mark. */
+:root{
+  --bg:#e9edf2; --file:#ffffff; --ink:#1a2233; --muted:#5b6478; --line:#d2d8e2;
+  --case:#2b3a55; --case-ink:#f1f4f9; --mark:#ffe266; --mark-ink:#1a2233; --accent:#c2410c; --accent-soft:#fde4d4;
+  --ok:#1f7a55; --ok-soft:#dcf2e6; --bad:#b8402a; --bad-soft:#fbe3dc; --gold:#d89b18;
+  --display:"Zilla Slab",Georgia,serif; --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif; --type:"Special Elite","Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141d; --file:#18202d; --ink:#e7ebf2; --muted:#a0aabd; --line:#2c3647;
+  --case:#24324b; --case-ink:#e7ebf2; --mark:#8a7417; --mark-ink:#fff8d8; --accent:#ff8a4c; --accent-soft:#45281a;
+  --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141d; --file:#18202d; --ink:#e7ebf2; --muted:#a0aabd; --line:#2c3647;
+  --case:#24324b; --case-ink:#e7ebf2; --mark:#8a7417; --mark-ink:#fff8d8; --accent:#ff8a4c; --accent-soft:#45281a;
+  --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(34px,6vw,56px);font-weight:700;line-height:1;display:flex;align-items:center;gap:12px}
+.top h1 svg{width:.9em;height:.9em}
+.top p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.total{display:flex;align-items:center;gap:8px;font-family:var(--type);font-size:18px}
+.star{width:22px;height:22px;fill:var(--line)} .star.on{fill:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.case{background:var(--case);color:var(--case-ink);border:0;border-radius:4px 16px 16px 16px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:8px;position:relative;transition:transform .15s}
+.case::before{content:"";position:absolute;top:-12px;left:0;width:42%;height:14px;background:var(--case);border-radius:8px 8px 0 0}
+.case:hover{transform:translateY(-3px) rotate(-.4deg)}
+.case .no{font-family:var(--type);font-size:14px;opacity:.8}
+.case h3{font-size:22px;color:var(--case-ink)}
+.case p{margin:0;font-size:15px;opacity:.85}
+.case .kind{align-self:flex-start;font-family:var(--type);font-size:13px;border:2px solid currentColor;border-radius:4px;padding:2px 8px;transform:rotate(-2deg)}
+.case .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.case .foot .star{width:18px;height:18px;fill:rgba(255,255,255,.25)} .case .foot .star.on{fill:var(--gold)}
+.intro{background:var(--file);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.intro b{font-family:var(--display)}
+.step-pill{display:inline-flex;gap:6px;align-items:center;font-weight:700}
+.step-pill i{font-style:normal;background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:0 6px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{background:var(--file);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.back:hover{border-color:var(--accent);color:var(--accent)}
+.bar .title{font-family:var(--display);font-weight:700;font-size:20px}
+.bar .score{margin-left:auto;font-family:var(--type);font-size:17px}
+.desk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:start}
+@media (max-width:860px){.desk{grid-template-columns:1fr}}
+.passage{background:var(--file);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.passage h2{font-size:clamp(22px,3vw,28px);margin-bottom:12px}
+.passage .pa{display:flex;gap:12px;margin:0 0 14px;line-height:1.75;font-size:16.5px}
+.passage .pa .L{font-family:var(--display);font-weight:700;color:var(--muted);width:18px;flex:none}
+.passage .pa.focus{background:var(--accent-soft);border-radius:10px;padding:6px 8px;margin-inline:-8px}
+.s{display:inline;border-radius:3px;cursor:default}
+.s:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.hunt .s{cursor:pointer} .hunt .s:hover{background:var(--accent-soft)}
+.s.mark{background:var(--mark);color:var(--mark-ink);box-shadow:0 0 0 2px var(--mark)}
+.s.wrong{background:var(--bad-soft);text-decoration:line-through}
+.wd{border:0;background:none;padding:0 1px;font:inherit;color:inherit;border-radius:3px;cursor:pointer;border-bottom:2px dotted var(--mark-ink)}
+.wd.sel{background:var(--accent);color:#fff}
+.card{background:var(--file);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (max-width:860px){.card{position:static}}
+.qtype{font-family:var(--type);font-size:13px;color:var(--muted)}
+.q{font-family:var(--display);font-size:clamp(19px,2.4vw,22px);font-weight:700;line-height:1.3}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.steps span{border:1.5px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted)}
+.steps span.on{border-color:var(--accent);color:var(--accent)} .steps span.done{border-color:var(--ok);color:var(--ok)}
+.how{font-size:14px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--line);background:var(--file);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;text-align:left}
+.chip:hover:not(:disabled){border-color:var(--accent)}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.chip.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.chip:disabled{cursor:default}
+.col{display:flex;flex-direction:column;gap:8px}
+.go{background:var(--accent);color:#fff;border:0;border-radius:99px;padding:10px 22px;font-family:var(--display);font-weight:700;font-size:17px}
+:root[data-theme="dark"] .go{color:#1c0e05}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .go{color:#1c0e05}}
+.go:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:2px dashed var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;color:var(--muted)}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.fb{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)} .fb.info{background:var(--bg)}
+.fb .head{font-family:var(--display);font-weight:700;font-size:19px}
+.fb.ok .head{color:var(--ok)} .fb.bad .head{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.clues{display:flex;flex-direction:column;gap:6px}
+.clue{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:14px}
+.clue span:first-child{background:var(--bg);border-radius:6px;padding:3px 8px}
+.clue span:last-child{background:var(--mark);color:var(--mark-ink);border-radius:6px;padding:3px 8px}
+.clue i{font-style:normal;color:var(--muted)}
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:14px}
+.fstep{border:1.5px solid var(--line);border-radius:8px;padding:5px 10px;background:var(--bg)}
+.fstep.on{border-color:var(--accent);background:var(--accent-soft)}
+.fstep u{text-decoration:none;display:inline-block;min-width:44px;border-bottom:2px solid var(--muted);text-align:center;font-weight:700}
+.fstep b{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:0 4px}
+.farrow{text-align:center;color:var(--muted);line-height:1}
+.key{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.key span{border:1.5px solid var(--line);border-radius:8px;padding:3px 10px}
+.stamp{font-family:var(--type);font-size:clamp(34px,6vw,52px);color:var(--accent);border:4px solid var(--accent);border-radius:8px;padding:4px 18px;transform:rotate(-6deg);display:inline-block;margin:6px 0 10px}
+.done{background:var(--file);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.done .stars .star{width:44px;height:44px}
+.done .big{font-family:var(--display);font-size:48px;font-weight:700;line-height:1}
+.tip{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:15px;text-align:left;max-width:640px}
+.tip b{color:var(--accent)}
+.src{margin-top:26px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div><h1><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="var(--accent)" stroke-width="2.6"/><path d="M15 15l6 6" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>Reading Detective</h1>
+      <p>IELTS Academic Reading · find the evidence, then answer · topics from <i>IELTS for Academic Purposes</i>, Units 1–8</p></div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--accent)}</style>
+    <div class="total" id="total"></div>
+  </header>
+  <main id="app"></main>
+  <p class="src">The passages were written for this game on the topics of Units 1–8 and use the book's Reading question types. Facts are simplified for practice.</p>
+</div>
+
+<script>
+const STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const $app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const starsFor = (s, t) => { const p = t ? s / t : 0; return p >= .9 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0; };
+const starRow = n => [0,1,2].map(k => STAR.replace('class="star"', `class="star${k < n ? ' on' : ''}"`)).join('');
+let best = {};
+try { best = JSON.parse(localStorage.getItem('detective-best') || '{}') || {}; } catch (e) {}
+const saveBest = () => { try { localStorage.setItem('detective-best', JSON.stringify(best)); } catch (e) {} };
+let AC = null;
+function tone(f, d, type='triangle', v=.08) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {} }
+const good = () => { tone(660, .12); setTimeout(() => tone(990, .18), 90); };
+const bad = () => tone(200, .25, 'sawtooth', .05);
+const tick = () => tone(540, .05, 'triangle', .04);
+
+// ---------- cases: original passages on the book's unit topics ----------
+// evidence ids are "paragraph.sentence" (0-based); [] = the information is not in the text
+const CASES = [
+ {id:'guitar', unit:'Unit 1 · The Arts', kind:'Sentence completion', title:'The Rise of the Electric Guitar',
+  how:'Complete each sentence with NO MORE THAN TWO WORDS from the passage.',
+  tip:'In sentence completion, the words in the question are usually <b>paraphrased</b>, and the answer is <b>copied exactly</b> from the text. Check the word limit and that your answer fits the grammar of the sentence.',
+  paras:[
+   ['For most of its history, the guitar was a quiet instrument.', 'In small rooms this was not a problem, but when big bands became popular in the 1920s and 1930s, guitarists found that they could hardly be heard over the trumpets and drums.'],
+   ['Inventors tried several solutions.', 'Some built guitars with metal bodies, which were louder, but the real breakthrough was the electric pickup.', 'This is a small magnet wrapped in wire that turns the vibration of a steel string into an electrical signal.', 'The signal can then be sent to an amplifier and a loudspeaker.'],
+   ['One of the first electric guitars to be sold to the public, in the early 1930s, was nicknamed the "Frying Pan" because of its round body and long neck.', 'Unlike a normal guitar, it was played flat on the musician\'s lap.'],
+   ['Early electric guitars still had hollow bodies, and at high volume they often produced an unpleasant howling noise called feedback.', 'The answer was a guitar with a solid wooden body, which vibrated much less.', 'In the early 1950s, companies such as Fender and Gibson began selling solid-body guitars in large numbers.'],
+   ['These instruments were cheaper to make, easier to repair and loud enough for any stage.', 'Within ten years the electric guitar had become the sound of rock and roll, and it remains one of the world\'s best-selling instruments today.'],
+  ],
+  qs:[
+   {q:'In the 1920s and 1930s, guitarists in big bands could hardly be heard over the ______ and drums.', ev:['0.1'], a:['trumpets'], clues:[['in the 1920s and 1930s','in the 1920s and 1930s'],['could hardly be heard over','could hardly be heard over']]},
+   {q:'A pickup changes the movement of a steel string into an ______.', ev:['1.2'], a:['electrical signal'], clues:[['changes … into','turns … into'],['the movement','the vibration']]},
+   {q:'The "Frying Pan" got its name from its ______ and long neck.', ev:['2.0'], a:['round body'], clues:[['got its name from','was nicknamed … because of']]},
+   {q:'Hollow electric guitars sometimes made a howling sound known as ______.', ev:['3.0'], a:['feedback'], clues:[['a howling sound','an unpleasant howling noise'],['known as','called']]},
+   {q:'Solid-body guitars were cheaper to produce and easier to ______.', ev:['4.0'], a:['repair'], clues:[['cheaper to produce','cheaper to make']]},
+  ]},
+ {id:'eating', unit:'Unit 2 · Societies', kind:'True / False / Not given', title:'Why We Eat Together',
+  how:'Does the statement agree with the information in the passage? TRUE, FALSE or NOT GIVEN.',
+  tip:'<b>FALSE</b> means the text says the opposite. <b>NOT GIVEN</b> means the text does not tell you at all. Don\'t use your own knowledge: only the passage counts.',
+  paras:[
+   ['In almost every human society, sharing food is about more than nutrition.', 'Anthropologists point out that meals are one of the main ways in which people show who belongs to a group.', 'Inviting someone to eat with you is often a sign of trust.'],
+   ['Rules about eating vary widely.', 'In some cultures it is polite to finish everything on your plate, while in others an empty plate suggests that the host did not provide enough food.', 'Many societies also have rules about who may eat first, where people sit and which hand should be used.'],
+   ['In recent decades, family meals have become less frequent in many countries.', 'Long working hours, fast food and television are often blamed for this change.', 'Some researchers have found that children who regularly eat with their families tend to do better at school, although it is difficult to say whether the meals themselves are the cause.'],
+   ['Not everyone sees this as a problem.', 'Some sociologists argue that people now share food in new ways, for example at work or with friends, and that the traditional family meal was never as common as people imagine.'],
+  ],
+  qs:[
+   {q:'Anthropologists believe that meals help to show who is part of a group.', ev:['0.1'], a:'TRUE', clues:[['believe','point out'],['who is part of a group','who belongs to a group']]},
+   {q:'Leaving food on your plate is considered rude in every culture.', ev:['1.1'], a:'FALSE', clues:[['in every culture','in some cultures … while in others']], why:'The text says customs are different: in some cultures an empty plate is the problem.'},
+   {q:'Rules about which hand to eat with are more common in Asia than in Europe.', ev:[], a:'NOT GIVEN', why:'The passage mentions rules about which hand to use, but it does not compare Asia and Europe.'},
+   {q:'Television is one of the reasons suggested for the decline in family meals.', ev:['2.1'], a:'TRUE', clues:[['reasons suggested','are often blamed'],['the decline in family meals','this change']]},
+   {q:'Research has proved that family meals cause children to do better at school.', ev:['2.2'], a:'FALSE', clues:[['has proved','it is difficult to say'],['cause','whether the meals themselves are the cause']], why:'The researchers found a link, but the text says it is difficult to say whether the meals are the cause.'},
+   {q:'Fast food has become more expensive in recent years.', ev:[], a:'NOT GIVEN', why:'Fast food is mentioned as a reason for fewer family meals, but nothing is said about its price.'},
+   {q:'All sociologists agree that fewer family meals is a serious problem.', ev:['3.0', '3.1'], a:'FALSE', clues:[['all sociologists agree','not everyone … some sociologists argue']], why:'"Not everyone sees this as a problem": some sociologists disagree.'},
+  ]},
+ {id:'future', unit:'Unit 3 · Futures', kind:'Matching headings', title:'Can We Predict the Future?',
+  how:'Choose the correct heading for each paragraph. There are more headings than paragraphs.',
+  tip:'For headings, read the <b>whole paragraph</b> quickly and ask: what is it mainly about? The first sentence often helps. Watch out for headings that only match one detail, like <i>horoscopes</i>.',
+  heads:['An age-old wish', 'Learning from patterns in the past', 'Why human behaviour is hard to forecast', 'The power of many guesses', 'How to think like a good forecaster', 'The dangers of reading horoscopes', 'Computers that will replace experts'],
+  paras:[
+   ['People have always wanted to know what will happen next.', 'Ancient rulers consulted priests and fortune tellers before going to war, and today millions of people still read their horoscopes.'],
+   ['Modern forecasters use a very different method.', 'Instead of looking for signs, they collect large amounts of data about the past and search it for patterns.', 'Weather forecasts are the best-known example, and they have become far more accurate in recent decades.'],
+   ['However, some things are much harder to predict.', 'Economies, elections and fashions depend on the decisions of millions of people, who often change their minds.', 'Some studies have found that even experts predict political events little better than chance.'],
+   ['One surprising finding is that groups can sometimes predict better than individuals.', 'When many people make independent guesses, for example about the weight of an animal at a country fair, the average of their answers is often remarkably close to the truth.'],
+   ['Perhaps the most useful lesson is that predictions should be treated as possibilities, not certainties.', 'Good forecasters give probabilities, change their views when new evidence appears and are honest about what they do not know.'],
+  ],
+  qs:[0, 1, 2, 3, 4].map(p => ({p, a: p, ev: [`${p}.0`]})),
+  keys:[[['always wanted to know','age-old wish']], [['data about the past … patterns','patterns in the past']], [['millions of people … change their minds','human behaviour'],['much harder to predict','hard to forecast']], [['many people … guesses','many guesses'],['groups … better than individuals','the power of many']], [['good forecasters','a good forecaster'],['the most useful lesson','how to think']]]},
+ {id:'farms', unit:'Unit 4 · Environments', kind:'Multiple choice', title:'Farming in the Sky',
+  how:'Choose the correct letter, A, B, C or D.',
+  tip:'In multiple choice, the wrong options often use <b>words from the text</b> but say something different. Find the evidence first, then compare each option with it carefully.',
+  paras:[
+   ['As cities grow, some engineers believe that more of our food could be produced inside them.', 'Vertical farms grow crops such as lettuce and herbs in stacked layers inside buildings, using electric lights instead of sunlight.'],
+   ['Supporters point out several advantages.', 'Because the plants are grown indoors, they are protected from bad weather and insects, so fewer chemicals are needed.', 'Many vertical farms also use far less water than traditional fields, as the water is collected and reused.'],
+   ['The biggest problem is energy.', 'Replacing the sun with electric lights is expensive, and unless the electricity comes from renewable sources, the farms may produce more greenhouse gases than they save.', 'For this reason, most vertical farms grow fast-growing, high-value crops rather than basic foods such as wheat or rice.'],
+   ['Several vertical farming companies have closed in recent years because their costs were too high.', 'Nevertheless, as LED lights become cheaper and more efficient, many experts expect the industry to keep growing, especially in cities where land is scarce and expensive.'],
+  ],
+  qs:[
+   {q:'Plants in vertical farms receive light from', o:['electric lamps.', 'glass roofs.', 'nearby fields.', 'mirrors on the building.'], a:0, ev:['0.1'], clues:[['electric lamps','electric lights instead of sunlight']]},
+   {q:'Fewer chemicals are needed in vertical farms because', o:['the crops grow faster.', 'the plants are protected from insects.', 'the water is reused.', 'the buildings are very tall.'], a:1, ev:['1.1'], clues:[['because','because … so'],['insects','insects']], why:'"Water is reused" is in the text, but it explains the low water use, not the chemicals.'},
+   {q:'According to the writer, the main disadvantage of vertical farms is', o:['the amount of water they need.', 'the cost of energy.', 'a lack of trained workers.', 'the poor taste of the crops.'], a:1, ev:['2.0', '2.1'], clues:[['the main disadvantage','the biggest problem']]},
+   {q:'Most vertical farms do not grow wheat or rice because', o:['these crops need too much water.', 'customers prefer lettuce.', 'high energy costs make basic foods unprofitable.', 'it is not allowed in cities.'], a:2, ev:['2.2'], clues:[['do not grow wheat or rice','rather than basic foods such as wheat or rice'],['because','for this reason']], why:'"For this reason" refers back to the high cost of electric light.'},
+   {q:'What does the writer say about the future of vertical farming?', o:['It will soon replace traditional farming.', 'It has no future because companies have closed.', 'It may grow, especially where land is expensive.', 'LED lights will become more expensive.'], a:2, ev:['3.1'], clues:[['may grow','expect the industry to keep growing'],['where land is expensive','where land is scarce and expensive']], why:'Option B uses a fact from the text ("companies have closed"), but the writer goes on to say "Nevertheless…".'},
+  ]},
+];
+
+CASES.push(
+ {id:'sleep', unit:'Unit 5 · Sciences', kind:'Summary completion', mode:'box', title:'What Happens When We Sleep',
+  how:'Complete the summary using words from the box. There are more words than gaps.',
+  box:['active', 'ninety', 'repairs', 'memory', 'later', 'screens', 'switches off', 'dreams', 'earlier', 'exercise'],
+  tip:'In summary completion, the summary is a <b>paraphrase</b> of part of the passage, and it follows the same order. Check that the word you choose fits the <b>grammar</b> of the gap (noun, verb, adjective…).',
+  paras:[
+   ['Scientists once believed that the brain simply switched off during sleep.', 'We now know that it remains remarkably active.', 'Throughout the night, a sleeper moves through several cycles, each lasting roughly 90 minutes.'],
+   ['Each cycle includes periods of deep sleep and periods of rapid eye movement, or REM, sleep.', 'During deep sleep, the body repairs tissue and the heart rate slows.', 'Most dreaming happens during REM sleep, when the brain is almost as active as when we are awake.'],
+   ['One of the most important jobs of sleep is to support memory.', 'Studies suggest that while we sleep, the brain replays and stores information that we learnt during the day.', 'Students who sleep well after studying often remember more than those who stay up late.'],
+   ['Teenagers face a particular problem.', 'During adolescence the body clock shifts, so many teenagers do not feel tired until late at night.', 'Light from phone and computer screens can delay sleepiness even further.', 'Yet school usually starts early, which means that many young people are short of sleep.'],
+  ],
+  qs:[
+   {q:'Contrary to what scientists used to think, the brain stays ______ while we sleep.', ev:['0.1'], a:'active', clues:[['contrary to what scientists used to think','scientists once believed … we now know'],['stays','remains']], why:'"Switches off" is the old, wrong belief.'},
+   {q:'A night\'s sleep is made up of cycles of about ______ minutes each.', ev:['0.2'], a:'ninety', clues:[['is made up of cycles','moves through several cycles'],['about','roughly']]},
+   {q:'In deep sleep, the body ______ itself.', ev:['1.1'], a:'repairs', clues:[['in deep sleep','during deep sleep']]},
+   {q:'Sleep also plays a key role in ______.', ev:['2.0'], a:'memory', clues:[['plays a key role in','one of the most important jobs … to support']]},
+   {q:'In adolescence, people start to feel sleepy ______ in the evening.', ev:['3.1'], a:'later', clues:[['in adolescence','during adolescence'],['feel sleepy later','do not feel tired until late']]},
+   {q:'Using ______ before bed can make this problem worse.', ev:['3.2'], a:'screens', clues:[['make this problem worse','delay sleepiness even further']]},
+  ]},
+ {id:'news', unit:'Unit 6 · The Media', kind:'Writer\'s views: Yes / No / Not given', mode:'tf', labels:['YES', 'NO', 'NOT GIVEN'], title:'Can We Trust the News Online?',
+  how:'Do the statements agree with the views of the writer? YES, NO or NOT GIVEN.',
+  tip:'These questions are about the <b>writer\'s opinion</b>, not facts. Look for opinion language: <i>In my view</i>, <i>I am not convinced</i>, <i>I believe</i>, <i>It would be wrong to</i>.',
+  paras:[
+   ['Never before has so much news been available to so many people.', 'A teenager with a phone can now read reports from around the world in seconds.', 'In my view, this is one of the great achievements of the internet age.'],
+   ['However, the same technology that spreads accurate news also spreads false stories.', 'Some studies suggest that false stories are shared more widely than true ones, perhaps because they are more surprising.', 'It would be wrong, though, to blame young people alone, as adults are just as likely to pass on stories without checking them.'],
+   ['Some governments have responded by passing laws against false news.', 'I am not convinced that this is the right approach.', 'Laws of this kind can easily be used to silence journalists who criticise those in power.'],
+   ['A better solution, I believe, is education.', 'Schools should teach students to ask simple questions: Who wrote this? Where does the information come from? Is it reported anywhere else?', 'These habits take time to learn, but they last a lifetime.'],
+  ],
+  qs:[
+   {q:'Having so much news available is a positive development.', ev:['0.2'], a:'YES', clues:[['a positive development','one of the great achievements']]},
+   {q:'Young people are mainly responsible for spreading false stories.', ev:['1.2'], a:'NO', clues:[['mainly responsible','it would be wrong … to blame young people alone']]},
+   {q:'False stories spread more because they are cheaper to produce.', ev:[], a:'NOT GIVEN', why:'The writer suggests false stories may be more <i>surprising</i>, but says nothing about cost.'},
+   {q:'Laws against false news could be misused.', ev:['2.2'], a:'YES', clues:[['could be misused','can easily be used to silence journalists']]},
+   {q:'Newspapers are more reliable than television news.', ev:[], a:'NOT GIVEN', why:'The writer does not compare newspapers and television.'},
+   {q:'Teaching students to check sources is a good answer to the problem.', ev:['3.0'], a:'YES', clues:[['a good answer','a better solution, I believe']]},
+   {q:'Learning to check information is quick and easy.', ev:['3.2'], a:'NO', clues:[['quick and easy','take time to learn']]},
+  ]},
+ {id:'babies', unit:'Unit 7 · Languages', kind:'Flow chart completion', mode:'words', title:'How Babies Learn to Talk',
+  how:'Complete the flow chart with NO MORE THAN TWO WORDS from the passage.',
+  tip:'A flow chart follows the <b>order of events</b>, and the passage usually does too. Use the time words (<i>at around six months</i>, <i>by the age of four</i>) to find your place quickly.',
+  flow:['Birth: communicates mainly by ______', 'About 2 months: cooing, making soft ______', 'About 6 months: ______, repeating the same syllable', 'About 12 months: first words, e.g. names of familiar people, animals and ______', '18–24 months: vocabulary grows; short ______', 'By age 4: ______ and complex questions'],
+  paras:[
+   ['Long before they say their first word, babies are preparing to speak.', 'In the first weeks of life, crying is their main way of communicating, but by about two months most babies begin to make soft vowel sounds known as cooing.'],
+   ['At around six months, a new stage begins.', 'Babies start babbling, repeating the same syllable again and again, as in "ba-ba-ba" or "da-da-da".', 'Interestingly, deaf babies who see sign language at home babble with their hands.'],
+   ['Most children produce their first real words at around the age of one.', 'These are usually the names of familiar people, animals and objects, such as "mama", "dog" or "ball".'],
+   ['Between eighteen months and two years, vocabulary grows quickly, and children begin to combine words into two-word phrases like "more milk" or "daddy gone".', 'By the age of four, most children can use full sentences and ask complex questions.'],
+  ],
+  qs:[
+   {q:'Birth: communicates mainly by ______', ev:['0.1'], a:['crying'], clues:[['communicates mainly by','main way of communicating']]},
+   {q:'About 2 months: cooing, making soft ______', ev:['0.1'], a:['vowel sounds'], clues:[['about 2 months','by about two months']]},
+   {q:'About 6 months: ______, repeating the same syllable', ev:['1.1'], a:['babbling'], clues:[['about 6 months','at around six months']]},
+   {q:'About 12 months: first words, e.g. names of familiar people, animals and ______', ev:['2.1'], a:['objects'], clues:[['about 12 months','at around the age of one']]},
+   {q:'18–24 months: vocabulary grows; short ______', ev:['3.0'], a:['two-word phrases'], clues:[['18–24 months','between eighteen months and two years']], why:'"Two-word" counts as one word, because it is joined with a hyphen.'},
+   {q:'By age 4: ______ and complex questions', ev:['3.1'], a:['full sentences'], clues:[['by age 4','by the age of four']]},
+  ]},
+ {id:'writing', unit:'Unit 8 · Histories', kind:'Classification', mode:'class', title:'Three Ancient Ways of Writing',
+  how:'Which writing system does each statement describe? Choose A, B or C.',
+  cats:[['A', 'Sumerian cuneiform'], ['B', 'Egyptian hieroglyphs'], ['C', 'Chinese characters']],
+  tip:'In classification, the information about one category may be spread over <b>more than one paragraph</b>. Underline each category name in the passage first, so you can find it quickly.',
+  paras:[
+   ['Writing was invented independently in several parts of the world.', 'One of the earliest systems was cuneiform, developed by the Sumerians in Mesopotamia more than 5,000 years ago.', 'Its wedge-shaped marks were pressed into wet clay with a cut reed, and the clay tablets were then dried in the sun.'],
+   ['At first, cuneiform was used mainly to keep records of goods such as grain and animals.', 'Later it was used to write laws, letters and stories, including one of the oldest surviving works of literature.'],
+   ['In Egypt, hieroglyphs were carved on the walls of temples and tombs, and painted on papyrus, a kind of paper made from a river plant.', 'For many centuries after the system fell out of use, nobody could read it.', 'It was finally deciphered in the 1820s with the help of the Rosetta Stone, which carries the same text in three scripts.'],
+   ['The earliest known Chinese writing was scratched onto animal bones and turtle shells more than 3,000 years ago, often to ask questions about the future.', 'Unlike the other two systems, it never disappeared: modern Chinese characters developed directly from these early signs, and they are used by more than a billion people today.'],
+  ],
+  qs:[
+   {q:'It was written on clay.', ev:['0.2'], a:'A', clues:[['written on clay','pressed into wet clay']]},
+   {q:'It was first used to keep records of food and animals.', ev:['1.0'], a:'A', clues:[['first','at first'],['food','grain']]},
+   {q:'It was used in buildings for the dead.', ev:['2.0'], a:'B', clues:[['buildings for the dead','tombs']]},
+   {q:'For a long time, nobody understood it.', ev:['2.1'], a:'B', clues:[['for a long time','for many centuries'],['nobody understood it','nobody could read it']]},
+   {q:'It was used to ask what would happen.', ev:['3.0'], a:'C', clues:[['what would happen','questions about the future']]},
+   {q:'It is still used today.', ev:['3.1'], a:'C', clues:[['still used today','never disappeared … used … today']]},
+  ]},
+);
+const MODES = {guitar:'words', eating:'tf', future:'heads', farms:'mc'};
+CASES.forEach(c => { c.mode = c.mode || MODES[c.id]; c.labels = c.labels || ['TRUE', 'FALSE', 'NOT GIVEN']; });
+
+// ---------- home ----------
+function home() {
+  let tot = 0; CASES.forEach(c => tot += best[c.id] || 0);
+  document.getElementById('total').innerHTML = STAR.replace('class="star"', 'class="star on"') + `${tot} / ${CASES.length * 3}`;
+  $app.innerHTML = `<div class="intro"><b>How a detective reads:</b>
+      <span class="step-pill"><i>1</i> Find the evidence in the passage</span><span class="step-pill"><i>2</i> Answer the question</span><span class="step-pill"><i>3</i> Check the clues (paraphrases)</span></div>
+    <div class="grid">${CASES.map((c, k) => `<button class="case" data-k="${k}"><span class="no">CASE FILE 0${k + 1} · ${c.unit}</span><h3>${c.title}</h3><span class="kind">${c.kind}</span>
+      <span class="foot"><span>${starRow(best[c.id] || 0)}</span><span class="no">${c.qs.length} questions</span></span></button>`).join('')}</div>`;
+  $app.querySelectorAll('.case').forEach(b => b.onclick = () => openCase(CASES[+b.dataset.k]));
+}
+
+// ---------- a case ----------
+let C = null;
+function openCase(c) {
+  C = {c, i: 0, score: 0, total: c.mode === 'heads' ? c.qs.length : c.qs.length * 2, order: c.mode === 'heads' ? shuffle(c.qs.map((_, k) => k)) : c.qs.map((_, k) => k), filled: {}};
+  const L = 'ABCDEFG';
+  $app.innerHTML = `<div class="bar"><button class="back" id="back">← All cases</button><span class="title">${c.title}</span><span class="score" id="score"></span></div>
+    <div class="desk"><article class="passage" id="passage"><h2>${c.title}</h2>${c.paras.map((p, pi) => `<p class="pa" data-p="${pi}"><span class="L">${L[pi]}</span><span>${p.map((s, si) => `<span class="s" role="button" data-id="${pi}.${si}" tabindex="-1">${esc(s)}</span>`).join(' ')}</span></p>`).join('')}</article>
+    <aside class="card" id="card"></aside></div>`;
+  document.getElementById('back').onclick = home;
+  question();
+}
+const setScore = () => { document.getElementById('score').textContent = `${C.score} / ${C.total}`; };
+const sEl = id => document.querySelector(`.s[data-id="${id}"]`);
+const clearMarks = () => document.querySelectorAll('.s').forEach(s => { s.classList.remove('mark', 'wrong'); s.innerHTML = esc(s.textContent); });
+function setHunt(on) {
+  document.getElementById('passage').classList.toggle('hunt', on);
+  document.querySelectorAll('.s').forEach(s => { s.tabIndex = on ? 0 : -1; if (!on) { s.onclick = null; s.onkeydown = null; } });
+}
+function steps(n) { return `<div class="steps">${['Find the evidence', 'Answer', 'Clues'].map((t, k) => `<span class="${k < n ? 'done' : k === n ? 'on' : ''}">${k + 1} · ${t}</span>`).join('')}</div>`; }
+function clueHtml(clues) { return clues && clues.length ? `<div class="clues"><b style="font-size:14px">Clues: question → passage</b>${clues.map(([a, b]) => `<div class="clue"><span>${esc(a)}</span><i>→</i><span>${esc(b)}</span></div>`).join('')}</div>` : ''; }
+
+// extra panels: the flow chart (with answers filled in so far) or the classification key
+function extras(c, k) {
+  if (c.flow) return `<div class="flow" id="flowbox">${c.flow.map((t, j) => `<div class="fstep${j === k ? ' on' : ''}">${C.filled[j] ? esc(t).replace('______', `<b>${esc(C.filled[j])}</b>`) : esc(t).replace('______', `<u>${j + 1}</u>`)}</div>`).join('<div class="farrow" aria-hidden="true">↓</div>')}</div>`;
+  if (c.cats) return `<div class="key">${c.cats.map(([L, n]) => `<span><b>${L}</b> ${esc(n)}</span>`).join('')}</div>`;
+  return '';
+}
+
+function question() {
+  const c = C.c, k = C.order[C.i], q = c.qs[k]; clearMarks(); setScore();
+  document.querySelectorAll('.pa').forEach(p => p.classList.remove('focus'));
+  const card = document.getElementById('card');
+  const head = `<div class="qtype">QUESTION ${C.i + 1} OF ${c.qs.length} · ${c.kind.toUpperCase()}</div>`;
+  if (c.mode === 'heads') { // headings: no evidence step, the paragraph is in focus
+    const pEl = document.querySelector(`.pa[data-p="${q.p}"]`); pEl.classList.add('focus'); pEl.scrollIntoView({behavior: 'smooth', block: 'center'});
+    card.innerHTML = `${head}<div class="how">${c.how}</div><div class="q">Paragraph ${'ABCDE'[q.p]}</div>
+      <div class="col" id="opts">${c.heads.map((h, j) => `<button class="chip" data-j="${j}">${'i ii iii iv v vi vii'.split(' ')[j]}. ${esc(h)}</button>`).join('')}</div><div id="fb"></div>`;
+    card.querySelectorAll('#opts .chip').forEach(b => b.onclick = () => {
+      const j = +b.dataset.j, ok = j === q.a; if (ok) C.score++; setScore();
+      card.querySelectorAll('#opts .chip').forEach(x => { x.disabled = true; if (+x.dataset.j === q.a) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+      sEl(`${q.p}.0`).classList.add('mark');
+      finishQ(ok, `${clueHtml(c.keys[q.p])}${j >= 5 && !ok ? '<p>This heading only matches one word or detail, not the main idea of the paragraph.</p>' : ''}`);
+    });
+    return;
+  }
+  // step 1: evidence
+  card.innerHTML = `${head}${steps(0)}<div class="how">${c.how}</div>${extras(c, k)}<div class="q">${esc(q.q)}</div>
+    <p style="margin:0"><b>Step 1.</b> Tap the sentence in the passage that gives you the answer.</p>
+    ${c.mode === 'tf' ? '<button class="ghost" id="none">It isn\'t in the passage</button>' : ''}<div id="fb"></div>`;
+  setHunt(true);
+  const done = (picked) => {
+    setHunt(false);
+    const evOk = q.ev.length ? q.ev.includes(picked) : picked === 'none';
+    if (evOk) { C.score++; tick(); } else bad();
+    setScore();
+    if (picked && picked !== 'none' && !q.ev.includes(picked)) sEl(picked).classList.add('wrong');
+    q.ev.forEach(id => sEl(id).classList.add('mark'));
+    if (q.ev[0]) sEl(q.ev[0]).scrollIntoView({behavior: 'smooth', block: 'center'});
+    const msg = evOk ? `<div class="fb ok"><div class="head">Good detective work!</div><p>${q.ev.length ? 'That sentence is the evidence.' : 'Right: there is no sentence that gives this information.'}</p></div>`
+      : `<div class="fb bad"><div class="head">Look again.</div><p>${q.ev.length ? 'The evidence is the sentence marked in yellow.' : 'This information is not in the passage at all.'}</p></div>`;
+    answerStep(q, msg);
+  };
+  document.querySelectorAll('.hunt .s').forEach(s => { s.onclick = () => done(s.dataset.id); s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); done(s.dataset.id); } }; });
+  const none = document.getElementById('none'); if (none) none.onclick = () => done('none');
+}
+
+function answerStep(q, evMsg) {
+  const c = C.c, card = document.getElementById('card');
+  const head = `<div class="qtype">QUESTION ${C.i + 1} OF ${c.qs.length} · ${c.kind.toUpperCase()}</div>`;
+  let body = '';
+  const optsOf = {tf: c.labels.map(o => [o, o]), mc: (q.o || []).map((o, j) => [String(j), `${'ABCD'[j]}&nbsp; ${esc(o)}`]),
+    box: (c.box || []).map(o => [o, esc(o)]), class: (c.cats || []).map(([L, n]) => [L, `${L}&nbsp; ${esc(n)}`])}[c.mode];
+  if (optsOf) body = `<div class="${c.mode === 'tf' || c.mode === 'box' ? 'row' : 'col'}" id="opts">${optsOf.map(([v, t]) => `<button class="chip" data-o="${esc(v)}">${t}</button>`).join('')}</div>`;
+  if (c.mode === 'words') body = `<p style="margin:0" class="how">Tap the word or words (no more than two) in the yellow sentence, then press Check.</p><div class="row"><span id="pick" style="font-weight:700;min-height:1.5em"></span></div><div class="row"><button class="go" id="check" disabled>Check</button></div>`;
+  card.innerHTML = `${head}${steps(1)}${extras(c, C.order[C.i])}<div class="q">${esc(q.q)}</div>${evMsg}<p style="margin:0"><b>Step 2.</b> Now answer.</p>${body}<div id="fb"></div>`;
+  const result = (ok, extra) => { if (ok) C.score++; setScore(); finishQ(ok, `${clueHtml(q.clues)}${q.why ? `<p>${q.why}</p>` : ''}${extra || ''}`); };
+  if (optsOf) card.querySelectorAll('#opts .chip').forEach(b => b.onclick = () => {
+    const right = String(q.a), ok = b.dataset.o === right;
+    card.querySelectorAll('#opts .chip').forEach(x => { x.disabled = true; if (x.dataset.o === right) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+    C.filled[C.order[C.i]] = c.mode === 'mc' ? 'ABCD'[q.a] : right; result(ok);
+  });
+  if (c.mode === 'words') {
+    const s = sEl(q.ev[0]); const words = s.textContent.split(' ');
+    s.innerHTML = words.map((w, j) => `<button class="wd" data-j="${j}">${esc(w)}</button>`).join(' ');
+    let sel = [];
+    const clean = w => w.toLowerCase().replace(/[^a-z'-]/g, '');
+    const paint = () => { s.querySelectorAll('.wd').forEach(b => b.classList.toggle('sel', sel.includes(+b.dataset.j)));
+      document.getElementById('pick').textContent = sel.map(j => clean(words[j])).join(' ') || ''; document.getElementById('check').disabled = !sel.length; };
+    s.querySelectorAll('.wd').forEach(b => b.onclick = () => { const j = +b.dataset.j; tick();
+      if (sel.includes(j)) sel = sel.filter(x => x !== j); else { sel.push(j); sel.sort((a, b) => a - b); if (sel.length > 2 || sel[sel.length - 1] - sel[0] > 1) sel = [j]; } paint(); });
+    document.getElementById('check').onclick = () => {
+      const ans = sel.map(j => clean(words[j])).join(' '), ok = q.a.includes(ans);
+      s.querySelectorAll('.wd').forEach(b => b.disabled = true); document.getElementById('check').hidden = true;
+      C.filled[C.order[C.i]] = q.a[0]; const fl = document.getElementById('flowbox'); if (fl) fl.outerHTML = extras(c, C.order[C.i]);
+      result(ok, `<p>Answer: <b>${esc(q.a[0])}</b>${ok ? '' : ` (you chose “${esc(ans)}”)`}</p>`);
+    };
+  }
+}
+
+function finishQ(ok, html) {
+  ok ? good() : bad();
+  const last = C.i === C.c.qs.length - 1;
+  const st = document.querySelector('.steps'); if (st) st.outerHTML = steps(2);
+  document.getElementById('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="head">${ok ? 'Correct!' : 'Not quite.'}</div>${html}
+    <div class="row"><button class="go" id="next" style="margin-left:auto">${last ? 'Close the case' : 'Next question'}</button></div></div>`;
+  const nb = document.getElementById('next'); nb.focus({preventScroll: true});
+  nb.onclick = () => { if (last) results(); else { C.i++; question(); window.matchMedia('(max-width:860px)').matches && document.getElementById('passage').scrollIntoView({behavior: 'smooth'}); } };
+}
+
+function results() {
+  const c = C.c, n = starsFor(C.score, C.total);
+  if (n > (best[c.id] || 0)) { best[c.id] = n; saveBest(); }
+  [523, 659, 784, 1047].forEach((f, k) => setTimeout(() => tone(f, .25, 'triangle', .07), k * 110));
+  const k = CASES.indexOf(c), nx = CASES[k + 1];
+  $app.innerHTML = `<div class="bar"><button class="back" id="back">← All cases</button><span class="title">${c.title}</span></div>
+    <div class="done"><span class="stamp">CASE CLOSED</span><div class="stars">${starRow(n)}</div><div class="big">${C.score} / ${C.total}</div>
+    <p style="margin:0;color:var(--muted)">${c.mode === 'heads' ? 'One point for each correct heading.' : 'One point for the evidence and one for the answer.'}</p>
+    <div class="tip">${c.tip}</div>
+    <div class="row" style="justify-content:center"><button class="chip" id="again">Reopen this case</button>${nx ? `<button class="go" id="nx">Next case: ${nx.title}</button>` : '<button class="go" id="hm">All cases</button>'}</div></div>`;
+  document.getElementById('back').onclick = home;
+  document.getElementById('again').onclick = () => openCase(c);
+  if (nx) document.getElementById('nx').onclick = () => openCase(nx); else document.getElementById('hm').onclick = home;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter') { const nx = document.getElementById('next'); if (nx && document.activeElement !== nx) nx.click(); } });
+home();
+</script>
+
+</body>
+</html>

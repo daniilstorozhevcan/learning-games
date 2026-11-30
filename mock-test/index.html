@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Mock Test · IELTS · Phonics Fun</title>
+<meta name="description" content="A full IELTS Academic practice test: Listening, Reading, Writing and Speaking, with an approximate band score.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: an exam booklet. A sticky test bar (paper tabs + clock), then one paper at a time: Listening, Reading,
+   Writing, Speaking, Results. Passages are set in a serif like a printed booklet; the answer sheet is plain and calm. */
+:root{
+  --bg:#eef0f3; --paper:#ffffff; --ink:#151b2b; --muted:#5a6275; --line:#d5d9e1; --soft:#f5f6f9;
+  --red:#b42318; --red-soft:#fde7e4; --navy:#1d2b4f; --ok:#1f7a55; --ok-soft:#dcf2e6; --bad:#b8402a; --bad-soft:#fbe3dc; --gold:#c98a0b; --mark:#ffe58a;
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f131c; --paper:#181d29; --ink:#e8ebf2; --muted:#a2aabb; --line:#2c3344; --soft:#1f2533;
+  --red:#ff7a6b; --red-soft:#47231f; --navy:#c7d3f2; --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; --mark:#6b5a12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f131c; --paper:#181d29; --ink:#e8ebf2; --muted:#a2aabb; --line:#2c3344; --soft:#1f2533;
+  --red:#ff7a6b; --red-soft:#47231f; --navy:#c7d3f2; --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; --mark:#6b5a12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance}
+.testbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.testbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.brand i{font-style:normal;background:var(--red);color:#fff;border-radius:4px;padding:1px 7px;font-size:13px;letter-spacing:.08em}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:5px 12px;font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center}
+.tabs button[aria-current="true"]{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+.tabs .dot{width:8px;height:8px;border-radius:50%;background:var(--line)} .tabs .dot.done{background:var(--ok)}
+.clock{margin-left:auto;font-family:var(--mono);font-weight:600;font-size:18px;border:2px solid var(--ink);border-radius:8px;padding:2px 10px;min-width:92px;text-align:center}
+.clock.low{border-color:var(--red);color:var(--red)}
+main{padding-block:22px 48px}
+.cover{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:16px}
+.cover h1{font-family:var(--serif);font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.1}
+.cover .lead{color:var(--muted);max-width:66ch;margin:0}
+.papers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.papers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.papers{grid-template-columns:1fr}}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;background:var(--soft);display:flex;flex-direction:column;gap:4px}
+.pcard:hover{border-color:var(--red)}
+.pcard b{font-size:18px}
+.pcard span{color:var(--muted);font-size:14px}
+.pcard .st{font-family:var(--mono);font-size:13px;color:var(--ok);margin-top:auto}
+.rules{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:18px}
+.sheet h2{font-family:var(--serif);font-size:26px}
+.instr{font-weight:700}
+.instr small{display:block;font-weight:400;color:var(--muted)}
+.grp{border-top:2px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.grp h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.qn{font-family:var(--mono);font-weight:600;font-size:13px;display:inline-grid;place-items:center;min-width:26px;height:24px;border:1.5px solid var(--ink);border-radius:5px;margin-right:6px;padding:0 3px}
+input.ans{border:1.5px solid var(--line);border-radius:6px;background:var(--soft);padding:3px 8px;width:170px;max-width:100%;font-weight:600}
+input.ans:focus{border-color:var(--red);outline:none;background:var(--paper)}
+.form{border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.form .fr{display:grid;grid-template-columns:minmax(120px,34%) 1fr;border-top:1px solid var(--line)}
+.form .fr:first-child{border-top:0}
+.form .fr>*{padding:7px 12px}
+.form .fr span:first-child{background:var(--soft);font-weight:700;font-size:15px}
+.item{display:flex;flex-direction:column;gap:6px}
+.item .p{line-height:1.9}
+.ch{display:flex;gap:6px;flex-wrap:wrap}
+.ch button{border:1.5px solid var(--line);background:var(--paper);border-radius:7px;padding:4px 10px;font-weight:700;font-size:14px;text-align:left}
+.ch button:hover:not(:disabled){border-color:var(--red)}
+.ch button[aria-pressed="true"]{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+.ch button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.ch button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.ch button:disabled{cursor:default}
+.optbox{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--soft);font-size:15px;display:grid;gap:3px}
+.optbox.cols{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.optbox b{font-family:var(--mono);margin-right:6px}
+.player{background:var(--navy);color:var(--paper);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.player .bigbtn{background:var(--red);color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800}
+.player .bigbtn:disabled{opacity:.5}
+.player .stat{font-family:var(--mono);font-size:14px}
+.player .bar{flex:1 1 200px;height:8px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}
+.player .bar i{display:block;height:100%;width:0;background:var(--red)}
+.go{background:var(--red);color:#fff;border:0;border-radius:99px;padding:11px 24px;font-weight:800;font-size:16px}
+.go.alt{background:var(--navy);color:var(--paper)}
+.go:disabled{opacity:.4;cursor:default}
+.ghost{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.passage{font-family:var(--serif);font-size:17px;line-height:1.7;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px);max-height:calc(100vh - 140px);overflow:auto;position:sticky;top:76px}
+@media (max-width:900px){.passage{max-height:none;position:static}}
+.passage h2{font-family:var(--serif);font-size:24px;margin-bottom:4px}
+.passage .sub{font-style:italic;color:var(--muted);margin:0 0 12px}
+.passage p{margin:0 0 12px}
+.passage p b{font-family:var(--sans);margin-right:8px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap}
+.ptabs button{border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 14px;font-weight:700}
+.ptabs button[aria-current="true"]{border-color:var(--red);color:var(--red)}
+.chart{width:100%;max-width:620px;height:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.chart text{font-family:var(--sans);fill:var(--ink);font-size:12px}
+.task{border:1.5px solid var(--ink);border-radius:8px;padding:12px 16px;font-family:var(--serif);font-size:17px}
+.task p{margin:0 0 8px}
+textarea{width:100%;min-height:260px;border:1.5px solid var(--line);border-radius:8px;padding:12px;background:var(--soft);font-family:var(--serif);font-size:17px;line-height:1.6;resize:vertical}
+.wc{font-family:var(--mono);font-size:14px;color:var(--muted)} .wc.ok{color:var(--ok)}
+.model{border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:0 10px 10px 0;padding:12px 16px;font-family:var(--serif)}
+.model p{margin:0 0 8px}
+.check{display:flex;flex-direction:column;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--ok)}
+.cue{border:2px solid var(--ink);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:18px}
+.cue ul{margin:6px 0;padding-left:22px}
+.exq{font-family:var(--serif);font-size:clamp(20px,2.6vw,26px);font-weight:600}
+.ring{width:110px;height:110px}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:var(--line)} .ring .fg{stroke:var(--red);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring text{font-family:var(--mono);font-weight:600;font-size:22px;fill:var(--ink)}
+.bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.band{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:var(--soft)}
+.band b{display:block;font-family:var(--serif);font-size:40px;line-height:1.1}
+.band span{font-size:13px;color:var(--muted)}
+.band.overall{background:var(--navy);color:var(--paper);border-color:var(--navy)} .band.overall span{color:var(--paper);opacity:.8}
+.review{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;font-size:14px}
+.review div{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--paper)}
+.review .y{border-color:var(--ok)} .review .n{border-color:var(--bad)}
+.review em{font-style:normal;color:var(--ok);font-weight:700}
+.script{font-size:14px;color:var(--muted)}
+.script p{margin:0 0 4px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper)}
+summary{font-weight:700;cursor:pointer}
+.note{font-size:14px;color:var(--muted)}
+.src{margin-top:22px;color:var(--muted);font-size:13px}
+</style>
+
+<div class="testbar"><div class="wrap">
+  <span class="brand">IELTS <i>MOCK TEST</i></span>
+  <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--red);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--red)}</style>
+    <nav class="tabs" id="tabs" aria-label="Papers"></nav>
+  <span class="clock" id="clock" hidden>--:--</span>
+</div></div>
+<div class="wrap"><main id="app"></main>
+<p class="src">Practice test written for this site in the format of IELTS Academic, on topics from <i>IELTS for Academic Purposes</i>. Band scores are approximate. Answers are saved on this device only.</p></div>
+
+<script>
+/*DATA*/const SCRIPTS = {"L1": [["Receptionist", "Good afternoon, Westbrook Swimming Club, Jenny speaking."], ["Maria", "Hello. I'm calling because I'd like to join the club. Could you tell me how it works?"], ["Receptionist", "Of course. First I just need a few details. What's your name?"], ["Maria", "Maria Kowalczyk."], ["Receptionist", "Could you spell your surname for me?"], ["Maria", "Yes, it's K, O, W, A, L, C, Z, Y, K."], ["Receptionist", "Thank you. And your address?"], ["Maria", "It's flat three, forty-two Station Road."], ["Receptionist", "And the postcode?"], ["Maria", "W, B, seven, four, H, J."], ["Receptionist", "Lovely. Now, what kind of membership are you interested in? We have three. Swim only, which is twenty-two pounds a month. Swim and gym, which is thirty-five. And family membership, which is fifty."], ["Maria", "Well, I was thinking of the family membership, but my husband already goes to another gym, so just swim only for me, please."], ["Receptionist", "Swim only, that's twenty-two pounds a month. There's also a one-off joining fee of ten pounds."], ["Maria", "That's fine. Do you have any classes for adults? I'm not a very confident swimmer."], ["Receptionist", "Yes, we run an improvers' class on Tuesday evenings. It used to be on Wednesdays, but we moved it this term."], ["Maria", "What time does it start?"], ["Receptionist", "At a quarter past seven, and it lasts forty-five minutes."], ["Maria", "Is there anything I need to bring?"], ["Receptionist", "Just a swimsuit and a towel. Oh, and everyone has to wear a swimming cap. We sell them at reception for three pounds if you don't have one."], ["Maria", "OK. And when could I start?"], ["Receptionist", "The new term starts on the third of March."], ["Maria", "Perfect. Thank you so much."]], "L2": [["Peter", "Good morning, and welcome to the Harbourside Science Museum. My name's Peter, and before you start exploring, I'd like to give you a quick guide to the building."], ["Peter", "We're standing in the entrance hall on the ground floor. Right here on this floor you'll find our most popular exhibition, Space Explorers, where you can see a real piece of moon rock."], ["Peter", "If you take the stairs or the lift up to the first floor, you'll come to The Human Body, where children can walk through a giant model of a heart."], ["Peter", "The first floor also has our Weather Lab. Many visitors expect to find it on the top floor, next to the roof garden, but it moved downstairs last year."], ["Peter", "On the second floor is our newest gallery, Robots and Us, which opened only last month. The second floor is also where you'll find the Discovery Room for children under five."], ["Peter", "Now, a few practical points. The planetarium show is included in your ticket, but places are limited, so please book a time at the information desk. Shows run every hour, starting at eleven o'clock."], ["Peter", "If you'd like to leave bags or coats, there are lockers next to the toilets on the ground floor. You'll need a one-pound coin, but you get it back when you open the locker, so they're really free."], ["Peter", "Photography is allowed everywhere in the museum, except in the Space Explorers gallery, because the light can damage some of the objects."], ["Peter", "Finally, at two o'clock today there's a talk by one of our scientists about how robots are used in hospitals. It takes place in the lecture theatre, on the first floor. It's free, but it usually fills up quickly. I hope you enjoy your visit."]], "L3": [["Tutor", "So, how did your survey on news habits go?"], ["Grace", "Really well, actually. We interviewed a hundred and twenty people in the end. We'd hoped for a hundred and fifty, but it rained on the second day."], ["Tutor", "That's still a good sample. Where did you do the interviews?"], ["Amir", "Mostly in the town centre, outside the shopping centre. We tried the university library too, but almost everyone there was a student, so the ages weren't very balanced."], ["Tutor", "Sensible. What was the most surprising result?"], ["Grace", "For me it was the youngest group, sixteen to twenty-four. We expected them to say social media, and lots did, but the most common answer was actually podcasts."], ["Amir", "Then for the twenty-five to thirty-four group, social media came first."], ["Grace", "The thirty-five to forty-nine-year-olds mostly said television, which we didn't expect, because we thought they'd use news websites."], ["Amir", "The fifty to sixty-four group was interesting. Radio was the top answer, mainly because a lot of them listen while driving to work."], ["Grace", "And the over-sixty-fives still prefer printed newspapers, although television was a close second."], ["Tutor", "Did you have any problems with your questionnaire?"], ["Amir", "Yes, one question was confusing. We asked people how often they check the news, and some people counted looking at headlines on their phone, while others didn't."], ["Tutor", "That's a common problem. How are you going to present the results?"], ["Grace", "We were going to use pie charts, but there are too many categories, so we'll use a bar chart for each age group."], ["Tutor", "Good idea. And when you write it up, make sure you discuss the limitations of the study, like the location and the weather."]], "L4": [["Lecturer", "Good afternoon. Today's lecture is about an invention that we often take for granted: the bicycle."], ["Lecturer", "The first machine that could be called a bicycle appeared in Germany in 1817. It was built by Karl von Drais, and he called it the running machine. It had two wheels and a wooden frame, but no pedals. Riders sat on it and pushed themselves along the ground with their feet."], ["Lecturer", "Drais's invention was partly a response to a crisis. After a huge volcanic eruption in Indonesia in 1815, harvests failed across Europe, and many horses died because there was not enough food for them. A machine that didn't need feeding was very attractive."], ["Lecturer", "The next big step came in France in the 1860s, when pedals were attached directly to the front wheel. These machines were made of wood and iron, and they were so uncomfortable on the stone roads of the time that people called them boneshakers."], ["Lecturer", "To go faster with pedals on the front wheel, you needed a bigger wheel. That led, in the 1870s, to the penny-farthing, with its enormous front wheel and tiny back wheel. It was fast, but dangerous: riders sat so high that a small stone in the road could throw them over the handlebars."], ["Lecturer", "The design we recognise today arrived in 1885, when John Kemp Starley produced the Rover. It had two wheels of the same size and a chain that connected the pedals to the back wheel. Because riders were much closer to the ground, it became known as the safety bicycle."], ["Lecturer", "Just three years later, in 1888, John Boyd Dunlop developed the air-filled tyre, originally for his son's tricycle, and cycling became far more comfortable."], ["Lecturer", "The effect on society was enormous. In the 1890s, the bicycle gave many people, and especially women, a new independence, as they could travel without a horse or a companion. It even changed fashion, as women started to wear looser clothing in order to ride."]]}, TIMINGS = {};/*END*/
+const $app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s || '').toLowerCase().replace(/[£$]/g, '').replace(/[.,!?;:]+$/, '').replace(/\s+/g, ' ').trim();
+const fmt = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
+const T = (n, p, a) => ({n, p, a});              // text item: p contains ___
+const C = (n, p, a, opts) => ({n, p, a, opts});   // choice item: a = value; opts = [[value,label]] or omitted (use group opts)
+const L3 = v => v.map((t, i) => ['ABCDEFGHI'[i], t]);
+
+// ===================== LISTENING =====================
+const LISTENING = [
+ {id:'L1', range:'1–10', groups:[
+  {instr:'Complete the form below.', small:'Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.', form:true, title:'Westbrook Swimming Club: new member', items:[
+   ['Name', 'Maria ___', T(1, '', ['kowalczyk'])], ['Address', 'Flat 3, 42 ___ Road', T(2, '', ['station'])], ['Postcode', '___', T(3, '', ['wb7 4hj', 'wb74hj'])],
+   ['Type of membership', '___', T(4, '', ['swim only', 'swim-only'])], ['Monthly cost', '£___', T(5, '', ['22', '22.00'])], ['Joining fee', '£___', T(6, '', ['10', '10.00'])],
+   ["Improvers' class", 'every ___ evening', T(7, '', ['tuesday', 'tuesdays'])], ['Class starts at', '___', T(8, '', ['7.15', '7:15', '19.15', '19:15', '7.15pm', '7.15 pm', '7:15pm', '7:15 pm', 'quarter past seven', 'a quarter past seven'])],
+   ['Everyone must wear a', '___ (on sale at reception)', T(9, '', ['swimming cap', 'cap', 'swim cap'])], ['Start date', '___ March', T(10, '', ['3', '3rd', 'third', 'the third', 'the 3rd'])],
+  ]}]},
+ {id:'L2', range:'11–20', groups:[
+  {instr:'On which floor of the museum are the following?', small:'Choose the correct letter, A, B or C.', opts:L3(['ground floor', 'first floor', 'second floor']), items:[
+   C(11, 'Space Explorers', 'A'), C(12, 'The Human Body', 'B'), C(13, 'Weather Lab', 'B'), C(14, 'Robots and Us', 'C'), C(15, 'Discovery Room', 'C')]},
+  {instr:'Choose the correct letter, A, B or C.', items:[
+   C(16, 'To see the planetarium show, visitors must', 'B', L3(['pay an extra charge.', 'book a time at the information desk.', 'arrive at eleven o\'clock.'])),
+   C(17, 'The lockers', 'B', L3(['cost one pound.', 'are free to use.', 'are next to the shop.'])),
+   C(18, 'Photography is not allowed', 'B', L3(['in the café.', 'in the Space Explorers gallery.', 'on the second floor.']))]},
+  {instr:'Answer the questions.', small:'Write NO MORE THAN TWO WORDS for each answer.', items:[
+   T(19, 'Today\'s talk is about how robots are used in ___.', ['hospitals', 'hospital']), T(20, 'The talk takes place in the ___ on the first floor.', ['lecture theatre', 'lecture theater'])]},
+ ]},
+ {id:'L3', range:'21–30', groups:[
+  {instr:'Choose the correct letter, A, B or C.', items:[
+   C(21, 'How many people did the students interview?', 'B', L3(['100', '120', '150'])),
+   C(22, 'Why did they stop interviewing in the university library?', 'B', L3(['They were not allowed to.', 'The ages of the people were not balanced.', 'It was too quiet.'])),
+   C(23, 'What problem did they have with their questionnaire?', 'B', L3(['It was too long.', 'People understood one question in different ways.', 'Many people refused to answer.'])),
+   C(24, 'How will they present their results?', 'B', L3(['in pie charts', 'in bar charts', 'in a table']))]},
+  {instr:'What was the main news source for each age group?', small:'Choose FIVE answers from the box, A–E.', opts:L3(['television', 'radio', 'social media', 'printed newspapers', 'podcasts']), items:[
+   C(25, '16–24', 'E'), C(26, '25–34', 'C'), C(27, '35–49', 'A'), C(28, '50–64', 'B'), C(29, 'over 65', 'D')]},
+  {instr:'Choose the correct letter, A, B or C.', items:[
+   C(30, 'The tutor tells the students to', 'B', L3(['interview more people.', 'discuss the limitations of the study.', 'change their topic.']))]},
+ ]},
+ {id:'L4', range:'31–40', groups:[
+  {instr:'Complete the notes below.', small:'Write ONE WORD AND/OR A NUMBER for each answer.', title:'The history of the bicycle', items:[
+   T(31, '1817, Germany: Karl von Drais builds the "running ___".', ['machine']), T(32, 'It had a wooden frame but no ___.', ['pedals']),
+   T(33, 'Popular partly because many ___ had died after harvests failed.', ['horses']), T(34, '1860s, France: pedals fixed to the ___ wheel.', ['front']),
+   T(35, 'Nickname: "___", because they were so uncomfortable.', ['boneshakers', 'boneshaker']), T(36, '1870s: the penny-farthing was fast but ___.', ['dangerous']),
+   T(37, '1885: the Rover used a ___ to connect the pedals to the back wheel.', ['chain']), T(38, 'It became known as the ___ bicycle.', ['safety']),
+   T(39, '1888: Dunlop\'s air-filled tyre was first made for his son\'s ___.', ['tricycle']), T(40, '1890s: the bicycle gave women new ___.', ['independence', 'freedom'])]},
+ ]},
+];
+
+// ===================== READING =====================
+const READING = [
+ {title:'The Language of Bees', range:'1–13', paras:[
+  'A honeybee colony is a remarkable society. It contains a single queen, a few hundred male bees called drones and tens of thousands of female workers. The queen\'s only job is to lay eggs, which she may do at a rate of more than a thousand a day in summer. The drones exist only to mate with queens from other colonies, and they do no work in the hive at all.',
+  'The workers do everything else, and their jobs change as they grow older. A young worker begins by cleaning cells and feeding larvae. After about two weeks, she starts to build wax comb and guard the entrance. Only in the last part of her life, which in summer lasts around six weeks in total, does she leave the hive to collect food.',
+  'For a long time, people wondered how bees that found a good source of food could tell others where it was. The answer was discovered by the Austrian scientist Karl von Frisch, who spent decades observing bees in hives with glass walls. He noticed that a returning forager would perform a kind of dance on the vertical surface of the comb, and that other bees would then fly directly to the same flowers.',
+  'Von Frisch identified two main dances. If the food is close to the hive, the bee performs a round dance, simply circling first one way and then the other. This tells the others that food is nearby but gives no information about direction. If the food is further away, the bee performs the waggle dance. She runs in a straight line while shaking her body from side to side, then circles back and repeats the movement.',
+  'The waggle dance contains a surprising amount of information. The angle of the straight run in relation to vertical shows the direction of the food in relation to the sun. A run straight up the comb means "fly towards the sun", while a run pointing to the right of vertical means the food lies to the right of the sun. The length of the waggle run indicates distance: the longer the run, the further away the food.',
+  'Many scientists were at first unwilling to believe that an insect could communicate in such an abstract way. Some argued that bees simply followed the smell of the flowers carried on the dancer\'s body. Later experiments, including studies using small robot bees, have shown that the dance itself really does guide other bees, although smell also plays a part. In 1973, von Frisch shared the Nobel Prize for his work.',
+  'Today, understanding bee communication has practical value. Bees pollinate many of the crops we eat, and researchers can "read" the dances in a hive to find out which areas of the landscape provide the most food. This can help farmers and planners decide where to plant flowers that support bee populations.'],
+  groups:[
+   {instr:'Do the following statements agree with the information given in the passage?', small:'Choose TRUE, FALSE or NOT GIVEN.', opts:[['TRUE', 'TRUE'], ['FALSE', 'FALSE'], ['NOT GIVEN', 'NOT GIVEN']], items:[
+    C(1, 'A honeybee colony has more than one queen.', 'FALSE'), C(2, 'Drones help to guard the entrance of the hive.', 'FALSE'), C(3, 'Young worker bees collect food from flowers.', 'FALSE'),
+    C(4, 'Von Frisch observed bees in hives with transparent walls.', 'TRUE'), C(5, 'The round dance shows other bees the direction of the food.', 'FALSE'),
+    C(6, 'Von Frisch was the first scientist to study honeybees.', 'NOT GIVEN'), C(7, 'Robot bees are now used to pollinate crops.', 'NOT GIVEN')]},
+   {instr:'Complete the sentences below.', small:'Choose NO MORE THAN TWO WORDS from the passage for each answer.', items:[
+    T(8, 'In summer, a worker bee lives for about ___.', ['six weeks', '6 weeks']), T(9, 'The angle of the waggle run shows the direction of the food compared with the ___.', ['sun', 'the sun']),
+    T(10, 'The ___ of the waggle run shows how far away the food is.', ['length']), T(11, 'Some scientists believed that bees found food by following the ___ of the flowers.', ['smell']),
+    T(12, 'Von Frisch was awarded a share of the ___ in 1973.', ['nobel prize']), T(13, 'Dances can show which areas of the ___ provide the most food.', ['landscape'])]},
+  ]},
+ {title:'Cities That Cool Themselves', range:'14–26', letters:true, paras:[
+  'On a summer evening, the centre of a large city can be several degrees warmer than the countryside just a few kilometres away. This effect, known as the urban heat island, was first described in the early nineteenth century by Luke Howard, an amateur scientist who recorded temperatures in and around London. Today it affects almost every city in the world.',
+  'Several factors combine to create it. Dark surfaces such as roads and roofs absorb large amounts of sunlight during the day and release the heat slowly at night. Tall buildings trap this warm air and block cooling winds. Cities also have far fewer trees and plants than rural areas, and therefore lose the cooling effect that vegetation provides when water evaporates from leaves. Finally, cars, factories and air conditioners all release waste heat directly into the streets.',
+  'The consequences go far beyond discomfort. During heatwaves, high night-time temperatures prevent people\'s bodies from recovering, and the elderly and those with heart or lung conditions are particularly at risk. Hotter cities also use more electricity for air conditioning, which can put pressure on power supplies and, if the electricity comes from fossil fuels, add to the greenhouse gases that cause climate change in the first place.',
+  'One of the simplest solutions is to change the colour of surfaces. Roofs painted white or covered in reflective materials can stay much cooler than dark roofs in strong sunshine. Several cities, including New York, have run programmes encouraging building owners to paint their roofs white, and some cities have experimented with lighter-coloured road surfaces.',
+  'Another approach is to bring nature back into the city. Trees provide shade and cool the air around them, while green roofs, which are covered in soil and plants, also help to keep buildings cool. Parks and rivers can create "cool islands" within the city. However, planting trees takes time: a young tree may need twenty years or more before it gives significant shade, and it needs water and care in the meantime.',
+  'Some experts warn that no single solution will be enough. Reflective roofs work best in sunny climates, and in cold winters they may slightly increase heating costs. The most successful cities are likely to be those that combine several measures and plan for heat in the same way that they plan for floods or traffic.'],
+  groups:[
+   {instr:'The passage has six paragraphs, A–F. Choose the correct heading for each paragraph from the list of headings below.', small:'There are more headings than paragraphs.',
+    opts:[['i', 'A problem with a long history'], ['ii', 'Why cities trap heat'], ['iii', 'The rising cost of air conditioning'], ['iv', 'Risks to health and the environment'], ['v', 'A change of colour'], ['vi', 'Floods: a greater danger than heat'], ['vii', 'Bringing nature back'], ['viii', 'How plants produce oxygen'], ['ix', 'Combining different approaches']], cols:true, items:[
+    C(14, 'Paragraph A', 'i'), C(15, 'Paragraph B', 'ii'), C(16, 'Paragraph C', 'iv'), C(17, 'Paragraph D', 'v'), C(18, 'Paragraph E', 'vii'), C(19, 'Paragraph F', 'ix')]},
+   {instr:'Choose the correct letter, A, B, C or D.', items:[
+    C(20, 'Luke Howard was', 'B', L3(['a professional weather forecaster.', 'an amateur scientist.', 'a city planner in London.', 'an architect.'])),
+    C(21, 'According to the passage, plants help to cool cities by', 'C', L3(['blocking warm winds.', 'reflecting sunlight.', 'releasing water from their leaves.', 'absorbing waste heat from cars.'])),
+    C(22, 'High night-time temperatures are dangerous because', 'B', L3(['traffic increases at night.', 'people\'s bodies cannot recover.', 'electricity becomes more expensive.', 'trees stop growing.'])),
+    C(23, 'What disadvantage of reflective roofs is mentioned?', 'B', L3(['They are expensive to paint.', 'They may raise heating costs in cold winters.', 'They do not work in sunny places.', 'They can damage old buildings.']))]},
+   {instr:'Complete the summary using the list of words, A–H, below.', opts:L3(['shade', 'water', 'oxygen', 'twenty years', 'two months', 'fertiliser', 'wind', 'sunlight']), cols:true, items:[
+    C(24, 'Trees are a useful way to cool cities because they provide ___.', 'A'), C(25, 'However, they are a slow solution, as a young tree may need ___ before it becomes effective.', 'D'),
+    C(26, 'In the meantime, it also needs ___ and care.', 'B')]},
+  ]},
+ {title:'Does Language Shape Thought?', range:'27–40', paras:[
+  'Does the language we speak influence the way we see the world? The idea is an old one, but it became famous in the twentieth century through the work of the American linguist Benjamin Lee Whorf, who argued that speakers of very different languages experience reality in different ways. In its strongest form, the theory claims that language determines thought, so that people cannot think about things their language has no words for.',
+  'Few researchers today accept this strong version. People clearly can think about things they have no single word for, and new words are invented all the time when they are needed. Whorf\'s own evidence was also weak: some of his claims about the Hopi language of North America, for example, were later shown to be mistaken. For several decades, the whole idea was treated as something of a myth.',
+  'In my view, however, it would be a mistake to reject the idea completely. Since the 1990s, carefully designed experiments have produced evidence for a weaker version: that language does not determine thought, but can influence it in small and sometimes surprising ways.',
+  'One striking example comes from Guugu Yimithirr, an Aboriginal language spoken in north-east Australia. Its speakers do not use words like "left" and "right" to describe where things are. Instead, they use compass directions, saying, for instance, that a cup is to the north of a plate. As a result, speakers keep track of north, south, east and west at all times, even indoors, and they are remarkably good at knowing which way they are facing.',
+  'Colour provides another example. Russian has two basic words for blue: "goluboy" for light blue and "siniy" for dark blue. In one experiment, Russian speakers were faster than English speakers at telling apart two shades of blue when the shades fell on different sides of the boundary between the two Russian words. The difference was small, measured in fractions of a second, but it was consistent.',
+  'Other findings are less clear. Some studies have suggested that the grammatical gender of nouns affects how people think about objects, so that German speakers, for whom the word for "bridge" is feminine, are more likely to describe bridges as elegant, while Spanish speakers, for whom it is masculine, describe them as strong. However, later attempts to repeat these results have not always succeeded, and I believe they should be treated with caution.',
+  'What, then, can we conclude? Language is not a prison that limits what we are able to think. It is better understood as a habit of attention: by requiring us to notice certain things, such as compass directions or shades of blue, it gradually trains our minds to notice them more. For learners of a foreign language, this may be one of the most interesting rewards. Learning a new language may also mean learning a new way of paying attention to the world.'],
+  groups:[
+   {instr:'Do the following statements agree with the views of the writer?', small:'Choose YES, NO or NOT GIVEN.', opts:[['YES', 'YES'], ['NO', 'NO'], ['NOT GIVEN', 'NOT GIVEN']], items:[
+    C(27, 'Most researchers today accept the strong version of Whorf\'s theory.', 'NO'), C(28, 'The idea that language influences thought should not be rejected entirely.', 'YES'),
+    C(29, 'Whorf spoke the Hopi language fluently.', 'NOT GIVEN'), C(30, 'The results of the grammatical gender studies are fully reliable.', 'NO'),
+    C(31, 'Learning a foreign language can change what people notice.', 'YES')]},
+   {instr:'Choose the correct letter, A, B, C or D.', items:[
+    C(32, 'Speakers of Guugu Yimithirr describe where things are by using', 'B', L3(['left and right.', 'compass directions.', 'distances.', 'local landmarks.'])),
+    C(33, 'In the colour experiment, Russian speakers', 'B', L3(['could see more colours than English speakers.', 'were faster at telling apart certain blues.', 'had more words for every colour.', 'were slower than English speakers.'])),
+    C(34, 'The difference found in the colour experiment was', 'B', L3(['very large.', 'small but consistent.', 'impossible to measure.', 'found only in children.'])),
+    C(35, 'The writer describes language as', 'B', L3(['a prison.', 'a habit of attention.', 'a myth.', 'a barrier to learning.']))]},
+   {instr:'Complete each sentence with the correct ending, A–G, below.', opts:L3(['people cannot think about something unless they have a word for it.', 'were later found to be wrong.', 'always know which way they are facing.', 'support a weaker version of the theory.', 'have produced mixed results.', 'prove that language determines thought.', 'use "left" and "right" more than other speakers.']), items:[
+    C(36, 'The strongest form of Whorf\'s theory claims that', 'A'), C(37, 'Some of Whorf\'s claims about the Hopi language', 'B'), C(38, 'Because of their language, Guugu Yimithirr speakers', 'C'),
+    C(39, 'Experiments carried out since the 1990s', 'D'), C(40, 'Later attempts to repeat the grammatical gender studies', 'E')]},
+  ]},
+];
+
+// ===================== WRITING =====================
+const CHART = {years:[2010, 2015, 2020, 2025], series:[['16–24', [14, 20, 27, 30]], ['25–44', [10, 14, 19, 22]], ['45–64', [6, 8, 12, 15]], ['65+', [2, 3, 6, 8]]]};
+const MODEL1 = ['The line graph compares the average number of hours per week that people in four age groups spent online between 2010 and 2025.',
+  'Overall, internet use rose steadily in every age group over the period, and the youngest people were the heaviest users throughout. The gap between the youngest and oldest groups also widened.',
+  'In 2010, 16- to 24-year-olds spent around 14 hours a week online, compared with about 10 hours for 25- to 44-year-olds. Both figures increased considerably, reaching approximately 30 and 22 hours respectively by 2025. The most rapid growth for the youngest group took place between 2015 and 2020, when the figure rose by about seven hours.',
+  'Older people started from a much lower base. People aged 45 to 64 spent just 6 hours a week online in 2010, but this had more than doubled to 15 hours by the end of the period. The over-65s remained the lowest users, although their weekly time online quadrupled, from 2 hours to 8.'];
+const MODEL2 = ['Museums and historical sites are an important part of a country\'s culture, but people disagree about whether visitors should have to pay to enter them. This essay will discuss both views before giving my own opinion.',
+  'On the one hand, there are strong arguments for free entry. Museums hold objects that belong to the whole nation, so it seems fair that everyone should be able to see them, regardless of income. When Britain abolished entrance fees for its national museums in 2001, visitor numbers rose sharply, which suggests that cost had been keeping many people away. Free museums are also a valuable resource for schools and for families who cannot afford regular days out.',
+  'On the other hand, looking after historical buildings and collections is extremely expensive. Without income from tickets, museums depend on government funding, which can be cut at any time. Supporters of entrance fees also argue that people tend to value what they pay for, and that tourists, who make up a large proportion of visitors in some cities, should contribute to the upkeep of the places they enjoy.',
+  'In my view, the best solution is a combination of the two approaches. Permanent collections should be free, or at least free for children, students and local residents, so that nobody is excluded from their own heritage. At the same time, museums could charge for special exhibitions and invite visitors to make voluntary donations. This would allow them to raise money without creating a barrier for people on low incomes.',
+  'In conclusion, although both sides have valid points, I believe that free access to permanent collections should be protected, while additional services can reasonably be paid for.'];
+const CHECK1 = ['I wrote an overview of the main trends (without giving every number).', 'I described the key figures with accurate data.', 'I compared the groups, not just described each one.', 'I used a range of trend words (rose steadily, more than doubled…).', 'I did not give my own opinion.', 'I wrote at least 150 words.'];
+const CHECK2 = ['I discussed BOTH views and gave my own opinion.', 'My position is clear in the introduction and conclusion.', 'Each body paragraph has one main idea with a reason and an example.', 'I used linking words (On the one hand, However, In my view…).', 'I used a range of vocabulary and complex sentences.', 'I wrote at least 250 words.'];
+
+// ===================== SPEAKING =====================
+const SPEAK_STEPS = [
+ {a:'x_intro', part:1, say:'Introduction'}, {a:'p1_0', part:1, q:'Do you live in a house or a flat?', t:30}, {a:'p1_1', part:1, q:'What do you like most about your neighbourhood?', t:30},
+ {a:'p1_2', part:1, q:'How often do you read for pleasure?', t:30}, {a:'p1_3', part:1, q:'Do you prefer printed books or e-books? Why?', t:30},
+ {a:'x_p2', part:2, card:true, prep:60}, {a:'x_p2go', part:2, card:true, t:120},
+ {a:'x_p3', part:3, say:'Part 3'}, {a:'p3_0', part:3, q:'Why do you think green spaces are important in cities?', t:60}, {a:'p3_1', part:3, q:'Should governments spend more money on parks, or are there more important priorities?', t:60},
+ {a:'p3_2', part:3, q:'How has the environment where you live changed in recent years?', t:60}, {a:'p3_3', part:3, q:'What can individuals do to protect the natural environment?', t:60},
+ {a:'x_end', part:3, say:'End of test'}];
+const CARD = {t:'Describe a park or natural place that you like to visit.', say:['where it is', 'how often you go there', 'what you do there'], end:'and explain why you like this place.'};
+const CHECKS = ['I answered every question with more than a few words.', 'In Part 2, I spoke for at least one minute and covered every point on the card.', 'In Part 3, I gave reasons and examples for my opinions.', 'I kept going when I made a mistake, and corrected myself if needed.', 'I used some less common words and linking phrases.'];
+
+// ===================== state =====================
+const KEY = 'ielts-mock-v1';
+let S = {ans: {}, done: {}, left: {L: 30 * 60 + 120, R: 60 * 60, W: 60 * 60}, w1: '', w2: '', self: {}, started: {}};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.ans) S = Object.assign(S, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const PAPERS = [['home', 'Start'], ['L', 'Listening'], ['R', 'Reading'], ['W', 'Writing'], ['S', 'Speaking'], ['res', 'Results']];
+let view = 'home', clockTimer = null, audio = null;
+function tabs() {
+  document.getElementById('tabs').innerHTML = PAPERS.map(([k, n]) => `<button data-k="${k}" aria-current="${k === view}">${['L', 'R', 'W', 'S'].includes(k) ? `<span class="dot${S.done[k] ? ' done' : ''}"></span>` : ''}${n}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.k));
+}
+function go(k) {
+  if (audio) { audio.pause(); audio = null; }
+  stopClock(); stopSpeak(); view = k; tabs(); window.scrollTo(0, 0);
+  ({home, L: listening, R: reading, W: writing, S: speaking, res: results})[k]();
+}
+
+// clock for timed papers
+function startClock(k, onEnd) {
+  stopClock(); const c = document.getElementById('clock'); c.hidden = false;
+  const tick = () => { S.left[k] = Math.max(0, S.left[k] - 1); c.textContent = fmt(S.left[k]); c.classList.toggle('low', S.left[k] < 300); if (S.left[k] % 10 === 0) save(); if (S.left[k] <= 0) { stopClock(); onEnd(); } };
+  c.textContent = fmt(S.left[k]); clockTimer = setInterval(tick, 1000);
+}
+function stopClock() { if (clockTimer) clearInterval(clockTimer); clockTimer = null; const c = document.getElementById('clock'); c.hidden = true; c.classList.remove('low'); save(); }
+
+// ---------- question rendering (shared by Listening and Reading) ----------
+function inputFor(it, sec, done) {
+  const v = S.ans[sec + it.n] || '';
+  if (!done) return `<span class="qn">${it.n}</span><input class="ans" data-k="${sec}${it.n}" value="${esc(v)}" autocomplete="off" spellcheck="false" aria-label="Question ${it.n}">`;
+  const ok = it.a.includes(norm(v));
+  return `<span class="qn">${it.n}</span><input class="ans" value="${esc(v)}" disabled style="border-color:var(--${ok ? 'ok' : 'bad'})"> ${ok ? '✓' : `<b style="color:var(--ok)">${esc(it.a[0])}</b>`}`;
+}
+function choicesFor(it, g, sec, done) {
+  const opts = it.opts || g.opts, v = S.ans[sec + it.n];
+  return `<div class="ch" data-k="${sec}${it.n}">${opts.map(([val, lab]) => {
+    const cls = done ? (val === it.a ? 'ok' : val === v ? 'bad' : '') : '';
+    return `<button data-v="${esc(val)}" aria-pressed="${v === val}" class="${cls}" ${done ? 'disabled' : ''}>${it.opts ? `${esc(val)}&nbsp; ${esc(lab)}` : esc(val)}</button>`; }).join('')}</div>`;
+}
+function groupHtml(g, sec, done) {
+  let h = `<div class="grp"><div class="instr">${esc(g.instr)}${g.small ? `<small>${esc(g.small)}</small>` : ''}</div>`;
+  if (g.title) h += `<h3>${esc(g.title)}</h3>`;
+  if (g.opts && !g.form) h += `<div class="optbox${g.cols ? ' cols' : ''}">${g.opts.map(([v, l]) => v === l ? '' : `<span><b>${esc(v)}</b>${esc(l)}</span>`).join('')}</div>`.replace('<div class="optbox"></div>', '').replace('<div class="optbox cols"></div>', '');
+  if (g.form) h += `<div class="form">${g.items.map(([lab, txt, it]) => `<div class="fr"><span>${esc(lab)}</span><span>${esc(txt).replace('___', inputFor(it, sec, done))}</span></div>`).join('')}</div>`;
+  else h += g.items.map(it => it.a && Array.isArray(it.a)
+    ? `<div class="item"><div class="p">${esc(it.p).replace('___', inputFor(it, sec, done))}</div></div>`
+    : `<div class="item"><div class="p"><span class="qn">${it.n}</span>${esc(it.p)}</div>${choicesFor(it, g, sec, done)}</div>`).join('');
+  return h + '</div>';
+}
+function wireAnswers(root) {
+  root.querySelectorAll('input.ans[data-k]').forEach(i => i.oninput = () => { S.ans[i.dataset.k] = i.value; save(); });
+  root.querySelectorAll('.ch[data-k]').forEach(row => row.querySelectorAll('button').forEach(b => b.onclick = () => {
+    S.ans[row.dataset.k] = b.dataset.v; save(); row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+}
+function allItems(groups) { return groups.flatMap(g => g.form ? g.items.map(r => r[2]) : g.items); }
+function score(sec) {
+  const papers = sec === 'L' ? LISTENING : READING; let n = 0;
+  papers.forEach(p => allItems(p.groups).forEach(it => { const v = S.ans[sec + it.n]; if (Array.isArray(it.a) ? it.a.includes(norm(v)) : v === it.a) n++; }));
+  return n;
+}
+const BAND_L = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [0, 2]];
+const BAND_R = [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [0, 2]];
+const band = (raw, t) => t.find(([m]) => raw >= m)[1];
+const overall = bs => { const a = bs.reduce((x, y) => x + y, 0) / bs.length, f = a - Math.floor(a); return Math.floor(a) + (f < .25 ? 0 : f < .75 ? .5 : 1); };
+
+// ===================== views =====================
+function home() {
+  const st = k => S.done[k] ? 'Finished ✓' : S.started[k] ? 'In progress' : '';
+  $app.innerHTML = `<section class="cover"><h1>IELTS Academic<br>Practice Test</h1>
+    <p class="lead">A complete practice test in the IELTS Academic format, made by Dan Can Help. Do the papers in order, like on test day, or one at a time. Your answers are saved on this device, so you can stop and come back later.</p>
+    <div class="papers">
+      <button class="pcard" data-k="L"><b>Listening</b><span>4 sections · 40 questions · about 30 minutes</span><span class="st">${st('L')}</span></button>
+      <button class="pcard" data-k="R"><b>Reading</b><span>3 passages · 40 questions · 60 minutes</span><span class="st">${st('R')}</span></button>
+      <button class="pcard" data-k="W"><b>Writing</b><span>Task 1 and Task 2 · 60 minutes</span><span class="st">${st('W')}</span></button>
+      <button class="pcard" data-k="S"><b>Speaking</b><span>Parts 1, 2 and 3 · 11–14 minutes</span><span class="st">${st('S')}</span></button>
+    </div>
+    <ul class="rules"><li>Use headphones for Listening. The recording plays once, as in the real test.</li><li>Listening and Reading are marked automatically and converted to an approximate band score.</li><li>For Writing and Speaking you compare your work with model answers and a checklist, then estimate your band.</li></ul>
+    <div class="row"><button class="go" id="begin">${S.started.L ? 'Continue the test' : 'Start with Listening'}</button><button class="ghost" id="reset">Clear all answers and start again</button></div>
+    <p class="note" id="rnote"></p></section>`;
+  document.querySelectorAll('.pcard').forEach(b => b.onclick = () => go(b.dataset.k));
+  document.getElementById('begin').onclick = () => go(['L', 'R', 'W', 'S'].find(k => !S.done[k]) || 'res');
+  let armed = false;
+  document.getElementById('reset').onclick = () => { if (!armed) { armed = true; document.getElementById('rnote').textContent = 'Press the button again to delete all your answers.'; return; }
+    try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+}
+
+// ----- Listening -----
+function listening() {
+  const done = !!S.done.L;
+  $app.innerHTML = `<section class="sheet"><h2>Listening</h2>
+    ${done ? '' : `<div class="player"><button class="bigbtn" id="lplay">${S.started.L ? 'Restart the recording' : 'Start the recording'}</button><span class="stat" id="lstat">Section 1 of 4</span><span class="bar"><i id="lbar"></i></span></div>
+    <p class="note">The four sections play one after another, with a short pause to read the next questions. You hear each recording once. Write your answers as you listen.</p>`}
+    ${LISTENING.map((p, i) => `<section id="sec${i}"><h3 style="font-family:var(--serif);font-size:20px;margin:10px 0 0">Section ${i + 1} · Questions ${p.range}</h3>${p.groups.map(g => groupHtml(g, 'L', done)).join('')}
+      ${done ? `<details><summary>Transcript of section ${i + 1}</summary><div class="script">${(SCRIPTS[p.id] || []).map(([s, t]) => `<p><b>${esc(s)}:</b> ${esc(t)}</p>`).join('')}</div></details>` : ''}</section>`).join('')}
+    ${done ? `<div class="row"><button class="go alt" id="next">Go to Reading</button></div>` : '<div class="row"><button class="go" id="submit">Finish Listening</button></div>'}</section>`;
+  wireAnswers($app);
+  if (done) { document.getElementById('next').onclick = () => go('R'); return; }
+  document.getElementById('submit').onclick = () => { S.done.L = true; save(); go('res'); };
+  document.getElementById('lplay').onclick = () => { S.started.L = true; S.left.L = 30 * 60 + 120; save(); playSection(0); };
+}
+function playSection(i) {
+  const st = document.getElementById('lstat'), bar = document.getElementById('lbar'), btn = document.getElementById('lplay'); if (!st) return;
+  btn.disabled = true; btn.textContent = 'Playing…';
+  document.getElementById('sec' + i).scrollIntoView({behavior: 'smooth', block: 'start'});
+  if (audio) audio.pause(); audio = new Audio(`audio/L${i + 1}.mp3`);
+  st.textContent = `Section ${i + 1} of 4`;
+  audio.ontimeupdate = () => { if (audio && audio.duration) bar.style.width = `${(audio.currentTime / audio.duration) * 100}%`; };
+  audio.onended = () => {
+    if (i < 3) { let s = 10; st.textContent = `Section ${i + 2} starts in ${s} s. Look at the next questions.`; document.getElementById('sec' + (i + 1)).scrollIntoView({behavior: 'smooth', block: 'start'});
+      const t = setInterval(() => { s--; if (!document.getElementById('lstat')) return clearInterval(t); st.textContent = `Section ${i + 2} starts in ${s} s. Look at the next questions.`; if (s <= 0) { clearInterval(t); playSection(i + 1); } }, 1000); }
+    else { st.textContent = 'Recording finished. You have 2 minutes to check your answers.'; S.left.L = 120; startClock('L', () => { S.done.L = true; save(); go('res'); }); btn.hidden = true; }
+  };
+  audio.play().catch(() => { st.textContent = 'Press the button to play.'; btn.disabled = false; btn.textContent = 'Play'; btn.onclick = () => playSection(i); });
+}
+
+// ----- Reading -----
+let rp = 0;
+function reading() {
+  const done = !!S.done.R; S.started.R = true; save();
+  const P = READING[rp];
+  $app.innerHTML = `<div class="row" style="margin-bottom:12px"><div class="ptabs">${READING.map((p, i) => `<button data-i="${i}" aria-current="${i === rp}">Passage ${i + 1} · Q ${p.range}</button>`).join('')}</div>
+      ${done ? '<button class="go alt" id="next" style="margin-left:auto">Go to Writing</button>' : '<button class="go" id="submit" style="margin-left:auto">Finish Reading</button>'}</div>
+    <div class="split"><article class="passage"><h2>${esc(P.title)}</h2><p class="sub">Reading Passage ${rp + 1}. You should spend about 20 minutes on Questions ${P.range}.</p>
+      ${P.paras.map((t, i) => `<p>${P.letters ? `<b>${'ABCDEFG'[i]}</b>` : ''}${esc(t)}</p>`).join('')}</article>
+    <section class="sheet">${P.groups.map(g => groupHtml(g, 'R', done)).join('')}
+      <div class="row">${rp < 2 ? `<button class="ghost" id="np">Next passage →</button>` : ''}</div></section></div>`;
+  wireAnswers($app);
+  document.querySelectorAll('.ptabs button').forEach(b => b.onclick = () => { rp = +b.dataset.i; reading(); window.scrollTo(0, 0); });
+  const np = document.getElementById('np'); if (np) np.onclick = () => { rp++; reading(); window.scrollTo(0, 0); };
+  if (done) { document.getElementById('next').onclick = () => go('W'); return; }
+  document.getElementById('submit').onclick = finishReading;
+  if (!clockTimer) startClock('R', finishReading);
+}
+function finishReading() { S.done.R = true; save(); go('res'); }
+
+// ----- Writing -----
+function chartSvg() {
+  const W = 620, H = 330, pl = 46, pr = 90, pt = 20, pb = 40, mx = 35;
+  const X = i => pl + i * (W - pl - pr) / 3, Y = v => H - pb - v / mx * (H - pt - pb);
+  const cols = ['var(--red)', 'var(--navy)', 'var(--ok)', 'var(--gold)'];
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line graph of hours per week spent online by age group, 2010 to 2025">`;
+  for (let v = 0; v <= 35; v += 5) s += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  CHART.years.forEach((y, i) => s += `<text x="${X(i)}" y="${H - pb + 20}" text-anchor="middle">${y}</text>`);
+  CHART.series.forEach(([n, d], k) => { s += `<polyline fill="none" stroke="${cols[k]}" stroke-width="3" points="${d.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}"/>${d.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${cols[k]}"/>`).join('')}<text x="${X(3) + 10}" y="${Y(d[3]) + 4}" style="font-weight:700;fill:${cols[k]}">${n}</text>`; });
+  return s + `<text x="14" y="${(H - pb) / 2}" transform="rotate(-90 14 ${(H - pb) / 2})" text-anchor="middle">hours per week</text></svg>`;
+}
+const wc = t => (t.trim().match(/\S+/g) || []).length;
+function writing() {
+  const done = !!S.done.W; S.started.W = true; save();
+  $app.innerHTML = `<section class="sheet"><h2>Writing</h2><p class="note" style="margin:0">60 minutes for both tasks. Spend about 20 minutes on Task 1 and 40 minutes on Task 2. Your text is saved as you type.</p>
+    <div class="grp"><h3>Writing Task 1</h3><div class="task"><p><b>You should spend about 20 minutes on this task.</b></p><p><i>The graph below shows the average number of hours per week that people in four age groups in one country spent online between 2010 and 2025.</i></p><p><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></p><p>Write at least 150 words.</p></div>
+      ${chartSvg()}<p class="note" style="margin:0">Data created for practice.</p>
+      <textarea id="w1" ${done ? 'readonly' : ''} aria-label="Task 1 answer">${esc(S.w1)}</textarea><span class="wc" id="c1"></span>
+      ${done ? feedbackW(1) : ''}</div>
+    <div class="grp"><h3>Writing Task 2</h3><div class="task"><p><b>You should spend about 40 minutes on this task.</b></p><p><i>Some people think that museums and historical sites should be free for everyone, while others believe that visitors should pay an entrance fee.</i></p><p><i>Discuss both these views and give your own opinion.</i></p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.</p></div>
+      <textarea id="w2" ${done ? 'readonly' : ''} aria-label="Task 2 answer" style="min-height:360px">${esc(S.w2)}</textarea><span class="wc" id="c2"></span>
+      ${done ? feedbackW(2) : ''}</div>
+    ${done ? `<div class="grp"><h3>Your estimated Writing band</h3>${selfBand('W')}</div><div class="row"><button class="go alt" id="next">Go to Speaking</button></div>` : '<div class="row"><button class="go" id="submit">Finish Writing</button></div>'}</section>`;
+  const upd = () => { [[1, 150], [2, 250]].forEach(([k, min]) => { const t = document.getElementById('w' + k).value, n = wc(t); S['w' + k] = t; const c = document.getElementById('c' + k); c.textContent = `${n} words${n < min ? ` (at least ${min} needed)` : ''}`; c.classList.toggle('ok', n >= min); }); save(); };
+  ['w1', 'w2'].forEach(id => document.getElementById(id).oninput = upd); upd();
+  wireSelf();
+  if (done) { document.getElementById('next').onclick = () => go('S'); return; }
+  document.getElementById('submit').onclick = () => { S.done.W = true; save(); stopClock(); writing(); };
+  startClock('W', () => { S.done.W = true; save(); writing(); });
+}
+function feedbackW(k) {
+  const list = k === 1 ? CHECK1 : CHECK2, model = k === 1 ? MODEL1 : MODEL2;
+  return `<div class="check"><b>Check your answer</b>${list.map((c, i) => `<label><input type="checkbox" data-c="w${k}_${i}" ${S.self['w' + k + '_' + i] ? 'checked' : ''}>${esc(c)}</label>`).join('')}</div>
+    <details><summary>Model answer (${wc(model.join(' '))} words)</summary><div class="model">${model.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>`;
+}
+function selfBand(k) {
+  const opts = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
+  return `<p class="note" style="margin:0">Compare your work with the model answer and checklist, then choose the band you think it deserves. A teacher can give you an exact score.</p>
+    <select id="self${k}" aria-label="Estimated band"><option value="">Choose…</option>${opts.map(o => `<option ${S.self[k] == o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+}
+function wireSelf() {
+  document.querySelectorAll('input[data-c]').forEach(c => c.onchange = () => { S.self[c.dataset.c] = c.checked; save(); });
+  ['W', 'S'].forEach(k => { const s = document.getElementById('self' + k); if (s) s.onchange = () => { S.self[k] = s.value ? +s.value : null; save(); }; });
+}
+
+// ----- Speaking -----
+let sp = null;
+function stopSpeak() { if (sp) { clearInterval(sp.t); if (sp.a) sp.a.pause(); if (sp.rec && sp.rec.state === 'recording') sp.rec.stop(); } sp = null; }
+function speaking() {
+  const done = !!S.done.S; S.started.S = true; save();
+  $app.innerHTML = `<section class="sheet"><h2>Speaking</h2>
+    <p class="note" style="margin:0">The examiner's voice asks the questions. Answer out loud, as if the examiner were in the room. A timer shows how long to speak. If your browser allows the microphone, you can record the whole test and listen back at the end.</p>
+    <div id="stage" class="grp">${done ? '' : `<div class="row"><button class="go" id="sgo">Start the Speaking test</button><label class="row" style="gap:6px"><input type="checkbox" id="srec"> Record my answers</label></div>`}</div>
+    ${done ? `<div class="grp"><div class="check"><b>Check your performance</b>${CHECKS.map((c, i) => `<label><input type="checkbox" data-c="s_${i}" ${S.self['s_' + i] ? 'checked' : ''}>${esc(c)}</label>`).join('')}</div></div>
+      <div class="grp"><h3>Your estimated Speaking band</h3>${selfBand('S')}</div><div class="row"><button class="ghost" id="sagain">Do the Speaking test again</button><button class="go alt" id="next">See your results</button></div>` : ''}</section>`;
+  wireSelf();
+  if (done) { document.getElementById('next').onclick = () => go('res'); document.getElementById('sagain').onclick = () => { S.done.S = false; save(); speaking(); }; return; }
+  document.getElementById('sgo').onclick = async () => {
+    sp = {i: 0, chunks: []};
+    if (document.getElementById('srec').checked && navigator.mediaDevices && window.MediaRecorder) {
+      try { const st = await navigator.mediaDevices.getUserMedia({audio: true}); sp.rec = new MediaRecorder(st); sp.rec.ondataavailable = e => sp && sp.chunks.push(e.data); sp.rec.start(); sp.stream = st; }
+      catch (e) { /* recording not available here: the test continues without it */ }
+    }
+    stepSpeak();
+  };
+}
+function ring(left, total) { const off = (301.6 * (1 - left / total)).toFixed(1); return `<svg class="ring" viewBox="0 0 110 110"><circle class="bgc" cx="55" cy="55" r="48"/><circle class="fg" cx="55" cy="55" r="48" transform="rotate(-90 55 55)" stroke-dasharray="301.6" stroke-dashoffset="${off}"/><text x="55" y="62" text-anchor="middle">${fmt(left)}</text></svg>`; }
+function stepSpeak() {
+  if (!sp) return; const s = SPEAK_STEPS[sp.i], stage = document.getElementById('stage'); if (!stage) return;
+  if (!s) return endSpeak();
+  const card = `<div class="cue"><b>${esc(CARD.t)}</b><p style="margin:6px 0 0">You should say:</p><ul>${CARD.say.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${esc(CARD.end)}</div>`;
+  stage.innerHTML = `<h3>Part ${s.part}</h3>${s.card ? card : s.q ? `<div class="exq">${esc(s.q)}</div>` : `<div class="exq" style="color:var(--muted)">The examiner is speaking…</div>`}
+    ${s.prep ? '<textarea id="pnotes" style="min-height:110px" placeholder="Notes: key words only."></textarea>' : ''}<div class="row" id="sctl"><span class="note">Listen to the examiner…</span></div>`;
+  sp.a = new Audio(`audio/${s.a}.mp3`);
+  const after = () => {
+    const dur = s.prep || s.t;
+    if (!dur) { sp.i++; return stepSpeak(); }
+    let left = dur; const ctl = document.getElementById('sctl');
+    const draw = () => { ctl.innerHTML = `${ring(left, dur)}<div><b>${s.prep ? 'Prepare your talk' : 'Speak now'}</b><p class="note" style="margin:0">${s.prep ? 'You have one minute to make notes.' : s.t === 120 ? 'Talk for 1–2 minutes. After 1 minute you can stop.' : 'Answer the question, then press Next.'}</p></div><button class="ghost" id="snext">${s.prep ? 'I\'m ready' : 'Next'}</button>`;
+      document.getElementById('snext').onclick = nextStep; };
+    const nextStep = () => { clearInterval(sp.t); sp.i++; stepSpeak(); };
+    draw(); sp.t = setInterval(() => { left--; if (left <= 0) return nextStep(); const r = ctl.querySelector('.fg'); if (r) { r.setAttribute('stroke-dashoffset', (301.6 * (1 - left / dur)).toFixed(1)); ctl.querySelector('text').textContent = fmt(left); } }, 1000);
+  };
+  sp.a.onended = after; sp.a.onerror = after; sp.a.play().catch(after);
+}
+function endSpeak() {
+  const s = sp; S.done.S = true; save();
+  const finish = url => { speaking(); if (url) document.getElementById('stage').innerHTML = `<b>Listen to your test</b><audio controls src="${url}" style="width:100%;max-width:520px"></audio>`; };
+  if (s && s.rec && s.rec.state === 'recording') { s.rec.onstop = () => { s.stream.getTracks().forEach(t => t.stop()); finish(URL.createObjectURL(new Blob(s.chunks, {type: s.rec.mimeType}))); }; sp = null; s.rec.stop(); }
+  else { sp = null; finish(null); }
+}
+
+// ----- Results -----
+function results() {
+  const lr = score('L'), rr = score('R'), bl = S.done.L ? band(lr, BAND_L) : null, br = S.done.R ? band(rr, BAND_R) : null;
+  const bw = S.self.W || null, bs = S.self.S || null, all = [bl, br, bw, bs];
+  const ov = all.every(b => b != null) ? overall(all) : null;
+  const card = (n, b, sub) => `<div class="band"><span>${n}</span><b>${b != null ? b.toFixed(1) : '–'}</b><span>${sub}</span></div>`;
+  $app.innerHTML = `<section class="sheet"><h2>Your results</h2>
+    <div class="bands">${card('Listening', bl, S.done.L ? `${lr} / 40 correct` : 'not finished')}${card('Reading', br, S.done.R ? `${rr} / 40 correct` : 'not finished')}
+      ${card('Writing', bw, bw ? 'your estimate' : S.done.W ? 'choose your estimate' : 'not finished')}${card('Speaking', bs, bs ? 'your estimate' : S.done.S ? 'choose your estimate' : 'not finished')}
+      <div class="band overall"><span>Overall</span><b>${ov != null ? ov.toFixed(1) : '–'}</b><span>${ov != null ? 'approximate band' : 'complete all four papers'}</span></div></div>
+    <p class="note" style="margin:0">Listening and Reading bands use the usual IELTS conversion tables and are approximate. The overall band is the average of the four papers, rounded to the nearest half band.</p>
+    ${S.done.L ? `<details><summary>Check your Listening answers</summary>${reviewHtml('L', LISTENING)}</details>` : ''}
+    ${S.done.R ? `<details><summary>Check your Reading answers</summary>${reviewHtml('R', READING)}</details>` : ''}
+    <div class="row">${['L', 'R', 'W', 'S'].filter(k => !S.done[k]).map(k => `<button class="go" data-k="${k}">Do ${({L: 'Listening', R: 'Reading', W: 'Writing', S: 'Speaking'})[k]}</button>`).join('')}
+      ${S.done.L ? '<button class="ghost" data-k="L">Review Listening</button>' : ''}${S.done.R ? '<button class="ghost" data-k="R">Review Reading</button>' : ''}${S.done.W ? '<button class="ghost" data-k="W">Review Writing</button>' : ''}</div></section>`;
+  document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => go(b.dataset.k));
+}
+function reviewHtml(sec, papers) {
+  return `<div class="review">${papers.flatMap(p => allItems(p.groups)).map(it => { const v = S.ans[sec + it.n] || '', ok = Array.isArray(it.a) ? it.a.includes(norm(v)) : v === it.a;
+    return `<div class="${ok ? 'y' : 'n'}"><b>${it.n}.</b> ${esc(v || '—')} ${ok ? '✓' : `→ <em>${esc(Array.isArray(it.a) ? it.a[0] : it.a)}</em>`}</div>`; }).join('')}</div>`;
+}
+
+tabs(); home();
+</script>
+
+</body>
+</html>

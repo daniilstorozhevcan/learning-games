@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muscle Lab · Phonics Fun</title>
+<meta name="description" content="Science game about muscles: bend a live arm with the biceps and triceps, label the muscles of the body and learn the key words.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: four stations for the lesson "Muscle power". Warm muscle red on a clean, friendly page.
+   Signature: a live arm whose biceps and triceps really change shape as it bends. */
+:root{
+  --bg:#fff7f3; --card:#ffffff; --ink:#2a2230; --muted:#6c6474; --line:#f0dcd5;
+  --mus:#cd5c4e; --mus-d:#8a2c22; --mus-soft:#fde3dd; --skin:#f6dec4; --skin-d:#785640; --bone:#efe7d8;
+  --blue:#2f7fc1; --blue-soft:#e2f0fb; --ok:#1f8a55; --ok-soft:#dcf4e6; --bad:#c2412c; --bad-soft:#fde3dc; --gold:#e0a113;
+  --display:"Baloo 2","Comic Sans MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1d1720; --card:#2a2230; --ink:#f6eef2; --muted:#c2b5bf; --line:#45384a;
+  --mus:#e2715f; --mus-d:#ffb3a3; --mus-soft:#4a2923; --blue:#6fb3ef; --blue-soft:#1e3347; --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d1720; --card:#2a2230; --ink:#f6eef2; --muted:#c2b5bf; --line:#45384a;
+  --mus:#e2715f; --mus-d:#ffb3a3; --mus-soft:#4a2923; --blue:#6fb3ef; --blue-soft:#1e3347; --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:clamp(38px,7vw,60px);font-weight:800;color:var(--mus)}
+.top p{margin:4px 0 0;color:var(--muted)}
+.total{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:22px}
+.star{width:24px;height:24px;fill:var(--line)} .star.on{fill:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+.st{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.st:hover{transform:translateY(-3px);border-color:var(--mus)}
+.st .ic{font-size:40px;line-height:1}
+.st h3{font-size:24px}
+.st p{margin:0;color:var(--muted);font-size:15px}
+.st .foot{margin-top:auto;padding-top:6px}
+.st .foot .star{width:20px;height:20px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 16px;font-weight:800;font-size:15px}
+.back:hover{border-color:var(--mus)}
+.bar h2{font-size:26px}
+.bar .score{margin-left:auto;font-family:var(--display);font-weight:800;font-size:20px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,24px);display:flex;flex-direction:column;gap:14px}
+.ask{font-weight:800;font-size:19px}
+.ask small{display:block;font-weight:500;color:var(--muted);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:9px 16px;font-weight:800;font-size:16px}
+.btn:hover:not(:disabled){border-color:var(--mus)}
+.btn.main{background:var(--mus);border-color:var(--mus);color:#fff}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.btn.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.btn:disabled{cursor:default;opacity:.85}
+.msg{border-radius:14px;padding:10px 14px;font-weight:700}
+.msg.ok{background:var(--ok-soft);color:var(--ok)} .msg.bad{background:var(--bad-soft);color:var(--bad)} .msg.info{background:var(--blue-soft);color:var(--blue)}
+/* arm lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+@media (max-width:760px){.lab{grid-template-columns:1fr}}
+#armsvg{width:100%;max-width:450px;height:auto;display:block;margin:auto}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.state{border-radius:14px;padding:10px 14px;border:2px solid var(--line);min-width:150px}
+.state b{display:block;font-family:var(--display);font-size:22px}
+.state.on{border-color:var(--mus);background:var(--mus-soft)}
+input[type=range]{width:100%;accent-color:var(--mus);height:28px}
+.goals{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.goals li{display:flex;gap:8px;align-items:center;font-weight:700}
+.goals li i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:14px}
+.goals li.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fig{position:relative;margin:0 auto;width:min(100%,250px)}
+.fig img{width:100%;height:auto;display:block}
+.fig .cap{text-align:center;font-family:var(--display);font-weight:800;color:var(--muted);letter-spacing:.08em}
+.spot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:var(--blue);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25);padding:0}
+.spot.hot{animation:pulse 1s infinite}
+.spot.done{background:var(--ok)}
+.spot.bad{background:var(--bad)}
+.tag{position:absolute;transform:translateY(-50%);background:var(--card);border:2px solid var(--ok);color:var(--ok);border-radius:10px;padding:1px 8px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none}
+.hit{position:absolute;transform:translate(-50%,-50%);width:15%;aspect-ratio:1;border-radius:50%;border:0;background:transparent;padding:0}
+.hit:hover{background:rgba(47,127,193,.18)}
+.hit.ok{background:rgba(31,138,85,.35);outline:3px solid var(--ok)}
+.hit.bad{background:rgba(194,65,44,.3);outline:3px solid var(--bad)}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.15)}}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.word{border:2px solid var(--mus);background:var(--mus-soft);color:var(--mus-d);border-radius:12px;padding:6px 12px;font-weight:800;font-size:16px}
+.word.sel{background:var(--mus);color:#fff}
+.word.used{opacity:.3;pointer-events:none}
+.word.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.para{font-size:clamp(18px,2.4vw,21px);line-height:2.2}
+.gap{display:inline-block;min-width:110px;border-bottom:3px solid var(--mus);text-align:center;font-weight:800;color:var(--mus);border-top:0;border-left:0;border-right:0;background:none;padding:0 6px}
+.gap.ok{color:var(--ok);border-color:var(--ok)}
+.done{align-items:center;text-align:center}
+.done .big{font-family:var(--display);font-size:56px;font-weight:800;line-height:1}
+.done .stars .star{width:46px;height:46px}
+.src{margin-top:24px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div><h1>Muscle Lab</h1><p>Living things: Human body · Lesson 6: Muscle power</p></div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--mus);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--mus)}</style>
+    <div class="total" id="total"></div>
+  </header>
+  <main id="app"></main>
+  <p class="src">Original drawings. Based on the lesson "Muscle power": muscles, tendons, muscle pairs and locomotion.</p>
+</div>
+
+<script>
+const STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const $app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const starsFor = (s, t) => { const p = t ? s / t : 0; return p >= .9 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0; };
+const starRow = n => [0,1,2].map(k => STAR.replace('class="star"', `class="star${k < n ? ' on' : ''}"`)).join('');
+let best = {};
+try { best = JSON.parse(localStorage.getItem('musclelab-best') || '{}') || {}; } catch (e) {}
+const saveBest = () => { try { localStorage.setItem('musclelab-best', JSON.stringify(best)); } catch (e) {} };
+
+// ---------- sound ----------
+let AC = null;
+function tone(f, d, type='triangle', v=.08) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {} }
+const good = () => { tone(660, .12); setTimeout(() => tone(990, .18), 90); };
+const bad = () => tone(200, .25, 'sawtooth', .05);
+let cur = null;
+function say(id, text) {
+  if (cur) cur.pause(); try { speechSynthesis.cancel(); } catch (e) {}
+  const a = new Audio('audio/' + id + '.mp3'); cur = a;
+  const fb = () => { try { const u = new SpeechSynthesisUtterance(text || id.replace('_', ' ')); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u); } catch (e) {} };
+  a.onerror = fb; a.play().catch(fb);
+}
+const sid = name => name.replace(' ', '_');
+
+// ---------- data ----------
+const ANCH = {front: {deltoids: [.75, .209], pectoralis: [.6125, .238], biceps: [.775, .291], abdominals: [.53, .333], quadriceps: [.625, .622], forearm: [.8175, .444]},
+              back: {trapezius: [.425, .222], triceps: [.225, .291], forearm: [.1825, .444], 'gluteus maximus': [.4, .5], hamstrings: [.375, .633], calves: [.38, .807]}};
+const LABELS = {front: ['deltoids', 'pectoralis', 'biceps', 'abdominals', 'quadriceps'], back: ['trapezius', 'triceps', 'forearm', 'gluteus maximus', 'hamstrings', 'calves']};
+const STATIONS = [
+  {id:'arm', ic:'💪', title:'Arm Lab', sub:'Pull the strings. Watch the biceps and triceps work in a pair.'},
+  {id:'label', ic:'🏷️', title:'Label the body', sub:'Put 11 muscle names on the front and back of the body.'},
+  {id:'hunt', ic:'🔍', title:'Muscle Hunt', sub:'Which muscle helps you sprint, jump or do sit-ups? Tap it!'},
+  {id:'words', ic:'✏️', title:'Key words quiz', sub:'Fill the gaps, then check your progress.'},
+];
+
+function home() {
+  if (armRaf) cancelAnimationFrame(armRaf);
+  let tot = 0; STATIONS.forEach(s => tot += best[s.id] || 0);
+  document.getElementById('total').innerHTML = STAR.replace('class="star"', 'class="star on"') + `${tot} / ${STATIONS.length * 3}`;
+  $app.innerHTML = `<div class="grid">${STATIONS.map((s, k) => `<button class="st" data-k="${k}"><span class="ic" aria-hidden="true">${s.ic}</span><h3>${s.title}</h3><p>${s.sub}</p><span class="foot">${starRow(best[s.id] || 0)}</span></button>`).join('')}</div>`;
+  $app.querySelectorAll('.st').forEach(b => b.onclick = () => open(STATIONS[+b.dataset.k]));
+}
+function frame(st, inner) {
+  if (armRaf) cancelAnimationFrame(armRaf);
+  $app.innerHTML = `<div class="bar"><button class="back" id="back">← All stations</button><h2>${st.ic} ${st.title}</h2><span class="score" id="score"></span></div><section class="panel">${inner}</section>`;
+  document.getElementById('back').onclick = home;
+}
+const setScore = (a, b) => { const e = document.getElementById('score'); if (e) e.textContent = `${a} / ${b}`; };
+function open(st) { ({arm, label, hunt, words})[st.id](st); }
+function finish(st, score, total, tip) {
+  const n = starsFor(score, total);
+  if (n > (best[st.id] || 0)) { best[st.id] = n; saveBest(); }
+  [523, 659, 784, 1047].forEach((f, k) => setTimeout(() => tone(f, .25, 'triangle', .07), k * 110));
+  say('well_done', 'Well done!');
+  const k = STATIONS.indexOf(st), nx = STATIONS[k + 1];
+  frame(st, `<div class="done panel" style="border:0;padding:0"><div class="stars">${starRow(n)}</div><div class="big">${score} / ${total}</div>
+    <div class="msg info" style="max-width:600px">${tip}</div>
+    <div class="row" style="justify-content:center"><button class="btn" id="again">Play again</button>${nx ? `<button class="btn main" id="nx">Next: ${nx.title}</button>` : '<button class="btn main" id="hm">All stations</button>'}</div></div>`);
+  document.getElementById('again').onclick = () => open(st);
+  if (nx) document.getElementById('nx').onclick = () => open(nx); else document.getElementById('hm').onclick = home;
+}
+
+// ===================== 1. ARM LAB =====================
+let armRaf = 0;
+function armSvg() {
+  return `<svg id="armsvg" viewBox="20 0 470 600" role="img" aria-label="An arm with the biceps and triceps muscles">
+    <g id="skin"></g><g id="bones"></g><g id="muscles"></g><g id="labels" font-family="Nunito, sans-serif" font-weight="800" font-size="20"></g></svg>`;
+}
+function drawArm(phi) {   // phi = elbow angle in degrees: 40 = fully bent, 170 = straight
+  const sh = [200, 70], el = [200, 310], r = phi * Math.PI / 180, dir = [Math.sin(r), -Math.cos(r)];
+  const hand = [el[0] + dir[0] * 205, el[1] + dir[1] * 205];
+  const ins = [el[0] + dir[0] * 46, el[1] + dir[1] * 46];        // biceps tendon joins the forearm here
+  const t = (170 - phi) / 130;                                     // 1 = bent, 0 = straight
+  const line = (a, b, w, col, cap = 'round') => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="${cap}"/>`;
+  document.getElementById('skin').innerHTML = line(sh, el, 126, 'var(--skin-d)') + line(el, hand, 90, 'var(--skin-d)') + `<circle cx="${hand[0]}" cy="${hand[1]}" r="44" fill="var(--skin-d)"/>`
+    + line(sh, el, 120, 'var(--skin)') + line(el, hand, 84, 'var(--skin)') + `<circle cx="${hand[0]}" cy="${hand[1]}" r="38" fill="var(--skin)"/>`;
+  document.getElementById('bones').innerHTML = line(sh, el, 24, 'var(--skin-d)') + line(sh, el, 18, 'var(--bone)') + line(el, hand, 20, 'var(--skin-d)') + line(el, hand, 14, 'var(--bone)')
+    + `<circle cx="${el[0]}" cy="${el[1]}" r="15" fill="var(--bone)" stroke="var(--skin-d)" stroke-width="2"/><circle cx="${sh[0]}" cy="${sh[1]}" r="15" fill="var(--bone)" stroke="var(--skin-d)" stroke-width="2"/>`;
+  // muscle belly as an ellipse between two points, thickness w
+  const belly = (a, b, w, on) => { const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+    return `<g transform="translate(${cx} ${cy}) rotate(${ang})"><ellipse rx="${L / 2}" ry="${w}" fill="var(--mus)" stroke="var(--mus-d)" stroke-width="2.5"/>${[-.4, 0, .4].map(k => `<line x1="${-L * .36}" y1="${w * k}" x2="${L * .36}" y2="${w * k}" stroke="#f1a596" stroke-width="2"/>`).join('')}${on ? `<ellipse rx="${L / 2 + 5}" ry="${w + 5}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 5"/>` : ''}</g>`; };
+  const tendon = (a, b) => line(a, b, 7, 'var(--bone)') + line(a, b, 1.5, 'var(--mus-d)');
+  // biceps: from the shoulder (front) to just past the elbow on the forearm
+  const bTop = [234, 96], bEnd = [bTop[0] + (ins[0] - bTop[0]) * .78, bTop[1] + (ins[1] - bTop[1]) * .78];
+  const bw = 12 + 20 * t;
+  // triceps: from the shoulder (back) to the tip of the elbow; shorter and fatter when the arm is straight
+  const tTop = [170, 96], tLen = 214 - 60 * (1 - t), tEnd = [172, tTop[1] + tLen], tw = 11 + 18 * (1 - t);
+  const bOn = t > .55, tOn = t < .45;
+  document.getElementById('muscles').innerHTML = tendon([212, 74], bTop) + tendon(bEnd, ins) + tendon([188, 74], tTop) + tendon(tEnd, [190, 326])
+    + belly(bTop, bEnd, bw, bOn) + belly(tTop, tEnd, tw, tOn);
+  document.getElementById('labels').innerHTML = `<text x="${Math.min(300, bTop[0] + bw + 18)}" y="150" fill="var(--mus-d)">biceps</text><text x="40" y="200" fill="var(--mus-d)">triceps</text>`;
+  const bs = document.getElementById('bstate'), ts = document.getElementById('tstate');
+  if (bs) { bs.className = 'state' + (bOn ? ' on' : ''); bs.innerHTML = `Biceps<b>${bOn ? 'contracting' : t > .45 ? 'working' : 'relaxed'}</b>`;
+    ts.className = 'state' + (tOn ? ' on' : ''); ts.innerHTML = `Triceps<b>${tOn ? 'contracting' : t < .55 ? 'working' : 'relaxed'}</b>`; }
+}
+function arm(st) {
+  let phi = 150, target = null, wobble = 0; const done = {bend: false, straight: false, push: false, q: false};
+  frame(st, `<div class="lab"><div>${armSvg()}</div><div style="display:flex;flex-direction:column;gap:14px">
+      <div class="ask">Pull the strings, like the model arm in Activity 1.<small>Or drag the slider to bend and straighten the elbow.</small></div>
+      <div class="row"><button class="btn main" id="pb">Pull the biceps string</button><button class="btn blue" id="pt">Pull the triceps string</button><button class="btn" id="push">Push the biceps string</button></div>
+      <label class="ask" for="slider" style="font-size:16px">Elbow</label><input type="range" id="slider" min="40" max="170" value="150" aria-label="Bend or straighten the elbow">
+      <div class="chips"><div class="state" id="bstate"></div><div class="state" id="tstate"></div></div>
+      <div id="msg"></div>
+      <ul class="goals" id="goals"></ul></div></div>`);
+  setScore(0, 4);
+  const goals = () => { const n = Object.values(done).filter(Boolean).length; setScore(n, 4);
+    document.getElementById('goals').innerHTML = [['bend', 'Bend the arm all the way'], ['straight', 'Straighten it again'], ['push', 'Try to push a muscle'], ['q', 'Answer the question below']]
+      .map(([k, t]) => `<li class="${done[k] ? 'done' : ''}"><i>${done[k] ? '✓' : ''}</i>${t}</li>`).join('');
+    if (n === 3 && !done.q && !document.getElementById('q')) ask();
+  };
+  const msg = (t, c) => document.getElementById('msg').innerHTML = `<div class="msg ${c}">${t}</div>`;
+  const slider = document.getElementById('slider');
+  const tick = () => {
+    if (target !== null) { phi += (target - phi) * .12; if (Math.abs(target - phi) < .5) { phi = target; target = null; } slider.value = phi; }
+    let p = phi; if (wobble > 0) { p = phi + Math.sin(wobble * .8) * 4 * (wobble / 30); wobble--; }
+    drawArm(p); check(); armRaf = requestAnimationFrame(tick);
+  };
+  const check = () => {
+    if (phi < 55 && !done.bend) { done.bend = true; good(); say('contract'); msg('The biceps <b>contracted</b>: it got shorter and fatter and pulled the forearm up. The triceps relaxed.', 'ok'); goals(); }
+    if (phi > 155 && done.bend && !done.straight) { done.straight = true; good(); msg('The triceps <b>contracted</b> and pulled the arm straight. Now the biceps is relaxed.', 'ok'); goals(); }
+  };
+  document.getElementById('pb').onclick = () => { target = 40; tone(420, .1); };
+  document.getElementById('pt').onclick = () => { target = 170; tone(420, .1); };
+  document.getElementById('push').onclick = () => { wobble = 30; bad(); say('nopush', "Oops! Muscles can't push. They can only pull."); msg('The string goes floppy and nothing happens. <b>Muscles can only pull, not push.</b> That is why they work in pairs.', 'bad'); if (!done.push) { done.push = true; goals(); } };
+  slider.oninput = () => { phi = +slider.value; target = null; };
+  function ask() {
+    document.getElementById('goals').insertAdjacentHTML('afterend', `<div id="q" class="panel" style="padding:14px"><div class="ask">Which muscle bends your arm?</div>
+      <div class="row">${['biceps', 'triceps', 'tendon'].map(o => `<button class="btn" data-o="${o}">${o}</button>`).join('')}</div></div>`);
+    document.querySelectorAll('#q .btn').forEach(b => b.onclick = () => {
+      const ok = b.dataset.o === 'biceps';
+      document.querySelectorAll('#q .btn').forEach(x => { x.disabled = true; if (x.dataset.o === 'biceps') x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+      say('biceps'); done.q = true; goals();
+      setTimeout(() => finish(st, ok ? 4 : 3, 4, 'Muscles work in <b>pairs</b>. The <b>biceps</b> contracts to bend the arm; the <b>triceps</b> contracts to straighten it. A muscle can only <b>pull</b>.'), 1400);
+    });
+  }
+  goals(); tick();
+}
+
+// ===================== 2. LABEL THE BODY =====================
+function figHtml(view, spots) {
+  return `<div><div class="fig" id="fig-${view}"><img src="img/${view}.png" alt="${view === 'front' ? 'Front' : 'Back'} of the body with muscles">${spots}<div class="cap">${view.toUpperCase()}</div></div></div>`;
+}
+function label(st) {
+  const zones = [...LABELS.back.map(m => ['back', m]), ...LABELS.front.map(m => ['front', m])];
+  let sel = null, score = 0, placed = 0; const tried = new Set();
+  // spread the labels: on the front, the pectoralis and abdominals spots go on the body's other side
+  const pos = (v, m) => { const [x, y] = ANCH[v][m]; return v === 'front' && (m === 'pectoralis' || m === 'abdominals') ? [1 - x, y] : [x, y]; };
+  const spots = view => zones.map(([v, m], i) => { if (v !== view) return ''; const [x, y] = pos(v, m);
+    return `<button class="spot" data-i="${i}" style="left:${x * 100}%;top:${y * 100}%" aria-label="Muscle ${i + 1}">${i + 1}</button>`; }).join('');
+  frame(st, `<div class="ask">Tap a name, then tap the number where that muscle is.<small>Tip: the names are read aloud when you place them.</small></div>
+    <div class="words" id="bank">${shuffle(zones.map(z => z[1])).map(m => `<button class="word" data-m="${esc(m)}">${esc(m)}</button>`).join('')}</div>
+    <div class="figs">${figHtml('back', spots('back'))}${figHtml('front', spots('front'))}</div><div id="msg"></div>`);
+  setScore(0, zones.length);
+  document.querySelectorAll('#bank .word').forEach(b => b.onclick = () => { sel = b; document.querySelectorAll('#bank .word').forEach(x => x.classList.toggle('sel', x === b)); say(sid(b.dataset.m)); document.querySelectorAll('.spot:not(.done)').forEach(s => s.classList.add('hot')); });
+  document.querySelectorAll('.spot').forEach(s => s.onclick = () => {
+    if (!sel || s.classList.contains('done')) return;
+    const [v, m] = zones[+s.dataset.i];
+    if (sel.dataset.m === m) {
+      if (!tried.has(m)) score++; placed++; good();
+      s.classList.add('done'); s.textContent = '✓';
+      const [px, py] = pos(v, m), right = px > .5;
+      s.parentElement.insertAdjacentHTML('beforeend', `<span class="tag" style="top:${py * 100}%;${right ? `left:calc(${px * 100}% + 18px)` : `right:calc(${(1 - px) * 100}% + 18px)`}">${esc(m)}</span>`);
+      sel.classList.add('used'); sel.classList.remove('sel'); sel = null;
+      document.querySelectorAll('.spot').forEach(x => x.classList.remove('hot'));
+      setScore(score, zones.length);
+      if (placed === zones.length) setTimeout(() => finish(st, score, zones.length, 'Front: <b>deltoids, pectoralis, biceps, abdominals, quadriceps</b>. Back: <b>trapezius, triceps, forearm, gluteus maximus, hamstrings, calves</b>.'), 900);
+    } else {
+      tried.add(sel.dataset.m); bad(); s.classList.add('bad'); setTimeout(() => s.classList.remove('bad'), 500);
+      sel.classList.remove('shake'); void sel.offsetWidth; sel.classList.add('shake');
+    }
+  });
+}
+
+// ===================== 3. MUSCLE HUNT =====================
+function hunt(st) {
+  const Q = shuffle([
+    ['bends your arm', 'biceps'], ['straightens your arm', 'triceps'], ['is the biggest muscle and helps you sprint and jump', 'gluteus maximus'],
+    ['is on the front of your thigh', 'quadriceps'], ['is on the back of your thigh', 'hamstrings'], ['lets you stand on tiptoe', 'calves'],
+    ['you use to do sit-ups', 'abdominals'], ['lifts your arm out to the side', 'deltoids'], ['is your chest muscle', 'pectoralis'], ['lifts your shoulders when you shrug', 'trapezius']]);
+  const hits = [];
+  for (const v of ['back', 'front']) for (const m of Object.keys(ANCH[v])) if (m !== 'forearm') { const [x, y] = ANCH[v][m]; hits.push([v, m, x, y]); if (m !== 'abdominals' && m !== 'trapezius') hits.push([v, m, 1 - x, y]); }
+  let i = 0, score = 0;
+  const show = () => {
+    const [q, a] = Q[i];
+    frame(st, `<div class="ask">Question ${i + 1} of ${Q.length}: tap the muscle that <span style="color:var(--mus)">${esc(q)}</span>.</div>
+      <div class="figs">${['back', 'front'].map(v => figHtml(v, hits.map(([hv, m, x, y], k) => hv !== v ? '' : `<button class="hit" data-k="${k}" style="left:${x * 100}%;top:${y * 100}%" aria-label="${esc(m)}"></button>`).join(''))).join('')}</div><div id="msg"></div>`);
+    setScore(score, Q.length);
+    document.querySelectorAll('.hit').forEach(h => h.onclick = () => {
+      if (document.getElementById('next')) return;
+      const m = hits[+h.dataset.k][1], ok = m === a; if (ok) score++; setScore(score, Q.length);
+      document.querySelectorAll('.hit').forEach(x => { if (hits[+x.dataset.k][1] === a) x.classList.add('ok'); });
+      if (!ok) h.classList.add('bad');
+      ok ? good() : bad(); say(sid(a));
+      document.getElementById('msg').innerHTML = `<div class="msg ${ok ? 'ok' : 'bad'}">${ok ? 'Yes!' : `That is the ${esc(m)}.`} The <b>${esc(a)}</b> ${esc(q)}. <button class="btn main" id="next" style="margin-left:8px">${i < Q.length - 1 ? 'Next' : 'See results'}</button></div>`;
+      document.getElementById('next').onclick = () => { i++; i < Q.length ? show() : finish(st, score, Q.length, 'Muscles are named, and each has a job. The <b>gluteus maximus</b> is the largest muscle in the body.'); };
+      document.getElementById('next').focus();
+    });
+  };
+  show();
+}
+
+// ===================== 4. KEY WORDS QUIZ =====================
+function words(st) {
+  const P = [['', 'muscles'], [' give the body the power to move. They are joined to bones by strong fibres called ', 'tendons'],
+    ['. A muscle can only pull, not push, so muscles always work in ', 'pairs'], [': one bends a joint and the other straightens it. Moving the body from place to place is called ', 'locomotion'], ['.', null]];
+  let score = 0, filled = 0, sel = null; const tried = new Set();
+  frame(st, `<div class="ask">Part 1: fill the gaps.<small>Tap a key word, then tap its gap.</small></div>
+    <div class="words" id="bank">${shuffle(['pairs', 'locomotion', 'muscles', 'tendons']).map(w => `<button class="word" data-w="${w}">${w}</button>`).join('')}</div>
+    <div class="para">${P.map(([t, g], k) => esc(t) + (g ? `<button class="gap" data-k="${k}">?</button>` : '')).join('')}</div><div id="quiz"></div>`);
+  const total = 4 + 6; setScore(0, total);
+  document.querySelectorAll('#bank .word').forEach(b => b.onclick = () => { sel = b; document.querySelectorAll('#bank .word').forEach(x => x.classList.toggle('sel', x === b)); say(b.dataset.w); });
+  document.querySelectorAll('.gap').forEach(g => g.onclick = () => {
+    if (!sel || g.classList.contains('ok')) return;
+    const want = P[+g.dataset.k][1];
+    if (sel.dataset.w === want) { if (!tried.has(want)) score++; filled++; g.textContent = want; g.classList.add('ok'); sel.classList.add('used'); sel = null; good(); setScore(score, total); if (filled === 4) setTimeout(quiz, 700); }
+    else { tried.add(sel.dataset.w); bad(); sel.classList.remove('shake'); void sel.offsetWidth; sel.classList.add('shake'); }
+  });
+  function quiz() {
+    const QS = [['How many named muscles do you have?', ['about 64', 'about 206', 'about 640'], 2],
+      ['Why do muscles always work in pairs?', ['Because they can only pull, not push', 'Because one muscle is too weak', 'Because they are joined to two bones'], 0],
+      ['What joins muscles to bones?', ['joints', 'tendons', 'skin'], 1],
+      ['When a muscle contracts, it gets…', ['longer and thinner', 'shorter and fatter', 'harder and colder'], 1],
+      ['How much of your body mass is muscle?', ['about a tenth', 'just over a third', 'more than three quarters'], 1],
+      ['Which of these is an example of locomotion?', ['blinking', 'running', 'breathing'], 1]];
+    let q = 0;
+    const show = () => {
+      const [t, o, a] = QS[q];
+      document.getElementById('quiz').innerHTML = `<div class="panel" style="padding:16px"><div class="ask">Part 2: Check your progress (${q + 1} of ${QS.length})<small>${esc(t)}</small></div>
+        <div class="row" id="opts">${o.map((x, k) => `<button class="btn" data-k="${k}">${esc(x)}</button>`).join('')}</div><div id="fb"></div></div>`;
+      document.getElementById('quiz').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+      document.querySelectorAll('#opts .btn').forEach(b => b.onclick = () => {
+        const ok = +b.dataset.k === a; if (ok) score++; setScore(score, total); ok ? good() : bad();
+        document.querySelectorAll('#opts .btn').forEach(x => { x.disabled = true; if (+x.dataset.k === a) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+        document.getElementById('fb').innerHTML = `<div class="row" style="margin-top:10px"><button class="btn main" id="next">${q < QS.length - 1 ? 'Next' : 'See results'}</button></div>`;
+        document.getElementById('next').onclick = () => { q++; q < QS.length ? show() : finish(st, score, total, 'Key words: <b>muscles</b> move the body, <b>tendons</b> join them to bones, they work in <b>pairs</b>, and moving about is <b>locomotion</b>.'); };
+        document.getElementById('next').focus();
+      });
+    };
+    show();
+  }
+}
+
+home();
+</script>
+
+</body>
+</html>

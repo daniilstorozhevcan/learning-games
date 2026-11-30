@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Speaking Spinner · Phonics Fun</title>
+<meta name="description" content="IELTS Speaking practice: spin for a Part 1, 2 or 3 question, hear the examiner and speak against the clock.">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: the wheel on the left, the examiner's desk (question, timer, phrase bank) on the right; stacked on phones.
+   Signature: a topic wheel of the book's 8 units and a ring timer that follows the real Part 1/2/3 timings. */
+:root{
+  --bg:#eef3f4; --desk:#ffffff; --ink:#152433; --muted:#566778; --line:#d3dee2;
+  --accent:#0d7480; --accent-soft:#d7eef0; --warn:#c2571a; --ok:#1f7a55; --ok-soft:#dcf2e6; --gold:#d89b18;
+  --w1:#f6b8a8; --w2:#f8d38c; --w3:#bfe3a5; --w4:#9fd8cf; --w5:#a9c8f3; --w6:#c9b7f2; --w7:#f2b3d6; --w8:#e7c9a3; --wtext:#152433;
+  --display:"Outfit","Segoe UI",system-ui,sans-serif; --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1a22; --desk:#172631; --ink:#e6eef2; --muted:#9db0bd; --line:#2a3d4a; --accent:#4cc3cf; --accent-soft:#163b42; --warn:#ff9a5c; --ok:#5fd3a0; --ok-soft:#173a30; --gold:#f2bc4b;
+  --w1:#8a3f33; --w2:#8a6420; --w3:#466b30; --w4:#2a6b62; --w5:#34558a; --w6:#5a4790; --w7:#843f66; --w8:#7a5a35; --wtext:#f3f6f8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a22; --desk:#172631; --ink:#e6eef2; --muted:#9db0bd; --line:#2a3d4a; --accent:#4cc3cf; --accent-soft:#163b42; --warn:#ff9a5c; --ok:#5fd3a0; --ok-soft:#173a30; --gold:#f2bc4b;
+  --w1:#8a3f33; --w2:#8a6420; --w3:#466b30; --w4:#2a6b62; --w5:#34558a; --w6:#5a4790; --w7:#843f66; --w8:#7a5a35; --wtext:#f3f6f8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.top p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--desk);border:1px solid var(--line);border-radius:12px;padding:6px 12px;text-align:center;min-width:86px}
+.stat b{display:block;font-family:var(--display);font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.parts{display:inline-flex;background:var(--desk);border:1px solid var(--line);border-radius:99px;padding:4px;gap:2px;flex-wrap:wrap}
+.parts button{border:0;background:none;border-radius:99px;padding:7px 14px;font-weight:700;font-size:15px}
+.parts button[aria-pressed="true"]{background:var(--accent);color:var(--desk)}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start;margin-top:14px}
+@media (max-width:860px){.main{grid-template-columns:1fr}}
+.wheelbox{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wheel{width:min(100%,430px);aspect-ratio:1;position:relative;max-width:100%}
+.wheel svg{width:100%;height:100%;display:block}
+#rot{transform-origin:200px 200px;transition:transform 4.2s cubic-bezier(.12,.75,.12,1)}
+.wedge text{font-family:var(--display);font-weight:700;fill:var(--wtext);font-size:15px}
+.wedge text.u{font-size:12px;font-weight:500;opacity:.85}
+.wedge.off path{opacity:.25} .wedge.off text{opacity:.3}
+.hub{fill:var(--desk);stroke:var(--ink);stroke-width:3;cursor:pointer}
+.hubt{font-family:var(--display);font-weight:800;font-size:22px;fill:var(--ink);pointer-events:none}
+.pointer{fill:var(--ink)}
+.desk{background:var(--desk);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:16px;min-height:300px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.badge i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.q{font-family:var(--display);font-weight:700;font-size:clamp(22px,3vw,28px);line-height:1.25}
+.cue{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.cue h3{font-size:clamp(19px,2.4vw,22px);margin-bottom:8px}
+.cue ul{margin:6px 0;padding-left:20px}
+.cue p{margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--line);background:var(--desk);border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.go{background:var(--accent);color:var(--desk);border:0;border-radius:99px;padding:11px 24px;font-family:var(--display);font-weight:700;font-size:18px}
+.go:disabled{opacity:.4;cursor:default}
+.timer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{width:118px;height:118px;flex:none}
+.ring circle{fill:none;stroke-width:10}
+.ring .bgc{stroke:var(--line)} .ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .3s}
+.ring .fg.prep{stroke:var(--gold)} .ring .fg.ok{stroke:var(--ok)} .ring .fg.late{stroke:var(--warn)}
+.ring text{font-family:var(--display);font-weight:800;font-size:26px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.ring text.s{font-size:11px;font-weight:500;fill:var(--muted);font-family:var(--body)}
+.phase{font-weight:700}
+.phase small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.notes{width:100%;min-height:90px;border:2px dashed var(--gold);border-radius:12px;padding:10px;background:var(--bg);resize:vertical}
+.bank h3{font-size:16px;margin-bottom:6px}
+.bank p{margin:0 0 8px;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--desk);border-radius:10px;padding:5px 10px;font-size:15px;font-weight:700}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.chip[aria-pressed="true"]::before{content:"✓ "}
+.tip{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.tip b{color:var(--accent)}
+.check{display:flex;flex-direction:column;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok)}
+.empty{color:var(--muted);text-align:center;margin:auto;max-width:380px}
+.empty h2{color:var(--ink);font-size:26px;margin-bottom:6px}
+.rec{font-size:14px;color:var(--muted)}
+audio{width:100%;max-width:420px}
+.src{margin-top:24px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){#rot{transition-duration:.01s}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div><h1>Speaking Spinner</h1><p>IELTS Speaking practice from <i>IELTS for Academic Purposes</i>, Units 1–8</p></div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center;background:var(--desk)}.back-all:hover{border-color:var(--accent)}</style>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="stA">0</b><span>answers</span></div>
+      <div class="stat"><b id="stT">0:00</b><span>time speaking</span></div>
+      <div class="stat"><b id="stP">0</b><span>phrases used</span></div>
+    </div>
+  </header>
+  <div class="parts" role="group" aria-label="Choose the part of the test">
+    <button data-p="0" aria-pressed="true">Any part</button><button data-p="1" aria-pressed="false">Part 1 · interview</button><button data-p="2" aria-pressed="false">Part 2 · long turn</button><button data-p="3" aria-pressed="false">Part 3 · discussion</button>
+  </div>
+  <div class="main">
+    <div class="wheelbox">
+      <div class="wheel"><svg viewBox="0 0 400 400" id="wsvg" aria-label="Topic wheel"></svg></div>
+      <button class="go" id="spin">Spin the wheel</button>
+    </div>
+    <section class="desk" id="desk" aria-live="polite">
+      <div class="empty"><h2>Spin to get a question</h2><p>The wheel picks a topic from the book. The examiner reads the question, then the timer shows you how long to speak.</p></div>
+    </section>
+  </div>
+  <p class="src">Questions, cue cards, phrases and tips come from the Speaking pages and Exam Practice sections of Units 1–8. Examiner voice: British English.</p>
+</div>
+
+<script>
+/*DATA*/const UNITS = [
+{
+"n": 1,
+"topic": "The Arts",
+"skill": "Providing information",
+"tip": "You get marks for four things: fluency and coherence, vocabulary, grammar and pronunciation. The examiner marks <b>how</b> you say it, not <b>what</b> you say. Give full answers, not one word.",
+"phrases": [
+"I'm not very keen on…",
+"I've recently taken up…",
+"I don't have much time for… because…",
+"I live in a…, so…",
+"There are quite a few things to do, such as…",
+"There aren't many things to do, but we do have…"
+],
+"p1": [
+"Do you work or are you a student?",
+"How much free time do you generally get?",
+"Do you prefer going out or staying in when you have spare time?",
+"Do you think it is possible to enjoy yourself without spending money?",
+"Are there lots of different things to do where you live?",
+"Do you have any hobbies?",
+"What different types of entertainment are available where you live?",
+"Are there any kinds of entertainment you don't like?"
+]
+},
+{
+"n": 2,
+"topic": "Societies",
+"skill": "Expressing and justifying opinions",
+"tip": "Always give the reasons for your opinions and support them with examples. Link your ideas to your own life.",
+"phrases": [
+"As far as I'm concerned…",
+"From my point of view…",
+"In my opinion…",
+"It seems to me that…",
+"I tend to think that…",
+"My personal opinion is that…",
+"attractive",
+"leafy",
+"picturesque",
+"residential",
+"built-up",
+"traditional"
+],
+"p2": [
+{
+"t": "Describe a city, town or village you have visited which you like.",
+"say": [
+"where the city, town or village is",
+"what the area is like in general",
+"what the key features of the city, town or village are"
+],
+"end": "and explain what you enjoy most about this town or city."
+},
+{
+"t": "Describe the area where you live.",
+"say": [
+"what the area is like",
+"what facilities the area has",
+"what problems the area faces"
+],
+"end": "and explain what you enjoy most about living there."
+}
+]
+},
+{
+"n": 3,
+"topic": "Futures",
+"skill": "Speculating",
+"tip": "Nobody knows the future, so show you can speculate. Use <b>maybe</b>, <b>perhaps</b> and <b>it's highly likely</b>. Be careful with future tenses.",
+"phrases": [
+"It's highly likely (that)…",
+"It's unlikely (that)…",
+"There might / may be…",
+"Maybe / Perhaps there'll be…",
+"One possibility is (that)…",
+"I don't know for sure, but…"
+],
+"p3": [
+"How do you see your country changing over the next few decades?",
+"What benefits are advances in technology going to bring us?",
+"In your opinion, could these advances in technology also cause some problems?",
+"What are the biggest problems that the world's going to face over the next few years?",
+"How different do you think your country will be in 20 years' time?",
+"What new technology do you think will be introduced over the next few years?",
+"How do you see the world changing during your lifetime?",
+"What do you think life on Earth might be like in a thousand years?"
+]
+},
+{
+"n": 4,
+"topic": "Environments",
+"skill": "Expressing a preference",
+"tip": "In Part 1 you often have to express a preference. In spoken English use short forms: <b>I'd prefer</b>, <b>I'd rather</b>.",
+"phrases": [
+"I prefer… to…",
+"I'd rather… than…",
+"I'd prefer to… rather than…",
+"I'd rather not…",
+"For me, the main advantage is…"
+],
+"p1": [
+"Would you rather have a job that was indoors, or would you prefer to work outdoors?",
+"How much do you think our working environment affects our mood?",
+"Do you prefer to work as part of a team, or on your own?",
+"Which is better: to work from home, or to have separate home and working environments?",
+"Which do you prefer: rural or urban life? Why?",
+"Would you rather own a house or a flat, or rent? Why?",
+"Were there any things you didn't like about the place where you grew up?"
+]
+},
+{
+"n": 5,
+"topic": "Sciences",
+"skill": "Narrating",
+"tip": "Make notes for each point on the card. Say as much as you can about each point before you move on. Speak slowly and keep talking until the examiner stops you.",
+"phrases": [
+"To start with…",
+"At first…",
+"Following that…",
+"Afterwards…",
+"Eventually…",
+"In the end…",
+"I'd also like to add that…",
+"Another interesting point is that…",
+"It's also worth pointing out that…",
+"In addition to that…",
+"As well as that…",
+"A further point is that…"
+],
+"p2": [
+{
+"t": "Describe a piece of technology which is important to you.",
+"say": [
+"what the piece of technology is",
+"what it is used for",
+"how you personally use it in your life"
+],
+"end": "and explain why it is so important to you."
+},
+{
+"t": "Describe a science programme or a scientific experiment you have seen and enjoyed.",
+"say": [
+"where and when you saw the programme or experiment",
+"what happened in the programme or experiment",
+"why the programme or experiment was enjoyable"
+],
+"end": "and explain what you learnt from watching it."
+}
+]
+},
+{
+"n": 6,
+"topic": "The Media",
+"skill": "Comparing and contrasting",
+"tip": "Always develop your answer. Give <b>reasons</b> for your opinions and <b>examples</b>, but keep them relevant to the question.",
+"phrases": [
+"On the one hand…",
+"On the other hand…",
+"…, while / whereas…",
+"In spite of / Despite…",
+"…, although…",
+"In comparison with…",
+"In contrast to…"
+],
+"p3": [
+"How important are newspapers these days?",
+"To what extent should the media be regulated?",
+"What effect can the media have on public opinion?",
+"Do you think the media sometimes focus too much on celebrities and celebrity lifestyles? Why or why not?",
+"Do the media have a responsibility to educate, or should they simply entertain?",
+"What changes have you noticed in the media over the last ten years?",
+"In your country, do young people and older people prefer different kinds of media?"
+]
+},
+{
+"n": 7,
+"topic": "Languages",
+"skill": "Summarising and explaining",
+"tip": "Phrases like <i>In conclusion</i> and <i>To sum up</i> are too formal for speaking. To summarise, say <b>Basically…</b> or <b>Anyway, to get to the point…</b>",
+"phrases": [
+"Basically,…",
+"To cut a long story short,…",
+"Anyway, the point is that…",
+"So, in a nutshell,…",
+"Anyway, to get to the point,…",
+"When you are asked to explain, give a reason: …because…"
+],
+"p1": [
+"Why did you choose to take the IELTS exam?",
+"How have you prepared for the IELTS exam?",
+"Which parts of the IELTS exam are you most worried about?",
+"What do you have to do in the IELTS exam?",
+"What do you like and dislike about the IELTS exam?"
+],
+"p2": [
+{
+"t": "Describe your English language studies.",
+"say": [
+"why you decided to learn English",
+"how long you have been learning English",
+"different ways in which you have learnt English (at school, on your own, with a private tutor, etc.)"
+],
+"end": "and explain how you think you will use your English in the future."
+}
+]
+},
+{
+"n": 8,
+"topic": "Histories",
+"skill": "Discourse repair and fluency",
+"tip": "If you make a factual mistake, correct yourself immediately: <b>…or rather…</b>, <b>…I mean…</b>. If it's a small grammar mistake, ignore it and keep going.",
+"phrases": [
+"What I'm trying to say is…",
+"If I could just give you an example…",
+"I'd like to add that…",
+"Let me explain what I mean.",
+"…or rather…",
+"…no, sorry…",
+"…I mean…",
+"…I should say…"
+],
+"p3": [
+"Do you think it's important to have good museums? Why?",
+"What do you think makes a good museum?",
+"What historical places in your country would you recommend to a tourist? Why?",
+"What can be done to increase young people's interest in their country's history?",
+"History is the most important school subject. Do you agree or disagree? Why?"
+]
+}
+];/*END*/
+const PART_INFO = {
+  1: {name:'Part 1', time:30, label:'Answer the question', hint:'Aim for 2–4 sentences: answer, then add a reason or an example.'},
+  2: {name:'Part 2', prep:60, time:120, label:'Long turn', hint:'Talk for one to two minutes. Cover every point on the card.'},
+  3: {name:'Part 3', time:60, label:'Discussion', hint:'Give your opinion, explain why, and add an example.'},
+};
+const SPK = '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const MIC = '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick = a => a[Math.random() * a.length | 0];
+
+// ---------- stats ----------
+let stats = {a: 0, t: 0, p: 0};
+try { stats = Object.assign(stats, JSON.parse(localStorage.getItem('spinner-stats') || '{}')); } catch (e) {}
+function showStats() {
+  $('stA').textContent = stats.a; $('stP').textContent = stats.p;
+  $('stT').textContent = `${Math.floor(stats.t / 60)}:${String(Math.round(stats.t % 60)).padStart(2, '0')}`;
+  try { localStorage.setItem('spinner-stats', JSON.stringify(stats)); } catch (e) {}
+}
+showStats();
+
+// ---------- sound ----------
+let AC = null;
+function tone(f, d, type='triangle', v=.07) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {}
+}
+let cur = null;
+function play(id, text) {
+  return new Promise(res => {
+    if (cur) { cur.onended = null; cur.pause(); }
+    try { speechSynthesis.cancel(); } catch (e) {}
+    const a = new Audio('audio/' + id + '.mp3'); cur = a;
+    const fallback = () => { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.onend = res; u.onerror = res; speechSynthesis.speak(u); } catch (e) { res(); } };
+    a.onended = res; a.onerror = fallback; a.play().catch(fallback);
+  });
+}
+
+// ---------- wheel ----------
+const COLORS = ['--w1','--w2','--w3','--w4','--w5','--w6','--w7','--w8'];
+let part = 0, rot = 0, spinning = false, lastU = -1;
+const used = new Set();
+const hasPart = (u, p) => p === 0 ? true : !!(u['p' + p] && u['p' + p].length);
+function drawWheel() {
+  const cx = 200, cy = 200, r = 180;
+  let s = `<g id="rot" style="transform:rotate(${rot}deg)">`;
+  UNITS.forEach((u, i) => {
+    const a0 = (i * 45 - 90) * Math.PI / 180, a1 = ((i + 1) * 45 - 90) * Math.PI / 180, am = ((i + .5) * 45 - 90);
+    const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+    const flip = am > 90 && am < 270;
+    const tx = cx + 112 * Math.cos(am * Math.PI / 180), ty = cy + 112 * Math.sin(am * Math.PI / 180);
+    const rotT = flip ? am + 180 : am;
+    s += `<g class="wedge${hasPart(u, part) ? '' : ' off'}"><path d="M${cx} ${cy} L${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="var(${COLORS[i]})" stroke="var(--desk)" stroke-width="3"/>
+      <g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${rotT.toFixed(1)})"><text text-anchor="middle" y="-2">${esc(u.topic)}</text><text class="u" text-anchor="middle" y="14">Unit ${u.n}</text></g></g>`;
+  });
+  s += `</g><circle class="hub" id="hub" cx="200" cy="200" r="46"/><text class="hubt" x="200" y="208" text-anchor="middle">SPIN</text>
+    <path class="pointer" d="M186 4 L214 4 L200 34Z"/>`;
+  $('wsvg').innerHTML = s;
+  $('hub').onclick = spin;
+}
+drawWheel();
+document.querySelectorAll('.parts button').forEach(b => b.onclick = () => {
+  if (spinning) return;
+  part = +b.dataset.p; document.querySelectorAll('.parts button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawWheel();
+});
+$('spin').onclick = spin;
+
+function spin() {
+  if (spinning) return;
+  stopTimer(); stopRec();
+  const ok = UNITS.map((u, i) => i).filter(i => hasPart(UNITS[i], part) && i !== lastU);
+  const i = pick(ok); lastU = i;
+  const centre = i * 45 + 22.5 + (Math.random() - .5) * 30;
+  const base = rot - (rot % 360);
+  rot = base + 360 * 5 + (360 - centre);
+  spinning = true; $('spin').disabled = true;
+  const g = $('rot'); g.style.transform = `rotate(${rot}deg)`;
+  // ticks that slow down with the wheel
+  let t = 0, gap = 45; const ticks = () => { if (t > 3900) return; tone(900, .03, 'square', .025); t += gap; gap *= 1.09; setTimeout(ticks, gap); }; ticks();
+  setTimeout(() => { spinning = false; $('spin').disabled = false; tone(660, .15); setTimeout(() => tone(880, .2), 110); ask(UNITS[i]); }, 4300);
+}
+
+// ---------- questions ----------
+function chooseQuestion(u) {
+  const parts = part ? [part] : [1, 2, 3].filter(p => hasPart(u, p));
+  const p = pick(parts), list = u['p' + p];
+  let k = list.map((_, j) => j).filter(j => !used.has(`${u.n}_${p}_${j}`));
+  if (!k.length) { list.forEach((_, j) => used.delete(`${u.n}_${p}_${j}`)); k = list.map((_, j) => j); }
+  const j = pick(k); used.add(`${u.n}_${p}_${j}`);
+  return {p, j, q: list[j], id: `q${u.n}_${p}_${j}`};
+}
+let Q = null;
+function ask(u, keep) {
+  stopTimer(); stopRec();
+  const c = keep && Q ? {p: Q.p, j: Q.j, q: Q.q, id: Q.id} : chooseQuestion(u), info = PART_INFO[c.p], ui = UNITS.indexOf(u);
+  Q = {u, ...c, phrasesUsed: new Set(), spoke: 0};
+  const text = c.p === 2 ? `${c.q.t} You should say: ${c.q.say.join('; ')}; ${c.q.end}` : c.q;
+  $('desk').innerHTML = `
+    <div class="badge"><i style="background:var(${COLORS[ui]})"></i>Unit ${u.n} · ${esc(u.topic)} · ${info.name} · ${esc(u.skill)}</div>
+    ${c.p === 2 ? `<div class="cue"><h3>${esc(c.q.t)}</h3><p>You should say:</p><ul>${c.q.say.map(s => `<li>${esc(s)}</li>`).join('')}</ul><p>${esc(c.q.end)}</p></div>` : `<div class="q">${esc(c.q)}</div>`}
+    <div class="row"><button class="btn" id="hear">${SPK}Hear the examiner</button>
+      <button class="btn" id="recBtn" aria-pressed="false">${MIC}Record me: off</button><span class="rec" id="recMsg"></span></div>
+    <div class="timer"><svg class="ring" viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="50"/><circle class="fg" id="fg" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="0"/>
+      <text id="tt" x="60" y="62" text-anchor="middle">${fmt(info.prep || info.time)}</text><text class="s" id="ts" x="60" y="82" text-anchor="middle">${info.prep ? 'to prepare' : 'to speak'}</text></svg>
+      <div class="phase" id="phase">${c.p === 2 ? 'You have one minute to make notes.' : info.label}<small>${info.hint}</small></div></div>
+    <div class="row" id="ctl">${c.p === 2 ? '<button class="go" id="prepBtn">Start 1-minute preparation</button>' : '<button class="go" id="startBtn">Start speaking</button>'}</div>
+    ${c.p === 2 ? '<textarea class="notes" id="notes" placeholder="Your notes: key words for each point, not full sentences." hidden></textarea>' : ''}
+    <div class="bank"><h3>Phrase bank · ${esc(u.skill)}</h3><p>Tap a phrase when you use it.</p>
+      <div class="chips">${u.phrases.map((ph, k) => `<button class="chip" data-k="${k}" aria-pressed="false">${esc(ph)}</button>`).join('')}</div></div>
+    <div class="tip">${u.tip}</div>
+    <div id="after"></div>`;
+  $('hear').onclick = () => play(c.p === 2 ? 'x_p2_intro' : c.id, c.p === 2 ? 'Now I am going to give you a topic.' : text).then(() => { if (c.p === 2) play(c.id, text); });
+  $('desk').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    const k = +b.dataset.k, on = !Q.phrasesUsed.has(k);
+    on ? Q.phrasesUsed.add(k) : Q.phrasesUsed.delete(k); b.setAttribute('aria-pressed', on); tone(on ? 700 : 450, .06);
+  });
+  setupRec();
+  if (c.p === 2) $('prepBtn').onclick = startPrep; else $('startBtn').onclick = () => startSpeaking();
+  // examiner reads the question
+  if (c.p === 2) play('x_p2_intro', 'Now I am going to give you a topic.').then(() => { if (Q && Q.id === c.id && !T) play(c.id, text); });
+  else play(c.id, text);
+  if (matchMedia('(max-width:860px)').matches) $('desk').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+// ---------- timer ----------
+let T = null;
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function ringSet(left, total, cls) {
+  const fg = $('fg'); if (!fg) return;
+  fg.setAttribute('stroke-dashoffset', (314.16 * (1 - Math.max(0, left) / total)).toFixed(1));
+  fg.setAttribute('class', 'fg ' + (cls || ''));
+  const s = Math.max(0, Math.ceil(left)); $('tt').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function runTimer(total, cls, onTick, onEnd) {
+  stopTimer();
+  const t0 = performance.now();
+  T = setInterval(() => {
+    const el = (performance.now() - t0) / 1000, left = total - el;
+    ringSet(left, total, typeof cls === 'function' ? cls(el) : cls); onTick && onTick(el);
+    if (left <= 0) { stopTimer(); onEnd && onEnd(); }
+  }, 200);
+}
+function stopTimer() { if (T) { clearInterval(T); T = null; } }
+
+function startPrep() {
+  if (cur) cur.pause();
+  $('notes').hidden = false; $('notes').focus();
+  $('ts').textContent = 'to prepare';
+  $('phase').innerHTML = 'Preparation time<small>Write key words for each point on the card. Don\'t write full sentences.</small>';
+  $('ctl').innerHTML = '<button class="btn" id="skip">I\'m ready, start speaking</button>';
+  $('skip').onclick = () => { stopTimer(); afterPrep(); };
+  tone(520, .2);
+  runTimer(60, 'prep', null, afterPrep);
+}
+function afterPrep() { tone(780, .25); play('x_p2_start', 'Please start speaking now.').then(() => { if (Q && !T) startSpeaking(); }); $('ctl').innerHTML = ''; $('phase').innerHTML = 'Get ready…<small>The examiner is speaking.</small>'; }
+
+function startSpeaking() {
+  if (cur) { cur.onended = null; cur.pause(); }
+  const info = PART_INFO[Q.p], total = info.time;
+  $('ts').textContent = 'to speak';
+  $('phase').innerHTML = `Speaking…<small>${Q.p === 2 ? 'After 1 minute the ring turns green: you can stop, but try to keep going to 2 minutes.' : info.hint}</small>`;
+  $('ctl').innerHTML = '<button class="go" id="doneBtn">I\'ve finished</button>';
+  $('doneBtn').onclick = () => finish(false);
+  tone(600, .15);
+  if (recOn) startRec();
+  const cls = el => Q.p === 2 ? (el >= 60 ? 'ok' : '') : (el >= total * .8 ? 'late' : '');
+  Q.t0 = performance.now();
+  runTimer(total, cls, null, () => finish(true));
+}
+function finish(timeUp) {
+  stopTimer(); stopRec();
+  Q.spoke = Math.min(PART_INFO[Q.p].time, (performance.now() - (Q.t0 || performance.now())) / 1000);
+  if (timeUp) play('x_stop', 'Thank you.');
+  stats.a++; stats.t += Q.spoke; stats.p += Q.phrasesUsed.size; showStats();
+  const long = Q.p === 2 ? Q.spoke >= 60 : Q.spoke >= (Q.p === 1 ? 12 : 25);
+  $('phase').innerHTML = `${timeUp ? 'Time!' : 'Finished.'} You spoke for ${Math.round(Q.spoke)} seconds.<small>${long ? 'Good length for this part.' : Q.p === 2 ? 'In Part 2, try to speak for at least one minute.' : 'Try to say a bit more: add a reason or an example.'}</small>`;
+  $('ctl').innerHTML = '';
+  $('after').innerHTML = `<div class="check"><b>Quick self-check</b>
+      <label><input type="checkbox" id="c1">I answered the whole question${Q.p === 2 ? ' and every point on the card' : ''}.</label>
+      <label><input type="checkbox" id="c2">I gave a reason or an example.</label>
+      <label><input type="checkbox" id="c3" ${Q.phrasesUsed.size ? 'checked' : ''}>I used a phrase from the phrase bank.</label>
+      <label><input type="checkbox" id="c4">I kept going, even when I wasn't sure.</label></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="again">Try the same question again</button><button class="go" id="next">Spin again</button></div>`;
+  $('again').onclick = () => ask(Q.u, true);
+  $('next').onclick = () => { window.scrollTo({top: 0, behavior: 'smooth'}); spin(); };
+}
+
+// ---------- optional recording (works where the browser allows the microphone) ----------
+let recOn = false, rec = null, chunks = [], stream = null;
+function setupRec() {
+  const b = $('recBtn');
+  if (!navigator.mediaDevices || !window.MediaRecorder) { b.hidden = true; return; }
+  b.onclick = async () => {
+    if (!recOn) {
+      try { stream = stream || await navigator.mediaDevices.getUserMedia({audio: true}); recOn = true; }
+      catch (e) { $('recMsg').textContent = 'The microphone isn\'t available here.'; return; }
+    } else recOn = false;
+    b.setAttribute('aria-pressed', recOn); b.innerHTML = `${MIC}Record me: ${recOn ? 'on' : 'off'}`;
+    $('recMsg').textContent = recOn ? 'Your answer will be recorded so you can listen back.' : '';
+  };
+  b.setAttribute('aria-pressed', recOn); b.innerHTML = `${MIC}Record me: ${recOn ? 'on' : 'off'}`;
+}
+function startRec() {
+  if (!stream) return;
+  try { chunks = []; rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = () => { const url = URL.createObjectURL(new Blob(chunks, {type: rec.mimeType})); const a = $('after');
+      if (a) a.insertAdjacentHTML('afterbegin', `<p style="margin:0 0 6px"><b>Listen to yourself:</b></p><audio controls src="${url}"></audio>`); };
+    rec.start(); } catch (e) { $('recMsg').textContent = 'Recording failed.'; }
+}
+function stopRec() { if (rec && rec.state === 'recording') rec.stop(); rec = null; }
+</script>
+
+</body>
+</html>

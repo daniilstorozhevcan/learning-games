@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Trend Graph Lab · Phonics Fun</title>
+<meta name="description" content="IELTS Writing Task 1 practice: trend words, line graphs, bar charts and tables.">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: six stations from IELTS Unit 1 Writing (Task 1 data), each on a sheet of graph paper.
+   Signature: lines that draw themselves like a pen on squared paper; the student's own line can be dragged. */
+:root{
+  --paper:#f3f4fa; --sheet:#ffffff; --grid:#e4e7f3; --ink:#1d1b3a; --muted:#5f6488; --line:#d3d6e8;
+  --pen:#5b3fd1; --pen-soft:#e9e4ff; --men:#3b49d6; --women:#f0563c; --kids:#2f9e4f;
+  --ok:#1f7a55; --ok-soft:#dcf2e6; --bad:#b8402a; --bad-soft:#fbe3dc; --gold:#d89b18;
+  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#12132a; --sheet:#1b1d3b; --grid:#262a4d; --ink:#eceaf9; --muted:#a2a5c8; --line:#33375e;
+  --pen:#a891ff; --pen-soft:#2e2758; --men:#7f8bff; --women:#ff8a72; --kids:#5fd17e;
+  --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12132a; --sheet:#1b1d3b; --grid:#262a4d; --ink:#eceaf9; --muted:#a2a5c8; --line:#33375e;
+  --pen:#a891ff; --pen-soft:#2e2758; --men:#7f8bff; --women:#ff8a72; --kids:#5fd17e;
+  --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand h1{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1;display:flex;align-items:flex-end;gap:10px}
+.brand h1 svg{width:1.1em;height:.8em;overflow:visible}
+.brand p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.total{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:20px}
+.star{width:22px;height:22px;fill:var(--line)} .star.on{fill:var(--gold)}
+.sheet{background:var(--sheet);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+.card{padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--pen)}
+.card .ex{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card svg.thumb{width:100%;height:70px;margin:4px 0}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.card .foot .star{width:18px;height:18px}
+.card .n{font-size:13px;color:var(--muted)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{background:var(--sheet);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.back:hover{border-color:var(--pen);color:var(--pen)}
+.bar .title{font-family:var(--display);font-weight:700;font-size:18px}
+.bar .score{margin-left:auto;font-family:var(--mono);font-weight:700}
+.task{padding:clamp(16px,4vw,30px);display:flex;flex-direction:column;gap:18px}
+.ask{font-weight:700;font-size:17px}
+.ask small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.prog{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--line);background:var(--sheet);border-radius:12px;padding:8px 14px;font-weight:700;font-size:16px;text-align:left}
+.chip:hover:not(:disabled){border-color:var(--pen)}
+.chip.sel{border-color:var(--pen);background:var(--pen-soft);color:var(--pen)}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.chip.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.chip:disabled{cursor:default}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.go{background:var(--pen);color:#fff;border:0;border-radius:99px;padding:10px 24px;font-family:var(--display);font-weight:700;font-size:17px}
+:root[data-theme="dark"] .go{color:#14122b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .go{color:#14122b}}
+.go:disabled{opacity:.4;cursor:default}
+.fb{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)}
+.fb .head{font-family:var(--display);font-weight:800}
+.fb.ok .head{color:var(--ok)} .fb.bad .head{color:var(--bad)}
+.fb p{margin:0}
+.tip{background:var(--pen-soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.tip b{color:var(--pen)}
+svg text{font-family:var(--body)}
+.chart{width:100%;max-width:560px;height:auto;display:block;background:var(--sheet);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.axis{stroke:var(--ink);stroke-width:2;fill:none}
+.trend{stroke:var(--pen);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trend.draw{animation:draw 1.3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ghost{stroke:var(--ok);stroke-width:3;stroke-dasharray:6 6;fill:none;opacity:.8}
+.handle{fill:var(--sheet);stroke:var(--pen);stroke-width:3;cursor:ns-resize}
+.handle:hover,.handle.drag{fill:var(--pen)}
+.lbl{fill:var(--muted);font-size:13px}
+/* word sort */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:48px}
+.word{border:2px solid var(--line);background:var(--sheet);border-radius:10px;padding:6px 12px;font-weight:700;cursor:grab}
+.word.sel{border-color:var(--pen);background:var(--pen-soft);color:var(--pen)}
+.word.shake{animation:shake .35s;border-color:var(--bad);background:var(--bad-soft)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.bins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:10px;min-height:110px;background:var(--sheet);display:flex;flex-direction:column;gap:6px;text-align:left}
+.bin.hot{border-color:var(--pen);background:var(--pen-soft)}
+.bin .bh{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700}
+.bin .bh svg{width:40px;height:22px}
+.bin .in{display:flex;flex-wrap:wrap;gap:5px}
+.bin .in span{background:var(--ok-soft);color:var(--ok);border-radius:8px;padding:2px 8px;font-weight:700;font-size:15px}
+/* bar chart */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.bars rect{transition:opacity .3s}
+.bars.focus rect{opacity:.18} .bars.focus rect.on{opacity:1}
+.stmt{font-size:clamp(18px,2.4vw,21px)}
+/* mistakes */
+table.data{border-collapse:collapse;width:100%;font-size:15px}
+table.data th,table.data td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
+table.data th:first-child,table.data td:first-child{text-align:left;font-family:var(--body)}
+table.data thead th{font-family:var(--body);color:var(--muted);font-size:13px}
+table.data tr.on td{background:var(--pen-soft)}
+.tbl{overflow-x:auto;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:6px}
+.para{font-size:clamp(17px,2.3vw,20px);line-height:1.9;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-style:italic}
+.ph{border:0;background:none;padding:1px 3px;border-radius:5px;font:inherit;font-style:italic;color:inherit;border-bottom:2px dotted var(--muted)}
+.ph:hover:not(:disabled){background:var(--pen-soft)}
+.ph.sel{background:var(--pen-soft);color:var(--pen);border-bottom:2px solid var(--pen)}
+.ph.ok{background:var(--ok-soft);color:var(--ok);border-bottom:2px solid var(--ok)}
+.ph.miss{background:var(--bad-soft);color:var(--bad);border-bottom:2px dashed var(--bad)}
+.ph.bad{background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+.ph.ex{color:var(--pen);border-bottom:2px solid var(--pen);font-weight:700}
+.ph:disabled{cursor:default}
+/* write it up */
+.sentence{font-size:clamp(18px,2.4vw,22px);line-height:2.1}
+.slot{border:2px dashed var(--pen);background:var(--sheet);border-radius:9px;padding:0 10px;font-weight:700;min-width:70px;color:var(--pen)}
+.slot.act{background:var(--pen-soft);border-style:solid}
+.slot.ok{border:2px solid var(--ok);color:var(--ok);background:var(--ok-soft)}
+.slot.bad{border:2px solid var(--bad);color:var(--bad);background:var(--bad-soft)}
+.done{text-align:center;align-items:center}
+.done .big{font-family:var(--display);font-size:54px;font-weight:800;line-height:1}
+.done .stars .star{width:44px;height:44px}
+.src{margin-top:26px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.trend{stroke-dashoffset:0!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M2 26 L16 22 L24 24 L42 4" fill="none" stroke="var(--pen)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Trend Graph Lab</h1>
+      <p>IELTS Writing Task 1 practice from <i>IELTS for Academic Purposes</i>, Unit 1</p>
+    </div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--pen);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center;background:var(--sheet)}.back-all:hover{border-color:var(--pen)}</style>
+    <div class="total" id="total"></div>
+  </header>
+  <main id="app"></main>
+  <p class="src">Exercises are based on the Unit 1 Writing pages (Wordbank, Exercises A, B, D and E). Extra graphs are generated for more practice.</p>
+</div>
+
+<script>
+const STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const $app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+const starsFor = (s, t) => { const p = t ? s / t : 0; return p >= .9 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0; };
+const starRow = n => [0,1,2].map(k => STAR.replace('class="star"', `class="star${k < n ? ' on' : ''}"`)).join('');
+let best = {};
+try { best = JSON.parse(localStorage.getItem('trendlab-best') || '{}') || {}; } catch (e) {}
+const saveBest = () => { try { localStorage.setItem('trendlab-best', JSON.stringify(best)); } catch (e) {} };
+
+// ---------- sound ----------
+let AC = null;
+function tone(f, d, type='triangle', v=.08, f2) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const good = () => { tone(660, .12); setTimeout(() => tone(990, .18), 90); };
+const bad = () => tone(220, .25, 'sawtooth', .05, 150);
+const tick = () => tone(540, .05, 'triangle', .04);
+
+// ---------- line charts ----------
+const W = 360, H = 220, PL = 34, PR = 14, PT = 14, PB = 34;
+const X = x => PL + x * (W - PL - PR), Y = y => H - PB - y * (H - PT - PB);
+function axes(xlabel = 'time') {
+  return `<path class="axis" d="M${PL} ${PT - 4} L${PL} ${H - PB} L${W - PR + 4} ${H - PB}"/>
+    <path class="axis" d="M${PL - 5} ${PT + 4} L${PL} ${PT - 6} L${PL + 5} ${PT + 4}M${W - PR - 6} ${H - PB - 5} L${W - PR + 4} ${H - PB} L${W - PR - 6} ${H - PB + 5}"/>
+    <text class="lbl" x="${W - PR}" y="${H - 10}" text-anchor="end">${xlabel}</text>`;
+}
+const pathD = pts => pts.map(([x, y], k) => `${k ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join(' ');
+function lineChart(pts, cls = 'trend draw') {
+  const d = pathD(pts);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line graph">${axes()}<path class="${cls}" d="${d}" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg>`;
+}
+
+// trend vocabulary for generated graphs
+const UPN = ['rise', 'increase'], DOWNN = ['fall', 'drop', 'decrease', 'decline'];
+const SLOW = ['gradual', 'steady', 'slight'], FAST = ['sharp', 'sudden', 'significant'];
+function segPhrase(s, first) {
+  if (s.dir === 'flat') return first ? 'a period of stability' : 'a levelling off';
+  return `${s.fast ? pick(FAST) : pick(SLOW)} ${s.dir === 'up' ? pick(UPN) : pick(DOWNN)}`;
+}
+const article = w => /^[aeiou]/.test(w) ? 'an ' + w : 'a ' + w;
+function phraseOf(segs) {
+  const a = segPhrase(segs[0], true), b = segPhrase(segs[1], false);
+  const A = a.startsWith('a ') ? a : article(a), B = b.startsWith('a ') ? b : article(b);
+  return `${A} followed by ${B}`;
+}
+const segKey = s => s.dir + (s.dir === 'flat' ? '' : s.fast ? 'F' : 'S');
+function geom(segs) {
+  const w = segs.map(s => s.dir === 'flat' ? .4 : s.fast ? .25 + Math.random() * .1 : .55 + Math.random() * .1);
+  const tw = w[0] + w[1]; const bx = w[0] / tw;
+  const dy = segs.map(s => s.dir === 'flat' ? 0 : (s.fast ? .5 : .14) * (s.dir === 'up' ? 1 : -1));
+  let ys = [0, dy[0], dy[0] + dy[1]];
+  const lo = Math.min(...ys), hi = Math.max(...ys), span = hi - lo, sc = span > .82 ? .82 / span : 1;
+  ys = ys.map(y => (y - lo) * sc); const off = .1 + (.82 - (hi - lo) * sc) / 2;
+  return [[0, ys[0] + off], [bx, ys[1] + off], [1, ys[2] + off]];
+}
+const randSeg = () => pick([{dir:'up',fast:true},{dir:'up',fast:false},{dir:'down',fast:true},{dir:'down',fast:false},{dir:'flat'}]);
+
+// ---------- stations ----------
+const STATIONS = [
+ {id:'sort', ex:'Wordbank', title:'Sort the trend words', sub:'Put each Wordbank word in its group.', thumb:[[0,.2],[.4,.3],[.6,.7],[1,.9]]},
+ {id:'match', ex:'Exercise A', title:'Match the graph', sub:'Watch the line draw. Pick the phrase that describes it.', thumb:[[0,.25],[.65,.35],[1,.95]]},
+ {id:'draw', ex:'Exercise A, in reverse', title:'Draw the trend', sub:'Read a phrase. Drag the points to draw that line.', thumb:[[0,.8],[.5,.7],[1,.15]]},
+ {id:'bars', ex:'Exercise B', title:'Read the bar chart', sub:'Art gallery visitors: true or false?', bars:true},
+ {id:'spot', ex:'Exercise D', title:'Spot the mistakes', sub:'Check a candidate\'s paragraph against the table.', thumb:[[0,.3],[.5,.75],[1,.8]]},
+ {id:'write', ex:'Exercise E', title:'Write it up', sub:'Build sentences about the rest of the table.', thumb:[[0,.7],[.5,.35],[1,.75]]},
+];
+let S = null;
+
+function thumb(st) {
+  if (st.bars) {
+    const hs = [[.75,.68,.45],[.45,.75,.55],[.43,.82,.62],[.95,.95,.4]];
+    return `<svg class="thumb" viewBox="0 0 200 70" aria-hidden="true">${hs.map((g, i) => g.map((h, j) =>
+      `<rect x="${12 + i * 48 + j * 11}" y="${66 - h * 60}" width="10" height="${h * 60}" fill="var(--${['men','women','kids'][j]})"/>`).join('')).join('')}</svg>`;
+  }
+  return `<svg class="thumb" viewBox="0 0 200 70" aria-hidden="true"><path d="${st.thumb.map(([x, y], k) => `${k ? 'L' : 'M'}${8 + x * 184} ${64 - y * 58}`).join(' ')}" fill="none" stroke="var(--pen)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function home() {
+  S = null;
+  let tot = 0; STATIONS.forEach(s => tot += best[s.id] || 0);
+  document.getElementById('total').innerHTML = STAR.replace('class="star"', 'class="star on"') + `${tot} / ${STATIONS.length * 3}`;
+  $app.innerHTML = `<div class="grid">${STATIONS.map((s, k) => `<button class="card sheet" data-k="${k}">
+    <span class="ex">${s.ex.toUpperCase()}</span>${thumb(s)}<h3>${s.title}</h3><p>${s.sub}</p>
+    <span class="foot"><span>${starRow(best[s.id] || 0)}</span><span class="n">Station ${k + 1}</span></span></button>`).join('')}</div>`;
+  $app.querySelectorAll('.card').forEach(b => b.onclick = () => open(STATIONS[+b.dataset.k]));
+}
+function frame(st, inner) {
+  $app.innerHTML = `<div class="bar"><button class="back" id="back">← All stations</button><span class="title">${st.title}</span><span class="score" id="score"></span></div>
+    <section class="task sheet" id="task">${inner}</section>`;
+  document.getElementById('back').onclick = home;
+}
+const setScore = (a, b) => { const e = document.getElementById('score'); if (e) e.textContent = `${a} / ${b}`; };
+function open(st) { S = {st, score: 0, total: 0}; ({sort, match, draw, bars, spot, write})[st.id](st); }
+function finishStation(st, score, total, tipHtml) {
+  const n = starsFor(score, total);
+  if (n > (best[st.id] || 0)) { best[st.id] = n; saveBest(); }
+  [523, 659, 784, 1047].forEach((f, k) => setTimeout(() => tone(f, .25, 'triangle', .07), k * 110));
+  const k = STATIONS.indexOf(st), nx = STATIONS[k + 1];
+  frame(st, `<div class="done task" style="padding:0"><div class="stars">${starRow(n)}</div><div class="big">${score} / ${total}</div>
+    <p>${n === 3 ? 'Excellent! You read data like an examiner.' : n === 2 ? 'Good work. Try again for three stars?' : 'Keep practising. Read the tip and try again.'}</p>
+    ${tipHtml ? `<div class="tip" style="text-align:left;max-width:640px">${tipHtml}</div>` : ''}
+    <div class="row" style="justify-content:center"><button class="chip" id="again">Try again</button>
+    ${nx ? `<button class="go" id="nx">Next: ${nx.title}</button>` : `<button class="go" id="hm">All stations</button>`}</div></div>`);
+  document.getElementById('again').onclick = () => open(st);
+  if (nx) document.getElementById('nx').onclick = () => open(nx); else document.getElementById('hm').onclick = home;
+}
+function feedback(el, ok, html, onNext, last) {
+  el.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="head">${ok ? 'Correct!' : 'Not quite.'}</div>${html}
+    <div class="row"><button class="go" id="next" style="margin-left:auto">${last ? 'See results' : 'Next'}</button></div></div>`;
+  ok ? good() : bad();
+  const nb = document.getElementById('next'); nb.focus({preventScroll: true}); nb.onclick = onNext;
+}
+
+// 1. Wordbank sort
+const BINS = [
+ {k:'up', name:'go up', icon:'M3 19 L37 3', words:['increase','rise']},
+ {k:'down', name:'go down', icon:'M3 3 L37 19', words:['decline','decrease','drop','fall']},
+ {k:'slow', name:'slow', icon:'M3 17 L37 11', words:['gradual','steady']},
+ {k:'quick', name:'quick', icon:'M3 20 L14 19 L20 2', words:['sharp','sudden']},
+ {k:'small', name:'small', icon:'M3 13 L37 9', words:['slight','insignificant']},
+ {k:'big', name:'big', icon:'M3 20 L37 2', words:['considerable','large','significant']},
+];
+function sort(st) {
+  const words = shuffle(BINS.flatMap(b => b.words.map(w => ({w, k: b.k}))));
+  let placed = 0, score = 0, sel = null; const tried = new Set();
+  frame(st, `<div class="ask">Tap a word, then tap its group. You can also drag.<small>From the Unit 1 Wordbank: describing how data changes over time.</small></div>
+    <div class="pool" id="pool">${words.map((o, i) => `<button class="word" draggable="true" data-i="${i}">${o.w}</button>`).join('')}</div>
+    <div class="bins">${BINS.map(b => `<button class="bin" data-k="${b.k}"><span class="bh"><svg viewBox="0 0 40 22"><path d="${b.icon}" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linecap="round"/></svg>${b.name}</span><span class="in"></span></button>`).join('')}</div>
+    <div class="tip">Some of these words are verbs (<b>rise</b>, <b>fall</b>, <b>increase</b>…). Notice that the noun often has the same form: <i>prices rise</i> → <i>a rise in prices</i>.</div>`);
+  setScore(0, words.length);
+  const pool = document.getElementById('pool');
+  function place(i, bin) {
+    const o = words[i], btn = pool.querySelector(`[data-i="${i}"]`); if (!btn) return;
+    if (o.k === bin.dataset.k) {
+      if (!tried.has(i)) score++;
+      btn.remove(); bin.querySelector('.in').insertAdjacentHTML('beforeend', `<span>${o.w}</span>`); placed++; good(); sel = null;
+      setScore(score, words.length);
+      if (placed === words.length) setTimeout(() => finishStation(st, score, words.length, 'Use <b>gradual / steady / slight</b> for slow or small changes, and <b>sharp / sudden / significant / considerable</b> for quick or big ones.'), 700);
+    } else { tried.add(i); bad(); btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); }
+  }
+  pool.onclick = e => { const b = e.target.closest('.word'); if (!b) return; tick(); sel = +b.dataset.i; pool.querySelectorAll('.word').forEach(x => x.classList.toggle('sel', x === b)); };
+  pool.ondragstart = e => { const b = e.target.closest('.word'); if (b) e.dataTransfer.setData('text/plain', b.dataset.i); };
+  $app.querySelectorAll('.bin').forEach(bin => {
+    bin.onclick = () => { if (sel !== null) place(sel, bin); };
+    bin.ondragover = e => { e.preventDefault(); bin.classList.add('hot'); };
+    bin.ondragleave = () => bin.classList.remove('hot');
+    bin.ondrop = e => { e.preventDefault(); bin.classList.remove('hot'); place(+e.dataTransfer.getData('text/plain'), bin); };
+  });
+}
+
+// 2. Match the graph (book's 4 graphs + generated ones)
+function match(st) {
+  const book = [
+    {pts:[[0,.25],[.68,.32],[.88,.95]], ans:'a gradual rise followed by a sharp increase'},
+    {pts:[[0,.95],[.14,.5],[1,.4]], ans:'a sharp drop followed by a steady decrease'},
+    {pts:[[0,.9],[.7,.8],[.85,.2]], ans:'a gradual decrease followed by a sudden fall'},
+    {pts:[[0,.45],[.5,.62],[1,.45]], ans:'a steady increase followed by a gradual decline'},
+  ];
+  const bookOpts = book.map(b => b.ans);
+  const items = book.map(b => ({...b, opts: shuffle(bookOpts), fromBook: true}));
+  const used = new Set();
+  while (items.length < 10) {
+    const segs = [randSeg(), randSeg()];
+    if (segs[0].dir === 'flat' && segs[1].dir === 'flat') continue;
+    const key = segs.map(segKey).join('-'); if (used.has(key)) continue; used.add(key);
+    const wrong = [], keys = new Set([key]);
+    while (wrong.length < 3) {
+      const v = segs.map(s => ({...s})); const k = Math.random() * 2 | 0;
+      v[k] = Math.random() < .5 && v[k].dir !== 'flat' ? {...v[k], fast: !v[k].fast} : randSeg();
+      const vk = v.map(segKey).join('-'); if (keys.has(vk) || (v[0].dir === 'flat' && v[1].dir === 'flat')) continue;
+      keys.add(vk); wrong.push(phraseOf(v));
+    }
+    const ans = phraseOf(segs);
+    items.push({pts: geom(segs), ans, opts: shuffle([ans, ...wrong])});
+  }
+  let i = 0, score = 0;
+  const show = () => {
+    const it = items[i];
+    frame(st, `<div class="prog">Graph ${i + 1} of ${items.length}${it.fromBook ? ' · from Exercise A' : ' · extra practice'}</div>
+      <div class="ask">Which phrase best describes the data?</div>
+      ${lineChart(it.pts)}
+      <div class="opts" id="opts">${it.opts.map(o => `<button class="chip" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`);
+    setScore(score, items.length);
+    $app.querySelectorAll('#opts .chip').forEach(b => b.onclick = () => {
+      const ok = b.dataset.o === it.ans; if (ok) score++;
+      $app.querySelectorAll('#opts .chip').forEach(x => { x.disabled = true; if (x.dataset.o === it.ans) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+      setScore(score, items.length);
+      feedback(document.getElementById('fb'), ok, ok ? '' : `<p>Look at each part of the line: which way does it go, and how steep is it? Steep = <b>sharp / sudden</b>; gentle = <b>gradual / steady / slight</b>.</p>`,
+        () => { i++; i < items.length ? show() : finishStation(st, score, items.length, 'Describe the line in parts: first the direction (<b>rise / fall</b>), then the speed (<b>gradual / sharp</b>). Join the parts with <b>followed by</b>.'); }, i === items.length - 1);
+    });
+  };
+  show();
+}
+
+// 3. Draw the trend
+function draw(st) {
+  const prompts = [
+    [{dir:'up',fast:false},{dir:'up',fast:true}], [{dir:'down',fast:true},{dir:'down',fast:false}],
+    [{dir:'up',fast:false},{dir:'down',fast:false}], [{dir:'up',fast:true},{dir:'flat'}],
+    [{dir:'down',fast:false},{dir:'down',fast:true}], [{dir:'flat'},{dir:'up',fast:true}],
+  ];
+  const items = prompts.map(segs => ({segs, text: phraseOf(segs)}));
+  items[0].text = 'a gradual rise followed by a sharp increase';
+  items[1].text = 'a sharp drop followed by a steady decrease';
+  let i = 0, score = 0;
+  const classify = dy => { const a = Math.abs(dy); if (a < .06) return {dir:'flat'}; return {dir: dy > 0 ? 'up' : 'down', fast: a >= .3, mid: a >= .22 && a < .34}; };
+  const show = () => {
+    const it = items[i], ys = [.5, .5, .5];
+    frame(st, `<div class="prog">Line ${i + 1} of ${items.length}</div>
+      <div class="ask">Drag the three points to draw: <span style="color:var(--pen)">${esc(it.text)}</span><small>Move the points up or down. Steep = sharp / sudden. Gentle = gradual / steady / slight.</small></div>
+      <svg class="chart" id="pad" viewBox="0 0 ${W} ${H}">${axes()}<path class="ghost" id="ghost" d="" hidden/><path class="trend" id="line"/>${[0, .5, 1].map((x, k) => `<circle class="handle" data-k="${k}" cx="${X(x)}" r="11"/>`).join('')}</svg>
+      <div class="row"><button class="go" id="check">Check my line</button></div><div id="fb"></div>`);
+    setScore(score, items.length);
+    const pad = document.getElementById('pad'), line = document.getElementById('line'), hs = [...pad.querySelectorAll('.handle')];
+    const redraw = () => { line.setAttribute('d', pathD(ys.map((y, k) => [k / 2, y]))); hs.forEach((h, k) => h.setAttribute('cy', Y(ys[k]))); };
+    redraw();
+    let drag = null, done = false;
+    const toY = e => { const r = pad.getBoundingClientRect(); const sy = (e.clientY - r.top) * (H / r.height); return Math.max(.04, Math.min(.96, (H - PB - sy) / (H - PT - PB))); };
+    hs.forEach(h => h.onpointerdown = e => { if (done) return; drag = +h.dataset.k; h.classList.add('drag'); pad.setPointerCapture(e.pointerId); e.preventDefault(); });
+    pad.onpointermove = e => { if (drag === null) return; ys[drag] = toY(e); redraw(); };
+    pad.onpointerup = () => { if (drag !== null) { hs[drag].classList.remove('drag'); drag = null; tick(); } };
+    pad.onpointerdown = e => { if (done || e.target.classList.contains('handle')) return; const r = pad.getBoundingClientRect(); const sx = (e.clientX - r.left) * (W / r.width);
+      const k = [0, 1, 2].reduce((b, k) => Math.abs(X(k / 2) - sx) < Math.abs(X(b / 2) - sx) ? k : b, 0); drag = k; hs[k].classList.add('drag'); pad.setPointerCapture(e.pointerId); ys[k] = toY(e); redraw(); };
+    hs.forEach((h, k) => { h.setAttribute('tabindex', '0'); h.onkeydown = e => { if (done) return; if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { ys[k] = Math.max(.04, Math.min(.96, ys[k] + (e.key === 'ArrowUp' ? .04 : -.04))); redraw(); e.preventDefault(); } }; });
+    document.getElementById('check').onclick = () => {
+      done = true; document.getElementById('check').hidden = true;
+      const got = [classify(ys[1] - ys[0]), classify(ys[2] - ys[1])];
+      const okSeg = got.map((g, k) => { const t = it.segs[k]; if (g.dir !== t.dir) return false; if (t.dir === 'flat') return true; return g.mid || g.fast === t.fast; });
+      const ok = okSeg[0] && okSeg[1]; if (ok) score++;
+      setScore(score, items.length);
+      const gp = geom(it.segs).map(([x, y], k) => [k / 2, y]);
+      const gh = document.getElementById('ghost'); gh.setAttribute('d', pathD(gp)); gh.hidden = false;
+      const name = (t) => t.dir === 'flat' ? 'flat' : `${t.fast ? 'steep' : 'gentle'} and going ${t.dir}`;
+      const msgs = okSeg.map((g, k) => g ? '' : `<p>Part ${k + 1} should be <b>${name(it.segs[k])}</b>.</p>`).join('');
+      feedback(document.getElementById('fb'), ok, (ok ? '<p>Your line matches the description.</p>' : msgs) + '<p style="color:var(--muted);font-size:14px">The dashed green line is one example answer.</p>',
+        () => { i++; i < items.length ? show() : finishStation(st, score, items.length, 'In the exam you do this in reverse: look at each part of the line, decide its <b>direction</b> and <b>speed</b>, then choose your words.'); }, i === items.length - 1);
+    };
+  };
+  show();
+}
+
+// 4. Bar chart (Exercise B)
+const BAR = {years:['1995','2000','2005','today'], series:[['men','--men',[75,45,43,95]],['women','--women',[68,75,82,95]],['children','--kids',[45,55,62,40]]]};
+function barChart() {
+  const w = 400, h = 230, pl = 14, pb = 30, gw = (w - pl - 10) / 4, bw = gw / 4.2;
+  let s = `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Bar chart of art gallery attendance"><g class="bars" id="bars">`;
+  BAR.years.forEach((yr, i) => {
+    BAR.series.forEach(([n, c, v], j) => {
+      const bh = v[i] / 100 * (h - pb - 14), x = pl + i * gw + 8 + j * (bw + 2);
+      s += `<rect data-s="${j}" data-y="${i}" x="${x}" y="${h - pb - bh}" width="${bw}" height="${bh}" fill="var(${c})"><animate attributeName="height" from="0" to="${bh}" dur=".7s" fill="freeze"/><animate attributeName="y" from="${h - pb}" to="${h - pb - bh}" dur=".7s" fill="freeze"/></rect>`;
+    });
+    s += `<text class="lbl" x="${pl + i * gw + 8 + 1.5 * (bw + 2)}" y="${h - 10}" text-anchor="middle">${yr}</text>`;
+  });
+  return s + `</g><path class="axis" d="M${pl} 6 L${pl} ${h - pb} L${w - 4} ${h - pb}"/></svg>`;
+}
+function bars(st) {
+  const items = [
+    {t:'The number of men attending fell between 1995 and 2000.', a:true, on:[[0,0],[0,1]], why:'The blue bar for men is much lower in 2000 than in 1995.'},
+    {t:'The number of children attending has increased gradually until today.', a:false, on:[[2,0],[2,1],[2,2],[2,3]], why:'Children rose gradually until 2005, but then <b>fell</b> in the last period.'},
+    {t:'There has been a slight fall recently in the number of women attending.', a:false, on:[[1,2],[1,3]], why:'Women\'s attendance <b>rose</b> from 2005 to today. It is at its highest point now.'},
+    {t:'Since 2005, the number of men attending has shown a significant increase.', a:true, on:[[0,2],[0,3]], why:'The men\'s bar more than doubles from 2005 to today: a significant increase.'},
+    {t:'Overall, the number of children attending has remained constant.', a:false, on:[[2,0],[2,1],[2,2],[2,3]], why:'It went up and then down. <b>Remained constant</b> means it did not change.'},
+  ];
+  let i = 0, score = 0;
+  const show = () => {
+    const it = items[i];
+    frame(st, `<div class="prog">Statement ${i + 1} of ${items.length} · Art gallery attendance</div>
+      <div class="legend">${BAR.series.map(([n, c]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join('')}</div>
+      ${barChart()}
+      <div class="stmt">${esc(it.t)}</div>
+      <div class="row" id="tf"><button class="chip" data-v="1">True</button><button class="chip" data-v="0">False</button></div><div id="fb"></div>`);
+    setScore(score, items.length);
+    $app.querySelectorAll('#tf .chip').forEach(b => b.onclick = () => {
+      const v = b.dataset.v === '1', ok = v === it.a; if (ok) score++;
+      $app.querySelectorAll('#tf .chip').forEach(x => { x.disabled = true; if ((x.dataset.v === '1') === it.a) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+      const g = document.getElementById('bars'); g.classList.add('focus');
+      it.on.forEach(([s, y]) => g.querySelector(`rect[data-s="${s}"][data-y="${y}"]`).classList.add('on'));
+      setScore(score, items.length);
+      feedback(document.getElementById('fb'), ok, `<p>${it.why}</p>`, () => { i++; i < items.length ? show() : finishStation(st, score, items.length, 'With bar charts, check the <b>key</b> first so you know which colour is which. Then follow one colour across the years.'); }, i === items.length - 1);
+    });
+  };
+  show();
+}
+
+// 5. Spot the mistakes (Exercise D)
+const TABLE = [['Cinemas',33,47,49],['Theatres',20,24,26],['Art galleries',11,13,6],['Classical music concerts',10,7,5],['Ballet',6,2,8],['Opera',5,7,6]];
+function tableHtml(id) {
+  return `<div class="tbl"><table class="data" id="${id}"><thead><tr><th>Attendance at cultural events (UK, %)</th><th>first year</th><th>fifth year</th><th>tenth year</th></tr></thead>
+    <tbody>${TABLE.map((r, k) => `<tr data-r="${k}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function spot(st) {
+  const P = [
+    ['It can be seen that the number of people attending the cinema '], {t:'dropped sharply', r:0, ex:1, fix:'rose sharply'}, [' (from 33% to 47%) before '],
+    {t:'rising slightly', r:0}, ['. Cinemas were attended by '], {t:'approximately half', r:0}, [' the population in the fifth and tenth years of the study. The number of people going to the theatre showed a '],
+    {t:'significant increase', r:1, bad:1, fix:'a slight / gradual increase (only 6 percentage points)'}, [' over ten years, '], {t:'from 20% to 26%', r:1}, [', while attendance at art galleries '],
+    {t:'rose slightly to 13%', r:2}, [' before '], {t:'gradually dropping', r:2, bad:1, fix:'dropping sharply (13% → 6% is more than half)'}, [' to 6% over the last five years of the study.'],
+  ];
+  const marks = P.filter(p => !Array.isArray(p));
+  frame(st, `<div class="ask">An IELTS candidate described this table. Find the <b>two more</b> factual mistakes, then press Check.<small>The first mistake is done for you. Tap a phrase to see its row in the table.</small></div>
+    ${tableHtml('tbl')}
+    <div class="para" id="para">${P.map((p, k) => Array.isArray(p) ? esc(p[0]) : `<button class="ph${p.ex ? ' ex' : ''}" data-k="${k}" ${p.ex ? 'disabled' : ''}>${esc(p.t)}</button>`).join('')}</div>
+    <div class="row"><button class="go" id="check" disabled>Check</button></div><div id="fb"></div>`);
+  setScore(0, 2);
+  const sel = new Set(), tbl = document.getElementById('tbl'), chk = document.getElementById('check');
+  const lightRow = r => tbl.querySelectorAll('tbody tr').forEach(tr => tr.classList.toggle('on', +tr.dataset.r === r));
+  $app.querySelectorAll('.ph').forEach(b => {
+    const p = P[+b.dataset.k];
+    b.onmouseenter = () => lightRow(p.r); b.onfocus = () => lightRow(p.r);
+    b.onclick = () => { const k = +b.dataset.k; sel.has(k) ? sel.delete(k) : sel.add(k); b.classList.toggle('sel', sel.has(k)); lightRow(p.r); tick(); chk.disabled = !sel.size; };
+  });
+  chk.onclick = () => {
+    chk.hidden = true;
+    let found = 0, wrong = 0; const notes = [];
+    $app.querySelectorAll('.ph').forEach(b => {
+      const k = +b.dataset.k, p = P[k]; b.disabled = true; b.classList.remove('sel');
+      if (p.ex) return;
+      if (p.bad && sel.has(k)) { found++; b.classList.add('ok'); notes.push(`<p>✔ <b>${p.t}</b> → ${p.fix}</p>`); }
+      else if (p.bad) { b.classList.add('miss'); notes.push(`<p>Missed: <b>${p.t}</b> → ${p.fix}</p>`); }
+      else if (sel.has(k)) { wrong++; b.classList.add('bad'); notes.push(`<p><b>${p.t}</b> is correct. Check the ${TABLE[p.r][0].toLowerCase()} row.</p>`); }
+    });
+    const score = Math.max(0, found - wrong); setScore(score, 2);
+    feedback(document.getElementById('fb'), found === 2 && !wrong, notes.join(''), () => finishStation(st, score, 2, 'Before you finish a Task 1 answer, check every number and every trend word against the data. <b>Sharply</b> vs <b>gradually</b> is a common mistake.'), true);
+  };
+}
+
+// 6. Write it up (Exercise E)
+function write(st) {
+  const items = [
+    {r:3, parts:['Attendance at classical music concerts ', {o:['fell','rose','levelled off'], a:[0]}, ' ', {o:['steadily','sharply','suddenly'], a:[0]}, ' from ', {o:['10%','7%','5%'], a:[0]}, ' to ', {o:['5%','7%','2%'], a:[0]}, ' over the ten years.']},
+    {r:4, parts:['Ballet attendance ', {o:['dropped','rose','remained stable'], a:[0]}, ' ', {o:['sharply','slightly'], a:[0]}, ' to ', {o:['2%','8%','6%'], a:[0]}, ' in the fifth year, before ', {o:['rising','falling'], a:[0]}, ' to ', {o:['8%','6%','2%'], a:[0]}, '.']},
+    {r:5, parts:['Opera attendance ', {o:['rose','fell'], a:[0]}, ' ', {o:['slightly','considerably','sharply'], a:[0]}, ' to 7% and then ', {o:['fell','rose'], a:[0]}, ' ', {o:['slightly','sharply'], a:[0]}, ' to ', {o:['6%','5%','7%'], a:[0]}, '.']},
+    {r:1, parts:['The number of people going to the theatre ', {o:['rose','fell'], a:[0]}, ' ', {o:['gradually','steadily','sharply'], a:[0,1]}, ' from 20% to ', {o:['26%','24%'], a:[0]}, '.']},
+  ];
+  let i = 0, score = 0, total = items.reduce((n, it) => n + it.parts.filter(p => typeof p === 'object').length, 0);
+  const show = () => {
+    const it = items[i], row = TABLE[it.r], slots = it.parts.filter(p => typeof p === 'object'), val = slots.map(() => null);
+    let act = 0;
+    frame(st, `<div class="prog">Sentence ${i + 1} of ${items.length} · ${row[0]}</div>
+      <div class="ask">Complete the sentence about the <span style="color:var(--pen)">${row[0].toLowerCase()}</span> row. Tap a gap, then a word.</div>
+      ${tableHtml('tbl')}
+      ${lineChart([[0, row[1] / 55], [.5, row[2] / 55], [1, row[3] / 55]]).replace('time', 'year 1 → 5 → 10')}
+      <div class="sentence" id="sen">${(() => { let n = -1; return it.parts.map(p => typeof p === 'string' ? esc(p) : (n++, `<button class="slot" data-n="${n}">&nbsp;?&nbsp;</button>`)).join(''); })()}</div>
+      <div class="row" id="choices"></div>
+      <div class="row"><button class="go" id="check" disabled>Check</button></div><div id="fb"></div>`);
+    setScore(score, total);
+    document.getElementById('tbl').querySelector(`tr[data-r="${it.r}"]`).classList.add('on');
+    const slotEls = [...$app.querySelectorAll('.slot')], ch = document.getElementById('choices'), chk = document.getElementById('check');
+    const showChoices = () => {
+      slotEls.forEach((s, k) => s.classList.toggle('act', k === act));
+      ch.innerHTML = slots[act].o.map((o, k) => `<button class="chip${val[act] === k ? ' sel' : ''}" data-k="${k}">${o}</button>`).join('');
+      ch.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+        val[act] = +b.dataset.k; slotEls[act].textContent = slots[act].o[val[act]]; tick();
+        const nx = val.findIndex(v => v === null); chk.disabled = nx !== -1;
+        if (nx !== -1) act = nx; showChoices();
+      });
+    };
+    slotEls.forEach((s, k) => s.onclick = () => { if (chk.hidden) return; act = k; showChoices(); });
+    showChoices();
+    chk.onclick = () => {
+      chk.hidden = true; ch.innerHTML = '';
+      let good_ = 0;
+      slotEls.forEach((s, k) => { s.classList.remove('act'); const ok = slots[k].a.includes(val[k]); if (ok) good_++; s.classList.add(ok ? 'ok' : 'bad'); if (!ok) s.textContent = slots[k].o[val[k]] + ' → ' + slots[k].a.map(a => slots[k].o[a]).join(' / '); });
+      score += good_; setScore(score, total);
+      feedback(document.getElementById('fb'), good_ === slots.length, `<p>${row[0]}: ${row[1]}% → ${row[2]}% → ${row[3]}%.</p>`,
+        () => { i++; i < items.length ? show() : finishStation(st, score, total, 'A good Task 1 sentence has a <b>verb</b> (rose / fell), a <b>speed word</b> (slightly / sharply) and <b>the numbers</b> (from 10% to 5%).'); }, i === items.length - 1);
+    };
+  };
+  show();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Enter') { const nx = document.getElementById('next'); if (nx && document.activeElement !== nx) nx.click(); } });
+home();
+</script>
+
+</body>
+</html>

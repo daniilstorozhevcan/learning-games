@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Process Builder · IELTS · Phonics Fun</title>
+<meta name="description" content="IELTS Writing Task 1 practice: describe a process or object, from stage order to a full model answer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: five stations from IELTS Unit 3 Writing (describing a process). Blueprint paper; each process is a flow of
+   stage nodes joined by pipes. Signature: when the order or the sentence is right, energy flows along the pipe. */
+:root{
+  --paper:#edf3fa; --sheet:#ffffff; --grid:#dbe6f3; --ink:#122640; --muted:#56698a; --line:#c9d6e6;
+  --flow:#e2631b; --flow-soft:#fde5d6; --node:#f6f9fd; --pipe:#a9bbd2;
+  --ok:#1f7a55; --ok-soft:#dcf2e6; --bad:#b8402a; --bad-soft:#fbe3dc; --gold:#d89b18;
+  --display:"IBM Plex Sans Condensed","Arial Narrow","Segoe UI",sans-serif; --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0c1d31; --sheet:#132a45; --grid:#1b3654; --ink:#e4eefa; --muted:#9db3cf; --line:#2a4767;
+  --flow:#ff9152; --flow-soft:#4a2a1c; --node:#183253; --pipe:#41618a;
+  --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0c1d31; --sheet:#132a45; --grid:#1b3654; --ink:#e4eefa; --muted:#9db3cf; --line:#2a4767;
+  --flow:#ff9152; --flow-soft:#4a2a1c; --node:#183253; --pipe:#41618a;
+  --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--flow);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(34px,6vw,56px);font-weight:700;letter-spacing:-.01em;line-height:1;text-transform:uppercase}
+.top h1 span{color:var(--flow)}
+.top p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.total{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:600;font-size:18px}
+.star{width:22px;height:22px;fill:var(--line)} .star.on{fill:var(--gold)}
+.panel{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+.card{padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--flow)}
+.card .ex{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card svg{width:100%;height:56px}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.card .foot .star{width:18px;height:18px}
+.card .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{background:var(--sheet);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.back:hover{border-color:var(--flow);color:var(--flow)}
+.bar .title{font-family:var(--display);font-weight:700;font-size:20px}
+.bar .score{margin-left:auto;font-family:var(--mono);font-weight:600}
+.task{padding:clamp(16px,4vw,28px);display:flex;flex-direction:column;gap:18px}
+.ask{font-weight:700}
+.ask small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.prog{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--line);background:var(--sheet);border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px;text-align:left}
+.chip:hover:not(:disabled){border-color:var(--flow)}
+.chip.sel{border-color:var(--flow);background:var(--flow-soft)}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.chip.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.chip:disabled{cursor:default}
+.go{background:var(--flow);color:#fff;border:0;border-radius:99px;padding:10px 24px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.02em}
+:root[data-theme="dark"] .go{color:#1a0f08}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .go{color:#1a0f08}}
+.go:disabled{opacity:.4;cursor:default}
+.fb{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)}
+.fb .head{font-family:var(--display);font-weight:700;font-size:20px}
+.fb.ok .head{color:var(--ok)} .fb.bad .head{color:var(--bad)}
+.fb p{margin:0}
+.tip{background:var(--flow-soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.tip b{color:var(--flow)}
+.sent{font-size:clamp(18px,2.4vw,22px);line-height:2}
+.gap{display:inline-block;min-width:90px;border-bottom:3px solid var(--flow);text-align:center;font-weight:700;color:var(--flow);padding:0 6px;line-height:1.3}
+.gap.ok{color:var(--ok);border-color:var(--ok)} .gap.bad{color:var(--bad);border-color:var(--bad)}
+/* flow diagram */
+.flowbox{overflow-x:auto;padding-bottom:4px}
+.flow{display:block;min-width:560px;width:100%;height:auto}
+.node rect{fill:var(--node);stroke:var(--line);stroke-width:2;transition:fill .3s,stroke .3s}
+.node.on rect{fill:var(--flow-soft);stroke:var(--flow)}
+.node.ok rect{fill:var(--ok-soft);stroke:var(--ok)}
+.node.bad rect{fill:var(--bad-soft);stroke:var(--bad)}
+.node.empty rect{stroke-dasharray:6 5;fill:none}
+.node text{font-family:var(--display);font-weight:600;font-size:13px;fill:var(--ink)}
+.node .num{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.node .ico{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.node .ico .f{fill:var(--ink);stroke:none}
+.pipe{stroke:var(--pipe);stroke-width:6;fill:none;stroke-linecap:round}
+.pipe.live{stroke:var(--flow);stroke-dasharray:4 12;animation:flow .6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+/* order station */
+.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.stage{display:flex;gap:10px;align-items:center;border:2px solid var(--line);background:var(--sheet);border-radius:12px;padding:8px 10px;text-align:left;font-size:15px;font-weight:700}
+.stage:hover:not(:disabled){border-color:var(--flow)}
+.stage svg{width:42px;height:42px;flex:none}
+.stage:disabled{opacity:.3;cursor:default}
+.slots{display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.slot{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:6px 10px;min-height:56px;text-align:left;background:none;font-weight:700;font-size:15px}
+.slot::before{counter-increment:s;content:counter(s);font-family:var(--mono);color:var(--muted);width:20px}
+.slot.full{border-style:solid;background:var(--sheet)}
+.slot.ok{border-color:var(--ok);background:var(--ok-soft)} .slot.bad{border-color:var(--bad);background:var(--bad-soft)}
+.slot svg{width:38px;height:38px;flex:none}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+.done{text-align:center;align-items:center}
+.done .big{font-family:var(--display);font-size:56px;font-weight:700;line-height:1}
+.done .stars .star{width:44px;height:44px}
+.src{margin-top:26px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div><h1>Process <span>Builder</span></h1><p>IELTS Writing Task 1 · describing a process or object · <i>IELTS for Academic Purposes</i>, Unit 3</p></div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--flow);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--flow)}</style>
+    <div class="total" id="total"></div>
+  </header>
+  <main id="app"></main>
+  <p class="src">Based on Unit 3: the SkyDrive 6000 carplane (Writing Exercises A–E), the Grammarbank and Wordbank, and the Exam Practice diagram “Don't buy electricity – make it yourself!”.</p>
+</div>
+
+<script>
+const STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const $app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const starsFor = (s, t) => { const p = t ? s / t : 0; return p >= .9 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0; };
+const starRow = n => [0,1,2].map(k => STAR.replace('class="star"', `class="star${k < n ? ' on' : ''}"`)).join('');
+let best = {};
+try { best = JSON.parse(localStorage.getItem('process-best') || '{}') || {}; } catch (e) {}
+const saveBest = () => { try { localStorage.setItem('process-best', JSON.stringify(best)); } catch (e) {} };
+let AC = null;
+function tone(f, d, type='triangle', v=.08) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {} }
+const good = () => { tone(660, .12); setTimeout(() => tone(990, .18), 90); };
+const bad = () => tone(200, .25, 'sawtooth', .05);
+const tick = () => tone(540, .05, 'triangle', .04);
+
+// ---------- icons (40x40, drawn with the node's ink) ----------
+const ICON = {
+  car:'<path d="M5 26h30v-5l-5-7H14l-6 7H5z"/><circle cx="12" cy="28" r="3.5" class="f"/><circle cx="28" cy="28" r="3.5" class="f"/><path d="M2 34h36" stroke-dasharray="4 3"/>',
+  tower:'<path d="M17 36l2-18h2l2 18M13 18h14l-2-6H15z"/><path d="M20 12V5"/><path d="M4 36h32"/>',
+  toggle:'<rect x="6" y="14" width="28" height="12" rx="6"/><circle cx="27" cy="20" r="4.5" class="f"/><path d="M10 9l4 3M30 9l-4 3"/>',
+  wrench:'<path d="M27 6a7 7 0 00-7 9L7 28a3 3 0 004 4l13-13a7 7 0 009-7l-4 4-4-1-1-4z"/>',
+  approve:'<circle cx="20" cy="20" r="14"/><path d="M13 20l5 5 9-10"/>',
+  runway:'<path d="M4 34l12-12M14 34l8-8"/><path d="M18 22l14-12 3 2-9 13z"/><path d="M22 18l-8-2 3-3 9 1"/>',
+  plane:'<path d="M5 22l30-8-4 7H20l-6 7h-4l3-7H6z"/><path d="M8 33c3-2 6-2 9 0M24 9c3-2 6-2 9 0"/>',
+  tank:'<rect x="9" y="7" width="22" height="28" rx="2"/><path d="M9 16h22"/><path d="M14 27c2-4 6-4 6 0s4 4 6 0" />',
+  bubbles:'<rect x="9" y="7" width="22" height="28" rx="2"/><circle cx="16" cy="26" r="2.5"/><circle cx="23" cy="20" r="3"/><circle cx="18" cy="13" r="2"/>',
+  store:'<rect x="9" y="6" width="22" height="7" rx="3.5" class="f"/><rect x="9" y="15" width="22" height="7" rx="3.5" class="f"/><rect x="9" y="24" width="22" height="7" rx="3.5" class="f"/>',
+  compress:'<rect x="11" y="8" width="18" height="26" rx="2"/><path d="M3 21h7M7 17l3 4-3 4M30 21h7M33 17l3 4-3 4"/>',
+  engine:'<circle cx="20" cy="22" r="10"/><circle cx="20" cy="22" r="3.5"/><path d="M20 8v4M20 32v4M6 22h4M30 22h4M10 12l3 3M27 29l3 3M10 32l3-3M27 15l3-3"/>',
+  generator:'<rect x="9" y="6" width="22" height="30" rx="2"/><path d="M22 11l-6 10h7l-4 10" />',
+  battery:'<rect x="6" y="12" width="26" height="18" rx="2"/><path d="M32 18h3v6h-3"/><path d="M20 15l-4 7h5l-3 6"/>',
+  house:'<path d="M6 19L20 7l14 12"/><path d="M10 16v18h20V16"/><path d="M21 21l-3 5h4l-3 5"/>',
+};
+const ico = (k, cls = 'ico') => `<g class="${cls}">${ICON[k]}</g>`;
+const icoSvg = k => `<svg viewBox="0 0 40 40" aria-hidden="true"><g class="ico" style="stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round">${ICON[k].replace(/class="f"/g, 'style="fill:var(--ink);stroke:none"')}</g></svg>`;
+
+// ---------- the two processes ----------
+const SKY = {name:'The SkyDrive 6000: carplane of the future?', stages:[
+  {i:'car', t:'Driven in normal driving mode'},
+  {i:'tower', t:'Driven to the carplane airport'},
+  {i:'toggle', t:'Controls switched to flying mode'},
+  {i:'wrench', t:'Final check by a mechanic'},
+  {i:'approve', t:'Approved for take-off'},
+  {i:'runway', t:'Speeds down the runway'},
+  {i:'plane', t:'Full flight mode: wheels retract, automatic pilot'},
+]};
+const HOME = {name:'Don\'t buy electricity: make it yourself!', stages:[
+  {i:'tank', t:'Steel tank ¾ filled with compost and water'},
+  {i:'bubbles', t:'Compost ferments and gives off methane gas'},
+  {i:'store', t:'Methane gas stored'},
+  {i:'compress', t:'Gas compressed by a compressor'},
+  {i:'engine', t:'Combustion engine burns the gas: mechanical energy'},
+  {i:'generator', t:'Generator: electrical energy'},
+  {i:'battery', t:'Battery stores the electricity'},
+  {i:'house', t:'Electricity for the home'},
+]};
+
+// flow diagram: nodes laid out in a snake of rows of 4, joined by pipes
+function flowSvg(proc, opts = {}) {
+  const n = proc.stages.length, per = 4, nw = 150, nh = 104, gx = 40, gy = 46, rows = Math.ceil(n / per);
+  const W = per * nw + (per - 1) * gx + 20, H = rows * nh + (rows - 1) * gy + 20;
+  const pos = k => { const r = Math.floor(k / per), c = k % per, cc = r % 2 ? per - 1 - c : c; return [10 + cc * (nw + gx), 10 + r * (nh + gy)]; };
+  let pipes = '', nodes = '';
+  for (let k = 0; k < n - 1; k++) {
+    const [x0, y0] = pos(k), [x1, y1] = pos(k + 1);
+    const d = y0 === y1 ? `M${x0 < x1 ? x0 + nw : x0} ${y0 + nh / 2} L${x0 < x1 ? x1 : x1 + nw} ${y1 + nh / 2}` : `M${x0 + nw / 2} ${y0 + nh} L${x1 + nw / 2} ${y1}`;
+    pipes += `<path class="pipe" data-p="${k}" d="${d}"/>`;
+  }
+  proc.stages.forEach((s, k) => {
+    const [x, y] = pos(k), st = opts.show ? s : null;
+    const words = st ? wrapText(st.t, 20) : [];
+    nodes += `<g class="node${st ? '' : ' empty'}" data-k="${k}" transform="translate(${x} ${y})"><rect width="${nw}" height="${nh}" rx="12"/>
+      <text class="num" x="10" y="18">${k + 1}</text>${st ? `<g transform="translate(${nw / 2 - 18} 6) scale(.9)">${ico(st.i)}</g>` + words.map((w, j) => `<text x="${nw / 2}" y="${58 + j * 15}" text-anchor="middle">${esc(w)}</text>`).join('') : ''}</g>`;
+  });
+  return `<div class="flowbox"><svg class="flow" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(proc.name)}">${pipes}${nodes}</svg></div>`;
+}
+function wrapText(t, max) { const out = []; let cur = ''; t.split(' ').forEach(w => { if ((cur + ' ' + w).trim().length > max) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); if (cur) out.push(cur); return out.slice(0, 3); }
+function liven(upTo) { // animate pipes 0..upTo-1
+  document.querySelectorAll('.pipe').forEach(p => p.classList.toggle('live', +p.dataset.p < upTo));
+}
+
+// ---------- stations ----------
+const STATIONS = [
+  {id:'order', ex:'Exercise B + Exam Practice', title:'Put the stages in order', sub:'Build the carplane and home-energy processes stage by stage.', ic:['car','toggle','plane']},
+  {id:'seq', ex:'Exercise D', title:'Sequence words', sub:'having · once · shortly · stage · where', ic:['tower','wrench','approve']},
+  {id:'gram', ex:'Grammarbank', title:'Passive and participles', sub:'Is performed or performs? Having been checked?', ic:['wrench','engine','generator']},
+  {id:'obj', ex:'Wordbank', title:'Describe the object', sub:'Consists of, shaped like, divided into…', ic:['tank','store','battery']},
+  {id:'write', ex:'Exercise E + Writing Task 1', title:'Write the process', sub:'Complete a model answer and watch the energy flow.', ic:['compress','generator','house']},
+];
+let S = null;
+function home() {
+  S = null;
+  let tot = 0; STATIONS.forEach(s => tot += best[s.id] || 0);
+  document.getElementById('total').innerHTML = STAR.replace('class="star"', 'class="star on"') + `${tot} / ${STATIONS.length * 3}`;
+  $app.innerHTML = `<div class="grid">${STATIONS.map((s, k) => `<button class="card panel" data-k="${k}"><span class="ex">${s.ex.toUpperCase()}</span>
+    <svg viewBox="0 0 200 50" aria-hidden="true"><path d="M30 25H170" stroke="var(--pipe)" stroke-width="5"/>${s.ic.map((i, j) => `<g transform="translate(${12 + j * 70} 5)"><rect x="-2" y="-2" width="44" height="44" rx="9" fill="var(--node)" stroke="var(--line)" stroke-width="2"/>${ico(i)}</g>`).join('')}</svg>
+    <h3>${s.title}</h3><p>${s.sub}</p><span class="foot"><span>${starRow(best[s.id] || 0)}</span><span class="n">STATION ${k + 1}</span></span></button>`).join('')}</div>`;
+  $app.querySelectorAll('.card').forEach(b => b.onclick = () => open(STATIONS[+b.dataset.k]));
+}
+function frame(st, inner) {
+  $app.innerHTML = `<div class="bar"><button class="back" id="back">← All stations</button><span class="title">${st.title}</span><span class="score" id="score"></span></div><section class="task panel">${inner}</section>`;
+  document.getElementById('back').onclick = home;
+}
+const setScore = (a, b) => { const e = document.getElementById('score'); if (e) e.textContent = `${a} / ${b}`; };
+function open(st) { ({order, seq, gram, obj, write})[st.id](st); }
+function finishStation(st, score, total, tip) {
+  const n = starsFor(score, total);
+  if (n > (best[st.id] || 0)) { best[st.id] = n; saveBest(); }
+  [523, 659, 784, 1047].forEach((f, k) => setTimeout(() => tone(f, .25, 'triangle', .07), k * 110));
+  const k = STATIONS.indexOf(st), nx = STATIONS[k + 1];
+  frame(st, `<div class="done task" style="padding:0"><div class="stars">${starRow(n)}</div><div class="big">${score} / ${total}</div>
+    <p>${n === 3 ? 'Excellent! Your process description is exam-ready.' : n === 2 ? 'Good work. Try again for three stars?' : 'Keep practising. Read the tip and try again.'}</p>
+    <div class="tip" style="text-align:left;max-width:640px">${tip}</div>
+    <div class="row" style="justify-content:center"><button class="chip" id="again">Try again</button>${nx ? `<button class="go" id="nx">Next: ${nx.title}</button>` : '<button class="go" id="hm">All stations</button>'}</div></div>`);
+  document.getElementById('again').onclick = () => open(st);
+  if (nx) document.getElementById('nx').onclick = () => open(nx); else document.getElementById('hm').onclick = home;
+}
+function feedback(el, ok, html, onNext, last) {
+  el.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="head">${ok ? 'Correct!' : 'Not quite.'}</div>${html}<div class="row"><button class="go" id="next" style="margin-left:auto">${last ? 'See results' : 'Next'}</button></div></div>`;
+  ok ? good() : bad(); const nb = document.getElementById('next'); nb.focus({preventScroll: true}); nb.onclick = onNext;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter') { const nx = document.getElementById('next'); if (nx && document.activeElement !== nx) nx.click(); } });
+
+// 1. Order the stages
+function order(st) {
+  const procs = [SKY, HOME]; let pi = 0, score = 0, total = SKY.stages.length + HOME.stages.length;
+  const show = () => {
+    const proc = procs[pi], n = proc.stages.length, placed = [];
+    const pool = shuffle(proc.stages.map((s, k) => k));
+    frame(st, `<div class="prog">Process ${pi + 1} of 2 · ${pi ? 'Exam Practice, Writing Task 1' : 'Writing, Exercise B'}</div>
+      <div class="ask">${esc(proc.name)}<small>Tap the stages in the order they happen. Tap a placed stage to take it back.</small></div>
+      <div class="cols"><div class="pool" id="pool">${pool.map(k => `<button class="stage" data-k="${k}">${icoSvg(proc.stages[k].i)}<span>${esc(proc.stages[k].t)}</span></button>`).join('')}</div>
+      <div class="slots" id="slots">${proc.stages.map((_, j) => `<button class="slot" data-j="${j}" disabled></button>`).join('')}</div></div>
+      <div class="row"><button class="go" id="check" disabled>Check the order</button></div><div id="fb"></div>`);
+    setScore(score, total);
+    const slots = [...$app.querySelectorAll('.slot')], chk = document.getElementById('check');
+    const paint = () => {
+      slots.forEach((s, j) => { const k = placed[j]; s.disabled = k === undefined; s.classList.toggle('full', k !== undefined);
+        s.innerHTML = k === undefined ? '' : `${icoSvg(proc.stages[k].i)}<span>${esc(proc.stages[k].t)}</span>`; });
+      $app.querySelectorAll('#pool .stage').forEach(b => b.disabled = placed.includes(+b.dataset.k));
+      chk.disabled = placed.length < n;
+    };
+    $app.querySelectorAll('#pool .stage').forEach(b => b.onclick = () => { if (placed.length < n) { placed.push(+b.dataset.k); tick(); paint(); } });
+    slots.forEach((s, j) => s.onclick = () => { if (chk.hidden) return; placed.splice(j, 1); tick(); paint(); });
+    chk.onclick = () => {
+      chk.hidden = true; let right = 0;
+      slots.forEach((s, j) => { s.disabled = true; const ok = placed[j] === j; if (ok) right++; s.classList.add(ok ? 'ok' : 'bad'); });
+      $app.querySelectorAll('#pool .stage').forEach(b => b.disabled = true);
+      score += right; setScore(score, total);
+      const html = (right === n ? '<p>Every stage is in the right place. Watch the process run:</p>' : `<p>${right} of ${n} stages are in the right place. Here is the correct order:</p>`) + flowSvg(proc, {show: true});
+      feedback(document.getElementById('fb'), right === n, html, () => { pi++; pi < procs.length ? show() : finishStation(st, score, total, 'Before you write, <b>number the stages</b> on the diagram. Then write one or two sentences for each stage, in order.'); }, pi === procs.length - 1);
+      let k = 0; const step = () => { liven(k); document.querySelectorAll('.flow .node').forEach((nd, j) => nd.classList.toggle('on', j <= k)); if (k++ < n) setTimeout(step, 380); }; step();
+    };
+    paint();
+  };
+  show();
+}
+
+// generic gap-fill with chip options
+function gapGame(st, items, tipEnd, intro) {
+  let i = 0, score = 0;
+  const show = () => {
+    const it = items[i];
+    frame(st, `<div class="prog">${i + 1} of ${items.length}${it.book ? ' · from the book' : ' · extra practice'}</div>
+      <div class="ask">${intro}${it.hint ? `<small>${esc(it.hint)}</small>` : ''}</div>
+      ${it.proc ? flowSvg(it.proc, {show: true}) : ''}
+      <div class="sent">${esc(it.s).replace('___', '<span class="gap" id="gap">?</span>')}</div>
+      <div class="row" id="opts">${shuffle(it.o).map(o => `<button class="chip" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`);
+    setScore(score, items.length);
+    if (it.proc && it.at != null) { document.querySelectorAll('.flow .node').forEach((nd, j) => nd.classList.toggle('on', it.at.includes(j))); }
+    $app.querySelectorAll('#opts .chip').forEach(b => b.onclick = () => {
+      const ok = it.a.includes(b.dataset.o); if (ok) score++;
+      $app.querySelectorAll('#opts .chip').forEach(x => { x.disabled = true; if (it.a.includes(x.dataset.o)) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+      const g = document.getElementById('gap'); g.textContent = ok ? b.dataset.o : it.a[0]; g.classList.add(ok ? 'ok' : 'bad');
+      setScore(score, items.length);
+      feedback(document.getElementById('fb'), ok, it.why ? `<p>${it.why}</p>` : '', () => { i++; i < items.length ? show() : finishStation(st, score, items.length, tipEnd); }, i === items.length - 1);
+    });
+  };
+  show();
+}
+
+// 2. Sequence words (Exercise D + extra)
+function seq(st) {
+  const O = ['having', 'once', 'shortly', 'stage', 'where'];
+  const cap = w => w[0].toUpperCase() + w.slice(1);
+  const mk = (s, a, why, book, proc, at) => ({s, o: s.startsWith('___') ? O.map(cap) : O, a: [s.startsWith('___') ? cap(a) : a], why, book, proc, at});
+  const items = [
+    mk('___ it has arrived at the airport, the carplane is then prepared for the flight.', 'once', '<b>Once</b> + a full clause = as soon as / after.', 1, SKY, [1]),
+    mk('___ arrived at the airport, the driver prepares the carplane for the flight.', 'having', '<b>Having</b> + past participle (arrived) shows one action finished before the next.', 1, SKY, [1]),
+    mk('___ after arriving at the airport, the carplane is prepared for the flight.', 'shortly', '<b>Shortly after</b> = a short time after.', 1, SKY, [1, 2]),
+    mk('The carplane then arrives at the airport, ___ the driver prepares it for the flight.', 'where', '<b>where</b> = at the airport (a place).', 1, SKY, [1]),
+    mk('The carplane then arrives at the airport. At this ___, it is prepared for the flight.', 'stage', '<b>At this stage</b> = at this point in the process.', 1, SKY, [1, 2]),
+    mk('___ the compost has started to ferment, it gives off methane gas.', 'once', '<b>Once</b> + clause = after / as soon as.', 0, HOME, [1]),
+    mk('The gas then travels to a storage unit, ___ it is kept until it is needed.', 'where', '<b>where</b> refers back to the storage unit.', 0, HOME, [2]),
+    mk('___ been compressed, the gas is sent to a combustion engine.', 'having', '<b>Having been</b> + past participle is the passive form: the gas was compressed first.', 0, HOME, [3, 4]),
+    mk('At this ___, the generator turns mechanical energy into electrical energy.', 'stage', '<b>At this stage</b> introduces the next step.', 0, HOME, [5]),
+    mk('___ after leaving the generator, the electricity is stored in a battery.', 'shortly', '<b>Shortly after</b> + -ing.', 0, HOME, [6]),
+  ];
+  gapGame(st, items, 'Use time words to introduce each stage: <b>Once…</b>, <b>Having + past participle…</b>, <b>Shortly after…</b>, <b>At this stage…</b>, <b>…, where…</b>', 'Choose the word that fits the gap.');
+}
+
+// 3. Passive and participles (Grammarbank + process sentences)
+function gram(st) {
+  const items = [
+    {s:'___ foldable wings, the carplane can be easily stored in a garage.', o:['Having','Had','Being had'], a:['Having'], why:'A present participle clause (<b>Having…</b>) gives a reason: because it has foldable wings.', book:1},
+    {s:'___ the diagram, I began to understand the point she was making.', o:['Having been given','Having given','Giving'], a:['Having been given'], why:'Someone gave me the diagram, so it is passive: <b>having been given</b>.', book:1},
+    {s:'After ___ the test flight, the pilot writes a report.', o:['finishing','finish','finished'], a:['finishing'], why:'After a preposition (<b>after</b>), use the -ing form.', book:1},
+    {s:'Once everything is ready, a final check ___ by a mechanic.', o:['is performed','performs','is performing'], a:['is performed'], why:'The mechanic does the check: <b>is performed by</b> (present simple passive).', book:1, proc:SKY, at:[3]},
+    {s:'___ for take-off, the carplane then speeds down the runway.', o:['Approved','Approving','Approve'], a:['Approved'], why:'A past participle clause: the carplane <i>has been approved</i>.', book:1, proc:SKY, at:[4, 5]},
+    {s:'In full flight mode, the carplane ___ by the automatic pilot.', o:['is controlled','controls','is controlling'], a:['is controlled'], why:'The pilot controls it, so the carplane <b>is controlled</b>: passive.', book:1, proc:SKY, at:[6]},
+    {s:'First, a steel tank ___ three-quarters full with compost and water.', o:['is filled','fills','filling'], a:['is filled'], why:'We don\'t know who fills it, and it doesn\'t matter: passive.', proc:HOME, at:[0]},
+    {s:'As the compost ferments, it ___ methane gas.', o:['produces','is produced','producing'], a:['produces'], why:'Here the compost does the action, so it is <b>active</b>. Not every verb in a process is passive!', proc:HOME, at:[1]},
+    {s:'The gas ___ in a compressor before it reaches the engine.', o:['is compressed','compresses','compressed'], a:['is compressed'], why:'The gas doesn\'t compress itself: <b>is compressed</b>.', proc:HOME, at:[3]},
+    {s:'Finally, the electricity ___ in a battery until it is needed in the home.', o:['is stored','stores','storing'], a:['is stored'], why:'Passive: <b>is stored</b> (be + past participle).', proc:HOME, at:[6, 7]},
+  ];
+  gapGame(st, items, 'In a process, focus on <b>what happens</b>, not who does it: use the <b>passive</b> (is filled, is stored). Participle clauses like <b>Having been checked…</b> or <b>Approved for take-off…</b> make your writing more advanced.', 'Choose the correct form.');
+}
+
+// 4. Describe the object (Wordbank)
+function obj(st) {
+  const P = ['of', 'like', 'in', 'into', 'than', 'as', 'with', 'from'];
+  const items = [
+    ['The equipment consists ___ several different pieces.', ['of'], 'consist <b>of</b>'],
+    ['The building is shaped ___ a tall cylinder.', ['like'], 'shaped <b>like</b>'],
+    ['The object is completely round ___ shape.', ['in'], 'round <b>in</b> shape'],
+    ['The car is made ___ lightweight plastic.', ['of', 'from'], 'made <b>of</b> / made <b>from</b>'],
+    ['The area on the ground is divided ___ four different sections.', ['into'], 'divided <b>into</b>'],
+    ['It is slightly bigger ___ a washing machine.', ['than'], 'bigger <b>than</b>'],
+    ['It is approximately the same size ___ a mobile phone.', ['as'], 'the same size <b>as</b>'],
+    ['It is roughly the size and shape ___ a pencil.', ['of'], 'the size and shape <b>of</b>'],
+    ['The steel tank is filled ___ compost and water.', ['with'], 'filled <b>with</b>'],
+    ['In driving mode, the SkyDrive 6000 is not dissimilar ___ cars we have today.', ['to'], 'similar / dissimilar <b>to</b>'],
+  ].map(([s, a, why], k) => ({s, a, why, book: k < 8, o: k === 9 ? ['to', 'of', 'from', 'than'] : shuffle(P).slice(0, 4).concat(a.filter(x => !P.slice(0, 4).includes(x))).filter((v, j, arr) => arr.indexOf(v) === j)}));
+  items.forEach(it => { if (!it.a.every(x => it.o.includes(x))) it.o = it.o.concat(it.a); it.o = [...new Set(it.o)].slice(0, 5); if (!it.o.includes(it.a[0])) it.o[0] = it.a[0]; });
+  gapGame(st, items, 'When you describe an object, use comparisons: <b>shaped like</b>, <b>the same size as</b>, <b>slightly bigger than</b>. Focus on its appearance, main parts and how it works, not tiny details.', 'Write one word in the gap.');
+}
+
+// 5. Write the process (model answer for the Exam Practice diagram)
+function write(st) {
+  const sents = [
+    {at:[0], parts:['First, a steel tank ', {o:['is filled','fills','filling'], a:0}, ' three-quarters full with compost, such as leaves and food scraps, and water.']},
+    {at:[1], parts:[{o:['Once','Where','Having'], a:0}, ' the compost has started to ferment, it ', {o:['gives off','is given off'], a:0}, ' methane gas.']},
+    {at:[2], parts:['This gas is piped to a storage unit, ', {o:['where','once','stage'], a:0}, ' it ', {o:['is kept','keeps'], a:0}, ' until it is needed.']},
+    {at:[3, 4], parts:[{o:['Having been compressed','Compressing','Having compressed'], a:0}, ', the gas is sent to a combustion engine.']},
+    {at:[4, 5], parts:['At this ', {o:['stage','time','where'], a:0}, ', the engine produces mechanical energy, which ', {o:['is converted','converts','converting'], a:0}, ' into electrical energy by a generator.']},
+    {at:[6, 7], parts:[{o:['Finally','First','Shortly'], a:0}, ', the electricity is stored in a battery and ', {o:['used','using','uses'], a:0}, ' in the home.']},
+  ];
+  let i = 0, score = 0; const total = sents.reduce((n, s) => n + s.parts.filter(p => typeof p === 'object').length, 0); const doneText = [];
+  const show = () => {
+    const it = sents[i], slots = it.parts.filter(p => typeof p === 'object'), val = slots.map(() => null); let act = 0;
+    let n = -1; const html = it.parts.map(p => typeof p === 'string' ? esc(p) : (n++, `<button class="chip gapb" data-n="${n}" style="padding:2px 10px">?</button>`)).join('');
+    frame(st, `<div class="prog">Sentence ${i + 1} of ${sents.length} · Writing Task 1: a possible future means of home energy production</div>
+      ${flowSvg(HOME, {show: true})}
+      <div class="ask">Complete the sentence for the highlighted stage.<small>Tap a gap, then a word. Each correct sentence sends the energy one step further.</small></div>
+      ${doneText.length ? `<p style="margin:0;color:var(--muted)">${doneText.map(esc).join(' ')}</p>` : ''}
+      <div class="sent" id="sen">${html}</div><div class="row" id="choices"></div>
+      <div class="row"><button class="go" id="check" disabled>Check</button></div><div id="fb"></div>`);
+    setScore(score, total);
+    const upTo = Math.max(0, ...sents.slice(0, i).flatMap(s => s.at)); liven(i ? upTo : 0);
+    document.querySelectorAll('.flow .node').forEach((nd, j) => { nd.classList.toggle('on', it.at.includes(j)); nd.classList.toggle('ok', i > 0 && j <= upTo && !it.at.includes(j)); });
+    const gaps = [...$app.querySelectorAll('.gapb')], ch = document.getElementById('choices'), chk = document.getElementById('check');
+    const paint = () => { gaps.forEach((g, k) => g.classList.toggle('sel', k === act));
+      ch.innerHTML = shuffle(slots[act].o.map((o, k) => k)).map(k => `<button class="chip${val[act] === k ? ' sel' : ''}" data-k="${k}">${esc(slots[act].o[k])}</button>`).join('');
+      ch.querySelectorAll('.chip').forEach(b => b.onclick = () => { val[act] = +b.dataset.k; gaps[act].textContent = slots[act].o[val[act]]; tick();
+        const nx = val.findIndex(v => v === null); chk.disabled = nx !== -1; if (nx !== -1) act = nx; paint(); }); };
+    gaps.forEach((g, k) => g.onclick = () => { if (chk.hidden) return; act = k; paint(); });
+    paint();
+    chk.onclick = () => {
+      chk.hidden = true; ch.innerHTML = ''; let right = 0;
+      gaps.forEach((g, k) => { g.disabled = true; g.classList.remove('sel'); const ok = val[k] === slots[k].a; if (ok) right++; g.classList.add(ok ? 'ok' : 'bad'); if (!ok) g.textContent = slots[k].o[slots[k].a]; });
+      score += right; setScore(score, total);
+      doneText.push(it.parts.map(p => typeof p === 'string' ? p : p.o[p.a]).join(''));
+      liven(Math.max(...it.at)); document.querySelectorAll('.flow .node').forEach((nd, j) => { if (it.at.includes(j)) { nd.classList.remove('on'); nd.classList.add('ok'); } });
+      feedback(document.getElementById('fb'), right === slots.length, right === slots.length ? '' : '<p>The correct words are shown in green.</p>',
+        () => { i++; i < sents.length ? show() : finishStation(st, score, total, `<b>Your model paragraph:</b><br>${doneText.map(esc).join(' ')}<br><br>Add an <b>overview</b> before it (e.g. <i>The diagram shows how compost can be used to produce electricity for a home, in eight stages.</i>) and you have a full Task 1 answer.`); }, i === sents.length - 1);
+    };
+  };
+  show();
+}
+
+home();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Essay Architect · IELTS · Phonics Fun</title>
+<meta name="description" content="IELTS Writing Task 2 practice: read the question, plan and build the essay, link ideas and check for mistakes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: six stations from IELTS Writing Task 2 (Units 2, 4, 6, 8). An essay is a building:
+   introduction on the ground floor, body paragraphs above it, the conclusion as the roof. Signature: the tower rises floor by floor. */
+:root{
+  --paper:#f1f4f1; --sheet:#ffffff; --ink:#1b2a26; --muted:#5a6b66; --line:#d3ddd8;
+  --accent:#1f6f5c; --accent-soft:#dcefe8; --brick:#b9533a; --brick-soft:#f6e1da;
+  --f-intro:#9cc9b8; --f-body:#ebc778; --f-opinion:#a9bde8; --f-end:#d98f7a; --sky:#e6eef0;
+  --ok:#1f7a55; --ok-soft:#dcf2e6; --bad:#b8402a; --bad-soft:#fbe3dc; --gold:#d89b18;
+  --display:"Literata",Georgia,serif; --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111a18; --sheet:#1a2623; --ink:#e7efec; --muted:#a3b5af; --line:#2f403b;
+  --accent:#5fcfae; --accent-soft:#173a31; --brick:#ff8f72; --brick-soft:#45251d;
+  --f-intro:#2e6656; --f-body:#7a6127; --f-opinion:#3c4f80; --f-end:#7d3c2c; --sky:#16252a;
+  --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111a18; --sheet:#1a2623; --ink:#e7efec; --muted:#a3b5af; --line:#2f403b;
+  --accent:#5fcfae; --accent-soft:#173a31; --brick:#ff8f72; --brick-soft:#45251d;
+  --f-intro:#2e6656; --f-body:#7a6127; --f-opinion:#3c4f80; --f-end:#7d3c2c; --sky:#16252a;
+  --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.top h1 i{font-style:normal;color:var(--accent)}
+.top p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.total{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:600;font-size:18px}
+.star{width:22px;height:22px;fill:var(--line)} .star.on{fill:var(--gold)}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+.card{padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .ex{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card svg{width:64px;height:64px}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.card .foot .star{width:18px;height:18px}
+.card .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{background:var(--sheet);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.back:hover{border-color:var(--accent);color:var(--accent)}
+.bar .title{font-family:var(--display);font-weight:800;font-size:20px}
+.bar .score{margin-left:auto;font-family:var(--mono);font-weight:600}
+.task{padding:clamp(16px,4vw,28px);display:flex;flex-direction:column;gap:18px}
+.ask{font-weight:700}
+.ask small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.prog{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--line);background:var(--sheet);border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px;text-align:left}
+.chip:hover:not(:disabled){border-color:var(--accent)}
+.chip.sel{border-color:var(--accent);background:var(--accent-soft)}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.chip.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.chip:disabled{cursor:default}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.go{background:var(--accent);color:var(--sheet);border:0;border-radius:99px;padding:10px 24px;font-family:var(--display);font-weight:800;font-size:18px}
+.go:disabled{opacity:.4;cursor:default}
+.fb{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)}
+.fb .head{font-family:var(--display);font-weight:800;font-size:20px}
+.fb.ok .head{color:var(--ok)} .fb.bad .head{color:var(--bad)}
+.fb p{margin:0}
+.tip{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.tip b{color:var(--accent)}
+.question{border-left:5px solid var(--accent);background:var(--paper);border-radius:0 12px 12px 0;padding:12px 16px;font-size:clamp(17px,2.2vw,20px);font-style:italic}
+.question mark{background:var(--gold);color:#1b2a26;border-radius:4px;padding:0 3px;font-style:normal;font-weight:700}
+.sent{font-size:clamp(18px,2.4vw,21px);line-height:2}
+.gap{display:inline-block;min-width:90px;border-bottom:3px solid var(--accent);text-align:center;font-weight:700;color:var(--accent);padding:0 6px;line-height:1.3}
+.gap.ok{color:var(--ok);border-color:var(--ok)} .gap.bad{color:var(--bad);border-color:var(--bad)}
+/* tower */
+.site{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media (max-width:820px){.site{grid-template-columns:1fr}}
+.tower{background:var(--sky);border-radius:14px;padding:16px 16px 0;display:flex;flex-direction:column-reverse;gap:0;min-height:260px;position:relative}
+.tower::after{content:"";display:block;height:14px;background:var(--muted);border-radius:4px 4px 0 0;margin:0 -16px;order:-1}
+.floor{border:2px solid var(--ink);border-bottom:0;padding:8px 12px;font-size:13px;display:flex;gap:8px;align-items:center;animation:rise .45s ease-out;background:var(--f-body)}
+.floor:first-child{border-bottom:2px solid var(--ink)}
+.floor b{font-family:var(--display);font-size:14px}
+.floor .w{display:flex;gap:4px;margin-left:auto}
+.floor .w i{width:12px;height:14px;background:var(--sheet);border:1.5px solid var(--ink);border-radius:2px}
+.floor.intro{background:var(--f-intro)} .floor.op{background:var(--f-opinion)} .floor.end{background:var(--f-end);border-radius:30px 30px 0 0;margin-inline:10px}
+.floor.bad{outline:3px solid var(--bad);outline-offset:-3px}
+.floor.ghost{background:none;border-style:dashed;color:var(--muted);animation:none}
+@keyframes rise{from{transform:translateY(20px);opacity:0}}
+.paras{display:flex;flex-direction:column;gap:8px}
+.para{border:2px solid var(--line);background:var(--sheet);border-radius:12px;padding:10px 12px;text-align:left;font-size:15px;line-height:1.5}
+.para:hover:not(:disabled){border-color:var(--accent)}
+.para:disabled{opacity:.35;cursor:default}
+.para.placed{opacity:1;border-color:var(--accent)}
+.para .tag{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:2px}
+/* sort into pillars */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:48px}
+.brick{border:2px solid var(--brick);background:var(--brick-soft);border-radius:8px;padding:6px 12px;font-weight:700;font-size:15px;text-align:left}
+.brick.sel{background:var(--brick);color:var(--sheet)}
+.brick.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bins{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px}
+@media (max-width:640px){.bins{grid-template-columns:1fr}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:10px;min-height:120px;background:var(--paper);display:flex;flex-direction:column;gap:6px;text-align:left}
+.bin.hot{border-color:var(--accent);background:var(--accent-soft)}
+.bin .bh{font-family:var(--display);font-weight:800}
+.bin .in{display:flex;flex-direction:column;gap:5px}
+.bin .in span{background:var(--ok-soft);color:var(--ok);border-radius:8px;padding:3px 8px;font-weight:700;font-size:14px}
+/* fix the paragraph */
+.essay{font-family:var(--display);font-size:clamp(17px,2.3vw,20px);line-height:1.9;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.w{border:0;background:none;padding:1px 2px;border-radius:4px;font:inherit;color:inherit}
+.w:hover:not(:disabled){background:var(--accent-soft)}
+.w.sel{background:var(--brick-soft);color:var(--brick);text-decoration:underline wavy}
+.w.ok{background:var(--ok-soft);color:var(--ok)}
+.w.miss{background:var(--bad-soft);color:var(--bad);text-decoration:underline dashed}
+.w.bad{background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+.w.ex{color:var(--accent);text-decoration:underline;font-weight:700}
+.w:disabled{cursor:default}
+.fix{font-family:var(--mono);font-size:13px;color:var(--ok);display:block}
+.done{text-align:center;align-items:center}
+.done .big{font-family:var(--display);font-size:56px;font-weight:800;line-height:1}
+.done .stars .star{width:44px;height:44px}
+.src{margin-top:26px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div><h1>Essay <i>Architect</i></h1><p>IELTS Writing Task 2 · plan, build and check an essay · <i>IELTS for Academic Purposes</i>, Units 2, 4, 6 and 8</p></div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--accent)}</style>
+    <div class="total" id="total"></div>
+  </header>
+  <main id="app"></main>
+  <p class="src">Essay questions, phrases and exercises come from the Writing pages and Exam Practice of Units 2, 4, 6 and 8. Model paragraphs were written for this game.</p>
+</div>
+
+<script>
+const STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const $app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const starsFor = (s, t) => { const p = t ? s / t : 0; return p >= .9 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0; };
+const starRow = n => [0,1,2].map(k => STAR.replace('class="star"', `class="star${k < n ? ' on' : ''}"`)).join('');
+let best = {};
+try { best = JSON.parse(localStorage.getItem('essay-best') || '{}') || {}; } catch (e) {}
+const saveBest = () => { try { localStorage.setItem('essay-best', JSON.stringify(best)); } catch (e) {} };
+let AC = null;
+function tone(f, d, type='triangle', v=.08) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {} }
+const good = () => { tone(660, .12); setTimeout(() => tone(990, .18), 90); };
+const bad = () => tone(200, .25, 'sawtooth', .05);
+const tick = () => tone(540, .05, 'triangle', .04);
+
+// ---------- essay types and plans ----------
+const TYPES = {
+  opinion: {name:'Agree or disagree', plan:[['intro','Introduction + your opinion'],['body','Reason 1 + example'],['body','Reason 2 + example'],['op','The other side, and why you disagree'],['end','Conclusion']]},
+  discuss: {name:'Discuss both views', plan:[['intro','Introduction'],['body','View 1 + reasons'],['body','View 2 + reasons'],['op','Your own opinion'],['end','Conclusion']]},
+  problem: {name:'Causes and solutions', plan:[['intro','Short introduction to the problem'],['body','Main causes'],['body','Proposed solutions + effects'],['op','Further suggestions'],['end','Short conclusion and summary']]},
+};
+const tower = (floors, ghost = 0) => `<div class="tower" aria-label="Essay plan as a building">${floors.map(([c, t], k) => `<div class="floor ${c}${floors.bad && floors.bad.includes(k) ? ' bad' : ''}"><b>${k + 1}</b> ${esc(t)}<span class="w"><i></i><i></i></span></div>`).join('')}${Array.from({length: ghost}, () => '<div class="floor ghost">…</div>').join('')}</div>`;
+
+// ---------- stations ----------
+const STATIONS = [
+  {id:'type', ex:'Exam Practice · Units 2, 4, 6, 8', title:'Read the question', sub:'What type of essay is it? See the plan you need.'},
+  {id:'build', ex:'Unit 6 Exercise B · Unit 4', title:'Build the essay', sub:'Put the paragraphs in order and watch the essay tower rise.'},
+  {id:'phr', ex:'Unit 2 Exercise C', title:'Opinion phrases', sub:'Introduce, justify, give an example.'},
+  {id:'link', ex:'Units 2, 4, 6, 8 Wordbanks', title:'Linking words', sub:'On the other hand, despite, as a result, contrary to…'},
+  {id:'fix', ex:'Unit 2 Exercise D', title:'Fix the paragraph', sub:'Find the mistakes in a candidate\'s essay.'},
+  {id:'eval', ex:'Unit 8 Exercise F', title:'Evaluate and challenge', sub:'Sort the arguments, then choose a balanced opinion.'},
+];
+const CARD_ART = [
+  '<svg viewBox="0 0 64 64"><rect x="10" y="8" width="44" height="48" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><path d="M18 20h28M18 28h28M18 36h18" stroke="var(--ink)" stroke-width="2.5"/><rect x="16" y="33" width="22" height="7" fill="var(--gold)" opacity=".7"/></svg>',
+  '<svg viewBox="0 0 64 64"><rect x="14" y="44" width="36" height="12" fill="var(--f-intro)" stroke="var(--ink)" stroke-width="2.5"/><rect x="14" y="32" width="36" height="12" fill="var(--f-body)" stroke="var(--ink)" stroke-width="2.5"/><rect x="14" y="20" width="36" height="12" fill="var(--f-opinion)" stroke="var(--ink)" stroke-width="2.5"/><path d="M14 20 Q32 4 50 20Z" fill="var(--f-end)" stroke="var(--ink)" stroke-width="2.5"/></svg>',
+  '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="14" height="40" fill="var(--f-intro)" stroke="var(--ink)" stroke-width="2.5"/><rect x="25" y="22" width="14" height="32" fill="var(--f-body)" stroke="var(--ink)" stroke-width="2.5"/><rect x="42" y="30" width="14" height="24" fill="var(--f-end)" stroke="var(--ink)" stroke-width="2.5"/></svg>',
+  '<svg viewBox="0 0 64 64"><circle cx="20" cy="32" r="11" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="44" cy="32" r="11" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M28 32h8" stroke="var(--ink)" stroke-width="3"/></svg>',
+  '<svg viewBox="0 0 64 64"><path d="M10 24h44M10 34h30M10 44h40" stroke="var(--ink)" stroke-width="2.5"/><path d="M40 30q4 6 8 0t8 0" fill="none" stroke="var(--brick)" stroke-width="2.5"/></svg>',
+  '<svg viewBox="0 0 64 64"><path d="M32 10v40M14 50h36" stroke="var(--ink)" stroke-width="3"/><path d="M10 20h44" stroke="var(--ink)" stroke-width="3"/><path d="M10 20l-6 14h12zM54 20l-6 14h12z" fill="var(--f-body)" stroke="var(--ink)" stroke-width="2"/></svg>',
+];
+function home() {
+  let tot = 0; STATIONS.forEach(s => tot += best[s.id] || 0);
+  document.getElementById('total').innerHTML = STAR.replace('class="star"', 'class="star on"') + `${tot} / ${STATIONS.length * 3}`;
+  $app.innerHTML = `<div class="grid">${STATIONS.map((s, k) => `<button class="card panel" data-k="${k}"><span class="ex">${s.ex.toUpperCase()}</span>${CARD_ART[k]}
+    <h3>${s.title}</h3><p>${s.sub}</p><span class="foot"><span>${starRow(best[s.id] || 0)}</span><span class="n">STATION ${k + 1}</span></span></button>`).join('')}</div>`;
+  $app.querySelectorAll('.card').forEach(b => b.onclick = () => open(STATIONS[+b.dataset.k]));
+}
+function frame(st, inner) {
+  $app.innerHTML = `<div class="bar"><button class="back" id="back">← All stations</button><span class="title">${st.title}</span><span class="score" id="score"></span></div><section class="task panel">${inner}</section>`;
+  document.getElementById('back').onclick = home;
+}
+const setScore = (a, b) => { const e = document.getElementById('score'); if (e) e.textContent = `${a} / ${b}`; };
+function open(st) { ({type, build, phr, link, fix, evalS})[st.id === 'eval' ? 'evalS' : st.id](st); }
+function finishStation(st, score, total, tip) {
+  const n = starsFor(score, total);
+  if (n > (best[st.id] || 0)) { best[st.id] = n; saveBest(); }
+  [523, 659, 784, 1047].forEach((f, k) => setTimeout(() => tone(f, .25, 'triangle', .07), k * 110));
+  const k = STATIONS.indexOf(st), nx = STATIONS[k + 1];
+  frame(st, `<div class="done task" style="padding:0"><div class="stars">${starRow(n)}</div><div class="big">${score} / ${total}</div>
+    <p>${n === 3 ? 'Excellent! You think like an examiner.' : n === 2 ? 'Good work. Try again for three stars?' : 'Keep practising. Read the tip and try again.'}</p>
+    <div class="tip" style="text-align:left;max-width:640px">${tip}</div>
+    <div class="row" style="justify-content:center"><button class="chip" id="again">Try again</button>${nx ? `<button class="go" id="nx">Next: ${nx.title}</button>` : '<button class="go" id="hm">All stations</button>'}</div></div>`);
+  document.getElementById('again').onclick = () => open(st);
+  if (nx) document.getElementById('nx').onclick = () => open(nx); else document.getElementById('hm').onclick = home;
+}
+function feedback(el, ok, html, onNext, last) {
+  el.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="head">${ok ? 'Correct!' : 'Not quite.'}</div>${html}<div class="row"><button class="go" id="next" style="margin-left:auto">${last ? 'See results' : 'Next'}</button></div></div>`;
+  ok ? good() : bad(); const nb = document.getElementById('next'); nb.focus({preventScroll: true}); nb.onclick = onNext;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter') { const nx = document.getElementById('next'); if (nx && document.activeElement !== nx) nx.click(); } });
+
+// 1. Read the question
+function type(st) {
+  const Q = [
+    ['In many countries, an increase in crime has been blamed on violent images on television and in computer and video games.', 'To what extent do you agree or disagree with this opinion?', 'opinion', 'Unit 2 Exam Practice'],
+    ['Some people think that there are things individuals can do to help prevent global climate change. Others believe that action by individuals is useless and irrelevant and that it is only governments and large businesses which can make a difference.', 'Discuss both these views and give your own opinion.', 'discuss', 'Unit 4 Exam Practice'],
+    ['In many countries, very few young people read newspapers or follow the news on TV.', 'What do you think are the causes of this? What solutions can you suggest?', 'problem', 'Unit 6 Exam Practice'],
+    ['School should prepare pupils for their future lives and for the world of employment. Learning about history is not necessary and more emphasis should be placed on other school subjects.', 'To what extent do you agree or disagree with this opinion?', 'opinion', 'Unit 8 Exam Practice'],
+    ['Prison is the most effective way of dealing with people who break the law.', 'Do you agree or disagree with this opinion?', 'opinion', 'Unit 2 Exercise A'],
+    ['In many countries parents worry about the amount of time their children spend watching TV and using the internet.', 'What do you think are the causes of this? What solutions can you suggest?', 'problem', 'Unit 6 Exercise A'],
+    ['Some people think that human history has been a journey from ignorance to knowledge. Others argue that this underestimates the achievements of ancient cultures, and overvalues our own achievements.', 'Discuss both these views and give your own opinion.', 'discuss', 'Unit 8 Exercise F'],
+    ['There are many ways of preventing crime that are much better than prison.', 'Do you agree or disagree with this view?', 'opinion', 'Unit 2 Exercise E'],
+  ];
+  const items = shuffle(Q); let i = 0, score = 0;
+  const show = () => {
+    const [topic, instr, ans, src] = items[i];
+    frame(st, `<div class="prog">Question ${i + 1} of ${items.length} · ${src}</div>
+      <div class="ask">What type of essay does this question ask for?<small>Read the instruction at the end carefully.</small></div>
+      <div class="question" id="qq">${esc(topic)} <span id="ins">${esc(instr)}</span></div>
+      <div class="opts" id="opts">${Object.entries(TYPES).map(([k, t]) => `<button class="chip" data-k="${k}">${t.name}</button>`).join('')}</div><div id="fb"></div>`);
+    setScore(score, items.length);
+    $app.querySelectorAll('#opts .chip').forEach(b => b.onclick = () => {
+      const ok = b.dataset.k === ans; if (ok) score++;
+      $app.querySelectorAll('#opts .chip').forEach(x => { x.disabled = true; if (x.dataset.k === ans) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+      document.getElementById('ins').innerHTML = `<mark>${esc(instr)}</mark>`;
+      setScore(score, items.length);
+      feedback(document.getElementById('fb'), ok, `<p>The instruction tells you: <b>${TYPES[ans].name}</b>. Here is the plan to build:</p>${tower(TYPES[ans].plan)}`,
+        () => { i++; i < items.length ? show() : finishStation(st, score, items.length, 'The last sentence of the question is the instruction. <b>Agree or disagree</b> → give your view all the way through. <b>Discuss both views</b> → be fair to both sides, then give your opinion. <b>Causes and solutions</b> → make sure each solution deals with a cause.'); }, i === items.length - 1);
+    });
+  };
+  show();
+}
+
+// 2. Build the essay
+const ESSAYS = [
+  {q:'In many countries, very few young people read newspapers or follow the news on TV. What do you think are the causes of this? What solutions can you suggest?', type:'problem', src:'Unit 6 Exam Practice', paras:[
+    'It is often said that young people today are not interested in the news. In many countries, fewer teenagers buy newspapers or watch the evening news. This essay will look at the main causes of this trend and suggest some possible solutions.',
+    'The most important cause is the internet. Young people can read short news stories for free on their phones, so they see no reason to buy a newspaper. In addition, many teenagers feel that traditional news is written for older people.',
+    'One solution would be for newspapers and TV channels to make news that suits young people better, for example short videos about education, jobs and technology. As a result, young people might start to see the news as relevant to them.',
+    'Schools could also help by discussing the news in class. If students learnt how to find reliable news and compare different sources, they would be more likely to follow the news as adults.',
+    'In conclusion, young people have not stopped caring about the world, but the way they get information has changed. If news providers and schools adapt, this problem can be reduced.']},
+  {q:'Some people think that there are things individuals can do to help prevent global climate change. Others believe that only governments and large businesses can make a difference. Discuss both these views and give your own opinion.', type:'discuss', src:'Unit 4 Exam Practice', paras:[
+    'Climate change is one of the biggest problems the world faces. Some people believe that individuals can help to prevent it, while others think only governments and large businesses can make a difference. This essay will discuss both views.',
+    'On the one hand, there are many things that each of us can do, such as recycling, reducing waste and saving energy. If millions of people make these small changes, the total effect can be significant.',
+    'On the other hand, the biggest sources of pollution are industry, power stations and air travel. Individuals cannot change these on their own, so it can be argued that only governments and large companies have the power to solve the problem.',
+    'In my view, both sides are partly correct. Governments must lead with laws and investment, but they are more likely to act if ordinary people show that they care about the environment.',
+    'To conclude, preventing climate change needs action at every level. Individuals and governments should not blame each other, but work together.']},
+];
+function build(st) {
+  let e = 0, score = 0; const total = 1 + ESSAYS.reduce((n, x) => n + x.paras.length, 0);
+  // warm-up from Unit 6 Exercise B: choose the right structure
+  const warm = () => {
+    frame(st, `<div class="prog">Warm-up · Unit 6 Exercise B</div>
+      <div class="ask">Which plan is better for this question?</div>
+      <div class="question">In many countries parents worry about the amount of time their children spend watching TV and using the internet. <mark>What do you think are the causes of this? What solutions can you suggest?</mark></div>
+      <div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="opts">
+        <button class="chip" data-k="1"><b>Plan 1</b><br>· short introduction to the problem<br>· description of how it affects my life<br>· explanation of who is to blame for the problem<br>· proposed solutions<br>· short conclusion and summary</button>
+        <button class="chip" data-k="2"><b>Plan 2</b><br>· short introduction to the problem<br>· description of main causes<br>· proposed solutions with effects<br>· further suggestions with effects<br>· short conclusion and summary</button></div><div id="fb"></div>`);
+    setScore(score, total);
+    $app.querySelectorAll('#opts .chip').forEach(b => b.onclick = () => {
+      const ok = b.dataset.k === '2'; if (ok) score++;
+      $app.querySelectorAll('#opts .chip').forEach(x => { x.disabled = true; x.classList.add(x.dataset.k === '2' ? 'ok' : (x === b ? 'bad' : 'z')); });
+      setScore(score, total);
+      feedback(document.getElementById('fb'), ok, '<p>The question asks for <b>causes</b> and <b>solutions</b>. Plan 1 talks about "my life" and "who is to blame", which the question does not ask for.</p>', show);
+    });
+  };
+  const show = () => {
+    const es = ESSAYS[e], plan = TYPES[es.type].plan, order = shuffle(es.paras.map((_, k) => k)), placed = [];
+    frame(st, `<div class="prog">Essay ${e + 1} of ${ESSAYS.length} · ${es.src} · ${TYPES[es.type].name}</div>
+      <div class="question">${esc(es.q)}</div>
+      <div class="ask">Tap the paragraphs from the ground floor (introduction) up to the roof (conclusion).<small>Tap a floor to take it off again.</small></div>
+      <div class="site"><div class="paras" id="paras">${order.map(k => `<button class="para" data-k="${k}">${esc(es.paras[k])}</button>`).join('')}</div>
+      <div><div id="tw"></div><div class="row" style="margin-top:12px"><button class="go" id="check" disabled>Check the building</button></div></div></div><div id="fb"></div>`);
+    setScore(score, total);
+    const paint = (reveal) => {
+      const floors = placed.map((k, j) => [plan[j][0], reveal ? plan[j][1] : es.paras[k].split(' ').slice(0, 5).join(' ') + '…']);
+      if (reveal) floors.bad = placed.map((k, j) => k === j ? -1 : j);
+      document.getElementById('tw').innerHTML = tower(floors, es.paras.length - placed.length);
+      document.querySelectorAll('#tw .floor:not(.ghost)').forEach((f, j) => f.onclick = () => { if (reveal) return; placed.splice(j, 1); tick(); paint(); });
+      $app.querySelectorAll('#paras .para').forEach(b => b.disabled = placed.includes(+b.dataset.k));
+      document.getElementById('check').disabled = placed.length < es.paras.length;
+    };
+    $app.querySelectorAll('#paras .para').forEach(b => b.onclick = () => { placed.push(+b.dataset.k); tone(300 + placed.length * 80, .12); paint(); });
+    paint();
+    document.getElementById('check').onclick = () => {
+      document.getElementById('check').hidden = true;
+      const right = placed.filter((k, j) => k === j).length; score += right; setScore(score, total);
+      paint(true);
+      $app.querySelectorAll('#paras .para').forEach(b => { b.disabled = true; });
+      feedback(document.getElementById('fb'), right === es.paras.length, `<p>${right} of ${es.paras.length} floors are in the right place. The tower now shows the job of each paragraph.</p>
+        ${right < es.paras.length ? `<p><b>Correct order:</b></p><ol style="margin:0;padding-left:20px">${es.paras.map((p, j) => `<li><b>${plan[j][1]}:</b> ${esc(p.split(' ').slice(0, 9).join(' '))}…</li>`).join('')}</ol>` : ''}`,
+        () => { e++; e < ESSAYS.length ? show() : finishStation(st, score, total, 'Every Task 2 essay is a building: an <b>introduction</b> that answers the question, <b>body paragraphs</b> with one main idea each, and a <b>conclusion</b> that sums up. Plan it before you write.'); }, e === ESSAYS.length - 1);
+    };
+  };
+  warm();
+}
+
+// generic sort into bins
+function sortGame(st, bins, words, intro, tip, then) {
+  const pool = shuffle(words); let placed = 0, score = 0, sel = null; const tried = new Set();
+  frame(st, `<div class="ask">${intro}<small>Tap a phrase, then tap its column. You can also drag.</small></div>
+    <div class="pool" id="pool">${pool.map((o, i) => `<button class="brick" draggable="true" data-i="${i}">${esc(o.w)}</button>`).join('')}</div>
+    <div class="bins" style="--n:${bins.length}">${bins.map(b => `<button class="bin" data-k="${b.k}"><span class="bh">${b.name}</span><span class="in"></span></button>`).join('')}</div><div id="after"></div>`);
+  const total = pool.length + (then ? 1 : 0); setScore(0, total);
+  const P = document.getElementById('pool');
+  const place = (i, bin) => {
+    const o = pool[i], btn = P.querySelector(`[data-i="${i}"]`); if (!btn) return;
+    if (o.k === bin.dataset.k) { if (!tried.has(i)) score++; btn.remove(); bin.querySelector('.in').insertAdjacentHTML('beforeend', `<span>${esc(o.w)}</span>`); placed++; good(); sel = null; setScore(score, total);
+      if (placed === pool.length) setTimeout(() => then ? then(score, total) : finishStation(st, score, total, tip), 600);
+    } else { tried.add(i); bad(); btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); }
+  };
+  P.onclick = e => { const b = e.target.closest('.brick'); if (!b) return; tick(); sel = +b.dataset.i; P.querySelectorAll('.brick').forEach(x => x.classList.toggle('sel', x === b)); };
+  P.ondragstart = e => { const b = e.target.closest('.brick'); if (b) e.dataTransfer.setData('text/plain', b.dataset.i); };
+  $app.querySelectorAll('.bin').forEach(bin => {
+    bin.onclick = () => { if (sel !== null) place(sel, bin); };
+    bin.ondragover = e => { e.preventDefault(); bin.classList.add('hot'); };
+    bin.ondragleave = () => bin.classList.remove('hot');
+    bin.ondrop = e => { e.preventDefault(); bin.classList.remove('hot'); place(+e.dataTransfer.getData('text/plain'), bin); };
+  });
+}
+
+// 3. Opinion phrases (Unit 2 Exercise C + Exercise A)
+function phr(st) {
+  const W = [['From my perspective…','o'],['I am convinced that…','o'],['I am of the view that…','o'],['My own personal view is that…','o'],
+    ['The basis for this view is…','j'],['The reason for this is that…','j'],['This belief is based on…','j'],['This is supported by the fact that…','j'],
+    ['Consider, say…','e'],['One instance of this is…','e'],['Take, for instance…','e'],['…to take one instance…','e']].map(([w, k]) => ({w, k}));
+  sortGame(st, [{k:'o', name:'Introducing an opinion'}, {k:'j', name:'Justifying an opinion'}, {k:'e', name:'Presenting an example'}], W,
+    'Put each phrase into the correct column.', 'A strong body paragraph has all three: <b>an opinion</b> (I am of the view that…), <b>a justification</b> (The reason for this is that…) and <b>an example</b> (Take, for instance…).');
+}
+
+// 4. Linking words (gap fill, 12 random from the book's Wordbanks)
+function link(st) {
+  const L = [
+    ['___ the other hand, it is unlikely we will be willing to give up air travel.', ['On','In'], 'On', 'Unit 4: <b>On</b> the other hand'],
+    ['___ contrast, some oil companies are now investing in alternative energy.', ['In','On'], 'In', 'Unit 4: <b>In</b> contrast'],
+    ['Having ___ that, industry could do much more to prevent pollution.', ['said','told'], 'said', 'Unit 4: Having <b>said</b> that = however'],
+    ['___ of this, the plan does have some disadvantages.', ['In spite','Despite'], 'In spite', 'Unit 4: <b>In spite of</b> this / <b>Despite</b> this (no "of")'],
+    ['Even ___ it may be too late, we should all try to lead a greener life.', ['though','although'], 'though', 'Unit 4: even <b>though</b> (not "even although")'],
+    ['Even ___ the scientists are proved to be wrong, it will still be worth acting.', ['if','though'], 'if', 'Unit 4: <b>even if</b> = it doesn\'t matter whether this happens'],
+    ['___ it is undoubtedly true that we have technologies ancient cultures could not have imagined, it is a mistake to view these cultures as ignorant.', ['While','However','Contrary'], 'While', 'Unit 8: <b>While</b> + clause, then the main idea'],
+    ['There is, ___, little real evidence to suggest that humans today are more content.', ['however','while','contrary'], 'however', 'Unit 8: <b>however</b> can go in the middle, between commas'],
+    ['For example, ___ to popular belief, the ancient Greeks did not believe that the world was flat.', ['contrary','however','while'], 'contrary', 'Unit 8: <b>contrary to</b> popular belief'],
+    ['A major ___ of the problem is that parents do not set reasonable limits for their children.', ['cause','result','due'], 'cause', 'Unit 6: a major <b>cause</b> of'],
+    ['This situation is ___ about by the demands of modern life.', ['brought','due','caused'], 'brought', 'Unit 6: <b>brought about</b> by = caused by'],
+    ['The problem is also ___ to the actions of the media.', ['due','brought','result'], 'due', 'Unit 6: <b>due to</b> = because of'],
+    ['As a ___ of this pressure, children spend a large amount of their free time in front of a screen.', ['result','cause','consequently'], 'result', 'Unit 6: <b>as a result of</b>'],
+    ['Cars are an essential part of our lives, ___ banning them is not a realistic option.', ['so','so that'], 'so', 'Unit 4: <b>so</b> shows a result; <b>so that</b> shows a purpose'],
+    ['___ this, I do not believe that banning cars is a realistic option.', ['Because of','Because'], 'Because of', 'Unit 4: <b>because of</b> + noun; <b>because</b> + clause'],
+    ['Some young people get involved in crime ___ coming from good families.', ['despite','although','even'], 'despite', 'Unit 2: <b>despite</b> + -ing / noun'],
+  ];
+  const items = shuffle(L).slice(0, 12); let i = 0, score = 0;
+  const show = () => {
+    const [s, o, a, why] = items[i];
+    frame(st, `<div class="prog">${i + 1} of ${items.length}</div><div class="ask">Choose the word or phrase that completes the sentence.</div>
+      <div class="sent">${esc(s).replace('___', '<span class="gap" id="gap">?</span>')}</div>
+      <div class="row" id="opts">${shuffle(o).map(x => `<button class="chip" data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div><div id="fb"></div>`);
+    setScore(score, items.length);
+    $app.querySelectorAll('#opts .chip').forEach(b => b.onclick = () => {
+      const ok = b.dataset.o === a; if (ok) score++;
+      $app.querySelectorAll('#opts .chip').forEach(x => { x.disabled = true; if (x.dataset.o === a) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+      const g = document.getElementById('gap'); g.textContent = a; g.classList.add(ok ? 'ok' : 'bad'); setScore(score, items.length);
+      feedback(document.getElementById('fb'), ok, `<p>${why}</p>`, () => { i++; i < items.length ? show() : finishStation(st, score, items.length, 'Linking words show the examiner how your ideas connect: <b>contrast</b> (on the other hand, while, despite), <b>cause</b> (due to, brought about by) and <b>result</b> (as a result, so, consequently).'); }, i === items.length - 1);
+    });
+  };
+  show();
+}
+
+// 5. Fix the paragraph (Unit 2 Exercise D + one more)
+function fix(st) {
+  const PARAS = [
+    {src:'Unit 2 Exercise D', text:'Another reason why prison is ineffective is that it does nothing to alter people\'s circumstances outside prison. I am [for|of|ex] the view that there is a strong link between criminality and a person\'s background. This opinion is [based from|based on] research which shows that people in prison often have, for [instant|instance], a low level of education. I [convinced|am convinced] that this leads people into crime because of the difficulty of finding a decent job. [In spite this|In spite of this], many prisons do very little to help inmates improve their education.'},
+    {src:'Extra practice · Unit 6 topic', text:'[Despite of|Despite] the fact that newspapers are cheap, very few young people read them. In my opinion, the main [reason of|reason for] this is the internet. Young people can read the news for free on their phones, [so that|so] they do not need to buy a newspaper. [As the result|As a result], many local newspapers have closed in recent years.'},
+  ];
+  let p = 0, score = 0; const total = PARAS.reduce((n, x) => n + (x.text.match(/\[[^\]]+\]/g) || []).filter(m => !m.endsWith('|ex]')).length, 0);
+  const show = () => {
+    const P = PARAS[p]; const marks = [];
+    // split into tappable words; [wrong|right] marks a mistake, [wrong|right|ex] the example
+    let html = '';
+    P.text.split(/(\[[^\]]+\])/).forEach(part => {
+      const m = part.match(/^\[([^|]+)\|([^|\]]+)(\|ex)?\]$/);
+      if (m) { const k = marks.length; marks.push({wrong: m[1], right: m[2], ex: !!m[3]});
+        html += m[3] ? `<span class="w ex">${esc(m[1])}<span class="fix">→ ${esc(m[2])}</span></span>` : `<button class="w" data-m="${k}">${esc(m[1])}</button>`; }
+      else html += part.split(/(\s+)/).map(t => /\S/.test(t) ? `<button class="w" data-m="-1">${esc(t)}</button>` : t).join('');
+    });
+    const need = marks.filter(m => !m.ex).length;
+    frame(st, `<div class="prog">Paragraph ${p + 1} of ${PARAS.length} · ${P.src}</div>
+      <div class="ask">Find the ${need} mistakes. Tap each wrong word or phrase, then press Check.<small>${marks.some(m => m.ex) ? 'The first mistake has been done for you.' : 'Look at prepositions and fixed phrases.'}</small></div>
+      <div class="essay" id="essay">${html}</div><div class="row"><button class="go" id="check" disabled>Check</button></div><div id="fb"></div>`);
+    setScore(score, total);
+    const sel = new Set(), chk = document.getElementById('check');
+    $app.querySelectorAll('#essay button.w').forEach((b, idx) => { b.dataset.i = idx; b.onclick = () => { const k = +b.dataset.i; sel.has(k) ? sel.delete(k) : sel.add(k); b.classList.toggle('sel', sel.has(k)); tick(); chk.disabled = !sel.size; }; });
+    chk.onclick = () => {
+      chk.hidden = true; let found = 0, wrong = 0;
+      $app.querySelectorAll('#essay button.w').forEach(b => {
+        b.disabled = true; b.classList.remove('sel'); const m = +b.dataset.m, s = sel.has(+b.dataset.i);
+        if (m >= 0) { b.classList.add(s ? 'ok' : 'miss'); if (s) found++; b.insertAdjacentHTML('beforeend', `<span class="fix">→ ${esc(marks[m].right)}</span>`); }
+        else if (s) { wrong++; b.classList.add('bad'); }
+      });
+      const pts = Math.max(0, found - wrong); score += pts; setScore(score, total);
+      feedback(document.getElementById('fb'), found === need && !wrong, `<p>You found ${found} of ${need} mistakes${wrong ? ` and marked ${wrong} correct word${wrong > 1 ? 's' : ''} as wrong` : ''}. The corrections are shown in green.</p>`,
+        () => { p++; p < PARAS.length ? show() : finishStation(st, score, total, 'Leave 3–5 minutes to check your essay. Look for these common slips: <b>I am of the view</b>, <b>based on</b>, <b>for instance</b>, <b>in spite of / despite</b>, <b>the reason for</b>, <b>as a result</b>.'); }, p === PARAS.length - 1);
+    };
+  };
+  show();
+}
+
+// 6. Evaluate and challenge (Unit 8 Exercise F)
+function evalS(st) {
+  const W = [['We know much more about medicine, the world and the universe.','f'],['Most people today can read and write.','f'],['Life expectancy is much higher now than in the past.','f'],['Science can explain natural events that people once feared.','f'],
+    ['Ancient cultures invented writing, farming and construction techniques.','a'],['The Egyptians built the Pyramids without modern technology.','a'],['The Chinese used gunpowder for hundreds of years before it reached the West.','a'],['Contrary to popular belief, the ancient Greeks did not think the world was flat.','a']].map(([w, k]) => ({w, k}));
+  sortGame(st, [{k:'f', name:'Arguments in favour'}, {k:'a', name:'Arguments against'}], W,
+    '<span class="question" style="display:block;margin-bottom:8px">Some people think that human history has been a journey from ignorance to knowledge. Others argue that this underestimates the achievements of ancient cultures, and overvalues our own achievements. Discuss both these views and give your own opinion.</span>Sort the arguments: do they support the view “a journey from ignorance to knowledge”, or challenge it?', '', (score, total) => {
+      const O = shuffle([
+        ['While it is undoubtedly true that we know far more today, it is a mistake to view ancient cultures as ignorant, because our knowledge is built on their achievements.', 1, 'Balanced: it accepts one view (<b>While it is undoubtedly true…</b>), challenges it, and gives a reason.'],
+        ['Ancient people knew nothing, so history has definitely been a journey from ignorance to knowledge.', 0, 'Too extreme, and it ignores the evidence against it (writing, farming, the Pyramids).'],
+        ['Many tourists visit the Pyramids every year, which is good for the Egyptian economy.', 0, 'True, but not relevant: it does not answer the question.'],
+      ]);
+      document.getElementById('after').innerHTML = `<div class="ask">Last step: which sentence is the best opinion for your conclusion?</div>
+        <div class="paras" id="opts">${O.map(([t], k) => `<button class="para" data-k="${k}">${esc(t)}</button>`).join('')}</div><div id="fb"></div>`;
+      document.getElementById('after').scrollIntoView({behavior: 'smooth', block: 'start'});
+      $app.querySelectorAll('#opts .para').forEach(b => b.onclick = () => {
+        const o = O[+b.dataset.k], ok = !!o[1]; if (ok) score++; setScore(score, total);
+        $app.querySelectorAll('#opts .para').forEach((x, k) => { x.disabled = true; x.style.borderColor = O[k][1] ? 'var(--ok)' : (x === b ? 'var(--bad)' : ''); x.style.opacity = O[k][1] || x === b ? 1 : .5; });
+        feedback(document.getElementById('fb'), ok, `<p>${o[2]}</p>${ok ? '' : `<p>${O.find(x => x[1])[2]}</p>`}`, () => finishStation(st, score, total, 'To <b>evaluate</b>, show what is true in a view (<b>While it is true that…</b>). To <b>challenge</b>, show its limits with evidence (<b>contrary to popular belief</b>, <b>there is little real evidence</b>).'), true);
+      });
+    });
+}
+
+home();
+</script>
+
+</body>
+</html>

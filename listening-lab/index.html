@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listening Lab · IELTS · Phonics Fun</title>
+<meta name="description" content="IELTS Listening practice: four recordings, one for each section of the test, with exam and practice modes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: four recordings, one for each section of the IELTS Listening test. A studio player (waveform drawn from the
+   real audio) beside the question paper. Signature: after checking, the transcript lights up the line that holds each answer. */
+:root{
+  --bg:#f1f2f6; --paper:#ffffff; --ink:#1c1f2b; --muted:#5d6377; --line:#d6d9e3;
+  --onair:#d6334a; --onair-soft:#fbe0e4; --wave:#c5cad8; --studio:#20243a; --studio-ink:#eef0f7;
+  --s1:#d6334a; --s2:#2f7fbf; --s3:#2e9a68; --s4:#9a5bd0;
+  --ok:#1f7a55; --ok-soft:#dcf2e6; --bad:#b8402a; --bad-soft:#fbe3dc; --gold:#d89b18; --mark:#ffe58a; --mark-ink:#1c1f2b;
+  --display:"Archivo","Segoe UI",system-ui,sans-serif; --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11131c; --paper:#1a1d29; --ink:#e9ebf3; --muted:#a1a7bb; --line:#2d3142;
+  --onair:#ff6b7f; --onair-soft:#47202a; --wave:#3a3f55; --studio:#0b0d15; --studio-ink:#e9ebf3;
+  --s1:#ff6b7f; --s2:#6fb3ef; --s3:#5fd3a0; --s4:#c49bf0;
+  --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; --mark:#6b5a12; --mark-ink:#fff6cf; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11131c; --paper:#1a1d29; --ink:#e9ebf3; --muted:#a1a7bb; --line:#2d3142;
+  --onair:#ff6b7f; --onair-soft:#47202a; --wave:#3a3f55; --studio:#0b0d15; --studio-ink:#e9ebf3;
+  --s1:#ff6b7f; --s2:#6fb3ef; --s3:#5fd3a0; --s4:#c49bf0;
+  --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; --mark:#6b5a12; --mark-ink:#fff6cf; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1160px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--onair);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1;display:flex;align-items:center;gap:12px}
+.onair{font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;background:var(--onair);border-radius:6px;padding:3px 8px;letter-spacing:.08em}
+.top p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.total{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;font-size:18px}
+.star{width:22px;height:22px;fill:var(--line)} .star.on{fill:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.rec{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s;border-top:6px solid var(--c)}
+.rec:hover{transform:translateY(-3px);border-color:var(--c)}
+.rec .sec{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--c)}
+.rec h3{font-size:21px}
+.rec p{margin:0;color:var(--muted);font-size:15px}
+.rec .eq{display:flex;gap:3px;align-items:flex-end;height:28px}
+.rec .eq i{width:5px;border-radius:3px;background:var(--c);opacity:.75}
+.rec .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.rec .foot .star{width:18px;height:18px}
+.rec .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.about{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:20px;font-size:15px;color:var(--muted)}
+.about b{color:var(--ink)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.back:hover{border-color:var(--onair);color:var(--onair)}
+.bar .title{font-family:var(--display);font-weight:800;font-size:20px}
+.bar .score{margin-left:auto;font-family:var(--mono);font-weight:700}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+@media (max-width:900px){.desk{grid-template-columns:1fr}}
+.player{background:var(--studio);color:var(--studio-ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (max-width:900px){.player{position:static}}
+.player .sec{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--c)}
+.player p{margin:0;font-size:15px;opacity:.85}
+.modes{display:inline-flex;background:rgba(255,255,255,.08);border-radius:99px;padding:3px;gap:2px;align-self:flex-start}
+.modes button{border:0;background:none;color:inherit;border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}
+.modes button[aria-pressed="true"]{background:var(--studio-ink);color:var(--studio)}
+canvas.wave{width:100%;height:90px;display:block;border-radius:8px;background:rgba(255,255,255,.04);cursor:pointer}
+canvas.wave.locked{cursor:default}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.play{width:56px;height:56px;border-radius:50%;border:0;background:var(--onair);color:#fff;display:grid;place-items:center}
+.play svg{width:24px;height:24px;fill:#fff}
+.play:disabled{opacity:.4;cursor:default}
+.sm{border:1px solid rgba(255,255,255,.25);background:none;color:inherit;border-radius:99px;padding:5px 11px;font-size:14px;font-weight:700}
+.sm:hover{border-color:var(--studio-ink)}
+.time{font-family:var(--mono);font-size:15px;margin-left:auto}
+.note{font-size:13px;opacity:.75}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:16px}
+.how{font-weight:700}
+.form{border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.form .fr{display:grid;grid-template-columns:minmax(120px,38%) 1fr;border-top:1px solid var(--line)}
+.form .fr:first-child{border-top:0}
+.form .fr > *{padding:8px 12px}
+.form .fr span:first-child{background:var(--bg);font-weight:700;font-size:15px}
+.qn{font-family:var(--mono);font-weight:700;font-size:13px;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--paper);margin-right:6px;padding:0 4px}
+input.ans{border:0;border-bottom:2px solid var(--muted);background:none;padding:2px 4px;width:150px;max-width:100%;font-weight:700}
+input.ans:focus{border-color:var(--onair);outline:none}
+input.ans.ok{border-color:var(--ok);color:var(--ok)} input.ans.bad{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.fix{font-family:var(--mono);font-size:13px;color:var(--ok);font-weight:700;margin-left:6px}
+.q{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q .qt{font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px;text-align:left}
+.chip:hover:not(:disabled){border-color:var(--onair)}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--bg)}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.chip.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.chip:disabled{cursor:default}
+.key{display:flex;flex-wrap:wrap;gap:6px;font-size:15px}
+.key span{border:1.5px solid var(--line);border-radius:8px;padding:3px 10px}
+.why{font-size:14px;color:var(--muted)}
+.go{background:var(--onair);color:#fff;border:0;border-radius:99px;padding:11px 24px;font-family:var(--display);font-weight:800;font-size:17px}
+.go:disabled{opacity:.4;cursor:default}
+.jump{border:0;background:none;color:var(--onair);font-weight:700;font-size:14px;padding:0;text-decoration:underline}
+.result{border-radius:14px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.result .big{font-family:var(--display);font-size:40px;font-weight:800;line-height:1}
+.result .stars .star{width:34px;height:34px}
+.tip{background:var(--onair-soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.tip b{color:var(--onair)}
+.script{display:flex;flex-direction:column;gap:6px}
+.script h3{font-size:18px}
+.ln{display:grid;grid-template-columns:110px 1fr;gap:10px;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;font-size:15px}
+.ln:hover{background:var(--bg)}
+.ln b{font-size:13px;font-family:var(--mono)}
+.ln.hl{background:var(--mark);color:var(--mark-ink)}
+.ln.now{outline:2px solid var(--onair)}
+@media (max-width:520px){.ln{grid-template-columns:1fr;gap:0}}
+.src{margin-top:26px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div><h1>Listening Lab <span class="onair">ON AIR</span></h1><p>IELTS Listening practice · one recording for each section of the test · topics from <i>IELTS for Academic Purposes</i></p></div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--onair);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--onair)}</style>
+    <div class="total" id="total"></div>
+  </header>
+  <main id="app"></main>
+  <p class="src">The recordings were written and voiced for this game, following the book's Listening question types. British English voices.</p>
+</div>
+
+<script>
+/*DATA*/const RECS = [{"id": "s1", "section": 1, "unit": "Unit 1 · The Arts", "title": "Booking at the Riverside Arts Centre", "kind": "Form completion", "setting": "A phone call between a man and the box office of an arts centre.", "how": "Complete the form. Write ONE WORD AND/OR A NUMBER for each answer.", "tip": "In Section 1, listen for <b>spelling</b> and <b>numbers</b>. Watch out for <b>changes</b>: the speaker may say one thing and then correct it. Check your spelling: a misspelt answer is wrong.", "lines": [["Receptionist", "Good morning, Riverside Arts Centre box office. How can I help you?"], ["Daniel", "Hi. I'd like to book some tickets for the jazz concert next month, please."], ["Receptionist", "Of course. That's the concert on Saturday the fourteenth of June, isn't it?"], ["Daniel", "Yes, that's right."], ["Receptionist", "And how many tickets would you like?"], ["Daniel", "Three, please. Oh, no, sorry, my sister is coming too, so four. Two adults and two children."], ["Receptionist", "OK. Adult tickets are eighteen pounds, and children under twelve pay half price, so that's nine pounds each."], ["Daniel", "Great. Can we sit near the front?"], ["Receptionist", "The front rows are already sold out, I'm afraid, but there are still seats in the balcony. The view is actually very good from there."], ["Daniel", "The balcony is fine."], ["Receptionist", "Lovely. Can I take your name, please?"], ["Daniel", "Yes, it's Daniel Haverford."], ["Receptionist", "Could you spell your surname for me?"], ["Daniel", "Sure. H, A, V, E, R, F, O, R, D."], ["Receptionist", "Thank you. And a contact number?"], ["Daniel", "It's oh seven seven one two, four eight three, nine six oh."], ["Receptionist", "Thanks. Would you like the tickets posted to you, or will you collect them?"], ["Daniel", "We'll collect them on the night."], ["Receptionist", "That's fine. Please arrive in good time, as the doors close at seven thirty. And one more thing: there's a free talk by the musicians in the café at six o'clock, if you're interested."], ["Daniel", "Oh, that sounds great. Thanks very much."]], "form": [["Event", "jazz concert"], ["Date", "Saturday {1} June"], ["Number of tickets", "{2}"], ["Price of a child ticket", "£{3}"], ["Seats in the", "{4}"], ["Name", "Daniel {5}"], ["Phone", "{6}"], ["Doors close at", "{7}"], ["Free talk in the", "{8}"]], "qs": [{"a": ["14", "14th", "fourteenth"], "line": 2}, {"a": ["4", "four"], "line": 5, "why": "He says \"three\" first, then corrects himself: four."}, {"a": ["9", "9.00", "nine"], "line": 6, "why": "£18 is the adult price; children pay half."}, {"a": ["balcony"], "line": 8, "why": "The front rows are sold out."}, {"a": ["haverford"], "line": 13}, {"a": ["07712483960"], "line": 15, "digits": true}, {"a": ["7.30", "7:30", "730", "seven thirty", "19.30", "19:30", "7.30pm", "7:30pm", "7.30 pm", "7:30 pm"], "line": 18}, {"a": ["cafe", "café"], "line": 18, "why": "Six o'clock is the time of the talk; the question asks for the place."}]}, {"id": "s2", "section": 2, "unit": "Unit 2 · Societies", "title": "Greenfield Community Volunteers", "kind": "Multiple choice and short answers", "setting": "A talk at a community centre for people who want to become volunteers.", "how": "Choose the correct letter, A, B or C, or write NO MORE THAN TWO WORDS AND/OR A NUMBER.", "tip": "In Section 2, one person speaks about a social topic. The questions follow the order of the talk. In multiple choice, <b>all three options are often mentioned</b>, so listen for which one is actually true.", "lines": [["Sarah", "Hello everyone, and thank you for coming to this evening's information session. My name is Sarah, and I coordinate the volunteer programme here at Greenfield Community Centre."], ["Sarah", "Let me start with a little history. People often think this building used to be a school, but in fact it was the town's old library. The centre opened in 1998, when a group of local parents raised money to turn it into a meeting place."], ["Sarah", "Today we have more than two hundred volunteers. Most of them are over eighteen, but the youngest is just sixteen."], ["Sarah", "So what can you do? Our most popular project is the homework club, where volunteers help primary school children with reading and maths every weekday afternoon."], ["Sarah", "We also run a community garden. Last year it produced over a tonne of vegetables, which we gave to the local food bank."], ["Sarah", "And on Saturdays, some volunteers visit elderly people who live alone, simply to have a chat and a cup of tea. Many of them tell us that this visit is the highlight of their week."], ["Sarah", "You don't need any special experience to volunteer. However, everyone who works with children or older people must complete a short training course, which takes one afternoon."], ["Sarah", "We ask volunteers to give at least two hours a week, but you can choose which day suits you."], ["Sarah", "Finally, a practical point. If you'd like to join, please fill in the form on our website rather than phoning, as our phone line is only staffed in the mornings. We'll then invite you for an informal interview. Right, are there any questions?"]], "qs": [{"q": "The community centre building was originally a", "o": ["school", "library", "church"], "a": 1, "line": 1, "why": "\"People often think … a school, but in fact it was the town's old library.\""}, {"q": "How old is the youngest volunteer?", "o": ["12", "16", "18"], "a": 1, "line": 2, "why": "Eighteen is mentioned too: most volunteers are over eighteen."}, {"q": "Who receives the vegetables from the garden?", "a": ["food bank", "the food bank", "a food bank", "local food bank"], "line": 4}, {"q": "Who do volunteers visit on Saturdays?", "a": ["elderly people", "older people", "old people", "the elderly"], "line": 5}, {"q": "Volunteers who work with children must", "o": ["have previous experience.", "complete a training course.", "work every weekday."], "a": 1, "line": 6}, {"q": "What is the minimum number of hours volunteers give each week?", "a": ["2", "two", "2 hours", "two hours"], "line": 7}, {"q": "The best way to apply is", "o": ["by phone.", "on the website.", "in person at the centre."], "a": 1, "line": 8, "why": "The phone line is only staffed in the mornings."}]}, {"id": "s3", "section": 3, "unit": "Unit 3 · Futures", "title": "Planning a Presentation", "kind": "Matching and note completion", "setting": "Two students, Lucy and Tom, talk to their tutor about a presentation on transport in the future.", "how": "Who will do each task? Choose A, B, C or D. Then complete the notes with ONE WORD AND/OR A NUMBER.", "tip": "In Section 3 there are two or three speakers, so you must follow <b>who</b> says what. People often suggest an idea and then <b>reject</b> it, so wait until the decision is final.", "options": [["A", "Lucy"], ["B", "Tom"], ["C", "both Lucy and Tom"], ["D", "neither of them"]], "lines": [["Tutor", "So, you two are presenting on transport in the future. How are you going to divide the work?"], ["Lucy", "Well, we've started. I've already found some good articles on self-driving cars, so I'll research those."], ["Tom", "And I'm really interested in high-speed trains, so I'd like to look at those. I thought I'd compare a few countries."], ["Tutor", "Good. What about the flying cars you mentioned last week?"], ["Lucy", "We decided that's a bit too far in the future. There isn't much reliable information, so we've dropped it."], ["Tutor", "Sensible. And who's going to design the slides?"], ["Tom", "Lucy's much better at design than me, so she'll do the slides."], ["Lucy", "But Tom's going to write the introduction and the conclusion, because he's good at summarising."], ["Tutor", "And the survey? You said you wanted to ask other students how they travel to the campus."], ["Tom", "We'll both do that. We're going to stand outside the library on Monday and Tuesday."], ["Tutor", "Fine. Now, how long is the presentation?"], ["Lucy", "Fifteen minutes, plus five minutes for questions."], ["Tutor", "Then I'd suggest you practise it together at least twice. And remember to send me your slides by Thursday, so I can check them before Friday's session."]], "qs": [{"q": "research self-driving cars", "a": "A", "line": 1}, {"q": "compare high-speed trains in different countries", "a": "B", "line": 2}, {"q": "research flying cars", "a": "D", "line": 4, "why": "They \"dropped it\": nobody will do it."}, {"q": "design the slides", "a": "A", "line": 6, "why": "Tom says it, but the job is Lucy's."}, {"q": "write the introduction and conclusion", "a": "B", "line": 7}, {"q": "carry out the survey", "a": "C", "line": 9}, {"q": "Length of the presentation: ______ minutes (plus questions)", "a": ["15", "fifteen"], "line": 11, "why": "Five minutes is for questions."}, {"q": "Send the slides to the tutor by ______", "a": ["thursday"], "line": 12, "why": "Friday is the day of the session."}]}, {"id": "s4", "section": 4, "unit": "Unit 7 · Languages", "title": "Why Is English Spelling So Strange?", "kind": "Sentence completion", "setting": "Part of a university lecture on the history of English spelling.", "how": "Complete the sentences. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.", "tip": "Section 4 is a lecture with no break in the middle. Use the question words to <b>follow your place</b>: years, names and signpost phrases like <i>the next important event</i> or <i>finally</i> tell you where you are.", "lines": [["Lecturer", "Good morning. Today I want to look at a question that every learner of English has asked at some point: why is English spelling so strange?"], ["Lecturer", "The answer lies in history. Over a thousand years ago, in the Old English period, words were mostly spelt the way they sounded. The k in \"knight\", for example, was actually pronounced."], ["Lecturer", "Things began to change after 1066, when French-speaking Normans took control of England. For around three hundred years, French was the language of the court and the law."], ["Lecturer", "French scribes brought their own spelling habits with them. For example, they began to write \"q u\" in words like \"queen\", which had previously been spelt with \"c w\"."], ["Lecturer", "The next important event was the arrival of printing. William Caxton set up the first printing press in England in 1476."], ["Lecturer", "Many of his early printers came from the Netherlands, and as there were no fixed rules, they sometimes spelt English words in Dutch ways. The \"h\" in \"ghost\" is often said to come from this period."], ["Lecturer", "At the same time, the pronunciation of English vowels was changing dramatically, in a process known as the Great Vowel Shift. Because printing had already begun to fix spellings, the written words stayed the same while the spoken words moved on."], ["Lecturer", "Finally, in the eighteenth century, dictionaries such as Samuel Johnson's, published in 1755, made many spellings standard. And in America, Noah Webster later simplified some spellings, which is why Americans write \"color\" without a \"u\"."]], "qs": [{"q": "In the Old English period, words were mostly spelt the way they ______.", "a": ["sounded"], "line": 1}, {"q": "After 1066, ______ was the language of the court and the law.", "a": ["french"], "line": 2}, {"q": "French scribes introduced their own spelling ______.", "a": ["habits"], "line": 3}, {"q": "The first printing press in England was set up in ______.", "a": ["1476"], "line": 4}, {"q": "Some of Caxton's printers came from the ______.", "a": ["netherlands", "the netherlands"], "line": 5}, {"q": "The change in how vowels were pronounced is called the Great ______.", "a": ["vowel shift"], "line": 6}, {"q": "Samuel Johnson's dictionary was published in ______.", "a": ["1755"], "line": 7}, {"q": "In America, Noah Webster ______ some spellings.", "a": ["simplified"], "line": 7}]}], TIMINGS = {"s1": [[0.6, 4.58], [5.28, 9.9], [10.6, 14.68], [15.38, 16.71], [17.41, 19.44], [20.14, 26.63], [27.33, 34.0], [34.7, 36.71], [37.41, 44.57], [45.27, 46.88], [47.58, 49.68], [50.38, 52.33], [53.03, 54.77], [55.47, 58.41], [59.11, 61.13], [61.83, 66.14], [66.84, 70.36], [71.06, 72.75], [73.45, 83.84], [84.54, 87.31]], "s2": [[0.6, 10.83], [11.18, 25.09], [25.44, 31.9], [32.25, 41.27], [41.62, 48.68], [49.03, 59.36], [59.71, 69.43], [69.78, 74.62], [74.97, 88.42]], "s3": [[0.6, 6.42], [7.12, 13.37], [14.07, 20.34], [21.04, 24.81], [25.51, 31.75], [32.45, 35.55], [36.25, 39.77], [40.47, 45.62], [46.32, 51.78], [52.48, 56.76], [57.46, 60.51], [61.21, 64.12], [64.82, 74.37]], "s4": [[0.6, 8.38], [8.73, 19.85], [20.2, 30.51], [30.86, 40.57], [40.92, 49.11], [49.46, 60.89], [61.24, 75.92], [76.27, 91.04]]};/*END*/
+const STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const $app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const starsFor = (s, t) => { const p = t ? s / t : 0; return p >= .9 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0; };
+const starRow = n => [0,1,2].map(k => STAR.replace('class="star"', `class="star${k < n ? ' on' : ''}"`)).join('');
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+let best = {};
+try { best = JSON.parse(localStorage.getItem('listening-best') || '{}') || {}; } catch (e) {}
+const saveBest = () => { try { localStorage.setItem('listening-best', JSON.stringify(best)); } catch (e) {} };
+const SECT = {1:'Section 1 · everyday conversation', 2:'Section 2 · talk on a social topic', 3:'Section 3 · discussion in a study setting', 4:'Section 4 · academic lecture'};
+
+function home() {
+  stopAudio();
+  let tot = 0; RECS.forEach(r => tot += best[r.id] || 0);
+  document.getElementById('total').innerHTML = STAR.replace('class="star"', 'class="star on"') + `${tot} / ${RECS.length * 3}`;
+  $app.innerHTML = `<div class="about"><b>How it works:</b> read the questions, press play and answer while you listen. In <b>exam mode</b> you hear the recording once, like the real test. In <b>practice mode</b> you can pause and rewind. Afterwards, the transcript shows where each answer was.</div>
+    <div class="grid">${RECS.map((r, k) => `<button class="rec" data-k="${k}" style="--c:var(--s${r.section})"><span class="sec">SECTION ${r.section} · ${r.unit.toUpperCase()}</span>
+      <span class="eq" aria-hidden="true">${[10,22,14,26,8,18,24,12,20,6,16,22,10].map(h => `<i style="height:${h}px"></i>`).join('')}</span>
+      <h3>${esc(r.title)}</h3><p>${esc(r.kind)}</p><span class="foot"><span>${starRow(best[r.id] || 0)}</span><span class="n">${r.qs.length} questions</span></span></button>`).join('')}</div>`;
+  $app.querySelectorAll('.rec').forEach(b => b.onclick = () => openRec(RECS[+b.dataset.k]));
+}
+
+// ---------- audio ----------
+let A = null, peaks = null, raf = 0, mode = 'exam', R = null, segEnd = null;
+function stopAudio() { if (A) { A.pause(); A.onended = null; } A = null; cancelAnimationFrame(raf); segEnd = null; }
+async function loadPeaks(id) {
+  try {
+    const buf = await (await fetch(`audio/${id}.mp3`)).arrayBuffer();
+    const ctx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 2, 44100);
+    const au = await ctx.decodeAudioData(buf); const d = au.getChannelData(0), n = 160, step = Math.floor(d.length / n), out = [];
+    for (let i = 0; i < n; i++) { let m = 0; for (let j = i * step; j < (i + 1) * step; j += 16) m = Math.max(m, Math.abs(d[j])); out.push(m); }
+    const mx = Math.max(...out) || 1; return out.map(v => v / mx);
+  } catch (e) { return Array.from({length: 160}, (_, i) => .3 + .5 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .37))); }
+}
+function draw() {
+  const cv = document.getElementById('wave'); if (!cv || !peaks) return;
+  const css = getComputedStyle(document.documentElement), dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  const p = A && A.duration ? A.currentTime / A.duration : 0, n = peaks.length, bw = w / n;
+  peaks.forEach((v, i) => { const bh = Math.max(3, v * (h - 10)); g.fillStyle = i / n < p ? css.getPropertyValue('--onair') : css.getPropertyValue('--wave'); g.fillRect(i * bw + 1, (h - bh) / 2, Math.max(1, bw - 2), bh); });
+  const t = document.getElementById('time'); if (t && A) t.textContent = `${fmt(A.currentTime || 0)} / ${fmt(A.duration || 0)}`;
+  if (A && !A.paused) {
+    if (segEnd !== null && A.currentTime >= segEnd) { A.pause(); segEnd = null; setPlayIcon(); }
+    markNow(); raf = requestAnimationFrame(draw);
+  }
+}
+function setPlayIcon() { const b = document.getElementById('play'); if (b) b.innerHTML = A && !A.paused ? PAUSE : PLAY; }
+function markNow() {
+  if (!R || !R.checked || !A) return; const tm = TIMINGS[R.r.id] || [];
+  document.querySelectorAll('.ln').forEach((el, i) => el.classList.toggle('now', !!tm[i] && A.currentTime >= tm[i][0] && A.currentTime <= tm[i][1] + .3));
+}
+
+// ---------- a recording ----------
+function openRec(r) {
+  stopAudio(); R = {r, checked: false, played: false};
+  A = new Audio(`audio/${r.id}.mp3`); A.preload = 'auto';
+  A.onended = () => { setPlayIcon(); draw(); if (mode === 'exam' && !R.checked) document.getElementById('note').textContent = 'The recording has finished. Check your answers and press "Check answers".'; };
+  A.onloadedmetadata = draw;
+  $app.innerHTML = `<div class="bar"><button class="back" id="back">← All recordings</button><span class="title">${esc(r.title)}</span><span class="score" id="score"></span></div>
+    <div class="desk"><section class="player" style="--c:var(--s${r.section})">
+      <span class="sec">${SECT[r.section].toUpperCase()}</span><p>${esc(r.setting)}</p>
+      <div class="modes" role="group" aria-label="Mode"><button data-m="exam" aria-pressed="${mode === 'exam'}">Exam mode · play once</button><button data-m="practice" aria-pressed="${mode === 'practice'}">Practice mode</button></div>
+      <canvas class="wave" id="wave" aria-label="Recording waveform"></canvas>
+      <div class="ctl"><button class="play" id="play" aria-label="Play">${PLAY}</button>
+        <button class="sm" id="rw">−5 s</button><button class="sm" id="spd">Speed 1×</button><span class="time" id="time">0:00</span></div>
+      <p class="note" id="note">Before you listen, read the questions on the right.</p>
+    </section>
+    <section class="paper" id="paper">${paperHtml(r)}<div class="row"><button class="go" id="check">Check answers</button></div><div id="out"></div></section></div>`;
+  document.getElementById('back').onclick = home;
+  document.querySelectorAll('.modes button').forEach(b => b.onclick = () => { if (R.played && !R.checked) return; mode = b.dataset.m; document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x === b)); applyMode(); });
+  document.getElementById('play').onclick = () => {
+    if (!A) return;
+    const free = mode === 'practice' || R.checked;
+    if (A.paused) { if (!free && R.played) return; segEnd = null; A.play().catch(() => {}); R.played = true; raf = requestAnimationFrame(draw); }
+    else if (free) A.pause();
+    setPlayIcon(); applyMode();
+  };
+  A.onplay = setPlayIcon; A.onpause = setPlayIcon;
+  document.getElementById('rw').onclick = () => { A.currentTime = Math.max(0, A.currentTime - 5); draw(); };
+  document.getElementById('spd').onclick = e => { A.playbackRate = A.playbackRate === 1 ? .85 : 1; e.target.textContent = `Speed ${A.playbackRate === 1 ? '1' : '0.85'}×`; };
+  document.getElementById('wave').onclick = e => { if (!(mode === 'practice' || R.checked) || !A.duration) return; const rc = e.target.getBoundingClientRect(); A.currentTime = (e.clientX - rc.left) / rc.width * A.duration; segEnd = null; draw(); };
+  wirePaper(r);
+  document.getElementById('check').onclick = check;
+  applyMode();
+  loadPeaks(r.id).then(p => { peaks = p; draw(); });
+  window.addEventListener('resize', draw);
+}
+function applyMode() {
+  const free = mode === 'practice' || R.checked;
+  ['rw', 'spd'].forEach(id => { const b = document.getElementById(id); if (b) b.hidden = !free; });
+  document.getElementById('wave').classList.toggle('locked', !free);
+  document.getElementById('play').disabled = !free && R.played;
+  const note = document.getElementById('note');
+  if (note && R.played && !R.checked) note.textContent = mode === 'exam' ? 'Exam mode: the recording plays once, without stopping.' : 'Practice mode: pause, rewind or slow down whenever you need.';
+}
+
+// question paper
+function inp(n) { return `<span class="qn">${n}</span><input class="ans" id="a${n}" autocomplete="off" spellcheck="false" aria-label="Answer ${n}">`; }
+function paperHtml(r) {
+  let h = `<div class="how">${esc(r.how)}</div>`;
+  if (r.form) h += `<div class="form">${r.form.map(([l, v]) => `<div class="fr"><span>${esc(l)}</span><span>${esc(v).replace(/\{(\d+)\}/g, (_, n) => inp(n))}</span></div>`).join('')}</div><div id="whys"></div>`;
+  else {
+    if (r.options) h += `<div class="key">${r.options.map(([L, n]) => `<span><b>${L}</b> ${esc(n)}</span>`).join('')}</div>`;
+    h += r.qs.map((q, i) => {
+      const n = i + 1;
+      if (q.o) return `<div class="q"><span class="qt"><span class="qn">${n}</span>${esc(q.q)}</span><div class="row" data-q="${n}">${q.o.map((o, j) => `<button class="chip" data-v="${j}" aria-pressed="false">${'ABC'[j]}&nbsp; ${esc(o)}</button>`).join('')}</div><div class="why" id="w${n}"></div></div>`;
+      if (typeof q.a === 'string') return `<div class="q"><span class="qt"><span class="qn">${n}</span>${esc(q.q)}</span><div class="row" data-q="${n}">${r.options.map(([L]) => `<button class="chip" data-v="${L}" aria-pressed="false">${L}</button>`).join('')}</div><div class="why" id="w${n}"></div></div>`;
+      if (q.q.includes('______')) return `<div class="q"><span class="qt" style="font-weight:400">${esc(q.q).replace('______', inp(n))}</span><div class="why" id="w${n}"></div></div>`;
+      return `<div class="q"><span class="qt"><span class="qn">${n}</span>${esc(q.q)}</span><div class="row"><input class="ans" id="a${n}" autocomplete="off" spellcheck="false" aria-label="Answer ${n}"></div><div class="why" id="w${n}"></div></div>`;
+    }).join('');
+  }
+  return h;
+}
+function wirePaper() {
+  document.querySelectorAll('#paper .row[data-q]').forEach(row => row.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    if (R.checked) return; row.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+}
+const norm = s => s.toLowerCase().replace(/£/g, '').replace(/[.,!?;]+$/, '').replace(/\s+/g, ' ').trim();
+function check() {
+  const r = R.r; if (R.checked) return;
+  if (A && !A.paused && mode === 'exam') A.pause();
+  R.checked = true; let score = 0;
+  r.qs.forEach((q, i) => {
+    const n = i + 1; let ok = false, right = '';
+    if (q.o || typeof q.a === 'string') {
+      const row = document.querySelector(`.row[data-q="${n}"]`), sel = row.querySelector('[aria-pressed="true"]');
+      const rv = q.o ? String(q.a) : q.a; ok = !!sel && sel.dataset.v === rv;
+      row.querySelectorAll('.chip').forEach(x => { x.disabled = true; if (x.dataset.v === rv) x.classList.add('ok'); else if (x === sel) x.classList.add('bad'); });
+    } else {
+      const el = document.getElementById('a' + n), v = el.value;
+      ok = q.digits ? v.replace(/\D/g, '') === q.a[0] : q.a.includes(norm(v));
+      el.disabled = true; el.classList.add(ok ? 'ok' : 'bad'); right = q.digits ? '07712 483 960' : q.a[0];
+      if (!ok) el.insertAdjacentHTML('afterend', `<span class="fix">${esc(right)}</span>`);
+    }
+    if (ok) score++;
+    const w = document.getElementById('w' + n) || (() => { const d = document.createElement('div'); d.className = 'why'; document.getElementById('whys').appendChild(d); return d; })();
+    w.innerHTML = `${r.form ? `<b>${n}.</b> ` : ''}${ok ? '✓' : '✗'} ${q.why ? q.why + ' ' : ''}<button class="jump" data-line="${q.line}">Play this part</button>`;
+  });
+  const n = starsFor(score, r.qs.length);
+  if (n > (best[r.id] || 0)) { best[r.id] = n; saveBest(); }
+  document.getElementById('score').textContent = `${score} / ${r.qs.length}`;
+  const hl = new Set(r.qs.map(q => q.line)), tm = TIMINGS[r.id] || [];
+  const k = RECS.indexOf(r), nx = RECS[k + 1];
+  document.getElementById('check').hidden = true;
+  document.getElementById('out').innerHTML = `<div class="result"><div class="stars">${starRow(n)}</div><div class="big">${score} / ${r.qs.length}</div>
+      <div class="tip">${r.tip}</div>
+      <div class="row"><button class="chip" id="again">Try again</button>${nx ? `<button class="go" id="nx">Next: Section ${nx.section}</button>` : '<button class="go" id="hm">All recordings</button>'}</div></div>
+    <div class="script"><h3>Transcript</h3><p class="why" style="margin:0">Yellow lines contain answers. Tap any line to hear it again.</p>
+      ${r.lines.map(([spk, t], i) => `<button class="ln${hl.has(i) ? ' hl' : ''}" data-line="${i}"><b style="color:var(--s${r.section})">${esc(spk)}</b><span>${esc(t)}</span></button>`).join('')}</div>`;
+  const playLine = i => { if (!tm[i] || !A) return; A.currentTime = tm[i][0]; segEnd = tm[i][1] + .2; A.play().catch(() => {}); raf = requestAnimationFrame(draw); };
+  document.querySelectorAll('[data-line]').forEach(b => b.onclick = () => playLine(+b.dataset.line));
+  document.getElementById('again').onclick = () => openRec(r);
+  if (nx) document.getElementById('nx').onclick = () => openRec(nx); else document.getElementById('hm').onclick = home;
+  [523, 659, 784].forEach((f, j) => setTimeout(() => { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.06, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .25); o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .25); } catch (e) {} }, j * 110));
+  applyMode();
+}
+home();
+</script>
+
+</body>
+</html>
