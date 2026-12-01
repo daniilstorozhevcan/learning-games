@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pattern Detective · Phonics Fun</title>
+<meta name="description" content="Math game about patterns and formulae: find the rule for number and shape patterns, then use it forwards and backwards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Pattern Detective: patterns and formulae (nth term) for Grades 5-6.
+   Five missions: find the step, choose the rule, counter shapes, stick shapes, use the rule.
+   All patterns and pictures are generated here; nothing is copied from a textbook. */
+:root{
+  --bg:#F3F1FF; --card:#FFFFFF; --ink:#1F2340; --muted:#5B6185; --line:#DCD8F5;
+  --accent:#6B4FD3; --accent-d:#4B33A8; --accent-t:#EEEAFB; --gold:#E9A61B; --gold-t:#FDF3DF;
+  --ok:#1E8E58; --ok-t:#E1F4EA; --bad:#C9303F; --bad-t:#FCE6E8; --stick:#B06D2E; --slot:#A2A7CC; --stage:#FAF9FF;
+  --display:"Baloo 2","Comic Sans MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141633; --card:#1F2247; --ink:#F1F2FF; --muted:#B4B8DD; --line:#373B72; --accent:#A592FF; --accent-d:#C9BDFF; --accent-t:#2B2862;
+  --gold:#F2BC4B; --gold-t:#3B311C; --ok:#5ED39A; --ok-t:#163A2B; --bad:#FF7F8C; --bad-t:#44202A; --stick:#E5A465; --slot:#6E74A6; --stage:#181A3D;
+  color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 48px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:clamp(36px,7vw,56px);font-weight:800;color:var(--accent)}
+.top p{margin:2px 0 0;color:var(--muted)}
+.total{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:22px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 18px;font-weight:800}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.mcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.mcard:hover{transform:translateY(-3px);border-color:var(--accent)}
+.mcard .ic{font-size:40px;line-height:1}
+.mcard h3{font-size:23px}
+.mcard p{margin:0;color:var(--muted);font-size:15px}
+.mcard .tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.mcard .stars{font-weight:800;color:var(--gold)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.learn{display:grid;gap:14px}
+.learn .card h2{font-size:26px;color:var(--accent);margin-bottom:6px}
+.learn ol{margin:6px 0 0;padding-left:22px}
+.learn li{margin:8px 0}
+.formula{font-family:var(--display);font-weight:800;font-size:1.15em;color:var(--accent-d);background:var(--accent-t);border-radius:10px;padding:0 8px;white-space:nowrap}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mhead h2{font-size:28px}
+.back{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:800}
+.dots{display:flex;gap:6px}
+.dots span{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots span.on{background:var(--accent)} .dots span.star{background:var(--gold)}
+.board{background:var(--stage);border:2px solid var(--line);border-radius:20px;padding:14px;margin-bottom:14px;overflow-x:auto}
+.shapes{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;justify-content:center;margin-bottom:12px}
+.shape{display:flex;flex-direction:column;align-items:center;gap:4px}
+.shape small{font-weight:800;color:var(--muted);font-size:13px}
+.shape svg{display:block;max-width:100%;height:auto}
+.shape.build small{color:var(--accent)}
+.slot{cursor:pointer}
+table.t{border-collapse:collapse;margin:0 auto;font-weight:800;background:var(--card)}
+table.t th,table.t td{border:2px solid var(--line);padding:6px 10px;text-align:center;min-width:44px}
+table.t th{background:var(--accent-t);text-align:left;white-space:nowrap}
+table.t td.q{color:var(--accent)}
+table.t td.new{background:var(--gold-t)}
+table.t tr.help td,table.t tr.help th{background:var(--gold-t);color:var(--ink)}
+table.t td.ok{color:var(--ok)} table.t td.no{color:var(--bad)}
+.steps-row{display:flex;justify-content:center;gap:0;margin-top:4px;font-weight:800;color:var(--accent);font-size:15px}
+.machine{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-family:var(--display);font-weight:800;font-size:22px}
+.machine .box{background:var(--card);border:3px solid var(--accent);border-radius:14px;padding:6px 14px;min-width:56px;text-align:center}
+.machine .op{background:var(--accent);color:#fff;border-radius:14px;padding:6px 14px}
+.machine .arrow{color:var(--muted)}
+.ask{font-size:20px;font-weight:800;margin:0 0 12px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.choice{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px;font-family:var(--display);font-weight:800;font-size:22px}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice.right{background:var(--ok-t);border-color:var(--ok);color:var(--ok)}
+.choice.wrong{background:var(--bad-t);border-color:var(--bad);color:var(--bad);opacity:.8}
+.numrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.numrow input{font:800 24px var(--display);width:140px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:14px;padding:12px 20px;font-family:var(--display);font-weight:800;font-size:19px}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.fb{min-height:1.5em;margin-top:12px;font-weight:700}
+.fb .ok{color:var(--ok)} .fb .no{color:var(--bad)}
+.fb .note{display:block;margin-top:6px;background:var(--accent-t);border-radius:14px;padding:10px 12px;font-weight:600;color:var(--ink)}
+.fb table.t{margin:8px 0 0}
+.go{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.end{text-align:center;padding:20px 10px}
+.end .big{font-size:64px}
+.end h2{font-size:32px;margin:6px 0}
+.mascot{font-size:30px}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.mcard{transition:none}}
+@media (max-width:520px){table.t th,table.t td{padding:5px 6px;min-width:30px;font-size:15px}table.t th{white-space:normal;max-width:96px}table.t td{white-space:nowrap}.board{padding:10px}}
+@media (max-width:420px){.ask{font-size:18px}.choice{font-size:19px;padding:10px}.btn{font-size:17px}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🕵️ Pattern Detective</h1>
+      <p>Math · Patterns and formulae · Find the rule, then use it!</p>
+    </div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--accent)}</style>
+    <div class="total" id="total"></div>
+  </div>
+  <div class="tabs" role="group" aria-label="Sections">
+    <button type="button" data-tab="learn" aria-pressed="false">📖 Learn</button>
+    <button type="button" data-tab="play" aria-pressed="true">🔎 Missions</button>
+  </div>
+  <div id="app" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const KEY = 'dch-pattern-detective';
+const app = document.getElementById('app');
+const COLORS = ['#F2B33D', '#E8553F', '#3E7BE0', '#2FA866', '#9B59D0', '#F07FB0', '#1BB5C4', '#E07A1F'];
+const PRAISE = ['Great detective work!', 'Case solved!', 'Brilliant!', 'Super sleuthing!', 'Spot on!', 'Well done!'];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.random() * a.length | 0];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const MINUS = '−';
+const num = v => v < 0 ? MINUS + Math.abs(v) : String(v);
+
+/* a rule is a*n + b */
+const f = (r, n) => r.a * n + r.b;
+function fmt(r, letter = 'n') {
+  const t = (r.a === 1 ? '' : r.a) + letter;
+  return r.b === 0 ? t : `${t} ${r.b > 0 ? '+' : MINUS} ${Math.abs(r.b)}`;
+}
+const same = (p, q) => p.a === q.a && p.b === q.b;
+
+/* ---------- progress ---------- */
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
+function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch {} }
+let prog = load();
+
+/* ---------- sound ---------- */
+let actx = null;
+function tone(freqs, dur = .1) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime;
+    freqs.forEach((fr, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), s = t + i * dur;
+      o.frequency.value = fr; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.14, s + .01); g.gain.exponentialRampToValueAtTime(.001, s + dur * 1.8);
+      o.connect(g).connect(actx.destination); o.start(s); o.stop(s + dur * 2);
+    });
+  } catch {}
+}
+const sfx = { good: () => tone([660, 880]), bad: () => tone([300, 220], .12), tap: () => tone([520], .05), win: () => tone([523, 659, 784, 1046], .12) };
+
+/* ---------- pictures ---------- */
+// Counter shapes: shape 1 is one row of f(1) counters; every next shape adds a row of a counters.
+function counterRows(r, s) { return [f(r, 1), ...Array(s - 1).fill(r.a)]; }
+function counterSVG(rows, build) {
+  const G = 24, R = 9.5, w = Math.max(...rows) * G, h = rows.length * G;
+  let out = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${rows.reduce((x, y) => x + y, 0)} counters">`;
+  rows.forEach((n, ri) => {
+    const x0 = (w - n * G) / 2;
+    for (let k = 0; k < n; k++) {
+      const cx = x0 + k * G + G / 2, cy = ri * G + G / 2;
+      if (build && ri === rows.length - 1) out += `<circle class="slot" data-k="${k}" data-c="${COLORS[ri % COLORS.length]}" cx="${cx}" cy="${cy}" r="${R}" fill="transparent" stroke="var(--slot)" stroke-width="2.5" stroke-dasharray="4 3"><title>Tap to add a counter</title></circle>`;
+      else out += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${COLORS[ri % COLORS.length]}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`;
+    }
+  });
+  return out + '</svg>';
+}
+
+// Stick shapes: lists of line segments, shared sticks counted once.
+const W = 40, TH = 34.64;
+function dedupe(segs) {
+  const seen = new Map();
+  segs.forEach(s => { const p = [[s[0], s[1]], [s[2], s[3]]].map(q => q.map(v => Math.round(v * 10) / 10)).sort((m, n) => m[0] - n[0] || m[1] - n[1]); seen.set(JSON.stringify(p), s); });
+  return seen;
+}
+const STICKS = {
+  triangles: { name: 'triangles', rule: { a: 2, b: 1 }, segs(S) {
+    const s = [];
+    for (let i = 0; i < S; i++) {
+      if (i % 2 === 0) { const x = (i / 2) * W; s.push([x, 0, x + W, 0], [x, 0, x + W / 2, -TH], [x + W, 0, x + W / 2, -TH]); }
+      else { const x = ((i - 1) / 2) * W + W / 2; s.push([x, -TH, x + W, -TH], [x, -TH, x + W / 2, 0], [x + W, -TH, x + W / 2, 0]); }
+    }
+    return dedupe(s);
+  } },
+  squares: { name: 'squares', rule: { a: 3, b: 1 }, segs(S) {
+    const s = [];
+    for (let i = 0; i < S; i++) { const x = i * W; s.push([x, 0, x + W, 0], [x, -W, x + W, -W], [x, 0, x, -W], [x + W, 0, x + W, -W]); }
+    return dedupe(s);
+  } },
+  houses: { name: 'houses', rule: { a: 5, b: 1 }, segs(S) {
+    const s = [];
+    for (let i = 0; i < S; i++) { const x = i * W; s.push([x, 0, x + W, 0], [x, -W, x + W, -W], [x, 0, x, -W], [x + W, 0, x + W, -W], [x, -W, x + W / 2, -W - 26], [x + W / 2, -W - 26, x + W, -W]); }
+    return dedupe(s);
+  } },
+};
+function stickSVG(kind, S, build) {
+  const all = STICKS[kind].segs(S), prev = build ? STICKS[kind].segs(S - 1) : new Map();
+  const pts = [...all.values()].flat();
+  const xs = pts.filter((_, i) => i % 2 === 0), ys = pts.filter((_, i) => i % 2 === 1);
+  const pad = 8, minX = Math.min(...xs) - pad, minY = Math.min(...ys) - pad, w = Math.max(...xs) - minX + pad, h = Math.max(...ys) - minY + pad;
+  let out = `<svg viewBox="${minX} ${minY} ${w} ${h}" width="${w * 1.1}" height="${h * 1.1}" role="img" aria-label="${all.size} sticks">`;
+  let k = 0;
+  for (const [key, s] of all) {
+    if (build && !prev.has(key)) {
+      out += `<g class="slot" data-k="${k++}"><line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="transparent" stroke-width="16"/><line class="vis" x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="var(--slot)" stroke-width="5" stroke-dasharray="5 5" stroke-linecap="round"/><title>Tap to add a stick</title></g>`;
+    } else out += `<line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="var(--stick)" stroke-width="6" stroke-linecap="round"/>`;
+  }
+  return out + '</svg>';
+}
+
+function table(topLabel, tops, rowLabel, vals, opts = {}) {
+  const cell = (v, i) => `<td class="${v === '?' ? 'q' : ''}${opts.newAt === i ? ' new' : ''}">${v}</td>`;
+  let h = `<table class="t"><tr><th scope="row">${topLabel}</th>${tops.map(t => `<td>${t}</td>`).join('')}</tr>`;
+  h += `<tr><th scope="row">${rowLabel}</th>${vals.map(cell).join('')}</tr>`;
+  if (opts.help) h += `<tr class="help"><th scope="row">${opts.help.label}</th>${opts.help.vals.map(v => `<td>${v}</td>`).join('')}</tr>`;
+  return h + '</table>';
+}
+// "check" table: does a rule fit the numbers? used in feedback
+function checkTable(r, rule, ns, letter = 'n') {
+  return `<table class="t"><tr><th scope="row">${letter}</th>${ns.map(n => `<td>${n}</td>`).join('')}</tr>
+    <tr><th scope="row">${fmt(rule, letter)}</th>${ns.map(n => `<td class="${f(rule, n) === f(r, n) ? 'ok' : 'no'}">${num(f(rule, n))} ${f(rule, n) === f(r, n) ? '✓' : '✗'}</td>`).join('')}</tr>
+    <tr><th scope="row">Table</th>${ns.map(n => `<td>${num(f(r, n))}</td>`).join('')}</tr></table>`;
+}
+
+// wrong formulas that look right (same first number, right step with wrong start, etc.)
+function decoys(r, count) {
+  const c = [{ a: r.a + 1, b: r.b - 1 }, { a: r.a - 1, b: r.b + 1 }, { a: r.a, b: -r.b }, { a: r.a, b: r.b + (r.b >= 0 ? 1 : -1) },
+             { a: r.a, b: r.b - 2 }, { a: r.a + 2, b: r.b - 2 }, { a: f(r, 1), b: 0 }, { a: r.a, b: 0 }];
+  const out = [];
+  for (const d of shuffle(c)) if (d.a >= 1 && !same(d, r) && !out.some(o => same(o, d)) && out.length < count) out.push(d);
+  return out;
+}
+function opText(r) { return r.b === 0 ? '' : `${r.b > 0 ? '+' : MINUS} ${Math.abs(r.b)}`; }
+function backwardsHint(r, v) {
+  return r.b === 0 ? `Undo × ${r.a}: ${v} ÷ ${r.a} = ${v / r.a}.`
+    : `Work backwards. Undo ${opText(r)} first: ${num(v)} ${r.b > 0 ? MINUS : '+'} ${Math.abs(r.b)} = ${num(v - r.b)}. Then undo × ${r.a}: ${num(v - r.b)} ÷ ${r.a} = ${(v - r.b) / r.a}.`;
+}
+
+/* ---------- missions ---------- */
+const MISSIONS = [
+  { id: 'step', icon: '👣', title: 'Spot the Step', tag: 'Warm-up', desc: 'How much does the pattern grow each time? The step gives the first part of the rule.', rounds: 5, allow: 0, make: roundStep },
+  { id: 'rule', icon: '🔎', title: 'Choose the Rule', tag: 'Formulae', desc: 'Pick the formula that works for every number in the table.', rounds: 6, allow: 0, make: roundRule },
+  { id: 'counters', icon: '🟡', title: 'Counter Shapes', tag: 'Shape patterns', desc: 'Add counters to build the next shape, find the formula, then predict big shapes.', rounds: 3, allow: 1, make: roundCounters },
+  { id: 'sticks', icon: '🪵', title: 'Stick Shapes', tag: 'Shape patterns', desc: 'Add sticks to make triangles, squares and houses. How many sticks for shape 25?', rounds: 3, allow: 1, make: roundSticks },
+  { id: 'use', icon: '⚙️', title: 'Use the Rule', tag: 'Forwards and backwards', desc: 'Find the 10th, 25th or 100th number. Then work backwards to find n.', rounds: 8, allow: 0, make: roundUse },
+];
+const totalMax = MISSIONS.reduce((s, m) => s + m.rounds, 0);
+function totalStars() { return MISSIONS.reduce((s, m) => s + (prog[m.id] || 0), 0); }
+function drawTotal() { document.getElementById('total').textContent = `⭐ ${totalStars()} / ${totalMax}`; }
+
+// 1. Spot the Step
+function roundStep(i) {
+  const r = { a: rnd(2, i < 2 ? 5 : 9), b: i < 2 ? rnd(0, 5) : rnd(-4, 6) };
+  const ns = [1, 2, 3, 4, 5], vals = ns.map(n => f(r, n));
+  const steps = [];
+  let showSteps = false;
+  const board = el => { el.innerHTML = table('n', ns, 'Number', vals.map(num)) + (showSteps ? `<div class="steps-row">${ns.slice(1).map(() => `<span style="width:64px">+${r.a}</span>`).join('')}</div>` : ''); };
+  const stepChoices = shuffle([r.a, ...shuffle([r.a + 1, r.a - 1, r.a * 2, f(r, 1) === r.a ? r.a + 2 : f(r, 1)].filter((v, k, s) => v > 0 && v !== r.a && s.indexOf(v) === k)).slice(0, 3)]);
+  steps.push({ type: 'choice', q: 'How much bigger does each number get?', choices: stepChoices.map(String), answer: stepChoices.indexOf(r.a),
+    right: () => { showSteps = true; return `Each number is <b>${r.a}</b> more than the one before.`; },
+    wrong: () => `Look at two numbers next to each other: ${num(vals[1])} ${MINUS} ${num(vals[0])} = ${r.a}.` });
+  const starts = shuffle([`${r.a === 1 ? '' : r.a}n`, `n + ${r.a}`, `${r.a + 1}n`, `${r.a}`]);
+  steps.push({ type: 'choice', q: `The step is ${r.a}. So the rule starts with…`, choices: starts, answer: starts.indexOf(`${r.a}n`),
+    right: () => `Yes! A step of ${r.a} means the rule starts with <span class="formula">${r.a}n</span> (${r.a} × n). The full rule here is <span class="formula">${fmt(r)}</span>.`,
+    wrong: () => `When the numbers go up by ${r.a} each time, they follow the ${r.a} times table, so the rule starts with ${r.a}n.` });
+  return { board, steps };
+}
+
+// 2. Choose the Rule
+function roundRule(i) {
+  let r;
+  if (i === 5) r = { a: 1, b: -rnd(2, 6) };            // like n − 4: numbers go below zero
+  else r = { a: rnd(2, 6), b: rnd(-5, 5) };
+  const ns = [1, 2, 3, 4, 5];
+  const opts = shuffle([r, ...decoys(r, 3)]);
+  const board = el => { el.innerHTML = table('n', [...ns, 'n'], 'Number', [...ns.map(n => num(f(r, n))), '?']); };
+  return { board, steps: [{ type: 'choice', q: 'Which rule makes every number in the table?', choices: opts.map(o => fmt(o)), answer: opts.indexOf(r),
+    right: () => `Check n = 3: ${r.a === 1 ? '' : r.a + ' × '}3 ${opText(r)} = ${num(f(r, 3))} ✓. The rule is <span class="formula">${fmt(r)}</span>.`,
+    wrong: k => `Let's check <b>${fmt(opts[k])}</b> on every number:${checkTable(r, opts[k], ns)}Tip: first find the step, then check the first number.` }] };
+}
+
+// shared guided steps for shape patterns (counters and sticks)
+function shapeSteps(r, cfg) {
+  const { noun, letter, onShape, big, labelRule } = cfg;
+  const L = letter;
+  const steps = [];
+  const stepCh = shuffle([r.a, ...[r.a + 1, f(r, 1), r.a - 1, r.a + 2].filter((v, k, s) => v > 0 && v !== r.a && s.indexOf(v) === k).slice(0, 3)]);
+  steps.push({ type: 'choice', q: `How many ${noun} are added to make each new shape?`, choices: stepCh.map(String), answer: stepCh.indexOf(r.a),
+    right: () => `Each new shape has <b>${r.a}</b> more ${noun}. So the formula starts with <span class="formula">${r.a}${L}</span>.`,
+    wrong: () => `Look at the table: ${f(r, 2)} ${MINUS} ${f(r, 1)} = ${r.a}.` });
+  const opts = shuffle([r, ...decoys(r, 4)]);
+  steps.push({ type: 'choice', q: `Which formula gives the number of ${noun}? Use the 🔎 clue if you need it.`, choices: opts.map(o => `${labelRule}${fmt(o, L)}`), answer: opts.indexOf(r), clue: true,
+    right: () => { cfg.state.help = true; return `${r.a} × ${L} is always ${r.b === 0 ? 'exactly right' : `${Math.abs(r.b)} ${r.b > 0 ? 'less' : 'more'} than the ${noun}, so we ${r.b > 0 ? 'add' : 'take away'} ${Math.abs(r.b)}`}. The formula is <span class="formula">${labelRule}${fmt(r, L)}</span>.`; },
+    wrong: k => `Check <b>${fmt(opts[k], L)}</b>:${checkTable(r, opts[k], [1, 2, 3, 4], L)}` });
+  steps.push({ type: 'number', q: `How many ${noun} are in shape 5?`, answer: f(r, 5),
+    hint: `Use the formula: ${r.a} × 5 ${opText(r)}. Or add ${r.a} to shape 4.`,
+    right: () => { onShape(5); return `${r.a} × 5 ${opText(r)} = ${f(r, 5)}. Here is shape 5. Count them if you like!`; } });
+  steps.push({ type: 'number', q: `No drawing this time! How many ${noun} are in shape ${big}?`, answer: f(r, big),
+    hint: `Put ${L} = ${big} into the formula: ${r.a} × ${big} ${opText(r)}.`,
+    right: () => `${r.a} × ${big} ${opText(r)} = ${f(r, big)}. The formula saves you from drawing ${big} shapes!` });
+  const m = rnd(12, 24), v = f(r, m);
+  steps.push({ type: 'number', q: `Backwards! A shape uses ${v} ${noun}. What is its shape number?`, answer: m,
+    hint: backwardsHint(r, v),
+    right: () => `${r.a} × ${m} ${opText(r)} = ${v} ✓. It is shape ${m}.` });
+  return steps;
+}
+
+// 3. Counter Shapes (like a counter pattern exercise)
+const COUNTER_POOL = [{ a: 3, b: -1 }, { a: 2, b: 1 }, { a: 5, b: -3 }, { a: 3, b: 1 }, { a: 4, b: 1 }, { a: 5, b: -2 }, { a: 3, b: 2 }, { a: 2, b: 3 }, { a: 4, b: -1 }];
+function roundCounters(i, run) {
+  run.pool = run.pool || shuffle(COUNTER_POOL);
+  const r = run.pool[i % run.pool.length];
+  const state = { built: false, extra: [], help: false, showHelp: false };
+  const board = el => {
+    const shapes = [1, 2, 3].map(s => `<div class="shape"><small>Shape ${s}</small>${counterSVG(counterRows(r, s))}</div>`).join('');
+    const four = state.built ? `<div class="shape"><small>Shape 4</small>${counterSVG(counterRows(r, 4))}</div>`
+      : `<div class="shape build"><small>Shape 4: tap ○ to add counters</small>${counterSVG(counterRows(r, 4), true)}</div>`;
+    const more = state.extra.map(s => `<div class="shape pop"><small>Shape ${s}</small>${counterSVG(counterRows(r, s))}</div>`).join('');
+    const vals = [1, 2, 3].map(s => f(r, s)).concat([state.built ? f(r, 4) : '?', '?']);
+    const help = (state.help || state.showHelp) ? { label: `${r.a} × n`, vals: [1, 2, 3, 4].map(n => r.a * n).concat(['']) } : null;
+    el.innerHTML = `<div class="shapes">${shapes}${four}${more}</div>` + table('Shape number', [1, 2, 3, 4, 'n'], 'Counters', vals, { newAt: state.built ? 3 : -1, help });
+    if (!state.built) bindSlots(el, r.a, () => { state.built = true; });
+  };
+  const steps = [{ type: 'build', q: `Shape 4 is missing some counters. Tap each empty circle to add a counter.`,
+    right: () => `Shape 4 has <b>${f(r, 4)}</b> counters. Look at the table!` }];
+  const cfg = { noun: 'counters', letter: 'n', big: pick([10, 20, 30]), labelRule: '', state, onShape: s => state.extra.push(s) };
+  steps.push(...shapeSteps(r, cfg));
+  return { board, steps, state };
+}
+
+// 4. Stick Shapes (like a matchstick pattern exercise)
+function roundSticks(i, run) {
+  run.kinds = run.kinds || shuffle(Object.keys(STICKS));
+  const kind = run.kinds[i % 3], r = STICKS[kind].rule;
+  const state = { built: false, extra: [], help: false, showHelp: false };
+  const board = el => {
+    const shapes = [1, 2, 3].map(s => `<div class="shape"><small>Shape ${s}</small>${stickSVG(kind, s)}</div>`).join('');
+    const four = state.built ? `<div class="shape"><small>Shape 4</small>${stickSVG(kind, 4)}</div>`
+      : `<div class="shape build"><small>Shape 4: tap the dashed lines</small>${stickSVG(kind, 4, true)}</div>`;
+    const more = state.extra.map(s => `<div class="shape pop"><small>Shape ${s}</small>${stickSVG(kind, s)}</div>`).join('');
+    const vals = [1, 2, 3].map(s => f(r, s)).concat([state.built ? f(r, 4) : '?', '?']);
+    const help = (state.help || state.showHelp) ? { label: `${r.a} × S`, vals: [1, 2, 3, 4].map(n => r.a * n).concat(['']) } : null;
+    el.innerHTML = `<div class="shapes">${shapes}${four}${more}</div>` + table('Shape number (S)', [1, 2, 3, 4, 'S'], 'Sticks (R)', vals, { newAt: state.built ? 3 : -1, help });
+    if (!state.built) bindSlots(el, r.a, () => { state.built = true; });
+  };
+  const steps = [{ type: 'build', q: `Make shape 4: a row of 4 ${STICKS[kind].name}. Tap each dashed line to add a stick.`,
+    right: () => `Shape 4 uses <b>${f(r, 4)}</b> sticks. Shapes share sticks, so each new shape only needs ${r.a} more.` }];
+  const cfg = { noun: 'sticks', letter: 'S', big: 25, labelRule: 'R = ', state, onShape: s => state.extra.push(s) };
+  steps.push(...shapeSteps(r, cfg));
+  return { board, steps, state };
+}
+
+// tapping empty counters or dashed sticks
+function bindSlots(el, need, done) {
+  let placed = 0;
+  el.querySelectorAll('.slot').forEach(s => {
+    s.setAttribute('tabindex', '0'); s.setAttribute('role', 'button');
+    const act = () => {
+      if (s.dataset.done) return;
+      s.dataset.done = '1'; placed++; sfx.tap();
+      if (s.tagName === 'circle') { s.setAttribute('fill', s.dataset.c); s.setAttribute('stroke', 'rgba(0,0,0,.25)'); s.setAttribute('stroke-width', '1.5'); s.removeAttribute('stroke-dasharray'); }
+      else { const v = s.querySelector('.vis'); v.setAttribute('stroke', 'var(--stick)'); v.setAttribute('stroke-width', '6'); v.removeAttribute('stroke-dasharray'); }
+      if (placed === need) { done(); current.afterBuild(); }
+    };
+    s.addEventListener('click', act);
+    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+}
+
+// 5. Use the Rule (a rule machine, forwards and backwards)
+function roundUse(i) {
+  const r = { a: rnd(2, 9), b: pick([-9, -7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 8]) };
+  const forwards = i % 2 === 0;
+  const n = forwards ? pick([10, 12, 15, 20, 25, 50, 100]) : rnd(6, 30), v = f(r, n);
+  const state = { solved: false };
+  const board = el => {
+    el.innerHTML = `<p style="text-align:center;margin:0 0 10px;font-weight:800">Rule: <span class="formula">${fmt(r)}</span> &nbsp;means&nbsp; × ${r.a}, then ${opText(r)}</p>
+      <div class="machine"><span class="box">${forwards || state.solved ? 'n = ' + n : 'n = ?'}</span><span class="arrow">→</span><span class="op">× ${r.a}</span><span class="arrow">→</span><span class="op">${opText(r)}</span><span class="arrow">→</span><span class="box">${!forwards || state.solved ? num(v) : '?'}</span></div>`;
+  };
+  const step = forwards
+    ? { type: 'number', q: `What is the ${ordinal(n)} number in the pattern ${fmt(r)}?`, answer: v, hint: `Put n = ${n} into the rule: ${r.a} × ${n} ${opText(r)}.`,
+        right: () => { state.solved = true; return `${r.a} × ${n} = ${r.a * n}, then ${opText(r)} gives ${num(v)}.`; } }
+    : { type: 'number', q: `The rule is ${fmt(r)}. Which n gives ${num(v)}?`, answer: n, hint: backwardsHint(r, v),
+        right: () => { state.solved = true; return `Check: ${r.a} × ${n} ${opText(r)} = ${num(v)} ✓.`; } };
+  return { board, steps: [step], state };
+}
+function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+
+/* ---------- mission player ---------- */
+let current = null;
+function playMission(m) {
+  current = { m, i: 0, stars: 0, run: {} };
+  nextRound();
+}
+function nextRound() {
+  const c = current;
+  if (c.i >= c.m.rounds) return endMission();
+  c.round = c.m.make(c.i, c.run); c.mistakes = 0; c.k = 0;
+  app.innerHTML = `<div class="mhead"><button type="button" class="back" id="quit">← Missions</button><h2>${c.m.icon} ${c.m.title}</h2>
+    <div class="dots" aria-label="Round ${c.i + 1} of ${c.m.rounds}">${Array.from({ length: c.m.rounds }, (_, k) => `<span class="${k < c.i ? (c.done && c.done[k] ? 'star' : 'on') : ''}"></span>`).join('')}</div></div>
+    <div class="board" id="board"></div><div class="card"><div id="step"></div><div class="fb" id="fb" aria-live="polite"></div><div class="go" id="go"></div></div>`;
+  document.getElementById('quit').addEventListener('click', showMissions);
+  c.afterBuild = () => {};
+  drawBoard(); showStep();
+}
+function drawBoard() { current.round.board(document.getElementById('board')); }
+function showStep() {
+  const c = current, st = c.round.steps[c.k];
+  const stepEl = document.getElementById('step'), fb = document.getElementById('fb'), go = document.getElementById('go');
+  fb.innerHTML = ''; go.innerHTML = '';
+  if (!st) return roundDone();
+  const label = c.round.steps.length > 1 ? `<span style="color:var(--muted);font-size:14px;display:block">Step ${c.k + 1} of ${c.round.steps.length}</span>` : '';
+  if (st.type === 'choice') {
+    stepEl.innerHTML = `<p class="ask">${label}${st.q}</p><div class="choices">${st.choices.map((t, k) => `<button type="button" class="choice" data-k="${k}">${t}</button>`).join('')}</div>`
+      + (st.clue ? `<div class="go"><button type="button" class="btn ghost" id="clue">🔎 Clue</button></div>` : '');
+    stepEl.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k;
+      if (k === st.answer) {
+        stepEl.querySelectorAll('.choice').forEach(x => { x.disabled = true; });
+        b.classList.add('right'); correct(st.right());
+      } else {
+        b.classList.add('wrong'); b.disabled = true; c.mistakes++; sfx.bad();
+        fb.innerHTML = `<span class="no">Not quite.</span><span class="note">${st.wrong(k)}</span>`;
+      }
+    }));
+    const clue = document.getElementById('clue');
+    if (clue) clue.addEventListener('click', () => {
+      c.round.state.showHelp = true; drawBoard(); clue.disabled = true;
+      fb.innerHTML = `<span class="note">🔎 The yellow row shows the step × the shape number. Compare it with the row above: how far apart are they? Do you add or take away?</span>`;
+    });
+  } else if (st.type === 'number') {
+    let tries = 0;
+    stepEl.innerHTML = `<p class="ask">${label}${st.q}</p><div class="numrow"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button type="button" class="btn" id="check">Check</button></div>`;
+    const inp = document.getElementById('ans');
+    const check = () => {
+      const raw = inp.value.trim().replace(MINUS, '-').replace(/\s/g, '');
+      if (!/^-?\d+$/.test(raw)) { fb.innerHTML = '<span class="no">Type a whole number.</span>'; inp.focus(); return; }
+      if (+raw === st.answer) { inp.disabled = true; document.getElementById('check').disabled = true; correct(st.right()); return; }
+      tries++; c.mistakes++; sfx.bad();
+      if (tries >= 3) {
+        inp.disabled = true; document.getElementById('check').disabled = true;
+        fb.innerHTML = `<span class="no">The answer is ${num(st.answer)}.</span><span class="note">${st.hint}</span>`;
+        const nb = document.createElement('button'); nb.className = 'btn'; nb.textContent = 'Next ▶'; nb.addEventListener('click', () => { c.k++; showStep(); });
+        go.appendChild(nb); st.right(); drawBoard(); nb.focus();
+      } else {
+        fb.innerHTML = `<span class="no">Not yet${tries === 2 ? ', one more try' : ''}.</span><span class="note">💡 ${st.hint}</span>`;
+        inp.select();
+      }
+    };
+    document.getElementById('check').addEventListener('click', check);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+    inp.focus({ preventScroll: true });
+  } else if (st.type === 'build') {
+    stepEl.innerHTML = `<p class="ask">${label}${st.q}</p>`;
+    c.afterBuild = () => { c.afterBuild = () => {}; drawBoard(); correct(st.right()); };
+  }
+}
+function correct(msg) {
+  const c = current; sfx.good();
+  drawBoard();
+  document.getElementById('fb').innerHTML = `<span class="ok">✅ ${pick(PRAISE)}</span><span class="note">${msg}</span>`;
+  const nb = document.createElement('button'); nb.className = 'btn'; nb.textContent = c.k + 1 < c.round.steps.length ? 'Next step ▶' : 'Finish ▶';
+  nb.addEventListener('click', () => { c.k++; showStep(); });
+  document.getElementById('go').appendChild(nb); nb.focus({ preventScroll: true });
+}
+function roundDone() {
+  const c = current, star = c.mistakes <= c.m.allow;
+  c.done = c.done || []; c.done[c.i] = star; if (star) c.stars++;
+  document.getElementById('step').innerHTML = `<p class="ask">${star ? '⭐ You earned a star for this case!' : '🕵️ Case closed. Get it right first time to earn a star.'}</p>`;
+  if (star) sfx.win();
+  const nb = document.createElement('button'); nb.className = 'btn'; nb.textContent = c.i + 1 < c.m.rounds ? 'Next case ▶' : 'See my stars ▶';
+  nb.addEventListener('click', () => { c.i++; nextRound(); });
+  document.getElementById('go').appendChild(nb); nb.focus({ preventScroll: true });
+}
+function endMission() {
+  const c = current;
+  if (c.stars > (prog[c.m.id] || 0)) { prog[c.m.id] = c.stars; save(prog); }
+  drawTotal();
+  app.innerHTML = `<div class="card end"><div class="big">${c.stars === c.m.rounds ? '🏆' : c.stars ? '🎉' : '💪'}</div>
+    <h2>${c.stars} of ${c.m.rounds} stars</h2><p>${c.stars === c.m.rounds ? 'Perfect detective work!' : 'Play again to collect every star.'}</p>
+    <div class="go" style="justify-content:center"><button type="button" class="btn" id="again">Play again</button><button type="button" class="btn ghost" id="list">All missions</button></div></div>`;
+  document.getElementById('again').addEventListener('click', () => playMission(c.m));
+  document.getElementById('list').addEventListener('click', showMissions);
+}
+
+/* ---------- screens ---------- */
+function showMissions() {
+  current = null; setTab('play');
+  app.innerHTML = `<div class="grid">${MISSIONS.map(m => `<button type="button" class="mcard" data-m="${m.id}"><span class="ic" aria-hidden="true">${m.icon}</span>
+    <span class="tag">${m.tag}</span><h3>${m.title}</h3><p>${m.desc}</p><span class="stars">⭐ ${prog[m.id] || 0} / ${m.rounds}</span></button>`).join('')}</div>`;
+  app.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => playMission(MISSIONS.find(m => m.id === b.dataset.m))));
+}
+function showLearn() {
+  current = null; setTab('learn');
+  const r = { a: 3, b: 2 };
+  app.innerHTML = `<div class="learn">
+    <div class="card"><h2>What is a formula?</h2>
+      <p>A <b>formula</b> is a rule that uses a letter, such as <b>n</b>, to stand for any number. <span class="formula">3n</span> means <b>3 × n</b>.</p>
+      <p>With a formula you can find <b>any</b> number in a pattern, even the 100th, without writing out the whole pattern.</p></div>
+    <div class="card"><h2>Crack the rule in 3 steps</h2>
+      ${table('n', [1, 2, 3, 4, 'n'], 'Number', [5, 8, 11, 14, '?'], { help: { label: '3 × n', vals: [3, 6, 9, 12, ''] } })}
+      <ol>
+        <li><b>Find the step.</b> 5, 8, 11, 14 goes up by <b>3</b> each time, so the rule starts with <span class="formula">3n</span>.</li>
+        <li><b>Compare.</b> Write 3 × n under the pattern (yellow row): 3, 6, 9, 12. Each real number is <b>2 more</b>, so add 2: <span class="formula">${fmt(r)}</span>.</li>
+        <li><b>Check.</b> n = 4: 3 × 4 + 2 = 14 ✓</li>
+      </ol></div>
+    <div class="card"><h2>Use the rule</h2>
+      <p><b>Forwards:</b> the 20th number is 3 × 20 + 2 = <b>62</b>.</p>
+      <p><b>Backwards:</b> which n gives 47? Undo the rule in reverse order: 47 − 2 = 45, then 45 ÷ 3 = <b>15</b>. Check: 3 × 15 + 2 = 47 ✓</p></div>
+    <div class="card"><h2>Shape patterns</h2>
+      <div class="shapes">${[1, 2, 3].map(s => `<div class="shape"><small>Shape ${s}</small>${stickSVG('squares', s)}</div>`).join('')}</div>
+      <p>Squares in a row use 4, 7, 10 sticks. Each new square shares a stick, so it adds only <b>3</b>: the formula starts with 3S. 3 × 1 = 3, but shape 1 has 4 sticks, so add 1: <span class="formula">R = 3S + 1</span>.</p>
+      <p>Shape 25 needs 3 × 25 + 1 = <b>76</b> sticks.</p></div>
+    <div class="go"><button type="button" class="btn" id="toPlay">Start the missions ▶</button></div></div>`;
+  document.getElementById('toPlay').addEventListener('click', showMissions);
+}
+function setTab(t) { document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === t))); }
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => (b.dataset.tab === 'learn' ? showLearn() : showMissions())));
+
+drawTotal();
+showMissions();
+})();
+</script>
+
+</body>
+</html>
