@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Animal Coverings Game · Phonics Fun</title>
+<meta name="description" content="Science game about animal coverings: sort 47 animals by fur, feathers, scales, skin or a shell.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Andika:wght@400;700&family=Noto+Color+Emoji&display=swap">
+<style>
+/* Layout: one worksheet "sheet" with a green frame; covering bands in the worksheet's five colours; big tap targets for 5–8 year olds. */
+:root {
+  --page: #eef5e9;
+  --sheet: #ffffff;
+  --frame: #3c9a3c;
+  --ink: #1f2a44;
+  --ink-soft: #5b6478;
+  --line: #d9e3d3;
+  --good: #2e9a55;
+  --bad: #d64545;
+
+  --fur: #9a5b2e;      --fur-bg: #f6ebe0;
+  --feathers: #2f7fd8; --feathers-bg: #e3eefc;
+  --scales: #2e9a55;   --scales-bg: #e2f3e6;
+  --skin: #d9507a;     --skin-bg: #fbe3e9;
+  --shell: #d98307;    --shell-bg: #fcf0dc;
+
+  --tint: #e6f3e2; --well: #f4f7f2; --on-accent: #ffffff; --frame-d: #2a6f2a; --shadow: rgba(31,42,68,.12);
+
+  --f-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
+  --f-emoji: "Noto Color Emoji", "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #121c16; --sheet: #1b2720; --frame: #5cbf5c; --ink: #eef2ea; --ink-soft: #a9b5ab; --line: #34463a; --good: #4cc57a; --bad: #ff7a7a;
+  --fur: #e3a676; --fur-bg: #3a2a1e; --feathers: #7db6ff; --feathers-bg: #1d2c44; --scales: #63d28e; --scales-bg: #1b3526;
+  --skin: #ff8fb0; --skin-bg: #432232; --shell: #ffb54d; --shell-bg: #43321a;
+  --tint: #24382b; --well: #223028; --on-accent: #0f1a13; --frame-d: #3e8f3e; --shadow: rgba(0,0,0,.4); color-scheme: dark; } }
+:root[data-theme="dark"] { --page: #121c16; --sheet: #1b2720; --frame: #5cbf5c; --ink: #eef2ea; --ink-soft: #a9b5ab; --line: #34463a; --good: #4cc57a; --bad: #ff7a7a;
+  --fur: #e3a676; --fur-bg: #3a2a1e; --feathers: #7db6ff; --feathers-bg: #1d2c44; --scales: #63d28e; --scales-bg: #1b3526;
+  --skin: #ff8fb0; --skin-bg: #432232; --shell: #ffb54d; --shell-bg: #43321a;
+  --tint: #24382b; --well: #223028; --on-accent: #0f1a13; --frame-d: #3e8f3e; --shadow: rgba(0,0,0,.4); color-scheme: dark; }
+html { background: var(--page); }
+body {
+  background: var(--page); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.05rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 32px;
+}
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.emoji { font-family: var(--f-emoji); line-height: 1; }
+
+.sheet {
+  max-width: 880px; margin: 0 auto; background: var(--sheet);
+  border: 8px solid var(--frame); border-radius: 26px;
+  padding: clamp(16px, 4vw, 32px);
+  display: grid; gap: 20px;
+}
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+h1 { font-family: var(--f-display); font-weight: 700; color: var(--frame); font-size: clamp(1.9rem, 6vw, 2.6rem); margin: 0; line-height: 1.05; font-style: italic; }
+.sub { margin: 4px 0 0; color: var(--ink-soft); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sound {
+  display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet);
+  border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem;
+}
+.sound[aria-pressed="false"] { color: var(--ink-soft); }
+
+nav.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+nav.modes button {
+  border: 2px solid var(--line); background: var(--sheet); border-radius: 16px; padding: 10px 6px;
+  font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; display: grid; gap: 2px; justify-items: center;
+}
+nav.modes button small { font-family: var(--f-body); font-weight: 400; font-size: .78rem; color: var(--ink-soft); }
+nav.modes button[aria-current="true"] { border-color: var(--frame); background: var(--tint); box-shadow: inset 0 -4px 0 var(--frame); }
+@media (max-width: 560px) { nav.modes { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Learn ---------- */
+.band {
+  display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center;
+  border: 2px solid var(--c); background: var(--bg); border-radius: 18px; padding: 12px 14px;
+}
+.band + .band { margin-top: 10px; }
+.band-head { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.band-head svg { width: 54px; height: 54px; }
+.band-head b { font-family: var(--f-display); font-weight: 600; color: var(--c); font-size: 1.45rem; line-height: 1; }
+.band-head small { color: var(--c); font-size: .78rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 0; background: var(--sheet); border-radius: 14px; padding: 6px 8px 5px; min-width: 70px;
+  display: grid; justify-items: center; gap: 2px; box-shadow: 0 2px 0 var(--shadow);
+}
+.chip .emoji { font-size: 2rem; }
+.chip span:last-child { font-size: .85rem; }
+.chip.pop { animation: pop .45s ease; }
+.say-line { min-height: 1.6em; text-align: center; font-family: var(--f-display); font-size: 1.3rem; font-weight: 600; margin: 0; }
+@media (max-width: 560px) { .band { grid-template-columns: 1fr; } .band-head { grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px; } .band-head svg { width: 40px; height: 40px; } }
+
+/* ---------- Play area ---------- */
+.hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); background: var(--sheet); }
+.dot.now { border-color: var(--ink); }
+.dot.ok { background: var(--good); border-color: var(--good); }
+.dot.no { background: var(--bad); border-color: var(--bad); }
+.score { font-family: var(--f-display); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.stage { display: grid; gap: 18px; justify-items: center; text-align: center; }
+.prompt { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.35rem, 4.5vw, 1.8rem); margin: 0; text-wrap: balance; display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.hear { border: 2px solid var(--line); background: var(--sheet); border-radius: 50%; width: 42px; height: 42px; display: inline-grid; place-items: center; font-size: 1.2rem; }
+.big-animal {
+  width: min(220px, 60vw); aspect-ratio: 1; max-width: 100%; border-radius: 28px; background: var(--well); border: 2px dashed var(--line);
+  display: grid; place-items: center; align-content: center; gap: 14px; padding: 12px;
+}
+.big-animal .name { line-height: 1.2; }
+.big-animal .emoji { font-size: clamp(4.5rem, 20vw, 7rem); }
+.big-animal .name { font-family: var(--f-display); font-weight: 600; font-size: 1.4rem; }
+.big-animal.wiggle .emoji { animation: wiggle .6s ease; }
+
+.cov-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: 100%; }
+.cov {
+  border: 3px solid var(--c); background: var(--bg); border-radius: 18px; padding: 10px 4px 8px;
+  display: grid; justify-items: center; gap: 4px; font-family: var(--f-display); font-weight: 600; color: var(--c); font-size: 1.15rem;
+  transition: transform .12s ease;
+}
+.cov svg { width: 46px; height: 46px; }
+.cov:hover:not(:disabled) { transform: translateY(-3px); }
+.cov:disabled { cursor: default; opacity: .45; }
+.cov.right { opacity: 1; box-shadow: 0 0 0 4px var(--good); }
+.cov.wrong { opacity: 1; box-shadow: 0 0 0 4px var(--bad); animation: shake .4s ease; }
+@media (max-width: 560px) { .cov-row { grid-template-columns: repeat(3, 1fr); } .cov svg { width: 36px; height: 36px; } }
+
+.yn { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.yn button {
+  min-width: 130px; border-radius: 20px; padding: 14px 22px; font-family: var(--f-display); font-weight: 700; font-size: 1.5rem;
+  border: 3px solid currentColor; background: var(--sheet);
+}
+.yn .yes { color: var(--good); } .yn .no { color: var(--bad); }
+.yn button:disabled { cursor: default; opacity: .45; }
+.yn button.picked { opacity: 1; background: currentColor; }
+.yn button.picked span { color: var(--sheet); }
+.yn button.wrong { animation: shake .4s ease; }
+
+.odd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; max-width: 620px; }
+.odd {
+  border: 3px solid var(--line); background: var(--well); border-radius: 20px; padding: 14px 4px 10px; display: grid; justify-items: center; gap: 4px;
+}
+.odd .emoji { font-size: clamp(2.8rem, 11vw, 4rem); }
+.odd .name { font-family: var(--f-display); font-weight: 600; }
+.odd .tag { font-size: .85rem; min-height: 1.2em; color: var(--ink-soft); }
+.odd:disabled { cursor: default; }
+.odd.right { border-color: var(--good); background: var(--scales-bg); }
+.odd.wrong { border-color: var(--bad); animation: shake .4s ease; }
+@media (max-width: 560px) { .odd-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.feedback { min-height: 3.2em; margin: 0; font-size: 1.2rem; display: grid; gap: 2px; }
+.feedback b { font-family: var(--f-display); font-size: 1.4rem; }
+.feedback .ok { color: var(--good); } .feedback .no { color: var(--bad); }
+.next {
+  border: 0; background: var(--frame); color: var(--on-accent); border-radius: 999px; padding: 12px 30px;
+  font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; box-shadow: 0 4px 0 var(--frame-d);
+}
+.next:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--frame-d); }
+
+/* ---------- End ---------- */
+.end { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.stars { font-size: 3rem; letter-spacing: 6px; }
+.end h2 { font-family: var(--f-display); font-size: 2rem; margin: 0; }
+.practise { width: 100%; max-width: 520px; text-align: left; border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+.practise h3 { font-family: var(--f-display); margin: 0 0 6px; font-size: 1.1rem; }
+.practise ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.practise li { display: flex; gap: 10px; align-items: center; }
+.practise .emoji { font-size: 1.6rem; }
+
+.burst { position: fixed; pointer-events: none; font-size: 1.6rem; animation: fly 1s ease-out forwards; z-index: 5; }
+
+@keyframes pop { 50% { transform: scale(1.18); } }
+@keyframes wiggle { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)) scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Animal Coverings</h1>
+      <p class="sub">What covers an animal's body? Fur, feathers, scales, skin or a shell?</p>
+    </div>
+    <div class="tools"><a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--frame);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--frame)}</style>
+    <button class="sound" id="soundBtn" aria-pressed="true"><span aria-hidden="true">🔊</span> <span id="soundLbl">Sound on</span></button></div>
+  </header>
+
+  <nav class="modes" aria-label="Game">
+    <button data-mode="learn"><span>Look and say</span><small>tap to listen</small></button>
+    <button data-mode="sort"><span>What does it have?</span><small>pick the covering</small></button>
+    <button data-mode="yesno"><span>Yes or no?</span><small>is it right?</small></button>
+    <button data-mode="odd"><span>Odd one out</span><small>find the different one</small></button>
+  </nav>
+
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<script>
+const COV = {
+  fur:      { label: "fur",      note: "soft and fluffy" },
+  feathers: { label: "feathers", note: "light, help birds fly" },
+  scales:   { label: "scales",   note: "hard, small and smooth" },
+  skin:     { label: "skin",     note: "smooth, no fur" },
+  shell:    { label: "shell",    note: "hard, keeps it safe" },
+};
+const ORDER = ["fur", "feathers", "scales", "skin", "shell"];
+
+const ICON = {
+  fur: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="36" rx="9" fill="#b9814f"/><g stroke="#7a4a24" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M12 14c2 5 0 9 1 14"/><path d="M19 12c-1 6 2 9 0 16"/><path d="M26 15c2 4 0 8 2 14"/><path d="M33 12c-1 5 1 10-1 15"/><path d="M15 31c1 3 0 5 1 7"/><path d="M29 32c-1 2 1 4 0 6"/><path d="M38 27c1 3 0 6 1 9"/></g></svg>`,
+  feathers: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 44C10 32 10 14 22 4c6 12 4 28-4 40z" fill="#7fb2ef"/><path d="M30 44c-4-12-2-28 10-38 4 14 0 28-10 38z" fill="#3f8be0"/><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M18 44c0-14 2-26 4-40"/><path d="M30 44c2-14 6-26 10-38"/></g></svg>`,
+  scales: `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="sc"><rect x="4" y="6" width="40" height="36" rx="9"/></clipPath></defs><rect x="4" y="6" width="40" height="36" rx="9" fill="#3aa864"/><g clip-path="url(#sc)" fill="none" stroke="#1f7a43" stroke-width="2"><path d="M0 14a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0"/><path d="M-6 22a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0"/><path d="M0 30a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0"/><path d="M-6 38a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0"/></g></svg>`,
+  skin: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="11" fill="#f5b3c4"/><ellipse cx="16" cy="18" rx="7" ry="4" fill="#fff" opacity=".75"/></svg>`,
+  shell: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#f1a33a"/><path d="M24 24c0-3 4-3 4 0c0 5-8 5-8 0c0-8 12-8 12 0c0 10-16 10-16 0c0-12 20-13 20 1" fill="none" stroke="#b5650a" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+};
+
+// name, emoji, covering. The first 12 are the worksheet animals.
+const ANIMALS = [
+  ["cat","🐱","fur"],["rabbit","🐰","fur"],["bear","🐻","fur"],
+  ["bird","🐦","feathers"],["duck","🦆","feathers"],["owl","🦉","feathers"],
+  ["fish","🐟","scales"],["snake","🐍","scales"],
+  ["frog","🐸","skin"],["pig","🐷","skin"],
+  ["turtle","🐢","shell"],["snail","🐌","shell"],
+  // new animals
+  ["dog","🐶","fur"],["lion","🦁","fur"],["tiger","🐯","fur"],["monkey","🐵","fur"],["mouse","🐭","fur"],
+  ["fox","🦊","fur"],["horse","🐴","fur"],["panda","🐼","fur"],["koala","🐨","fur"],["zebra","🦓","fur"],
+  ["squirrel","🐿️","fur"],["wolf","🐺","fur"],["giraffe","🦒","fur"],["camel","🐪","fur"],
+  ["chicken","🐔","feathers"],["penguin","🐧","feathers"],["parrot","🦜","feathers"],["eagle","🦅","feathers"],
+  ["flamingo","🦩","feathers"],["peacock","🦚","feathers"],["swan","🦢","feathers"],["turkey","🦃","feathers"],
+  ["clownfish","🐠","scales"],["lizard","🦎","scales"],["crocodile","🐊","scales"],
+  ["elephant","🐘","skin"],["hippo","🦛","skin"],["whale","🐳","skin"],["dolphin","🐬","skin"],
+  ["octopus","🐙","skin"],["worm","🪱","skin"],
+  ["crab","🦀","shell"],["lobster","🦞","shell"],["oyster","🦪","shell"],["shrimp","🦐","shell"],
+].map(([n, e, c], i) => ({ n, e, c, isNew: i >= 12 }));
+
+const ROUND = 10;
+const BEST_KEY = "animal-coverings-best";
+const view = document.getElementById("view");
+let soundOn = true, mode = "learn", game = null;
+
+/* ---------- words ---------- */
+const art = w => (/^[aeiou]/i.test(w) ? "an" : "a");
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const coverPhrase = c => (c === "shell" ? "a shell" : c === "skin" ? "skin" : c);
+const sentence = (a, c = a.c) => cap(`${art(a.n)} ${a.n} has ${coverPhrase(c)}.`);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const byCov = c => ANIMALS.filter(a => a.c === c);
+const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+/* ---------- sound ---------- */
+let voice = null;
+function loadVoice() {
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny|google uk english female/i.test(v.name)) || vs[0] || null;
+}
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function speak(text) {
+  if (!soundOn || !("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice) u.voice = voice;
+    u.rate = 0.85; u.pitch = 1.1;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+let actx = null;
+function tone(good) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = good ? [660, 880] : [300, 220];
+    notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.12;
+      o.type = good ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.22);
+    });
+  } catch (e) {}
+}
+function burst(el) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement("span");
+    s.className = "burst emoji"; s.textContent = pick(["⭐", "🌟", "✨"]);
+    s.style.left = r.left + r.width / 2 - 12 + "px"; s.style.top = r.top + r.height / 2 - 12 + "px";
+    const ang = (Math.PI * 2 * i) / 8; s.style.setProperty("--dx", Math.cos(ang) * 110 + "px"); s.style.setProperty("--dy", Math.sin(ang) * 90 + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+
+document.getElementById("soundBtn").addEventListener("click", e => {
+  soundOn = !soundOn;
+  e.currentTarget.setAttribute("aria-pressed", soundOn);
+  e.currentTarget.firstElementChild.textContent = soundOn ? "🔊" : "🔇";
+  document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
+  if (!soundOn && "speechSynthesis" in window) speechSynthesis.cancel();
+});
+
+/* ---------- modes ---------- */
+const navBtns = [...document.querySelectorAll("nav.modes button")];
+navBtns.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+function setMode(m) {
+  mode = m;
+  navBtns.forEach(b => b.setAttribute("aria-current", b.dataset.mode === m));
+  if (m === "learn") renderLearn(); else startGame(m);
+}
+const covVars = c => `--c: var(--${c}); --bg: var(--${c}-bg)`;
+
+function renderLearn() {
+  game = null;
+  view.innerHTML = `
+    <p class="say-line" id="sayLine">Tap an animal and listen.</p>
+    ${ORDER.map(c => `
+      <div class="band" style="${covVars(c)}">
+        <div class="band-head">${ICON[c]}<b>${c}</b><small>${COV[c].note}</small></div>
+        <div class="chips">${byCov(c).map(a => `
+          <button class="chip" data-n="${a.n}" aria-label="${esc(sentence(a))}"><span class="emoji">${a.e}</span><span>${a.n}</span></button>`).join("")}
+        </div>
+      </div>`).join("")}`;
+  view.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    const a = ANIMALS.find(x => x.n === b.dataset.n);
+    document.getElementById("sayLine").textContent = sentence(a);
+    speak(sentence(a));
+    b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  }));
+}
+
+/* Build 10 questions with every covering represented and a mix of old and new animals. */
+function deck() {
+  const per = ORDER.flatMap(c => shuffle(byCov(c)).slice(0, 2));
+  return shuffle(per).slice(0, ROUND);
+}
+function startGame(m) {
+  game = { mode: m, i: 0, score: 0, results: [], missed: [] };
+  if (m === "sort") game.qs = deck();
+  if (m === "yesno") game.qs = deck().map((a, k) => {
+    const truth = k % 2 === 0;
+    const claim = truth ? a.c : pick(ORDER.filter(c => c !== a.c));
+    return { a, claim, truth };
+  }).sort(() => Math.random() - 0.5);
+  if (m === "odd") game.qs = Array.from({ length: ROUND }, () => {
+    const c = pick(ORDER.filter(c => byCov(c).length >= 3));
+    const same = shuffle(byCov(c)).slice(0, 3);
+    const odd = pick(ANIMALS.filter(a => a.c !== c));
+    return { c, odd, items: shuffle([...same, odd]) };
+  });
+  renderQ();
+}
+function hud() {
+  return `<div class="hud">
+    <div class="dots" aria-label="Question ${game.i + 1} of ${ROUND}">${Array.from({ length: ROUND }, (_, k) =>
+      `<span class="dot ${game.results[k] === true ? "ok" : game.results[k] === false ? "no" : k === game.i ? "now" : ""}"></span>`).join("")}</div>
+    <span class="score">⭐ ${game.score} / ${ROUND}</span>
+  </div>`;
+}
+function renderQ() {
+  if (game.i >= ROUND) return renderEnd();
+  const q = game.qs[game.i];
+  let body = "";
+  if (game.mode === "sort") {
+    body = `
+      <p class="prompt">What does the ${q.n} have? <button class="hear" data-say="What does the ${q.n} have?" aria-label="Listen">🔊</button></p>
+      <div class="big-animal wiggle"><span class="emoji">${q.e}</span><span class="name">${q.n}</span></div>
+      <div class="cov-row">${ORDER.map((c, k) => `
+        <button class="cov" data-c="${c}" style="${covVars(c)}" aria-keyshortcuts="${k + 1}">${ICON[c]}<span>${c}</span></button>`).join("")}
+      </div>`;
+  } else if (game.mode === "yesno") {
+    const s = sentence(q.a, q.claim);
+    body = `
+      <p class="prompt">Is it right? <button class="hear" data-say="${esc(s)}" aria-label="Listen">🔊</button></p>
+      <div class="big-animal wiggle"><span class="emoji">${q.a.e}</span><span class="name">${esc(s)}</span></div>
+      <div class="yn"><button class="yes" data-v="1"><span>yes</span></button><button class="no" data-v="0"><span>no</span></button></div>`;
+  } else {
+    body = `
+      <p class="prompt">Which one is different? <button class="hear" data-say="Which one is different?" aria-label="Listen">🔊</button></p>
+      <div class="odd-grid">${q.items.map(a => `
+        <button class="odd" data-n="${a.n}"><span class="emoji">${a.e}</span><span class="name">${a.n}</span><span class="tag"></span></button>`).join("")}
+      </div>`;
+  }
+  view.innerHTML = `${hud()}<div class="stage">${body}<p class="feedback" id="fb"></p><div id="nextWrap"></div></div>`;
+  view.querySelectorAll(".hear").forEach(b => b.addEventListener("click", () => speak(b.dataset.say)));
+  if (game.mode === "sort") {
+    speak(`What does the ${q.n} have?`);
+    view.querySelectorAll(".cov").forEach(b => b.addEventListener("click", () => answerSort(b)));
+  } else if (game.mode === "yesno") {
+    speak(sentence(q.a, q.claim) + " Yes or no?");
+    view.querySelectorAll(".yn button").forEach(b => b.addEventListener("click", () => answerYN(b)));
+  } else {
+    speak("Which one is different?");
+    view.querySelectorAll(".odd").forEach(b => b.addEventListener("click", () => answerOdd(b)));
+  }
+}
+function finish(ok, html, say, el, missedAnimal) {
+  game.results[game.i] = ok;
+  if (ok) game.score++; else if (missedAnimal && !game.missed.includes(missedAnimal)) game.missed.push(missedAnimal);
+  tone(ok); if (ok && el) burst(el);
+  document.getElementById("fb").innerHTML = html;
+  setTimeout(() => speak(say), 250);
+  document.querySelector(".score").textContent = `⭐ ${game.score} / ${ROUND}`;
+  const dots = view.querySelectorAll(".dot"); dots[game.i].className = "dot " + (ok ? "ok" : "no");
+  const last = game.i === ROUND - 1;
+  document.getElementById("nextWrap").innerHTML = `<button class="next" id="nextBtn">${last ? "See my stars" : "Next"} →</button>`;
+  const nb = document.getElementById("nextBtn"); nb.focus({ preventScroll: true });
+  nb.addEventListener("click", () => { game.i++; renderQ(); });
+}
+function answerSort(btn) {
+  const q = game.qs[game.i], c = btn.dataset.c, ok = c === q.c;
+  view.querySelectorAll(".cov").forEach(b => { b.disabled = true; if (b.dataset.c === q.c) b.classList.add("right"); });
+  if (!ok) btn.classList.add("wrong");
+  const s = sentence(q);
+  finish(ok, ok ? `<b class="ok">Yes!</b><span>${s}</span>` : `<b class="no">Not ${c}.</b><span>${s}</span>`,
+    ok ? `Yes! ${s}` : `Oops! ${s}`, btn, q);
+}
+function answerYN(btn) {
+  const q = game.qs[game.i], said = btn.dataset.v === "1", ok = said === q.truth;
+  view.querySelectorAll(".yn button").forEach(b => (b.disabled = true));
+  btn.classList.add("picked"); if (!ok) btn.classList.add("wrong");
+  const s = sentence(q.a);
+  const line = q.truth ? `Yes, it's right. ${s}` : `No. ${s}`;
+  finish(ok, `<b class="${ok ? "ok" : "no"}">${ok ? "Well done!" : "Oops!"}</b><span>${esc(line)}</span>`,
+    (ok ? "Well done! " : "Oops! ") + line, btn, q.a);
+}
+function answerOdd(btn) {
+  const q = game.qs[game.i], ok = btn.dataset.n === q.odd.n;
+  view.querySelectorAll(".odd").forEach(b => {
+    b.disabled = true;
+    const a = ANIMALS.find(x => x.n === b.dataset.n);
+    b.querySelector(".tag").textContent = a.c;
+    if (a === q.odd) b.classList.add("right");
+  });
+  if (!ok) btn.classList.add("wrong");
+  const line = `${sentence(q.odd)} The others have ${coverPhrase(q.c) === "a shell" ? "shells" : q.c}.`;
+  finish(ok, `<b class="${ok ? "ok" : "no"}">${ok ? "You found it!" : `It's the ${q.odd.n}.`}</b><span>${line}</span>`,
+    (ok ? "You found it! " : "") + line, btn, q.odd);
+}
+function renderEnd() {
+  const n = game.score, stars = n >= 9 ? 3 : n >= 6 ? 2 : 1;
+  const msg = n === ROUND ? "Perfect!" : n >= 8 ? "Great job!" : n >= 5 ? "Good work!" : "Nice try!";
+  let best = n, newBest = false;
+  try {
+    const all = JSON.parse(localStorage.getItem(BEST_KEY) || "{}");
+    const old = all[game.mode];
+    newBest = old !== undefined && n > old;
+    best = Math.max(n, old ?? 0);
+    all[game.mode] = best;
+    localStorage.setItem(BEST_KEY, JSON.stringify(all));
+  } catch (e) {}
+  view.innerHTML = `
+    <div class="end">
+      <div class="stars emoji" aria-label="${stars} of 3 stars">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+      <h2>${msg}</h2>
+      <p class="score">You got ${n} out of ${ROUND}.${newBest ? " New best score!" : ` Best: ${best} out of ${ROUND}.`}</p>
+      ${game.missed.length ? `<div class="practise"><h3>Let's say these again</h3><ul>${game.missed.map(a =>
+        `<li><span class="emoji">${a.e}</span><button class="hear" data-say="${esc(sentence(a))}" aria-label="Listen">🔊</button><span>${sentence(a)}</span></li>`).join("")}</ul></div>` : ""}
+      <button class="next" id="again">Play again</button>
+    </div>`;
+  speak(`${msg} You got ${n} out of ${ROUND}.`);
+  view.querySelectorAll(".hear").forEach(b => b.addEventListener("click", () => speak(b.dataset.say)));
+  document.getElementById("again").addEventListener("click", () => startGame(game.mode));
+}
+
+/* keyboard: 1–5 pick a covering, Y/N for yes or no, Enter for next */
+document.addEventListener("keydown", e => {
+  if (!game || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (game.mode === "sort" && /^[1-5]$/.test(e.key)) { const b = view.querySelectorAll(".cov")[+e.key - 1]; if (b && !b.disabled) b.click(); }
+  if (game.mode === "yesno" && /^[yn]$/i.test(e.key)) { const b = view.querySelector(e.key.toLowerCase() === "y" ? ".yn .yes" : ".yn .no"); if (b && !b.disabled) b.click(); }
+});
+
+setMode("learn");
+</script>
+
+</body>
+</html>
