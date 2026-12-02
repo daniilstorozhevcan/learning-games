@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Present Simple Puzzle · Phonics Fun</title>
+<meta name="description" content="Grammar game for Grades 4-5: build present simple sentences, negatives and questions, choose -s or -es, spot mistakes and put words in order.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Layout: the textbook's "How to form" puzzle pieces — subject (blue), do/does + not (orange), verb (green),
+   rest of sentence (grey) — inside a brick-red frame. Grades 4–5 ESL: short sentences, everything read aloud. */
+:root {
+  --page: #f6f2ee; --sheet: #fffdfb; --ink: #23263a; --ink-soft: #5e6176; --line: #e3dcd6;
+  --brick: #c4452c; --brick-bg: #fce8e2; --brick-mid: #eba996;
+  --subj: #2f6fb8; --subj-bg: #e2eefb; --aux: #d9702a; --aux-bg: #fdebdc; --verb: #2f8a52; --verb-bg: #e0f3e6;
+  --rest: #5e6176; --rest-bg: #eeeeF2;
+  --sun: #ffd95e; --sun-bg: #fff3c9;
+  --good: #2e9a55; --good-bg: #dcf4e4; --bad: #d1453b; --bad-bg: #fde4e0;
+  --on-accent: #ffffff; --shadow: rgba(35,38,58,.13);
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #18140f; --sheet: #221d19; --ink: #f1ece7; --ink-soft: #b7aca3; --line: #3e352e;
+  --brick: #ff8a6e; --brick-bg: #3f2219; --brick-mid: #7d3c2b;
+  --subj: #7ab6ff; --subj-bg: #1c2a40; --aux: #ffab6b; --aux-bg: #3d2a1a; --verb: #6fd394; --verb-bg: #1c3526;
+  --rest: #c3c4d0; --rest-bg: #2c2c35;
+  --sun: #ffd25a; --sun-bg: #3e3420; --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #1d120d; --shadow: rgba(0,0,0,.4); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #18140f; --sheet: #221d19; --ink: #f1ece7; --ink-soft: #b7aca3; --line: #3e352e;
+  --brick: #ff8a6e; --brick-bg: #3f2219; --brick-mid: #7d3c2b;
+  --subj: #7ab6ff; --subj-bg: #1c2a40; --aux: #ffab6b; --aux-bg: #3d2a1a; --verb: #6fd394; --verb-bg: #1c3526;
+  --rest: #c3c4d0; --rest-bg: #2c2c35;
+  --sun: #ffd25a; --sun-bg: #3e3420; --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #1d120d; --shadow: rgba(0,0,0,.4); color-scheme: dark; }
+html { background: var(--page); }
+body { background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 1.05rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 32px; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sheet { max-width: 900px; margin: 0 auto; background: var(--sheet); border: 6px solid var(--brick); border-radius: 22px;
+  box-shadow: 0 6px 24px var(--shadow); padding: clamp(16px, 4vw, 30px); display: grid; gap: 18px; min-width: 0; }
+.sheet > *, #view > * { min-width: 0; }
+#view { display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 6vw, 2.7rem); line-height: 1; margin: 0; color: var(--brick); }
+h1 span { color: var(--subj); }
+.sub { margin: 6px 0 0; color: var(--ink-soft); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sound { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
+.sound[aria-pressed="false"] { color: var(--ink-soft); }
+nav.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+nav.modes button { border: 2px solid var(--line); background: var(--sheet); border-radius: 16px; padding: 8px 6px; font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; display: grid; justify-items: center; line-height: 1.15; }
+nav.modes button small { font-family: var(--f-body); font-weight: 400; font-size: .78rem; color: var(--ink-soft); }
+nav.modes button[aria-current="true"] { border-color: var(--brick); background: var(--brick-bg); box-shadow: inset 0 -4px 0 var(--brick); }
+@media (max-width: 560px) { nav.modes { grid-template-columns: repeat(2, 1fr); } }
+.hear { border: 2px solid var(--line); background: var(--sheet); border-radius: 50%; width: 42px; height: 42px; display: inline-grid; place-items: center; font-size: 1.15rem; flex: none; vertical-align: middle; }
+
+/* sentence machine */
+.pickrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pickrow > span { font-family: var(--f-display); font-weight: 700; min-width: 5.2em; }
+@media (max-width: 560px) { .pickrow > span { flex-basis: 100%; } }
+.pick { border: 2px solid var(--line); background: var(--sheet); border-radius: 12px; padding: 3px 10px; font-weight: 700; font-size: 1rem; }
+.pick[aria-pressed="true"] { color: var(--on-accent); }
+.pickS[aria-pressed="true"] { background: var(--subj); border-color: var(--subj); }
+.pickV[aria-pressed="true"] { background: var(--verb); border-color: var(--verb); }
+.pickF[aria-pressed="true"] { background: var(--brick); border-color: var(--brick); }
+.board { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 0; padding: 18px 8px 8px; border: 2px dashed var(--line); border-radius: 18px; }
+.piece { display: grid; justify-items: center; gap: 4px; margin: 4px 0; }
+.piece small { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.piece b { position: relative; display: block; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.2rem, 4.4vw, 1.7rem);
+  padding: 6px 18px; border: 3px solid; border-radius: 12px; margin-right: -3px; white-space: nowrap; }
+.piece b::after { content: ""; position: absolute; right: -11px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%;
+  background: inherit; border: 3px solid; border-color: inherit; clip-path: inset(0 0 0 50%); z-index: 1; }
+.piece:last-child b::after { display: none; }
+@media (max-width: 560px) {
+  .piece { display: flex; flex-direction: column; align-items: center; width: min-content; }
+  .piece small { white-space: normal; text-align: center; line-height: 1.15; font-size: .62rem; }
+  .piece b { padding: 6px 13px; }
+}
+.p-subj b { background: var(--subj-bg); border-color: var(--subj); color: var(--subj); }
+.p-aux b { background: var(--aux-bg); border-color: var(--aux); color: var(--aux); }
+.p-verb b { background: var(--verb-bg); border-color: var(--verb); color: var(--verb); }
+.p-rest b { background: var(--rest-bg); border-color: var(--rest); color: var(--ink); }
+.piece em { font-style: normal; background: var(--sun); color: #2b2100; border-radius: 6px; padding: 0 3px; }
+.board .hear { margin: 0 0 8px 14px; }
+.rule { border: 2px dashed var(--brick-mid); border-radius: 16px; padding: 12px 16px; display: grid; gap: 4px; }
+.rule p { margin: 0; }
+.rule .big { font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; color: var(--brick); }
+.tip { color: var(--ink-soft); font-size: .95rem; margin: 0; text-align: center; }
+
+/* quizzes */
+.hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.score { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stage { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); background: var(--sheet); }
+.dot.now { border-color: var(--ink); } .dot.ok { background: var(--good); border-color: var(--good); } .dot.no { background: var(--bad); border-color: var(--bad); }
+.strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; background: var(--brick-bg); border: 2px solid var(--brick-mid); border-radius: 16px; padding: 14px 18px; font-size: clamp(1.2rem, 4.4vw, 1.6rem); width: 100%; max-width: 680px; margin: 0; line-height: 1.5; }
+.strip .blank { min-width: 3.4em; padding: 0 10px; border: 3px solid var(--ink); border-radius: 8px; background: var(--sheet); font-family: var(--f-display); font-weight: 800; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 560px; }
+.choices.two { grid-template-columns: repeat(2, 1fr); max-width: 440px; }
+.choice { border: 3px solid var(--brick-mid); background: var(--sheet); border-radius: 18px; padding: 12px 6px; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.15rem, 4.6vw, 1.6rem); transition: transform .12s ease; }
+.choice:hover:not(:disabled) { transform: translateY(-3px); }
+.choice:disabled { cursor: default; opacity: .5; }
+.choice.right { opacity: 1; border-color: var(--good); background: var(--good-bg); }
+.choice.wrong { opacity: 1; border-color: var(--bad); background: var(--bad-bg); animation: shake .4s ease; }
+.feedback { min-height: 2.4em; margin: 0; font-size: 1.1rem; display: grid; gap: 4px; width: 100%; max-width: 680px; }
+.feedback b { font-family: var(--f-display); font-size: 1.4rem; }
+.feedback .ok { color: var(--good); } .feedback .no { color: var(--bad); }
+.feedback .fix { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; }
+s.bad { color: var(--bad); text-decoration-thickness: 2px; }
+
+/* word order */
+.slots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; min-height: 64px; width: 100%; max-width: 680px;
+  border-bottom: 3px solid var(--line); padding: 8px 4px 12px; }
+.slot { min-width: 64px; height: 50px; border: 2px dashed var(--brick-mid); border-radius: 12px; }
+.punct { font-family: var(--f-display); font-weight: 800; font-size: 1.8rem; }
+.tiles { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; max-width: 680px; min-height: 54px; }
+.tile { border: 3px solid var(--subj); background: var(--subj-bg); color: var(--ink); border-radius: 12px; padding: 6px 16px; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.1rem, 4.2vw, 1.4rem); height: 50px; transition: transform .12s ease; }
+.tile:hover:not(:disabled) { transform: translateY(-3px); }
+.tile.placed { border-color: var(--brick); background: var(--brick-bg); }
+.tile.ok { border-color: var(--good); background: var(--good-bg); }
+.tile.no { border-color: var(--bad); background: var(--bad-bg); animation: shake .4s ease; }
+.tile:disabled { cursor: default; }
+
+.next { border: 0; background: var(--brick); color: var(--on-accent); border-radius: 999px; padding: 12px 30px; font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; box-shadow: 0 4px 0 var(--shadow); }
+.next:active { transform: translateY(2px); }
+.end { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.stars { font-size: 3rem; letter-spacing: 6px; color: var(--sun); }
+.end h2 { font-family: var(--f-display); font-size: 2.1rem; margin: 0; }
+.burst { position: fixed; pointer-events: none; font-size: 1.6rem; animation: fly 1s ease-out forwards; z-index: 5; }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)) scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Present Simple <span>Puzzle</span></h1>
+      <p class="sub">Make sentences, negatives and questions. Grades 4–5.</p>
+    </div>
+    <div class="tools"><a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--brick);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--brick)}</style>
+    <button class="sound" id="soundBtn" aria-pressed="true"><span aria-hidden="true">🔊</span> <span id="soundLbl">Sound on</span></button></div>
+  </header>
+  <nav class="modes" aria-label="Game">
+    <button data-mode="machine"><span>Sentence machine</span><small>build any sentence</small></button>
+    <button data-mode="pick"><span>Choose the word</span><small>-s, -es, am, is, are</small></button>
+    <button data-mode="spot"><span>Right or wrong?</span><small>find the mistakes</small></button>
+    <button data-mode="order"><span>Word order</span><small>build it word by word</small></button>
+  </nav>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<!-- Game content. make_audio.py reads this block to record the matching voice clips. -->
+<script type="application/json" id="content">
+{
+  "subjects": [
+    {"w": "I", "q": "I", "third": false, "be": "am", "pic": "🙋"},
+    {"w": "You", "q": "you", "third": false, "be": "are", "pic": "👉"},
+    {"w": "He", "q": "he", "third": true, "be": "is", "pic": "👦"},
+    {"w": "She", "q": "she", "third": true, "be": "is", "pic": "👧"},
+    {"w": "We", "q": "we", "third": false, "be": "are", "pic": "👫"},
+    {"w": "They", "q": "they", "third": false, "be": "are", "pic": "👨‍👩‍👧"},
+    {"w": "Tom", "q": "Tom", "third": true, "be": "is", "pic": "🧒"}
+  ],
+  "verbs": [
+    {"base": "like", "s": "likes", "rest": "pizza", "rule": "s", "pic": "🍕"},
+    {"base": "play", "s": "plays", "rest": "football", "rule": "s", "pic": "⚽"},
+    {"base": "go", "s": "goes", "rest": "to school", "rule": "o", "pic": "🏫"},
+    {"base": "watch", "s": "watches", "rest": "TV", "rule": "ch", "pic": "📺"},
+    {"base": "fix", "s": "fixes", "rest": "bikes", "rule": "x", "pic": "🔧"},
+    {"base": "do", "s": "does", "rest": "homework", "rule": "o", "pic": "📚"},
+    {"base": "have", "s": "has", "rest": "a dog", "rule": "have", "pic": "🐶"},
+    {"base": "be", "s": "is", "rest": "happy", "rule": "be", "pic": "😊"}
+  ],
+  "pick": [
+    {"s": "My cat ___ milk every morning.", "opts": ["drink", "drinks"], "a": "drinks", "why": "My cat = it. With he, she, it add -s."},
+    {"s": "We ___ football after school.", "opts": ["play", "plays"], "a": "play", "why": "With I, you, we, they use the base form."},
+    {"s": "Tom ___ to bed at 9 o'clock.", "opts": ["gos", "goes", "go"], "a": "goes", "why": "go ends in -o, so add -es: goes."},
+    {"s": "She ___ TV on Sundays.", "opts": ["watchs", "watches", "watch"], "a": "watches", "why": "watch ends in -ch, so add -es: watches."},
+    {"s": "He ___ his bike every weekend.", "opts": ["fixs", "fix", "fixes"], "a": "fixes", "why": "fix ends in -x, so add -es: fixes."},
+    {"s": "My brother ___ the dishes every evening.", "opts": ["do", "does", "dos"], "a": "does", "why": "do ends in -o, so add -es: does."},
+    {"s": "I ___ ten years old.", "opts": ["am", "is", "are"], "a": "am", "why": "I am. Be is special: I am, he is, they are."},
+    {"s": "They ___ my best friends.", "opts": ["am", "is", "are"], "a": "are", "why": "They are. Use are with you, we, they."},
+    {"s": "Our teacher ___ very kind.", "opts": ["am", "is", "are"], "a": "is", "why": "Our teacher = she. Use is with he, she, it."},
+    {"s": "Anna ___ a new bike.", "opts": ["have", "has", "haves"], "a": "has", "why": "Anna = she. have becomes has."},
+    {"s": "We ___ a big garden.", "opts": ["have", "has"], "a": "have", "why": "We have. Only he, she, it use has."},
+    {"s": "The bee ___ all day.", "opts": ["buzzs", "buzz", "buzzes"], "a": "buzzes", "why": "buzz ends in -z, so add -es: buzzes."},
+    {"s": "Sam ___ his teeth after breakfast.", "opts": ["brush", "brushs", "brushes"], "a": "brushes", "why": "brush ends in -sh, so add -es: brushes."},
+    {"s": "My mum ___ work at 8 o'clock.", "opts": ["start", "starts"], "a": "starts", "why": "My mum = she. Add -s: starts."},
+    {"s": "I ___ like spiders.", "opts": ["don't", "doesn't"], "a": "don't", "why": "I don't. Use don't with I, you, we, they."},
+    {"s": "He ___ like broccoli.", "opts": ["don't", "doesn't"], "a": "doesn't", "why": "He doesn't. Use doesn't with he, she, it."},
+    {"s": "She doesn't ___ in London.", "opts": ["live", "lives"], "a": "live", "why": "After doesn't, use the base form. No -s!"},
+    {"s": "___ you like pizza?", "opts": ["Do", "Does", "Are"], "a": "Do", "why": "Do you …? Use do with I, you, we, they."},
+    {"s": "___ she play the piano?", "opts": ["Do", "Does", "Is"], "a": "Does", "why": "Does she …? Use does with he, she, it."},
+    {"s": "Does your dad ___ work at 5 o'clock?", "opts": ["finish", "finishes"], "a": "finish", "why": "After does, use the base form. No -es!"},
+    {"s": "___ they friendly?", "opts": ["Do", "Is", "Are"], "a": "Are", "why": "They are friendly. Swap them: Are they friendly?"},
+    {"s": "___ it time to go?", "opts": ["Is", "Are", "Does"], "a": "Is", "why": "It is time. Swap them: Is it time?"},
+    {"s": "___ I late?", "opts": ["Am", "Is", "Are"], "a": "Am", "why": "I am late. Swap them: Am I late?"},
+    {"s": "My sister ___ a cold.", "opts": ["have", "has"], "a": "has", "why": "My sister = she. have becomes has."},
+    {"s": "The children ___ in the park.", "opts": ["isn't", "aren't", "doesn't"], "a": "aren't", "why": "The children = they. They are not = they aren't."},
+    {"s": "Ben ___ the road with his dad.", "opts": ["cross", "crosss", "crosses"], "a": "crosses", "why": "cross ends in -ss, so add -es: crosses."},
+    {"s": "It ___ a lot in winter.", "opts": ["snow", "snows"], "a": "snows", "why": "With it add -s: it snows."},
+    {"s": "Where ___ your grandma live?", "opts": ["do", "does"], "a": "does", "why": "Your grandma = she. Where does she live?"}
+  ],
+  "spot": [
+    {"s": "He start school at 8 o'clock.", "ok": false, "fix": "He starts school at 8 o'clock.", "why": "With he, she, it add -s."},
+    {"s": "I eat lunch at 12 o'clock every day.", "ok": true, "why": "I + base form. Good!"},
+    {"s": "I do eat lunch at 12 o'clock.", "ok": false, "fix": "I eat lunch at 12 o'clock.", "why": "Don't add do in a positive sentence."},
+    {"s": "She doesn't works on Saturdays.", "ok": false, "fix": "She doesn't work on Saturdays.", "why": "After doesn't, use the base form. No -s!"},
+    {"s": "Does he finishes his homework?", "ok": false, "fix": "Does he finish his homework?", "why": "After does, use the base form. No -es!"},
+    {"s": "They are students.", "ok": true, "why": "They are. Good!"},
+    {"s": "I amn't a teacher.", "ok": false, "fix": "I'm not a teacher.", "why": "We never say amn't. Say I'm not."},
+    {"s": "My grandpa is 80 years old.", "ok": true, "why": "My grandpa = he. He is. Good!"},
+    {"s": "She have a new bag.", "ok": false, "fix": "She has a new bag.", "why": "With he, she, it, have becomes has."},
+    {"s": "We don't have a car.", "ok": true, "why": "We don't have. Good!"},
+    {"s": "Is he your brother?", "ok": true, "why": "He is → Is he? Good!"},
+    {"s": "Do she like cats?", "ok": false, "fix": "Does she like cats?", "why": "Use does with he, she, it."},
+    {"s": "He watchs cartoons.", "ok": false, "fix": "He watches cartoons.", "why": "watch ends in -ch, so add -es."},
+    {"s": "Are you hungry?", "ok": true, "why": "You are → Are you? Good!"},
+    {"s": "My dog play in the garden.", "ok": false, "fix": "My dog plays in the garden.", "why": "My dog = it. Add -s."},
+    {"s": "The cat has a new collar.", "ok": true, "why": "The cat = it. It has. Good!"},
+    {"s": "You is my friend.", "ok": false, "fix": "You are my friend.", "why": "Use are with you."},
+    {"s": "Tom goes to the park on Fridays.", "ok": true, "why": "go ends in -o: goes. Good!"},
+    {"s": "They doesn't like rain.", "ok": false, "fix": "They don't like rain.", "why": "Use don't with I, you, we, they."},
+    {"s": "Does your mum work in a school?", "ok": true, "why": "Does + she + base form. Good!"},
+    {"s": "He don't play tennis.", "ok": false, "fix": "He doesn't play tennis.", "why": "Use doesn't with he, she, it."},
+    {"s": "Does it rain a lot here?", "ok": true, "why": "Does + it + base form. Good!"}
+  ],
+  "order": [
+    {"w": ["She", "teaches", "English", "to children"], "p": "."},
+    {"w": ["Do", "you", "like", "ice cream"], "p": "?"},
+    {"w": ["He", "doesn't", "play", "the guitar"], "p": "."},
+    {"w": ["Does", "Tom", "get up", "at 7 o'clock"], "p": "?"},
+    {"w": ["We", "are", "in the same class"], "p": "."},
+    {"w": ["My cat", "has", "a long tail"], "p": "."},
+    {"w": ["They", "don't", "live", "in Paris"], "p": "."},
+    {"w": ["Is", "he", "your brother"], "p": "?"},
+    {"w": ["I", "am", "not", "late"], "p": "."},
+    {"w": ["When", "does", "the party", "start"], "p": "?"},
+    {"w": ["Our dog", "sleeps", "in the garden"], "p": "."},
+    {"w": ["Are", "they", "friendly"], "p": "?"},
+    {"w": ["Where", "do", "you", "live"], "p": "?"},
+    {"w": ["My dad", "washes", "the car", "on Sundays"], "p": "."}
+  ]
+}
+</script>
+
+<script>
+const DATA = JSON.parse(document.getElementById("content").textContent);
+const ROUND = { pick: 10, spot: 10, order: 8 };
+const BEST_KEY = "present-simple-best";
+const view = document.getElementById("view");
+let soundOn = true, game = null, si = 2, vi = 1, form = "p";
+
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+/* ---------- sound: Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py), browser voice as fallback ---------- */
+const L = (id, text) => ({ id, text });
+let voice = null;
+function loadVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny/i.test(v.name)) || vs[0] || null; } catch (e) {} }
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+let playToken = 0, curAudio = null;
+function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) {} }
+function say(...parts) {
+  stopSpeech(); if (!soundOn) return;
+  const tok = playToken;
+  const next = i => {
+    if (tok !== playToken || i >= parts.length) return;
+    const p = parts[i]; let done = false, fell = false;
+    const go = () => { if (done) return; done = true; setTimeout(() => next(i + 1), 150); };
+    const fallback = () => { if (fell || done || tok !== playToken) return; fell = true;
+      try { const u = new SpeechSynthesisUtterance(p.text); if (voice) u.voice = voice; u.rate = .9; u.onend = go; u.onerror = go; speechSynthesis.speak(u); } catch (e) { go(); } };
+    const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
+    a.onended = go; a.onerror = fallback; a.play().catch(fallback);
+  };
+  next(0);
+}
+let actx = null;
+function tone(good) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    (good ? [660, 880] : [300, 220]).forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .12;
+      o.type = good ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .22);
+    });
+  } catch (e) {}
+}
+function burst(el) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement("span"); s.className = "burst"; s.textContent = pick(["⭐", "🌟", "✨"]);
+    s.style.left = r.left + r.width / 2 - 12 + "px"; s.style.top = r.top + r.height / 2 - 12 + "px";
+    const ang = Math.PI * 2 * i / 8; s.style.setProperty("--dx", Math.cos(ang) * 110 + "px"); s.style.setProperty("--dy", Math.sin(ang) * 90 + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+document.getElementById("soundBtn").addEventListener("click", e => {
+  soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", soundOn);
+  e.currentTarget.firstElementChild.textContent = soundOn ? "🔊" : "🔇";
+  document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
+  if (!soundOn) stopSpeech();
+});
+const hearBtn = c => `<button class="hear" data-clip="${c.id}" data-say="${esc(c.text)}" aria-label="Listen">🔊</button>`;
+const wireHear = () => view.querySelectorAll(".hear").forEach(b => b.addEventListener("click", () => say(L(b.dataset.clip, b.dataset.say))));
+
+/* ---------- modes ---------- */
+const navBtns = [...document.querySelectorAll("nav.modes button")];
+navBtns.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+function setMode(m) {
+  stopSpeech(); navBtns.forEach(b => b.setAttribute("aria-current", b.dataset.mode === m));
+  ({ machine: renderMachine, pick: startPick, spot: startSpot, order: startOrder })[m]();
+}
+
+/* Sentence machine: the textbook's "How to form" puzzle. make_audio.py builds the same sentences (keep in step). */
+function buildSentence(S, V, f) {
+  const P = (role, label, text) => ({ role, label, text });
+  if (V.rule === "be") {
+    if (f === "p") return [P("subj", "subject", S.w), P("verb", "be", S.be), P("rest", "rest of sentence", V.rest)];
+    if (f === "n") return [P("subj", "subject", S.w), P("aux", "be + not", { am: "am not", is: "isn't", are: "aren't" }[S.be]), P("rest", "rest of sentence", V.rest)];
+    return [P("verb", "be", S.be[0].toUpperCase() + S.be.slice(1)), P("subj", "subject", S.q), P("rest", "rest of sentence", V.rest)];
+  }
+  if (f === "p") return [P("subj", "subject", S.w), P("verb", "verb", S.third ? V.s : V.base), P("rest", "rest of sentence", V.rest)];
+  if (f === "n") return [P("subj", "subject", S.w), P("aux", "do / does + not", S.third ? "doesn't" : "don't"), P("verb", "base form", V.base), P("rest", "rest of sentence", V.rest)];
+  return [P("aux", "do / does", S.third ? "Does" : "Do"), P("subj", "subject", S.q), P("verb", "base form", V.base), P("rest", "rest of sentence", V.rest)];
+}
+const sentenceText = (pieces, f) => pieces.map(p => p.text).join(" ") + (f === "q" ? "?" : ".");
+const machineClip = () => { const S = DATA.subjects[si], V = DATA.verbs[vi]; return L(`m_${si}_${vi}_${form}`, sentenceText(buildSentence(S, V, form), form)); };
+function machineRule(S, V) {
+  const others = "I, you, we, they";
+  if (V.rule === "be") {
+    if (form === "p") return ["Be is special!", "I <b>am</b> · he, she, it <b>is</b> · you, we, they <b>are</b>"];
+    if (form === "n") return ["Add not after am, is, are.", "is not = <b>isn't</b> · are not = <b>aren't</b> · I am not = <b>I'm not</b> (never “amn't”)"];
+    return ["Swap the subject and the verb.", `${esc(S.w)} ${S.be} ${V.rest}. → <b>${S.be[0].toUpperCase() + S.be.slice(1)} ${esc(S.q)}</b> ${V.rest}?`];
+  }
+  if (form === "n") return [S.third ? "He, she, it → doesn't + base form." : `${others} → don't + base form.`,
+    `do not = <b>don't</b> · does not = <b>doesn't</b>${S.third ? ` · The verb has no -s: doesn't <b>${V.base}</b>, not doesn't ${V.s}.` : ""}`];
+  if (form === "q") return [S.third ? "Put Does first." : "Put Do first.",
+    `${S.third ? "Does" : "Do"} + subject + base form. ${S.third ? `The verb has no -s: Does ${esc(S.q)} <b>${V.base}</b> …?` : "Use do with I, you, we, they."}`];
+  if (!S.third) return [`${others} → base form.`, `${esc(S.w)} <b>${V.base}</b> ${V.rest}. No -s!`];
+  const end = { s: [`With he, she, it add <b>-s</b>.`, `${V.base} → ${V.s}`],
+    o: [`${V.base} ends in -o, so add <b>-es</b>.`, `${V.base} → ${V.s} (like go → goes, do → does)`],
+    ch: [`${V.base} ends in -ch, so add <b>-es</b>.`, `Add -es after -sh, -ch, -ss, -x, -z: watches, washes, crosses, fixes, buzzes.`],
+    x: [`${V.base} ends in -x, so add <b>-es</b>.`, `Add -es after -sh, -ch, -ss, -x, -z: watches, washes, crosses, fixes, buzzes.`],
+    have: [`have is special: he, she, it <b>has</b>.`, `I have → ${esc(S.w)} has`] }[V.rule];
+  return end;
+}
+function renderMachine() {
+  game = null;
+  const S = DATA.subjects[si], V = DATA.verbs[vi], pieces = buildSentence(S, V, form), clip = machineClip();
+  const showEnd = (p) => {
+    if (p.role !== "verb" || form !== "p" || !S.third) return esc(p.text);
+    return p.text.startsWith(V.base) && p.text !== V.base ? esc(V.base) + `<em>${esc(p.text.slice(V.base.length))}</em>` : `<em>${esc(p.text)}</em>`;
+  };
+  const [head, body] = machineRule(S, V);
+  view.innerHTML = `
+    <div class="pickrow"><span style="color:var(--subj)">Who?</span>${DATA.subjects.map((s, i) => `<button class="pick pickS" data-s="${i}" aria-pressed="${i === si}">${s.pic} ${esc(s.w)}</button>`).join("")}</div>
+    <div class="pickrow"><span style="color:var(--verb)">Action</span>${DATA.verbs.map((v, i) => `<button class="pick pickV" data-v="${i}" aria-pressed="${i === vi}">${v.pic} ${esc(v.base)}</button>`).join("")}</div>
+    <div class="pickrow"><span style="color:var(--brick)">Sentence</span>${[["p", "＋ Positive"], ["n", "－ Negative"], ["q", "？ Question"]].map(([f, t]) => `<button class="pick pickF" data-f="${f}" aria-pressed="${f === form}">${t}</button>`).join("")}</div>
+    <div class="board">${pieces.map((p, i) => `<div class="piece p-${p.role}"><small>${p.label}</small><b>${showEnd(p)}${i === pieces.length - 1 ? (form === "q" ? "?" : ".") : ""}</b></div>`).join("")}${hearBtn(clip)}</div>
+    <div class="rule"><p class="big">${head}</p><p>${body}</p></div>
+    <p class="tip">Change the person, the action or the sentence type. Listen to each new sentence.</p>`;
+  wireHear();
+  view.querySelectorAll(".pickS").forEach(b => b.addEventListener("click", () => { si = +b.dataset.s; renderMachine(); say(machineClip()); }));
+  view.querySelectorAll(".pickV").forEach(b => b.addEventListener("click", () => { vi = +b.dataset.v; renderMachine(); say(machineClip()); }));
+  view.querySelectorAll(".pickF").forEach(b => b.addEventListener("click", () => { form = b.dataset.f; renderMachine(); say(machineClip()); }));
+}
+
+/* shared quiz bits */
+function hud(total) {
+  return `<div class="hud"><div class="dots">${Array.from({ length: total }, (_, k) =>
+    `<span class="dot ${game.results[k] === true ? "ok" : game.results[k] === false ? "no" : k === game.i ? "now" : ""}"></span>`).join("")}</div>
+    <span class="score">⭐ ${game.score} / ${total}</span></div>`;
+}
+function newGame(mode, bank) { game = { mode, i: 0, score: 0, results: [], missed: [], qs: shuffle(bank.map((_, i) => i)).slice(0, ROUND[mode]) }; }
+function mark(ok) {
+  game.results[game.i] = ok; if (ok) game.score++;
+  document.querySelector(".score").textContent = `⭐ ${game.score} / ${ROUND[game.mode]}`;
+  view.querySelectorAll(".dot")[game.i].className = "dot " + (ok ? "ok" : "no");
+}
+function nextButton(render) {
+  const last = game.i === ROUND[game.mode] - 1;
+  document.getElementById("nextWrap").innerHTML = `<button class="next" id="nextBtn">${last ? "See my stars" : "Next"} →</button>`;
+  const nb = document.getElementById("nextBtn"); nb.focus({ preventScroll: true });
+  nb.addEventListener("click", () => { game.i++; render(); });
+}
+
+/* Choose the word: fill the gap. */
+const pickFull = i => DATA.pick[i].s.replace("___", DATA.pick[i].a).replace(/^./, c => c.toUpperCase());
+function startPick() { newGame("pick", DATA.pick); renderPick(); }
+function renderPick() {
+  if (game.i >= ROUND.pick) return renderEnd();
+  const qi = game.qs[game.i], q = DATA.pick[qi];
+  view.innerHTML = `${hud(ROUND.pick)}
+    <div class="stage">
+      <p class="strip">${esc(q.s).replace("___", `<span class="blank" id="blank">?</span>`)}</p>
+      <div class="choices ${q.opts.length === 2 ? "two" : ""}">${shuffle(q.opts).map(o => `<button class="choice" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      <p class="feedback" id="fb"></p><div id="nextWrap"></div>
+    </div>`;
+  if (game.i === 0) say(L("choose_word", "Choose the right word."));
+  view.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => {
+    const ok = btn.dataset.o === q.a;
+    view.querySelectorAll(".choice").forEach(b => { b.disabled = true; if (b.dataset.o === q.a) b.classList.add("right"); });
+    if (!ok) { btn.classList.add("wrong"); game.missed.push(`${pickFull(qi)} ${q.why}`); } else burst(btn);
+    document.getElementById("blank").textContent = q.a;
+    tone(ok); mark(ok);
+    document.getElementById("fb").innerHTML = `<b class="${ok ? "ok" : "no"}">${ok ? "Well done!" : "Oops!"}</b><span>${esc(q.why)}</span>`;
+    setTimeout(() => say(ok ? L("well_done", "Well done!") : L("oops", "Oops!"), L(`pv_${qi}`, pickFull(qi))), 250);
+    nextButton(renderPick);
+  }));
+}
+
+/* Right or wrong: the textbook's "Common mistakes". */
+function startSpot() { newGame("spot", DATA.spot); renderSpot(); }
+function renderSpot() {
+  if (game.i >= ROUND.spot) return renderEnd();
+  const qi = game.qs[game.i], q = DATA.spot[qi];
+  view.innerHTML = `${hud(ROUND.spot)}
+    <div class="stage">
+      <p class="strip" id="sent">${esc(q.s)}</p>
+      <div class="choices two"><button class="choice" data-o="1">✅ Right</button><button class="choice" data-o="0">❌ Wrong</button></div>
+      <p class="feedback" id="fb"></p><div id="nextWrap"></div>
+    </div>`;
+  if (game.i === 0) say(L("right_or_wrong", "Is this sentence right or wrong?"));
+  view.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => {
+    const ok = (btn.dataset.o === "1") === q.ok;
+    view.querySelectorAll(".choice").forEach(b => { b.disabled = true; if ((b.dataset.o === "1") === q.ok) b.classList.add("right"); });
+    if (!ok) { btn.classList.add("wrong"); game.missed.push(q.ok ? `${q.s} ← This one is right.` : `${q.fix} ${q.why}`); } else burst(btn);
+    tone(ok); mark(ok);
+    if (!q.ok) document.getElementById("sent").innerHTML = `<s class="bad">${esc(q.s)}</s>`;
+    document.getElementById("fb").innerHTML = `<b class="${ok ? "ok" : "no"}">${ok ? "Well done!" : "Oops!"}</b>${q.ok ? "" : `<span class="fix">✅ ${esc(q.fix)}</span>`}<span>${esc(q.why)}</span>`;
+    setTimeout(() => say(ok ? L("well_done", "Well done!") : L("oops", "Oops!"), L(`rw_${qi}`, q.ok ? q.s : q.fix)), 250);
+    nextButton(renderSpot);
+  }));
+}
+
+/* Word order: tap the tiles to build the sentence. Two tries; points for the first. */
+const KEEP_CAP = /^(I|Tom|English|Paris)\b/;
+const tileText = w => (KEEP_CAP.test(w) ? w : w[0].toLowerCase() + w.slice(1));
+const orderFull = i => DATA.order[i].w.join(" ") + DATA.order[i].p;
+function startOrder() { newGame("order", DATA.order); renderOrder(); }
+function renderOrder() {
+  if (game.i >= ROUND.order) return renderEnd();
+  const qi = game.qs[game.i], q = DATA.order[qi];
+  let mix; do { mix = shuffle(q.w.map((_, k) => k)); } while (mix.every((k, j) => k === j));
+  const st = { placed: [], tries: 0, done: false };
+  view.innerHTML = `${hud(ROUND.order)}
+    <div class="stage">
+      <p class="tip" style="font-size:1.05rem">Tap the words in the right order. Tap a word again to take it back.</p>
+      <div class="slots" id="slots"></div>
+      <div class="tiles" id="tiles"></div>
+      <p class="feedback" id="fb"></p><div id="nextWrap"></div>
+    </div>`;
+  const draw = () => {
+    document.getElementById("slots").innerHTML = st.placed.map((k, j) => `<button class="tile placed" data-k="${k}" ${st.done ? "disabled" : ""}>${esc(j === 0 ? q.w[k][0].toUpperCase() + q.w[k].slice(1) : tileText(q.w[k]))}</button>`).join("")
+      + Array.from({ length: q.w.length - st.placed.length }, () => `<span class="slot"></span>`).join("") + `<span class="punct">${q.p}</span>`;
+    document.getElementById("tiles").innerHTML = mix.filter(k => !st.placed.includes(k)).map(k => `<button class="tile" data-k="${k}">${esc(tileText(q.w[k]))}</button>`).join("");
+    document.querySelectorAll("#slots .tile").forEach(b => b.addEventListener("click", () => { st.placed = st.placed.filter(k => k !== +b.dataset.k); draw(); }));
+    document.querySelectorAll("#tiles .tile").forEach(b => b.addEventListener("click", () => { st.placed.push(+b.dataset.k); draw(); if (st.placed.length === q.w.length) check(); }));
+  };
+  const check = () => {
+    const right = st.placed.every((k, j) => k === j);
+    st.tries++;
+    if (right || st.tries >= 2) {
+      st.done = true; const ok = right && st.tries === 1;
+      if (!right) st.placed = q.w.map((_, k) => k);
+      draw(); document.querySelectorAll("#slots .tile").forEach(b => b.classList.add(right ? "ok" : "placed"));
+      if (ok) burst(document.getElementById("slots")); else game.missed.push(orderFull(qi));
+      tone(right); mark(ok);
+      document.getElementById("fb").innerHTML = right
+        ? `<b class="ok">${ok ? "Well done!" : "Yes, that's it!"}</b>`
+        : `<b class="no">Here is the right order.</b>`;
+      setTimeout(() => say(right ? L("well_done", "Well done!") : L("oops", "Oops!"), L(`bd_${qi}`, orderFull(qi))), 250);
+      nextButton(renderOrder);
+    } else {
+      tone(false);
+      document.querySelectorAll("#slots .tile").forEach((b, j) => { if (+b.dataset.k !== j) b.classList.add("no"); else b.classList.add("ok"); });
+      document.getElementById("fb").innerHTML = `<b class="no">Not quite. Try again!</b><span>Tap the red words to take them back.</span>`;
+      say(L("try_again", "Not quite. Try again!"));
+    }
+  };
+  draw();
+  if (game.i === 0) say(L("word_order", "Put the words in the right order."));
+}
+
+function renderEnd() {
+  const total = ROUND[game.mode], n = game.score, r = n / total, stars = r >= .9 ? 3 : r >= .6 ? 2 : 1;
+  const [msgId, msg] = n === total ? ["perfect", "Perfect!"] : r >= .75 ? ["great", "Great job!"] : r >= .5 ? ["good", "Good work!"] : ["nice_try", "Nice try!"];
+  let best = n, newBest = false;
+  try { const all = JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); newBest = all[game.mode] !== undefined && n > all[game.mode]; best = Math.max(n, all[game.mode] ?? 0); all[game.mode] = best; localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) {}
+  view.innerHTML = `<div class="end">
+    <div class="stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+    <h2>${msg}</h2>
+    <p class="score">You got ${n} out of ${total}.${newBest ? " New best score!" : ` Best: ${best} out of ${total}.`}</p>
+    ${game.missed.length ? `<div class="rule" style="text-align:left;max-width:560px;width:100%"><b>Remember:</b>${game.missed.map(m => `<p>${esc(m)}</p>`).join("")}</div>` : ""}
+    <button class="next" id="again">Play again</button></div>`;
+  say(L(msgId, msg), L(`score_${n}_${total}`, `You got ${n} out of ${total}.`));
+  const mode = game.mode;
+  document.getElementById("again").addEventListener("click", () => setMode(mode));
+}
+
+setMode("machine");
+</script>
+
+</body>
+</html>
