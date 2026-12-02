@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Times Tables · Phonics Fun</title>
+<meta name="description" content="Math game for Grade 2: learn the 2, 3, 4, 5 and 10 times tables with groups of dots, quizzes, a fill-in table and number pop.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Layout: the textbook page — a raspberry title, a green-headed times table for 2, 3, 4, 5 and 10, then four play modes.
+   Big tap targets and short sentences for Grade 2 ESL. */
+:root {
+  --page: #f3f6ee;
+  --sheet: #fffdf8;
+  --title: #b5385c;
+  --green: #8cc864; --green-d: #4c9a33; --green-ink: #24401a;
+  --cell: #eef3eb; --cell-line: #b9d6a6;
+  --ink: #23302a; --ink-soft: #5d6b62; --line: #dbe5d3;
+  --good: #2e9a55; --good-bg: #dcf4e4; --bad: #d1453b; --bad-bg: #fde4e0;
+  --sun: #f4b43a; --sun-bg: #fff2d6;
+  --dot1: #e2627f; --dot2: #3f8fd8; --dot3: #f0a52c; --dot4: #3aa865;
+  --on-accent: #ffffff; --shadow: rgba(35,48,42,.14);
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #131a15; --sheet: #1b241e; --title: #ff8fac; --green: #3f7a2c; --green-d: #8fd66a; --green-ink: #eaf7e0;
+  --cell: #233027; --cell-line: #3c5a34; --ink: #edf3ea; --ink-soft: #a9b7ad; --line: #34433a;
+  --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421; --sun: #ffc75a; --sun-bg: #3d3120;
+  --dot1: #ff8aa3; --dot2: #7ab8ff; --dot3: #ffc05a; --dot4: #6fd696; --on-accent: #10200f; --shadow: rgba(0,0,0,.4); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #131a15; --sheet: #1b241e; --title: #ff8fac; --green: #3f7a2c; --green-d: #8fd66a; --green-ink: #eaf7e0;
+  --cell: #233027; --cell-line: #3c5a34; --ink: #edf3ea; --ink-soft: #a9b7ad; --line: #34433a;
+  --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421; --sun: #ffc75a; --sun-bg: #3d3120;
+  --dot1: #ff8aa3; --dot2: #7ab8ff; --dot3: #ffc05a; --dot4: #6fd696; --on-accent: #10200f; --shadow: rgba(0,0,0,.4); color-scheme: dark; }
+html { background: var(--page); }
+body {
+  background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 1.05rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 32px;
+}
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.num { font-family: var(--f-display); font-variant-numeric: tabular-nums; }
+
+.sheet {
+  max-width: 900px; margin: 0 auto; background: var(--sheet); border-radius: 22px;
+  border-left: 14px solid var(--title); box-shadow: 0 6px 24px var(--shadow);
+  padding: clamp(16px, 4vw, 30px); display: grid; gap: 18px; min-width: 0;
+}
+.sheet > *, #view > * { min-width: 0; }
+#view { display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+h1 { font-family: var(--f-display); font-weight: 800; color: var(--title); font-size: clamp(2rem, 6vw, 2.7rem); line-height: 1; margin: 0; }
+.sub { margin: 6px 0 0; color: var(--ink-soft); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sound { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
+.sound[aria-pressed="false"] { color: var(--ink-soft); }
+
+nav.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+nav.modes button { border: 2px solid var(--line); background: var(--sheet); border-radius: 16px; padding: 8px 6px; font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; display: grid; justify-items: center; line-height: 1.15; }
+nav.modes button small { font-family: var(--f-body); font-weight: 400; font-size: .78rem; color: var(--ink-soft); }
+nav.modes button[aria-current="true"] { border-color: var(--green-d); background: var(--cell); box-shadow: inset 0 -4px 0 var(--green-d); }
+@media (max-width: 560px) { nav.modes { grid-template-columns: repeat(2, 1fr); } }
+
+/* table picker */
+.picker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.picker span { color: var(--ink-soft); font-size: .95rem; }
+.pick { min-width: 52px; border: 2px solid var(--cell-line); background: var(--sheet); border-radius: 14px; padding: 4px 10px; font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; }
+.pick[aria-pressed="true"] { background: var(--green); border-color: var(--green-d); color: var(--green-ink); }
+
+/* the textbook table */
+.tbl-wrap { overflow-x: auto; border-radius: 12px; }
+table.times { border-collapse: collapse; width: 100%; min-width: 340px; font-family: var(--f-display); font-size: clamp(.95rem, 3.6vw, 1.2rem); }
+.times th, .times td { border: 2px solid var(--cell-line); padding: 0; text-align: center; }
+.times th { background: var(--green); color: var(--green-ink); font-weight: 800; }
+.times td { background: var(--cell); }
+.times button { width: 100%; min-height: 42px; padding: 0 2px; border: 0; background: transparent; font-weight: 600; font-variant-numeric: tabular-nums; }
+.times th button { font-weight: 800; }
+.times .hl-row, .times .hl-col { background: var(--sun-bg); }
+.times td.hit { background: var(--sun); color: #2b2100; }
+.times td.hit button { color: #2b2100; }
+
+.fact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 18px; align-items: center; border: 2px dashed var(--cell-line); border-radius: 18px; padding: 16px; }
+.fact .eq { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.4rem, 9vw, 3.4rem); line-height: 1; margin: 0; }
+.fact .words { margin: 6px 0 0; font-size: 1.15rem; }
+.fact .turn { margin: 12px 0 0; padding: 8px 12px; background: var(--sun-bg); border-radius: 12px; font-size: 1rem; }
+.fact .turn b { font-family: var(--f-display); font-size: 1.2rem; }
+@media (max-width: 640px) { .fact { grid-template-columns: 1fr; } }
+
+/* dot groups: a groups of b */
+.groups { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.grp { display: grid; grid-template-columns: repeat(5, 12px); gap: 4px; padding: 7px; border: 2px solid var(--line); border-radius: 12px; background: var(--sheet); min-width: 30px; min-height: 30px; align-content: center; }
+.grp i { width: 12px; height: 12px; border-radius: 50%; background: var(--dc); display: block; }
+.groups-cap { text-align: center; color: var(--ink-soft); font-size: .95rem; margin: 6px 0 0; }
+
+/* play area */
+.hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); background: var(--sheet); }
+.dot.now { border-color: var(--ink); } .dot.ok { background: var(--good); border-color: var(--good); } .dot.no { background: var(--bad); border-color: var(--bad); }
+.score { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stage { display: grid; gap: 16px; justify-items: center; text-align: center; }
+.q { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.6rem, 12vw, 4.6rem); line-height: 1; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
+.q > span { white-space: nowrap; }
+.q .blank { display: inline-block; min-width: 1.4em; border-bottom: 6px solid var(--title); color: var(--title); }
+.hear { border: 2px solid var(--line); background: var(--sheet); border-radius: 50%; width: 44px; height: 44px; display: inline-grid; place-items: center; font-size: 1.2rem; flex: none; }
+.choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; max-width: 560px; }
+.choice { border: 3px solid var(--cell-line); background: var(--cell); border-radius: 20px; padding: 14px 4px; font-family: var(--f-display); font-weight: 800; font-size: 2rem; transition: transform .12s ease; }
+.choice:hover:not(:disabled) { transform: translateY(-3px); }
+.choice:disabled { cursor: default; opacity: .5; }
+.choice.right { opacity: 1; border-color: var(--good); background: var(--good-bg); }
+.choice.wrong { opacity: 1; border-color: var(--bad); background: var(--bad-bg); animation: shake .4s ease; }
+@media (max-width: 480px) { .choices { grid-template-columns: repeat(2, 1fr); } }
+.helper { border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+.feedback { min-height: 3em; margin: 0; font-size: 1.15rem; display: grid; gap: 2px; }
+.feedback b { font-family: var(--f-display); font-size: 1.45rem; }
+.feedback .ok { color: var(--good); } .feedback .no { color: var(--bad); }
+.feedback .turn { color: var(--ink-soft); }
+.next { border: 0; background: var(--green-d); color: var(--on-accent); border-radius: 999px; padding: 12px 30px; font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; box-shadow: 0 4px 0 var(--shadow); }
+.next:active { transform: translateY(2px); }
+
+/* fill the row */
+.row-fill { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); width: 100%; border: 2px solid var(--cell-line); border-radius: 12px; overflow: hidden; }
+.row-fill > div { display: grid; place-items: center; min-height: 44px; border-right: 2px solid var(--cell-line); font-family: var(--f-display); font-weight: 700; font-size: clamp(.95rem, 3.4vw, 1.3rem); }
+.row-fill > div:last-child { border-right: 0; }
+.row-fill .h { background: var(--green); color: var(--green-ink); }
+.row-fill .top { background: var(--green); color: var(--green-ink); font-size: .9em; }
+.row-fill .c { background: var(--cell); }
+.row-fill .gap { background: var(--sheet); color: var(--title); }
+.row-fill .gap.active { background: var(--sun-bg); box-shadow: inset 0 0 0 3px var(--sun); }
+.row-fill .c.just { animation: pop .45s ease; background: var(--good-bg); }
+.tiles { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.tile { min-width: 70px; border: 3px solid var(--cell-line); background: var(--cell); border-radius: 16px; padding: 8px 12px; font-family: var(--f-display); font-weight: 800; font-size: 1.7rem; }
+.tile:disabled { opacity: .3; cursor: default; }
+.tile.wrong { border-color: var(--bad); background: var(--bad-bg); animation: shake .4s ease; }
+
+/* pop */
+.bubbles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; max-width: 480px; }
+.bubble { aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--cell-line); background: radial-gradient(circle at 32% 28%, var(--sheet) 0 18%, var(--cell) 19%); font-family: var(--f-display); font-weight: 800; font-size: clamp(1.4rem, 6vw, 2rem); display: grid; place-items: center; align-content: center; line-height: 1.05; }
+.bubble small { font-size: .5em; font-weight: 700; }
+.bubble.found { border-color: var(--good); background: var(--good-bg); color: var(--good); animation: pop .45s ease; cursor: default; }
+.bubble.wrong { border-color: var(--bad); background: var(--bad-bg); animation: shake .4s ease; }
+.count { font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; }
+
+.end { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.stars { font-size: 3rem; letter-spacing: 6px; color: var(--sun); }
+.end h2 { font-family: var(--f-display); font-size: 2.1rem; margin: 0; }
+.practise { width: 100%; max-width: 460px; text-align: left; border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+.practise h3 { font-family: var(--f-display); margin: 0 0 6px; font-size: 1.15rem; }
+.practise ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.practise li { display: flex; gap: 10px; align-items: center; font-family: var(--f-display); font-size: 1.3rem; font-weight: 700; }
+
+.burst { position: fixed; pointer-events: none; font-size: 1.6rem; animation: fly 1s ease-out forwards; z-index: 5; }
+@keyframes pop { 50% { transform: scale(1.15); } }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)) scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Times Tables</h1>
+      <p class="sub">Learn the 2, 3, 4, 5 and 10 times tables.</p>
+    </div>
+    <div class="tools"><a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--green-d);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--green-d)}</style>
+    <button class="sound" id="soundBtn" aria-pressed="true"><span aria-hidden="true">🔊</span> <span id="soundLbl">Sound on</span></button></div>
+  </header>
+
+  <nav class="modes" aria-label="Game">
+    <button data-mode="learn"><span>Learn</span><small>tap the table</small></button>
+    <button data-mode="quiz"><span>Find these</span><small>pick the answer</small></button>
+    <button data-mode="fill"><span>Fill the table</span><small>missing numbers</small></button>
+    <button data-mode="pop"><span>Number pop</span><small>find the table numbers</small></button>
+  </nav>
+
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<script>
+const TABLES = [2, 3, 4, 5, 10];
+const ROUND = 10;
+const BEST_KEY = "times-tables-best";
+const view = document.getElementById("view");
+let soundOn = true, mode = "learn", game = null;
+let quizTables = new Set(TABLES), oneTable = 2;
+
+/* ---------- words ---------- */
+const ONES = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const TENS = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function word(n) { if (n === 100) return "one hundred"; if (n < 20) return ONES[n]; return TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : ""); }
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const factWords = (a, b) => cap(`${word(a)} times ${word(b)} is ${word(a * b)}.`);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const countLine = t => L(`c_${t}`, `Count in ${plural(t)}: ${Array.from({ length: 11 }, (_, k) => word(t * k)).join(", ")}.`);
+const plural = t => (t === 10 ? "tens" : t === 2 ? "twos" : t === 3 ? "threes" : t === 4 ? "fours" : "fives");
+
+/* ---------- sound: Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py), browser voice as fallback ---------- */
+const L = (id, text) => ({ id, text });
+const F = (a, b) => L(`f_${a}_${b}`, factWords(a, b));
+const Q = (a, b) => L(`q_${a}_${b}`, `What is ${word(a)} times ${word(b)}?`);
+let voice = null;
+function loadVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny/i.test(v.name)) || vs[0] || null; } catch (e) {} }
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+let playToken = 0, curAudio = null;
+function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) {} }
+function say(...parts) {
+  stopSpeech(); if (!soundOn) return;
+  const tok = playToken;
+  const next = i => {
+    if (tok !== playToken || i >= parts.length) return;
+    const p = parts[i]; let done = false, fell = false;
+    const go = () => { if (done) return; done = true; setTimeout(() => next(i + 1), 120); };
+    const fallback = () => {
+      if (fell || done || tok !== playToken) return; fell = true;
+      try { const u = new SpeechSynthesisUtterance(p.text); if (voice) u.voice = voice; u.rate = .85; u.onend = go; u.onerror = go; speechSynthesis.speak(u); } catch (e) { go(); }
+    };
+    const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
+    a.onended = go; a.onerror = fallback; a.play().catch(fallback);
+  };
+  next(0);
+}
+let actx = null;
+function tone(good) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    (good ? [660, 880] : [300, 220]).forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .12;
+      o.type = good ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .22);
+    });
+  } catch (e) {}
+}
+function burst(el) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement("span"); s.className = "burst"; s.textContent = pick(["⭐", "🌟", "✨"]);
+    s.style.left = r.left + r.width / 2 - 12 + "px"; s.style.top = r.top + r.height / 2 - 12 + "px";
+    const ang = Math.PI * 2 * i / 8; s.style.setProperty("--dx", Math.cos(ang) * 110 + "px"); s.style.setProperty("--dy", Math.sin(ang) * 90 + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+document.getElementById("soundBtn").addEventListener("click", e => {
+  soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", soundOn);
+  e.currentTarget.firstElementChild.textContent = soundOn ? "🔊" : "🔇";
+  document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
+  if (!soundOn) stopSpeech();
+});
+const hearBtn = c => `<button class="hear" data-clip="${c.id}" data-say="${c.text}" aria-label="Listen">🔊</button>`;
+const wireHear = () => view.querySelectorAll(".hear").forEach(b => b.addEventListener("click", () => say(L(b.dataset.clip, b.dataset.say))));
+
+/* ---------- pictures: a groups of b ---------- */
+function groups(a, b) {
+  if (a === 0) return `<div class="groups"><div class="grp"></div></div><p class="groups-cap">0 groups. Nothing! The answer is 0.</p>`;
+  const cols = ["--dot1", "--dot2", "--dot3", "--dot4"];
+  const g = Array.from({ length: a }, (_, i) => `<div class="grp" style="--dc: var(${cols[i % 4]})">${"<i></i>".repeat(b)}</div>`).join("");
+  return `<div class="groups">${g}</div><p class="groups-cap">${a} group${a === 1 ? "" : "s"} of ${b} = ${a * b}</p>`;
+}
+
+/* ---------- modes ---------- */
+const navBtns = [...document.querySelectorAll("nav.modes button")];
+navBtns.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+function setMode(m) {
+  mode = m; stopSpeech();
+  navBtns.forEach(b => b.setAttribute("aria-current", b.dataset.mode === m));
+  ({ learn: renderLearn, quiz: startQuiz, fill: startFill, pop: startPop })[m]();
+}
+function picker(multi, onPick) {
+  const html = `<div class="picker"><span>${multi ? "Tables:" : "Table:"}</span>${TABLES.map(t =>
+    `<button class="pick" data-t="${t}" aria-pressed="${multi ? quizTables.has(t) : t === oneTable}">${t}</button>`).join("")}</div>`;
+  return { html, wire() {
+    view.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
+      const t = +b.dataset.t;
+      if (multi) { if (quizTables.has(t) && quizTables.size > 1) quizTables.delete(t); else quizTables.add(t); }
+      else oneTable = t;
+      onPick();
+    }));
+  } };
+}
+
+/* Learn: the textbook table. Tap a number to hear the fact and see the groups. */
+function renderLearn(a = 4, b = 5) {
+  game = null;
+  const cols = Array.from({ length: 11 }, (_, k) => k);
+  view.innerHTML = `
+    <div class="tbl-wrap"><table class="times">
+      <thead><tr><th>×</th>${cols.map(k => `<th class="${k === b ? "hl-col" : ""}">${k}</th>`).join("")}</tr></thead>
+      <tbody>${TABLES.map(t => `<tr><th><button data-row="${t}" aria-label="Count in ${plural(t)}">${t}</button></th>${cols.map(k =>
+        `<td class="${t === a && k === b ? "hit" : t === a ? "hl-row" : ""}"><button data-a="${t}" data-b="${k}" aria-label="${t} times ${k}">${t * k}</button></td>`).join("")}</tr>`).join("")}</tbody>
+    </table></div>
+    <div class="fact">
+      <div>
+        <p class="eq">${a} × ${b} = ${a * b}</p>
+        <p class="words">${factWords(a, b)}</p>
+        ${a !== b ? `<p class="turn"><b>${b} × ${a} = ${a * b}</b> too. The order does not matter!</p>` : ""}
+      </div>
+      <div>${groups(a, b)}</div>
+    </div>
+    <p class="groups-cap">Tap a number in the table. Tap 2, 3, 4, 5 or 10 on the left to count.</p>`;
+  view.querySelectorAll("td button").forEach(btn => btn.addEventListener("click", () => {
+    const x = +btn.dataset.a, y = +btn.dataset.b;
+    renderLearn(x, y);
+    say(F(x, y), ...(x !== y ? [F(y, x)] : []));
+  }));
+  view.querySelectorAll("th button").forEach(btn => btn.addEventListener("click", () => {
+    const t = +btn.dataset.row;
+    view.querySelectorAll("tbody tr").forEach(tr => tr.querySelectorAll("td").forEach(td => td.classList.remove("hit", "hl-row")));
+    btn.closest("tr").querySelectorAll("td").forEach(td => td.classList.add("hl-row"));
+    say(countLine(t));
+  }));
+}
+
+/* Find these: 10 questions, some turned around (7 × 4 as well as 4 × 7). */
+function makeQuestion(prev) {
+  for (;;) {
+    const t = pick([...quizTables]);
+    const k = Math.random() < .12 ? pick([0, 1]) : 2 + Math.floor(Math.random() * 9);
+    const turn = Math.random() < .35 && k !== t;
+    const [a, b] = turn ? [k, t] : [t, k];
+    if (prev && prev.a === a && prev.b === b) continue;
+    const ans = a * b, opts = new Set([ans]);
+    const near = [t * (k + 1), t * Math.max(0, k - 1), ans + 1, ans - 1, (t + 1) * k, ans + t, ans + 2, ans + 10].filter(n => n >= 0 && n !== ans);
+    for (const n of shuffle(near)) { if (opts.size === 4) break; opts.add(n); }
+    while (opts.size < 4) opts.add(ans + opts.size * 3);
+    return { a, b, t, turn, ans, opts: shuffle([...opts]) };
+  }
+}
+function startQuiz() {
+  game = { mode: "quiz", i: 0, score: 0, results: [], missed: [], qs: [] };
+  for (let i = 0; i < ROUND; i++) game.qs.push(makeQuestion(game.qs[i - 1]));
+  renderQuiz();
+}
+function hud() {
+  return `<div class="hud"><div class="dots" aria-label="Question ${game.i + 1} of ${ROUND}">${Array.from({ length: ROUND }, (_, k) =>
+    `<span class="dot ${game.results[k] === true ? "ok" : game.results[k] === false ? "no" : k === game.i ? "now" : ""}"></span>`).join("")}</div>
+    <span class="score">⭐ ${game.score} / ${ROUND}</span></div>`;
+}
+function renderQuiz() {
+  if (game.i >= ROUND) return renderEnd();
+  const q = game.qs[game.i], pk = picker(true, startQuiz);
+  view.innerHTML = `${pk.html}${hud()}
+    <div class="stage">
+      <p class="q"><span>${q.a} × ${q.b} = <span class="blank">?</span></span>${hearBtn(Q(q.a, q.b))}</p>
+      <div class="choices">${q.opts.map(n => `<button class="choice" data-n="${n}">${n}</button>`).join("")}</div>
+      <button class="helper" id="helpBtn">Show me the groups</button>
+      <div id="help" hidden></div>
+      <p class="feedback" id="fb"></p><div id="nextWrap"></div>
+    </div>`;
+  pk.wire(); wireHear();
+  say(Q(q.a, q.b));
+  document.getElementById("helpBtn").addEventListener("click", e => {
+    const h = document.getElementById("help"); h.hidden = !h.hidden; h.innerHTML = groups(q.a, q.b);
+    e.currentTarget.textContent = h.hidden ? "Show me the groups" : "Hide the groups";
+  });
+  view.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => answerQuiz(b)));
+}
+function answerQuiz(btn) {
+  const q = game.qs[game.i], ok = +btn.dataset.n === q.ans;
+  view.querySelectorAll(".choice").forEach(b => { b.disabled = true; if (+b.dataset.n === q.ans) b.classList.add("right"); });
+  if (!ok) btn.classList.add("wrong");
+  view.querySelector(".blank").textContent = q.ans;
+  game.results[game.i] = ok;
+  if (ok) { game.score++; burst(btn); } else if (!game.missed.some(m => m.a === q.a && m.b === q.b)) game.missed.push(q);
+  tone(ok);
+  const turnLine = q.a !== q.b ? `<span class="turn">${q.b} × ${q.a} = ${q.ans} too. The order does not matter!</span>` : "";
+  document.getElementById("fb").innerHTML = `<b class="${ok ? "ok" : "no"}">${ok ? pick(["Yes!", "Well done!", "Great!"]) : "Oops!"}</b><span>${q.a} × ${q.b} = ${q.ans}. ${factWords(q.a, q.b)}</span>${turnLine}`;
+  const fbWord = document.querySelector("#fb b").textContent;
+  const lead = ok ? L({ "Yes!": "yes", "Well done!": "well_done", "Great!": "great_short" }[fbWord], fbWord) : L("oops", "Oops!");
+  setTimeout(() => say(lead, F(q.a, q.b), ...(q.turn ? [L("order", "The order does not matter!")] : [])), 250);
+  document.querySelector(".score").textContent = `⭐ ${game.score} / ${ROUND}`;
+  view.querySelectorAll(".dot")[game.i].className = "dot " + (ok ? "ok" : "no");
+  const last = game.i === ROUND - 1;
+  document.getElementById("nextWrap").innerHTML = `<button class="next" id="nextBtn">${last ? "See my stars" : "Next"} →</button>`;
+  const nb = document.getElementById("nextBtn"); nb.focus({ preventScroll: true });
+  nb.addEventListener("click", () => { game.i++; renderQuiz(); });
+}
+function renderEnd() {
+  const n = game.score, stars = n >= 9 ? 3 : n >= 6 ? 2 : 1;
+  const [msgId, msg] = n === ROUND ? ["perfect", "Perfect!"] : n >= 8 ? ["great", "Great job!"] : n >= 5 ? ["good", "Good work!"] : ["nice_try", "Nice try!"];
+  let best = n, newBest = false;
+  try { const all = JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); newBest = all.quiz !== undefined && n > all.quiz; best = Math.max(n, all.quiz ?? 0); all.quiz = best; localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) {}
+  view.innerHTML = `<div class="end">
+    <div class="stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+    <h2>${msg}</h2>
+    <p class="score">You got ${n} out of ${ROUND}.${newBest ? " New best score!" : ` Best: ${best} out of ${ROUND}.`}</p>
+    ${game.missed.length ? `<div class="practise"><h3>Let's say these again</h3><ul>${game.missed.map(q => `<li>${hearBtn(F(q.a, q.b))}<span>${q.a} × ${q.b} = ${q.ans}</span></li>`).join("")}</ul></div>` : ""}
+    <button class="next" id="again">Play again</button></div>`;
+  say(L(msgId, msg), L(`n_${n}`, `You got ${word(n)} out of ten.`));
+  wireHear();
+  document.getElementById("again").addEventListener("click", startQuiz);
+}
+
+/* Fill the table: one row of the book's table with 5 missing numbers. */
+function startFill() {
+  const t = oneTable;
+  const gaps = shuffle(Array.from({ length: 10 }, (_, i) => i + 1)).slice(0, 5).sort((x, y) => x - y);
+  const decoys = shuffle([t * 11, t * 10 + 1, t * 3 + 1, t * 5 - 1, t * 7 + 2].filter(n => !gaps.some(k => k * t === n))).slice(0, 2);
+  game = { mode: "fill", t, gaps, done: [], tiles: shuffle([...gaps.map(k => k * t), ...decoys]) };
+  renderFill(true);
+}
+function renderFill(first) {
+  const { t, gaps, done } = game, pk = picker(false, startFill);
+  const active = gaps.find(k => !done.includes(k));
+  const cells = Array.from({ length: 11 }, (_, k) => {
+    if (gaps.includes(k) && !done.includes(k)) return `<div class="gap ${k === active ? "active" : ""}">?</div>`;
+    return `<div class="c ${k === game.just ? "just" : ""}">${t * k}</div>`;
+  }).join("");
+  const finished = active === undefined;
+  view.innerHTML = `${pk.html}
+    <div class="stage">
+      <p class="q" style="font-size:clamp(1.6rem,6vw,2.2rem)">Fill in the ${t} times table. ${hearBtn(L(`fill_${t}`, `Fill in the ${word(t)} times table.`))}</p>
+      <div style="width:100%;display:grid;gap:4px">
+        <div class="row-fill" aria-hidden="true"><div class="top">×</div>${Array.from({ length: 11 }, (_, k) => `<div class="top">${k}</div>`).join("")}</div>
+        <div class="row-fill"><div class="h">${t}</div>${cells}</div>
+      </div>
+      ${finished ? `<p class="feedback"><b class="ok">You did it!</b><span>${Array.from({ length: 11 }, (_, k) => t * k).join(", ")}</span></p>
+        <button class="next" id="nextBtn">Next table →</button>`
+      : `<p class="feedback" id="fb"><span>What is ${t} × ${active}?</span></p>
+        <div class="tiles">${game.tiles.map((n, i) => `<button class="tile" data-i="${i}" ${game.usedTiles?.includes(i) ? "disabled" : ""}>${n}</button>`).join("")}</div>`}
+    </div>`;
+  pk.wire(); wireHear();
+  if (finished) {
+    say(L("done", "You did it!"), countLine(t));
+    burst(view.querySelector(".row-fill:last-child"));
+    document.getElementById("nextBtn").addEventListener("click", () => { oneTable = TABLES[(TABLES.indexOf(t) + 1) % TABLES.length]; startFill(); });
+    try { const all = JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); all.filled = [...new Set([...(all.filled || []), t])]; localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) {}
+    return;
+  }
+  if (first) say(L(`fill_${t}`, `Fill in the ${word(t)} times table.`));
+  view.querySelectorAll(".tile").forEach(b => b.addEventListener("click", () => {
+    const n = +b.textContent;
+    if (n === t * active) {
+      game.done.push(active); game.just = active; (game.usedTiles ||= []).push(+b.dataset.i);
+      tone(true); renderFill(false); say(F(t, active));
+    } else {
+      tone(false); b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong");
+      say(L("try_again", "Try again!"));
+    }
+  }));
+}
+
+/* Number pop: find every number that is in the times table. */
+function startPop() {
+  const t = oneTable;
+  const ks = shuffle(Array.from({ length: 10 }, (_, i) => i + 1)).slice(0, 6);
+  const max = t * 10, others = new Set();
+  while (others.size < 10) { const n = 1 + Math.floor(Math.random() * max); if (n % t) others.add(n); }
+  game = { mode: "pop", t, targets: ks.map(k => k * t), found: [], nums: shuffle([...ks.map(k => k * t), ...others]), misses: 0 };
+  renderPop(true);
+}
+function renderPop(first) {
+  const { t, targets, found } = game, pk = picker(false, startPop);
+  const finished = found.length === targets.length;
+  view.innerHTML = `${pk.html}
+    <div class="stage">
+      <p class="q" style="font-size:clamp(1.5rem,6vw,2.1rem)">Find the numbers in the ${t} times table. ${hearBtn(L(`p_${t}`, `Find the numbers in the ${word(t)} times table.`))}</p>
+      <p class="count">Found ${found.length} of ${targets.length}</p>
+      <div class="bubbles">${game.nums.map(n => found.includes(n)
+        ? `<button class="bubble found" disabled>${n}<small>${t} × ${n / t}</small></button>`
+        : `<button class="bubble" data-n="${n}">${n}</button>`).join("")}</div>
+      ${finished ? `<p class="feedback"><b class="ok">You found them all!</b></p><button class="next" id="nextBtn">Play again →</button>` : `<p class="feedback" id="fb"></p>`}
+    </div>`;
+  pk.wire(); wireHear();
+  if (first) say(L(`p_${t}`, `Find the numbers in the ${word(t)} times table.`));
+  if (finished) { say(L("all_found", "You found them all!")); document.getElementById("nextBtn").addEventListener("click", startPop); return; }
+  view.querySelectorAll(".bubble:not(.found)").forEach(b => b.addEventListener("click", () => {
+    const n = +b.dataset.n;
+    if (n % t === 0) {
+      game.found.push(n); tone(true); burst(b); renderPop(false);
+      if (game.found.length < targets.length) say(F(t, n / t));
+    } else {
+      tone(false); b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong");
+      document.getElementById("fb").innerHTML = `<span>${n} is not in the ${t} times table.</span>`;
+      say(L("not_in", "Not this one. Try again!"));
+    }
+  }));
+}
+
+setMode("learn");
+</script>
+
+</body>
+</html>
