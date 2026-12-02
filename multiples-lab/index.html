@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Multiples Lab · Phonics Fun</title>
+<meta name="description" content="Math game for Grade 4: multiples and common multiples with two rows, a hundred-square hunt, sentence strips and story problems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Layout: the textbook's Multiples page — raspberry frame, two rows of multiples with the common ones ringed,
+   a hundred square, sentence strips and story problems. Grade 4 ESL: short sentences, everything read aloud. */
+:root {
+  --page: #f6f1f3; --sheet: #fffdfb; --ink: #23263a; --ink-soft: #5e6176; --line: #e2dbe0;
+  --rasp: #a8325a; --rasp-bg: #fbe6ee; --rasp-mid: #e7a3bb;
+  --a: #3f9b35; --a-bg: #e6f4df; --b: #2f74c8; --b-bg: #e1edfb;
+  --sun: #ffd95e; --sun-bg: #fff3c9;
+  --good: #2e9a55; --good-bg: #dcf4e4; --bad: #d1453b; --bad-bg: #fde4e0;
+  --on-accent: #ffffff; --shadow: rgba(35,38,58,.13);
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #181316; --sheet: #221b1f; --ink: #f1ecef; --ink-soft: #b5aab1; --line: #3d3238;
+  --rasp: #ff8db3; --rasp-bg: #3d2230; --rasp-mid: #7a3a55; --a: #7fd36e; --a-bg: #20351c; --b: #7ab6ff; --b-bg: #1c2a40;
+  --sun: #ffd25a; --sun-bg: #3e3420; --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #1d0f15; --shadow: rgba(0,0,0,.4); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #181316; --sheet: #221b1f; --ink: #f1ecef; --ink-soft: #b5aab1; --line: #3d3238;
+  --rasp: #ff8db3; --rasp-bg: #3d2230; --rasp-mid: #7a3a55; --a: #7fd36e; --a-bg: #20351c; --b: #7ab6ff; --b-bg: #1c2a40;
+  --sun: #ffd25a; --sun-bg: #3e3420; --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #1d0f15; --shadow: rgba(0,0,0,.4); color-scheme: dark; }
+html { background: var(--page); }
+body { background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 1.05rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 32px; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sheet { max-width: 900px; margin: 0 auto; background: var(--sheet); border: 6px solid var(--rasp); border-radius: 22px;
+  box-shadow: 0 6px 24px var(--shadow); padding: clamp(16px, 4vw, 30px); display: grid; gap: 18px; min-width: 0; }
+.sheet > *, #view > * { min-width: 0; }
+#view { display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 6vw, 2.7rem); line-height: 1; margin: 0; color: var(--rasp); }
+h1 span { color: var(--a); }
+.sub { margin: 6px 0 0; color: var(--ink-soft); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sound { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
+.sound[aria-pressed="false"] { color: var(--ink-soft); }
+nav.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+nav.modes button { border: 2px solid var(--line); background: var(--sheet); border-radius: 16px; padding: 8px 6px; font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; display: grid; justify-items: center; line-height: 1.15; }
+nav.modes button small { font-family: var(--f-body); font-weight: 400; font-size: .78rem; color: var(--ink-soft); }
+nav.modes button[aria-current="true"] { border-color: var(--rasp); background: var(--rasp-bg); box-shadow: inset 0 -4px 0 var(--rasp); }
+@media (max-width: 560px) { nav.modes { grid-template-columns: repeat(2, 1fr); } }
+
+.hear { border: 2px solid var(--line); background: var(--sheet); border-radius: 50%; width: 42px; height: 42px; display: inline-grid; place-items: center; font-size: 1.15rem; flex: none; vertical-align: middle; }
+.words { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.word { border-radius: 14px; padding: 10px 14px; background: var(--rasp-bg); }
+.word b { font-family: var(--f-display); font-size: 1.2rem; color: var(--rasp); display: block; }
+@media (max-width: 560px) { .words { grid-template-columns: 1fr; } }
+
+/* number pickers */
+.pickrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pickrow > span { font-family: var(--f-display); font-weight: 700; min-width: 7.5em; }
+.pick { min-width: 42px; border: 2px solid var(--line); background: var(--sheet); border-radius: 12px; padding: 2px 8px; font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; }
+.pickA[aria-pressed="true"] { background: var(--a); border-color: var(--a); color: var(--on-accent); }
+.pickB[aria-pressed="true"] { background: var(--b); border-color: var(--b); color: var(--on-accent); }
+.pickP[aria-pressed="true"] { background: var(--rasp); border-color: var(--rasp); color: var(--on-accent); }
+
+/* two rows of multiples */
+.rows { display: grid; gap: 10px; }
+.mrow { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 10px; align-items: center; }
+.mrow > button.label { text-align: left; border: 0; background: none; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; padding: 0; }
+.mrow > button.label i { font-style: normal; color: var(--ink-soft); font-size: .85rem; display: block; font-family: var(--f-body); font-weight: 400; }
+.cells { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.cell { aspect-ratio: 1; border: 0; border-radius: 50%; font-family: var(--f-display); font-weight: 700; font-size: clamp(.8rem, 2.6vw, 1.15rem); display: grid; place-items: center; font-variant-numeric: tabular-nums; padding: 0; }
+.rowA .cell { background: var(--a-bg); color: var(--a); }
+.rowB .cell { background: var(--b-bg); color: var(--b); }
+.cell.common { box-shadow: 0 0 0 3px var(--rasp); background: var(--sun-bg); color: var(--ink); }
+.cell.tapped { animation: pop .45s ease; }
+@media (max-width: 560px) { .mrow { grid-template-columns: 1fr; gap: 4px; } .cells { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.explain { border: 2px dashed var(--rasp-mid); border-radius: 16px; padding: 12px 16px; display: grid; gap: 4px; }
+.explain p { margin: 0; }
+.explain .big { font-family: var(--f-display); font-weight: 800; font-size: 1.4rem; }
+.tip { color: var(--ink-soft); font-size: .95rem; margin: 0; text-align: center; }
+
+/* hundred square */
+.hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.score { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.square { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; width: 100%; max-width: 520px; margin: 0 auto; }
+.sq { aspect-ratio: 1; border: 2px solid var(--line); border-radius: 8px; background: var(--sheet); font-family: var(--f-display); font-weight: 700; font-size: clamp(.78rem, 2.8vw, 1.05rem); padding: 0; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.square.showA .sq.mA { background: var(--a-bg); color: var(--a); }
+.square.showB .sq.mB { border-color: var(--b); }
+.sq.found { background: var(--sun) !important; color: #2b2100 !important; border-color: var(--rasp) !important; animation: pop .45s ease; cursor: default; }
+.sq.wrong { background: var(--bad-bg); border-color: var(--bad); animation: shake .4s ease; }
+.helpers { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.helper { border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+.helper[aria-pressed="true"].hA { border-color: var(--a); background: var(--a-bg); color: var(--a); }
+.helper[aria-pressed="true"].hB { border-color: var(--b); background: var(--b-bg); color: var(--b); }
+
+/* quiz shared */
+.stage { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); background: var(--sheet); }
+.dot.now { border-color: var(--ink); } .dot.ok { background: var(--good); border-color: var(--good); } .dot.no { background: var(--bad); border-color: var(--bad); }
+.strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; background: var(--rasp-bg); border: 2px solid var(--rasp-mid); border-radius: 16px; padding: 14px 18px; font-size: clamp(1.15rem, 4.2vw, 1.5rem); width: 100%; max-width: 640px; }
+.strip .blank { min-width: 3.2em; padding: 2px 10px; border: 3px solid var(--ink); border-radius: 8px; background: var(--sheet); font-family: var(--f-display); font-weight: 800; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 560px; }
+.choice { border: 3px solid var(--rasp-mid); background: var(--sheet); border-radius: 18px; padding: 12px 6px; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.2rem, 5vw, 1.8rem); transition: transform .12s ease; }
+.choice:hover:not(:disabled) { transform: translateY(-3px); }
+.choice:disabled { cursor: default; opacity: .5; }
+.choice.right { opacity: 1; border-color: var(--good); background: var(--good-bg); }
+.choice.wrong { opacity: 1; border-color: var(--bad); background: var(--bad-bg); animation: shake .4s ease; }
+.story { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; text-align: left; background: var(--rasp-bg); border-radius: 16px; padding: 14px 16px; width: 100%; max-width: 680px; }
+.story .pic { font-size: 3rem; line-height: 1; }
+.story p { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.feedback { min-height: 2.4em; margin: 0; font-size: 1.1rem; display: grid; gap: 4px; width: 100%; max-width: 680px; }
+.feedback b { font-family: var(--f-display); font-size: 1.4rem; }
+.feedback .ok { color: var(--good); } .feedback .no { color: var(--bad); }
+.workrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+.workrow > span:first-child { font-family: var(--f-display); font-weight: 700; min-width: 4.5em; text-align: right; }
+.workrow .n { min-width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; font-family: var(--f-display); font-weight: 700; background: var(--a-bg); color: var(--a); padding: 0 4px; }
+.workrow.rb .n { background: var(--b-bg); color: var(--b); }
+.workrow .n.hl { box-shadow: 0 0 0 3px var(--rasp); background: var(--sun-bg); color: var(--ink); }
+.next { border: 0; background: var(--rasp); color: var(--on-accent); border-radius: 999px; padding: 12px 30px; font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; box-shadow: 0 4px 0 var(--shadow); }
+.next:active { transform: translateY(2px); }
+.end { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.stars { font-size: 3rem; letter-spacing: 6px; color: var(--sun); }
+.end h2 { font-family: var(--f-display); font-size: 2.1rem; margin: 0; }
+.burst { position: fixed; pointer-events: none; font-size: 1.6rem; animation: fly 1s ease-out forwards; z-index: 5; }
+@keyframes pop { 50% { transform: scale(1.15); } }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)) scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Multiples <span>Lab</span></h1>
+      <p class="sub">Multiples and common multiples, Grade 4.</p>
+    </div>
+    <div class="tools"><a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--rasp);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--rasp)}</style>
+    <button class="sound" id="soundBtn" aria-pressed="true"><span aria-hidden="true">🔊</span> <span id="soundLbl">Sound on</span></button></div>
+  </header>
+  <nav class="modes" aria-label="Game">
+    <button data-mode="learn"><span>Two rows</span><small>see common multiples</small></button>
+    <button data-mode="hunt"><span>Hundred hunt</span><small>find them all</small></button>
+    <button data-mode="choose"><span>Choose it</span><small>finish the sentence</small></button>
+    <button data-mode="stories"><span>Story problems</span><small>buses, bells, cookies</small></button>
+  </nav>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<!-- Game content. make_audio.py reads this block to record the matching voice clips. -->
+<script type="application/json" id="content">
+{
+  "pairs": [[4, 6], [3, 4], [2, 5], [3, 5], [4, 5], [6, 8], [4, 10], [6, 9], [3, 7], [5, 6]],
+  "choose": [
+    {"s": "The 100th multiple of 7 is", "say": "The hundredth multiple of seven is", "opts": [70, 107, 700], "a": 700},
+    {"s": "The 100th multiple of 9 is", "say": "The hundredth multiple of nine is", "opts": [90, 109, 900], "a": 900},
+    {"s": "The 10th multiple of 8 is", "say": "The tenth multiple of eight is", "opts": [18, 80, 88], "a": 80},
+    {"s": "The 10th multiple of 12 is", "say": "The tenth multiple of twelve is", "opts": [22, 112, 120], "a": 120},
+    {"s": "The 5th multiple of 6 is", "say": "The fifth multiple of six is", "opts": [11, 30, 36], "a": 30},
+    {"s": "The 3rd multiple of 9 is", "say": "The third multiple of nine is", "opts": [12, 27, 39], "a": 27},
+    {"s": "The 4th multiple of 11 is", "say": "The fourth multiple of eleven is", "opts": [15, 40, 44], "a": 44},
+    {"s": "A common multiple of 2 and 5 is", "say": "A common multiple of two and five is", "opts": [15, 20, 25], "a": 20},
+    {"s": "A common multiple of 3 and 4 is", "say": "A common multiple of three and four is", "opts": [16, 18, 24], "a": 24},
+    {"s": "A common multiple of 4 and 5 is", "say": "A common multiple of four and five is", "opts": [16, 20, 25], "a": 20},
+    {"s": "A common multiple of 2 and 9 is", "say": "A common multiple of two and nine is", "opts": [9, 18, 27], "a": 18},
+    {"s": "A common multiple of 3 and 7 is", "say": "A common multiple of three and seven is", "opts": [14, 21, 24], "a": 21},
+    {"s": "A common multiple of 4 and 6 is", "say": "A common multiple of four and six is", "opts": [16, 30, 36], "a": 36},
+    {"s": "A common multiple of 5 and 8 is", "say": "A common multiple of five and eight is", "opts": [30, 40, 48], "a": 40},
+    {"s": "A common multiple of 6 and 10 is", "say": "A common multiple of six and ten is", "opts": [20, 30, 40], "a": 30},
+    {"s": "A common multiple of 9 and 6 is", "say": "A common multiple of nine and six is", "opts": [45, 54, 63], "a": 54},
+    {"s": "A common multiple of 4 and 7 is", "say": "A common multiple of four and seven is", "opts": [21, 28, 35], "a": 28},
+    {"s": "A common multiple of 5 and 9 is", "say": "A common multiple of five and nine is", "opts": [35, 45, 54], "a": 45},
+    {"s": "A common multiple of 6 and 7 is", "say": "A common multiple of six and seven is", "opts": [36, 42, 48], "a": 42},
+    {"s": "The smallest common multiple of 4 and 6 is", "say": "The smallest common multiple of four and six is", "opts": [2, 12, 24], "a": 12},
+    {"s": "The smallest common multiple of 6 and 8 is", "say": "The smallest common multiple of six and eight is", "opts": [14, 24, 48], "a": 24},
+    {"s": "The smallest common multiple of 3 and 5 is", "say": "The smallest common multiple of three and five is", "opts": [8, 15, 30], "a": 15}
+  ],
+  "stories": [
+    {"pic": "🚌", "text": "Ana takes the bus on 1st June and then every 2 days. Ben takes the bus on 1st June and then every 3 days. When do they next take the bus together?",
+     "say": "Ana takes the bus on the first of June, and then every two days. Ben takes the bus on the first of June, and then every three days. When do they next take the bus together?",
+     "opts": ["5th June", "6th June", "7th June"], "a": "7th June",
+     "rows": [["Ana", [1, 3, 5, 7, 9]], ["Ben", [1, 4, 7, 10]]], "hl": [7],
+     "ex": "Ana goes on the 1st, 3rd, 5th and 7th. Ben goes on the 1st, 4th and 7th. They meet again on 7th June.",
+     "exSay": "Ana goes on the first, third, fifth and seventh. Ben goes on the first, fourth and seventh. They meet again on the seventh of June."},
+    {"pic": "🍪", "text": "Cookies come in packs of 4. Juice boxes come in packs of 6. Tom wants the same number of cookies and juice boxes. What is the smallest number he can buy?",
+     "say": "Cookies come in packs of four. Juice boxes come in packs of six. Tom wants the same number of cookies and juice boxes. What is the smallest number he can buy?",
+     "opts": ["10", "12", "24"], "a": "12",
+     "rows": [["Cookies", [4, 8, 12, 16, 20, 24]], ["Juice", [6, 12, 18, 24]]], "hl": [12, 24],
+     "ex": "12 and 24 are common multiples of 4 and 6. The smallest is 12.",
+     "exSay": "Twelve and twenty-four are common multiples of four and six. The smallest is twelve."},
+    {"pic": "🔔", "text": "One bell rings every 3 minutes. Another bell rings every 5 minutes. They ring together at 9 o'clock. When do they next ring together?",
+     "say": "One bell rings every three minutes. Another bell rings every five minutes. They ring together at nine o'clock. When do they next ring together?",
+     "opts": ["9:08", "9:15", "9:30"], "a": "9:15",
+     "rows": [["Bell 1", [3, 6, 9, 12, 15]], ["Bell 2", [5, 10, 15]]], "hl": [15],
+     "ex": "15 is the first common multiple of 3 and 5. They ring together again 15 minutes after 9, at 9:15.",
+     "exSay": "Fifteen is the first common multiple of three and five. They ring together again at a quarter past nine."},
+    {"pic": "📖", "text": "A book has 40 pages. There is a photo on every 4th page and a puzzle on every 10th page. Which pages have a photo and a puzzle?",
+     "say": "A book has forty pages. There is a photo on every fourth page, and a puzzle on every tenth page. Which pages have a photo and a puzzle?",
+     "opts": ["10 and 20", "20 and 40", "4 and 10"], "a": "20 and 40",
+     "rows": [["Photo", [4, 8, 12, 16, 20, 24, 28, 32, 36, 40]], ["Puzzle", [10, 20, 30, 40]]], "hl": [20, 40],
+     "ex": "20 and 40 are in both lists. They are common multiples of 4 and 10.",
+     "exSay": "Twenty and forty are in both lists. They are common multiples of four and ten."},
+    {"pic": "🎈", "text": "Balloons come in bags of 8. Party cards come in packs of 5. Mia wants the same number of balloons and cards. What is the smallest number she can buy?",
+     "say": "Balloons come in bags of eight. Party cards come in packs of five. Mia wants the same number of balloons and cards. What is the smallest number she can buy?",
+     "opts": ["13", "40", "80"], "a": "40",
+     "rows": [["Balloons", [8, 16, 24, 32, 40]], ["Cards", [5, 10, 15, 20, 25, 30, 35, 40]]], "hl": [40],
+     "ex": "40 is the smallest common multiple of 8 and 5. 13 is 8 + 5, but you multiply, not add.",
+     "exSay": "Forty is the smallest common multiple of eight and five. Thirteen is eight plus five, but we multiply, we don't add."},
+    {"pic": "💡", "text": "Two lights flash at the same time. One flashes every 4 seconds. The other flashes every 6 seconds. How many times do they flash together in the next 30 seconds?",
+     "say": "Two lights flash at the same time. One flashes every four seconds. The other flashes every six seconds. How many times do they flash together in the next thirty seconds?",
+     "opts": ["1 time", "2 times", "3 times"], "a": "2 times",
+     "rows": [["Light 1", [4, 8, 12, 16, 20, 24, 28]], ["Light 2", [6, 12, 18, 24, 30]]], "hl": [12, 24],
+     "ex": "They flash together after 12 seconds and after 24 seconds. That is 2 times.",
+     "exSay": "They flash together after twelve seconds and after twenty-four seconds. That is two times."}
+  ]
+}
+</script>
+
+<script>
+const DATA = JSON.parse(document.getElementById("content").textContent);
+const NUMS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const PLURAL = { 2: "twos", 3: "threes", 4: "fours", 5: "fives", 6: "sixes", 7: "sevens", 8: "eights", 9: "nines", 10: "tens", 11: "elevens", 12: "twelves" };
+const CHOOSE_ROUND = 8;
+const BEST_KEY = "multiples-lab-best";
+const view = document.getElementById("view");
+let soundOn = true, game = null, A = 4, B = 6, pairIdx = 0;
+
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+/* ---------- sound: Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py), browser voice as fallback ---------- */
+const L = (id, text) => ({ id, text });
+const countLine = n => L(`count_${n}`, `Count in ${PLURAL[n]}: ${Array.from({ length: 10 }, (_, k) => n * (k + 1)).join(", ")}.`);
+let voice = null;
+function loadVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny/i.test(v.name)) || vs[0] || null; } catch (e) {} }
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+let playToken = 0, curAudio = null;
+function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) {} }
+function say(...parts) {
+  stopSpeech(); if (!soundOn) return;
+  const tok = playToken;
+  const next = i => {
+    if (tok !== playToken || i >= parts.length) return;
+    const p = parts[i]; let done = false, fell = false;
+    const go = () => { if (done) return; done = true; setTimeout(() => next(i + 1), 150); };
+    const fallback = () => { if (fell || done || tok !== playToken) return; fell = true;
+      try { const u = new SpeechSynthesisUtterance(p.text); if (voice) u.voice = voice; u.rate = .9; u.onend = go; u.onerror = go; speechSynthesis.speak(u); } catch (e) { go(); } };
+    const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
+    a.onended = go; a.onerror = fallback; a.play().catch(fallback);
+  };
+  next(0);
+}
+let actx = null;
+function tone(good) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    (good ? [660, 880] : [300, 220]).forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .12;
+      o.type = good ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .22);
+    });
+  } catch (e) {}
+}
+function burst(el) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement("span"); s.className = "burst"; s.textContent = pick(["⭐", "🌟", "✨"]);
+    s.style.left = r.left + r.width / 2 - 12 + "px"; s.style.top = r.top + r.height / 2 - 12 + "px";
+    const ang = Math.PI * 2 * i / 8; s.style.setProperty("--dx", Math.cos(ang) * 110 + "px"); s.style.setProperty("--dy", Math.sin(ang) * 90 + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+document.getElementById("soundBtn").addEventListener("click", e => {
+  soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", soundOn);
+  e.currentTarget.firstElementChild.textContent = soundOn ? "🔊" : "🔇";
+  document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
+  if (!soundOn) stopSpeech();
+});
+const hearBtn = c => `<button class="hear" data-clip="${c.id}" data-say="${esc(c.text)}" aria-label="Listen">🔊</button>`;
+const wireHear = () => view.querySelectorAll(".hear").forEach(b => b.addEventListener("click", () => say(L(b.dataset.clip, b.dataset.say))));
+
+/* ---------- modes ---------- */
+const navBtns = [...document.querySelectorAll("nav.modes button")];
+navBtns.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+function setMode(m) {
+  stopSpeech(); navBtns.forEach(b => b.setAttribute("aria-current", b.dataset.mode === m));
+  ({ learn: renderLearn, hunt: startHunt, choose: startChoose, stories: startStories })[m]();
+}
+
+/* Two rows: multiples of A and B, common multiples ringed (like the textbook box). */
+function renderLearn() {
+  game = null;
+  const rowA = Array.from({ length: 12 }, (_, k) => A * (k + 1)), rowB = Array.from({ length: 12 }, (_, k) => B * (k + 1));
+  const commons = rowA.filter(n => rowB.includes(n));
+  const lcm = (() => { for (let n = 1; ; n++) if (n % A === 0 && n % B === 0) return n; })();
+  const cells = (row, other) => row.map(n => `<button class="cell ${other.includes(n) ? "common" : ""}" data-n="${n}">${n}</button>`).join("");
+  view.innerHTML = `
+    <div class="words">
+      <div class="word"><b>multiple</b>Multiply a number by 1, 2, 3, 4 … The answers are its multiples. 3 × 4 = 12, so 12 is a multiple of 3.</div>
+      <div class="word"><b>common multiple</b>A number that is a multiple of two numbers. 12 is a multiple of 3 and of 4, so it is a common multiple.</div>
+    </div>
+    <div class="pickrow"><span style="color:var(--a)">First number</span>${NUMS.map(n => `<button class="pick pickA" data-a="${n}" aria-pressed="${n === A}">${n}</button>`).join("")}</div>
+    <div class="pickrow"><span style="color:var(--b)">Second number</span>${NUMS.map(n => `<button class="pick pickB" data-b="${n}" aria-pressed="${n === B}">${n}</button>`).join("")}</div>
+    <div class="rows">
+      <div class="mrow rowA"><button class="label" data-count="${A}">Multiples of ${A} →<i>tap to count</i></button><div class="cells">${cells(rowA, rowB)}</div></div>
+      <div class="mrow rowB"><button class="label" data-count="${B}">Multiples of ${B} →<i>tap to count</i></button><div class="cells">${cells(rowB, rowA)}</div></div>
+    </div>
+    <div class="explain" id="explain">
+      <p class="big">${commons.length ? `${commons.join(", ")}` : "No common multiples here yet"}</p>
+      <p>${commons.length ? `${commons.length === 1 ? "This number is" : "These numbers are"} in both rows. ${commons.length === 1 ? "It is a common multiple" : "They are common multiples"} of ${A} and ${B}.` : `Look further! The first common multiple of ${A} and ${B} is ${lcm}.`}</p>
+      <p>The smallest common multiple of ${A} and ${B} is <b>${lcm}</b>.</p>
+    </div>
+    <p class="tip">Tap a number to see how it is made. Tap "Multiples of …" to count.</p>`;
+  view.querySelectorAll(".pickA").forEach(b => b.addEventListener("click", () => { A = +b.dataset.a; renderLearn(); }));
+  view.querySelectorAll(".pickB").forEach(b => b.addEventListener("click", () => { B = +b.dataset.b; renderLearn(); }));
+  view.querySelectorAll(".label").forEach(b => b.addEventListener("click", () => say(countLine(+b.dataset.count))));
+  view.querySelectorAll(".cell").forEach(b => b.addEventListener("click", () => {
+    const n = +b.dataset.n, inA = n % A === 0, inB = n % B === 0;
+    b.classList.remove("tapped"); void b.offsetWidth; b.classList.add("tapped");
+    const parts = [inA ? `${A} × ${n / A} = ${n}` : null, inB && A !== B ? `${B} × ${n / B} = ${n}` : null].filter(Boolean);
+    document.getElementById("explain").innerHTML = `<p class="big">${parts.join(" &nbsp;and&nbsp; ")}</p><p>${inA && inB
+      ? `${n} is a multiple of ${A} <b>and</b> a multiple of ${B}. It is a <b>common multiple</b>!` : `${n} is a multiple of ${inA ? A : B}, but not of ${inA ? B : A}.`}</p>`;
+    if (inA && inB) { tone(true); say(L("common_found", "It is in both rows. It is a common multiple!")); }
+  }));
+}
+
+/* Hundred hunt: tap every common multiple of the pair on a 1–100 square. */
+function startHunt() {
+  const [a, b] = DATA.pairs[pairIdx];
+  game = { mode: "hunt", a, b, targets: Array.from({ length: 100 }, (_, i) => i + 1).filter(n => n % a === 0 && n % b === 0), found: [], showA: false, showB: false, misses: 0 };
+  renderHunt(true);
+}
+function renderHunt(first) {
+  const { a, b, targets, found } = game, finished = found.length === targets.length;
+  view.innerHTML = `
+    <div class="pickrow" style="justify-content:center"><span style="min-width:0">Pick two numbers:</span>${DATA.pairs.map((p, i) =>
+      `<button class="pick pickP" data-p="${i}" aria-pressed="${i === pairIdx}">${p[0]} & ${p[1]}</button>`).join("")}</div>
+    <div class="stage">
+      <p class="strip" style="background:none;border:0;padding:0">Find all the common multiples of <b>${a}</b> and <b>${b}</b>. ${hearBtn(L(`hunt_${a}_${b}`, `Find the common multiples of ${a} and ${b}.`))}</p>
+      <div class="hud" style="width:100%;max-width:520px"><span class="score">Found ${found.length} of ${targets.length}</span><span class="score">${game.misses ? `Wrong taps: ${game.misses}` : ""}</span></div>
+      <div class="helpers">
+        <button class="helper hA" id="hA" aria-pressed="${game.showA}">Show multiples of ${a}</button>
+        <button class="helper hB" id="hB" aria-pressed="${game.showB}">Show multiples of ${b}</button>
+      </div>
+      <div class="square ${game.showA ? "showA" : ""} ${game.showB ? "showB" : ""}">${Array.from({ length: 100 }, (_, i) => {
+        const n = i + 1, cls = `${n % a === 0 ? "mA" : ""} ${n % b === 0 ? "mB" : ""} ${found.includes(n) ? "found" : ""}`;
+        return `<button class="sq ${cls}" data-n="${n}" ${found.includes(n) ? "disabled" : ""}>${n}</button>`; }).join("")}</div>
+      <p class="feedback" id="fb">${finished ? `<b class="ok">You found them all!</b><span>${targets.join(", ")} are common multiples of ${a} and ${b}.</span>` : ""}</p>
+      ${finished ? `<button class="next" id="nextBtn">Next pair →</button>` : ""}
+    </div>`;
+  wireHear();
+  view.querySelectorAll(".pickP").forEach(btn => btn.addEventListener("click", () => { pairIdx = +btn.dataset.p; startHunt(); }));
+  document.getElementById("hA").addEventListener("click", () => { game.showA = !game.showA; renderHunt(false); });
+  document.getElementById("hB").addEventListener("click", () => { game.showB = !game.showB; renderHunt(false); });
+  if (first) say(L(`hunt_${a}_${b}`, `Find the common multiples of ${a} and ${b}.`));
+  if (finished) {
+    say(L("all_found", "You found them all!"));
+    try { const all = JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); all.hunted = [...new Set([...(all.hunted || []), `${a}-${b}`])]; localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) {}
+    document.getElementById("nextBtn").addEventListener("click", () => { pairIdx = (pairIdx + 1) % DATA.pairs.length; startHunt(); });
+    return;
+  }
+  view.querySelectorAll(".sq:not(.found)").forEach(btn => btn.addEventListener("click", () => {
+    const n = +btn.dataset.n, inA = n % a === 0, inB = n % b === 0;
+    if (inA && inB) {
+      game.found.push(n); tone(true); burst(btn); renderHunt(false);
+      if (game.found.length < targets.length) {
+        say(L("yes", "Yes!"));
+        document.getElementById("fb").innerHTML = `<span>${n} = ${a} × ${n / a} and ${b} × ${n / b}</span>`;
+      }
+    } else {
+      game.misses++; tone(false); btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+      document.querySelector(".hud .score:last-child").textContent = `Wrong taps: ${game.misses}`;
+      document.getElementById("fb").innerHTML = `<span>${inA || inB ? `${n} is a multiple of ${inA ? a : b}, but not of ${inA ? b : a}.` : `${n} is not a multiple of ${a} or ${b}.`}</span>`;
+      say(L("look_again", "Look again. It must be a multiple of both numbers."));
+    }
+  }));
+}
+
+/* Choose it: finish the sentence (like the textbook strips). */
+function hud(total) {
+  return `<div class="hud"><div class="dots">${Array.from({ length: total }, (_, k) =>
+    `<span class="dot ${game.results[k] === true ? "ok" : game.results[k] === false ? "no" : k === game.i ? "now" : ""}"></span>`).join("")}</div>
+    <span class="score">⭐ ${game.score} / ${total}</span></div>`;
+}
+function startChoose() {
+  const idx = shuffle(DATA.choose.map((_, i) => i)).slice(0, CHOOSE_ROUND);
+  game = { mode: "choose", i: 0, score: 0, results: [], missed: [], qs: idx };
+  renderChoose();
+}
+const chooseQ = i => L(`ch_${i}_q`, `${DATA.choose[i].say} what?`);
+const chooseA = i => L(`ch_${i}_a`, `${DATA.choose[i].say} ${DATA.choose[i].a}.`);
+function renderChoose() {
+  if (game.i >= CHOOSE_ROUND) return renderEnd(CHOOSE_ROUND);
+  const qi = game.qs[game.i], q = DATA.choose[qi];
+  view.innerHTML = `${hud(CHOOSE_ROUND)}
+    <div class="stage">
+      <p class="strip">${q.s} <span class="blank" id="blank">?</span> ${hearBtn(chooseQ(qi))}</p>
+      <div class="choices">${shuffle(q.opts).map(o => `<button class="choice" data-o="${o}">${o}</button>`).join("")}</div>
+      <p class="feedback" id="fb"></p><div id="nextWrap"></div>
+    </div>`;
+  wireHear(); say(chooseQ(qi));
+  view.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => {
+    const ok = +btn.dataset.o === q.a;
+    view.querySelectorAll(".choice").forEach(b => { b.disabled = true; if (+b.dataset.o === q.a) b.classList.add("right"); });
+    if (!ok) { btn.classList.add("wrong"); game.missed.push(`${q.s} ${q.a}.`); } else { game.score++; burst(btn); }
+    document.getElementById("blank").textContent = q.a;
+    tone(ok); game.results[game.i] = ok;
+    const why = q.s.startsWith("A common") || q.s.startsWith("The smallest")
+      ? (() => { const [x, y] = q.s.match(/\d+/g).map(Number); return `${q.a} = ${x} × ${q.a / x} and ${y} × ${q.a / y}.`; })()
+      : (() => { const [k, n] = q.s.match(/\d+/g).map(Number); return `${n} × ${k} = ${q.a}.`; })();
+    document.getElementById("fb").innerHTML = `<b class="${ok ? "ok" : "no"}">${ok ? "Well done!" : "Oops!"}</b><span>${q.s} ${q.a}. ${why}</span>`;
+    setTimeout(() => say(ok ? L("well_done", "Well done!") : L("oops", "Oops!"), chooseA(qi)), 250);
+    nextButton(CHOOSE_ROUND, renderChoose);
+  }));
+}
+function nextButton(total, render) {
+  document.querySelector(".score").textContent = `⭐ ${game.score} / ${total}`;
+  view.querySelectorAll(".dot")[game.i].className = "dot " + (game.results[game.i] ? "ok" : "no");
+  const last = game.i === total - 1;
+  document.getElementById("nextWrap").innerHTML = `<button class="next" id="nextBtn">${last ? "See my stars" : "Next"} →</button>`;
+  const nb = document.getElementById("nextBtn"); nb.focus({ preventScroll: true });
+  nb.addEventListener("click", () => { game.i++; render(); });
+}
+
+/* Story problems: read, choose, then see the two lists. */
+function startStories() {
+  game = { mode: "stories", i: 0, score: 0, results: [], missed: [] };
+  renderStory();
+}
+const storyQ = i => L(`st_${i}_q`, DATA.stories[i].say);
+const storyA = i => L(`st_${i}_a`, DATA.stories[i].exSay);
+function renderStory() {
+  const total = DATA.stories.length;
+  if (game.i >= total) return renderEnd(total);
+  const s = DATA.stories[game.i], si = game.i;
+  view.innerHTML = `${hud(total)}
+    <div class="stage">
+      <div class="story"><span class="pic">${s.pic}</span><p>${esc(s.text)} ${hearBtn(storyQ(si))}</p></div>
+      <div class="choices">${s.opts.map(o => `<button class="choice" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      <p class="feedback" id="fb"></p><div id="nextWrap"></div>
+    </div>`;
+  wireHear(); say(storyQ(si));
+  view.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => {
+    const ok = btn.dataset.o === s.a;
+    view.querySelectorAll(".choice").forEach(b => { b.disabled = true; if (b.dataset.o === s.a) b.classList.add("right"); });
+    if (!ok) { btn.classList.add("wrong"); game.missed.push(s.ex); } else { game.score++; burst(btn); }
+    tone(ok); game.results[game.i] = ok;
+    const rows = s.rows.map(([label, nums], r) => `<div class="workrow ${r ? "rb" : ""}"><span>${esc(label)}</span>${nums.map(n => `<span class="n ${s.hl.includes(n) ? "hl" : ""}">${n}</span>`).join("")}</div>`).join("");
+    document.getElementById("fb").innerHTML = `<b class="${ok ? "ok" : "no"}">${ok ? "Well done!" : `The answer is ${esc(s.a)}.`}</b>${rows}<span>${esc(s.ex)}</span>`;
+    setTimeout(() => say(ok ? L("well_done", "Well done!") : L("oops", "Oops!"), storyA(si)), 250);
+    nextButton(total, renderStory);
+  }));
+}
+
+function renderEnd(total) {
+  const n = game.score, r = n / total, stars = r >= .9 ? 3 : r >= .6 ? 2 : 1;
+  const [msgId, msg] = n === total ? ["perfect", "Perfect!"] : r >= .75 ? ["great", "Great job!"] : r >= .5 ? ["good", "Good work!"] : ["nice_try", "Nice try!"];
+  let best = n, newBest = false;
+  try { const all = JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); newBest = all[game.mode] !== undefined && n > all[game.mode]; best = Math.max(n, all[game.mode] ?? 0); all[game.mode] = best; localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) {}
+  view.innerHTML = `<div class="end">
+    <div class="stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+    <h2>${msg}</h2>
+    <p class="score">You got ${n} out of ${total}.${newBest ? " New best score!" : ` Best: ${best} out of ${total}.`}</p>
+    ${game.missed.length ? `<div class="explain" style="text-align:left;max-width:520px;width:100%"><b>Remember:</b>${game.missed.map(m => `<p>${esc(m)}</p>`).join("")}</div>` : ""}
+    <button class="next" id="again">Play again</button></div>`;
+  say(L(msgId, msg), L(`score_${n}_${total}`, `You got ${n} out of ${total}.`));
+  document.getElementById("again").addEventListener("click", () => (game.mode === "choose" ? startChoose() : startStories()));
+}
+
+setMode("learn");
+</script>
+
+</body>
+</html>
