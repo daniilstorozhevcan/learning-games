@@ -274,16 +274,42 @@ function loadVoice() {
   voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny|google uk english female/i.test(v.name)) || vs[0] || null;
 }
 if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
-function speak(text) {
-  if (!soundOn || !("speechSynthesis" in window)) return;
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    if (voice) u.voice = voice;
-    u.rate = 0.85; u.pitch = 1.1;
-    speechSynthesis.speak(u);
-  } catch (e) {}
+/* Lines are recorded with the Kokoro voice af_bella (make_audio.py) as audio/<id>.mp3.
+   say() plays a list of clips one after another; if a clip can't play, the browser voice reads its text instead. */
+const L = (id, text) => ({ id, text });
+const S = (a, c = a.c) => L(`s_${a.n}_${c}`, sentence(a, c));
+let playToken = 0, curAudio = null;
+function stopSpeech() {
+  playToken++;
+  if (curAudio) { curAudio.pause(); curAudio = null; }
+  try { speechSynthesis.cancel(); } catch (e) {}
 }
+function say(...parts) {
+  stopSpeech();
+  if (!soundOn) return;
+  const tok = playToken;
+  const next = i => {
+    if (tok !== playToken || i >= parts.length) return;
+    const p = parts[i];
+    let done = false, fell = false;
+    const go = () => { if (done) return; done = true; setTimeout(() => next(i + 1), 120); };
+    const fallback = () => {
+      if (fell || done || tok !== playToken) return; fell = true;
+      try {
+        const u = new SpeechSynthesisUtterance(p.text);
+        if (voice) u.voice = voice;
+        u.rate = 0.85; u.onend = go; u.onerror = go;
+        speechSynthesis.speak(u);
+      } catch (e) { go(); }
+    };
+    const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
+    a.onended = go; a.onerror = fallback;
+    a.play().catch(fallback);
+  };
+  next(0);
+}
+function hearButton(clip) { return `<button class="hear" data-clip="${clip.id}" data-say="${esc(clip.text)}" aria-label="Listen">🔊</button>`; }
+function wireHear() { view.querySelectorAll(".hear").forEach(b => b.addEventListener("click", () => say(L(b.dataset.clip, b.dataset.say)))); }
 let actx = null;
 function tone(good) {
   if (!soundOn) return;
@@ -315,7 +341,7 @@ document.getElementById("soundBtn").addEventListener("click", e => {
   e.currentTarget.setAttribute("aria-pressed", soundOn);
   e.currentTarget.firstElementChild.textContent = soundOn ? "🔊" : "🔇";
   document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
-  if (!soundOn && "speechSynthesis" in window) speechSynthesis.cancel();
+  if (!soundOn) stopSpeech();
 });
 
 /* ---------- modes ---------- */
@@ -342,7 +368,7 @@ function renderLearn() {
   view.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
     const a = ANIMALS.find(x => x.n === b.dataset.n);
     document.getElementById("sayLine").textContent = sentence(a);
-    speak(sentence(a));
+    say(S(a));
     b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
   }));
 }
@@ -381,7 +407,7 @@ function renderQ() {
   let body = "";
   if (game.mode === "sort") {
     body = `
-      <p class="prompt">What does the ${q.n} have? <button class="hear" data-say="What does the ${q.n} have?" aria-label="Listen">🔊</button></p>
+      <p class="prompt">What does the ${q.n} have? ${hearButton(L(`q_${q.n}`, `What does the ${q.n} have?`))}</p>
       <div class="big-animal wiggle"><span class="emoji">${q.e}</span><span class="name">${q.n}</span></div>
       <div class="cov-row">${ORDER.map((c, k) => `
         <button class="cov" data-c="${c}" style="${covVars(c)}" aria-keyshortcuts="${k + 1}">${ICON[c]}<span>${c}</span></button>`).join("")}
@@ -389,35 +415,35 @@ function renderQ() {
   } else if (game.mode === "yesno") {
     const s = sentence(q.a, q.claim);
     body = `
-      <p class="prompt">Is it right? <button class="hear" data-say="${esc(s)}" aria-label="Listen">🔊</button></p>
+      <p class="prompt">Is it right? ${hearButton(S(q.a, q.claim))}</p>
       <div class="big-animal wiggle"><span class="emoji">${q.a.e}</span><span class="name">${esc(s)}</span></div>
       <div class="yn"><button class="yes" data-v="1"><span>yes</span></button><button class="no" data-v="0"><span>no</span></button></div>`;
   } else {
     body = `
-      <p class="prompt">Which one is different? <button class="hear" data-say="Which one is different?" aria-label="Listen">🔊</button></p>
+      <p class="prompt">Which one is different? ${hearButton(L("which", "Which one is different?"))}</p>
       <div class="odd-grid">${q.items.map(a => `
         <button class="odd" data-n="${a.n}"><span class="emoji">${a.e}</span><span class="name">${a.n}</span><span class="tag"></span></button>`).join("")}
       </div>`;
   }
   view.innerHTML = `${hud()}<div class="stage">${body}<p class="feedback" id="fb"></p><div id="nextWrap"></div></div>`;
-  view.querySelectorAll(".hear").forEach(b => b.addEventListener("click", () => speak(b.dataset.say)));
+  wireHear();
   if (game.mode === "sort") {
-    speak(`What does the ${q.n} have?`);
+    say(L(`q_${q.n}`, `What does the ${q.n} have?`));
     view.querySelectorAll(".cov").forEach(b => b.addEventListener("click", () => answerSort(b)));
   } else if (game.mode === "yesno") {
-    speak(sentence(q.a, q.claim) + " Yes or no?");
+    say(S(q.a, q.claim), L("yes_or_no", "Yes or no?"));
     view.querySelectorAll(".yn button").forEach(b => b.addEventListener("click", () => answerYN(b)));
   } else {
-    speak("Which one is different?");
+    say(L("which", "Which one is different?"));
     view.querySelectorAll(".odd").forEach(b => b.addEventListener("click", () => answerOdd(b)));
   }
 }
-function finish(ok, html, say, el, missedAnimal) {
+function finish(ok, html, parts, el, missedAnimal) {
   game.results[game.i] = ok;
   if (ok) game.score++; else if (missedAnimal && !game.missed.includes(missedAnimal)) game.missed.push(missedAnimal);
   tone(ok); if (ok && el) burst(el);
   document.getElementById("fb").innerHTML = html;
-  setTimeout(() => speak(say), 250);
+  setTimeout(() => say(...parts), 250);
   document.querySelector(".score").textContent = `⭐ ${game.score} / ${ROUND}`;
   const dots = view.querySelectorAll(".dot"); dots[game.i].className = "dot " + (ok ? "ok" : "no");
   const last = game.i === ROUND - 1;
@@ -431,7 +457,7 @@ function answerSort(btn) {
   if (!ok) btn.classList.add("wrong");
   const s = sentence(q);
   finish(ok, ok ? `<b class="ok">Yes!</b><span>${s}</span>` : `<b class="no">Not ${c}.</b><span>${s}</span>`,
-    ok ? `Yes! ${s}` : `Oops! ${s}`, btn, q);
+    [ok ? L("yes", "Yes!") : L("oops", "Oops!"), S(q)], btn, q);
 }
 function answerYN(btn) {
   const q = game.qs[game.i], said = btn.dataset.v === "1", ok = said === q.truth;
@@ -440,7 +466,7 @@ function answerYN(btn) {
   const s = sentence(q.a);
   const line = q.truth ? `Yes, it's right. ${s}` : `No. ${s}`;
   finish(ok, `<b class="${ok ? "ok" : "no"}">${ok ? "Well done!" : "Oops!"}</b><span>${esc(line)}</span>`,
-    (ok ? "Well done! " : "Oops! ") + line, btn, q.a);
+    [ok ? L("well_done", "Well done!") : L("oops", "Oops!"), q.truth ? L("yes_right", "Yes, it's right.") : L("no_wrong", "No."), S(q.a)], btn, q.a);
 }
 function answerOdd(btn) {
   const q = game.qs[game.i], ok = btn.dataset.n === q.odd.n;
@@ -451,9 +477,10 @@ function answerOdd(btn) {
     if (a === q.odd) b.classList.add("right");
   });
   if (!ok) btn.classList.add("wrong");
-  const line = `${sentence(q.odd)} The others have ${coverPhrase(q.c) === "a shell" ? "shells" : q.c}.`;
+  const others = `The others have ${q.c === "shell" ? "shells" : q.c}.`;
+  const line = `${sentence(q.odd)} ${others}`;
   finish(ok, `<b class="${ok ? "ok" : "no"}">${ok ? "You found it!" : `It's the ${q.odd.n}.`}</b><span>${line}</span>`,
-    (ok ? "You found it! " : "") + line, btn, q.odd);
+    [...(ok ? [L("found", "You found it!")] : []), S(q.odd), L(`o_${q.c}`, others)], btn, q.odd);
 }
 function renderEnd() {
   const n = game.score, stars = n >= 9 ? 3 : n >= 6 ? 2 : 1;
@@ -473,11 +500,12 @@ function renderEnd() {
       <h2>${msg}</h2>
       <p class="score">You got ${n} out of ${ROUND}.${newBest ? " New best score!" : ` Best: ${best} out of ${ROUND}.`}</p>
       ${game.missed.length ? `<div class="practise"><h3>Let's say these again</h3><ul>${game.missed.map(a =>
-        `<li><span class="emoji">${a.e}</span><button class="hear" data-say="${esc(sentence(a))}" aria-label="Listen">🔊</button><span>${sentence(a)}</span></li>`).join("")}</ul></div>` : ""}
+        `<li><span class="emoji">${a.e}</span>${hearButton(S(a))}<span>${sentence(a)}</span></li>`).join("")}</ul></div>` : ""}
       <button class="next" id="again">Play again</button>
     </div>`;
-  speak(`${msg} You got ${n} out of ${ROUND}.`);
-  view.querySelectorAll(".hear").forEach(b => b.addEventListener("click", () => speak(b.dataset.say)));
+  const msgId = { "Perfect!": "perfect", "Great job!": "great", "Good work!": "good", "Nice try!": "nice_try" }[msg];
+  say(L(msgId, msg), L(`n_${n}`, `You got ${n} out of ${ROUND}.`));
+  wireHear();
   document.getElementById("again").addEventListener("click", () => startGame(game.mode));
 }
 
