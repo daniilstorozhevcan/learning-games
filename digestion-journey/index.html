@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digestion Journey · Phonics Fun</title>
+<meta name="description" content="Science game for Grades 5-6: feed the body and follow the food through the alimentary canal. Label the parts, say where each job happens and match the key words.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Digestion for Grades 5–6 Science: feed the body and follow the food through the alimentary canal (mouth, gullet, stomach,
+   small intestine, large intestine, rectum, anus), label the parts, say where each job happens, and match the key words. */
+:root {
+  --page: #fff3ea; --sheet: #fffdfb; --ink: #2a2230; --ink-soft: #6a5d70; --line: #f0dccf;
+  --coral: #d9483d; --coral-bg: #fde6e2; --sun: #e98a23; --sun-bg: #fff0dc; --mint: #1b8f79; --mint-bg: #dcf5ef;
+  --scene: #fff1e6;
+  --good: #2e9a55; --good-bg: #dcf4e4; --bad: #d1453b; --bad-bg: #fde4e0;
+  --on-accent: #ffffff; --shadow: rgba(70,30,20,.14);
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #1a1316; --sheet: #241b20; --ink: #f6ecef; --ink-soft: #c3b2b9; --line: #3d2e35;
+  --coral: #ff8a7e; --coral-bg: #3d2224; --sun: #ffb366; --sun-bg: #3a2a1a; --mint: #5fd6bd; --mint-bg: #173430;
+  --scene: #2e2228;
+  --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #1a1316; --shadow: rgba(0,0,0,.45); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #1a1316; --sheet: #241b20; --ink: #f6ecef; --ink-soft: #c3b2b9; --line: #3d2e35;
+  --coral: #ff8a7e; --coral-bg: #3d2224; --sun: #ffb366; --sun-bg: #3a2a1a; --mint: #5fd6bd; --mint-bg: #173430;
+  --scene: #2e2228;
+  --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #1a1316; --shadow: rgba(0,0,0,.45); color-scheme: dark; }
+html { background: var(--page); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 1.05rem; margin: 0;
+  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); padding-block: 20px 32px; overflow-x: hidden; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.sheet { position: relative; max-width: 1000px; margin: 0 auto; background: var(--sheet); border: 6px solid var(--coral); border-radius: 22px;
+  box-shadow: 0 6px 24px var(--shadow); padding: clamp(14px, 3.5vw, 28px); display: grid; gap: 16px; min-width: 0; }
+.sheet::before { content: ""; position: absolute; inset: -6px -6px auto; height: 14px; border-radius: 22px 22px 0 0;
+  background: linear-gradient(90deg, #d8404f 0 14.3%, #f07c97 0 28.6%, #f59b3f 0 42.9%, #f5cb4d 0 57.2%, #d97b5f 0 71.5%, #bf6450 0 85.8%, #94433a 0); }
+.sheet > *, #view > * { min-width: 0; }
+#view { display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 6px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 6vw, 2.7rem); line-height: 1; margin: 0; color: var(--coral); }
+h1 span { color: var(--sun); }
+.sub { margin: 6px 0 0; color: var(--ink-soft); }
+.sound { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
+.sound[aria-pressed="false"] { color: var(--ink-soft); }
+nav.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+nav.modes button { border: 2px solid var(--line); background: var(--sheet); border-radius: 16px; padding: 8px 6px; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; display: grid; justify-items: center; line-height: 1.15; }
+nav.modes button small { font-family: var(--f-body); font-weight: 400; font-size: .78rem; color: var(--ink-soft); }
+nav.modes button[aria-current="true"] { border-color: var(--coral); background: var(--coral-bg); box-shadow: inset 0 -4px 0 var(--coral); }
+@media (max-width: 700px) { nav.modes { grid-template-columns: repeat(2, 1fr); } }
+.hear { border: 2px solid var(--line); background: var(--sheet); border-radius: 50%; width: 40px; height: 40px; display: inline-grid; place-items: center; font-size: 1.1rem; flex: none; padding: 0; }
+
+/* stage: body picture + panel */
+.stage { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.bodywrap { background: var(--scene); border: 2px solid var(--line); border-radius: 20px; padding: 6px; position: sticky; top: 10px; }
+.bodywrap svg { width: 100%; height: auto; display: block; max-height: 80vh; }
+.panel { display: grid; gap: 12px; align-content: start; }
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; gap: 12px; }
+  .bodywrap { position: static; }
+  .stage.journey .bodywrap { position: sticky; top: 0; z-index: 3; padding: 2px; border-radius: 0 0 18px 18px; box-shadow: 0 4px 10px var(--shadow); }
+  .stage.journey .bodywrap svg { max-height: 31vh; }
+  .stage.journey .panel { min-height: 66vh; }
+}
+
+/* body svg */
+.hit { fill: none; stroke: transparent; pointer-events: stroke; cursor: pointer; outline: none; }
+circle.hit { fill: transparent; pointer-events: all; }
+.hit:focus-visible { stroke: rgba(40,30,60,.25); }
+.org { transition: opacity .3s; }
+.org.on { filter: url(#gOn); }
+.org.good { filter: url(#gGood); }
+.org.bad { filter: url(#gBad); }
+.org.churn { animation: churn 1.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes churn { 50% { transform: scale(1.05, .95) rotate(-2deg); } }
+.lips { transform-box: fill-box; transform-origin: center; transition: transform .14s; }
+.chomp .lips { transform: scaleY(.25); }
+.body.hungry .lips { transform: scale(1.35, 2.2); }
+.bolus { pointer-events: none; }
+.bolus text { font-size: 30px; }
+#saliva path { animation: drip .5s ease-out both; }
+@keyframes drip { from { opacity: 0; transform: translateY(-6px); } }
+#squeeze line { animation: squeezeIn .5s ease-in-out both; }
+@keyframes squeezeIn { 0% { opacity: 0; } 30%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.lab { pointer-events: none; animation: labIn .35s ease-out both; }
+@keyframes labIn { from { opacity: 0; } }
+.lab text { font: 700 14px var(--f-body); fill: #2a2230; }
+.lab rect { fill: #fff; stroke: #2a2230; stroke-width: 1.5; }
+.lab line { stroke: #2a2230; stroke-width: 1.5; }
+
+/* station panel */
+.steps { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.steps i { width: 13px; height: 13px; border-radius: 50%; background: var(--line); }
+.steps i.done { background: var(--mint); }
+.steps i.now { background: var(--coral); transform: scale(1.35); }
+.st-head { display: flex; align-items: center; gap: 10px; }
+.st-head .dot { width: 22px; height: 22px; border-radius: 50%; border: 3px solid rgba(0,0,0,.25); flex: none; }
+.st-head h2 { font-family: var(--f-display); font-size: 1.9rem; line-height: 1; margin: 0; flex: 1; }
+.facts { display: grid; gap: 6px; }
+.facts p { margin: 0; line-height: 1.45; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { border-radius: 999px; padding: 2px 12px; background: var(--sun-bg); border: 2px solid var(--sun); font-weight: 700; font-size: .92rem; }
+.act { border: 2px dashed var(--line); border-radius: 18px; padding: 12px; display: grid; gap: 10px; justify-items: center; text-align: center; }
+.do { margin: 0; font-weight: 700; color: var(--coral); }
+.mini { width: 100%; max-width: 430px; height: auto; display: block; border-radius: 14px; touch-action: manipulation; }
+.mini .tap { cursor: pointer; }
+.count { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.big { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; border: none; border-radius: 999px; padding: 9px 26px;
+  background: var(--coral); color: var(--on-accent); box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.big:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.big:disabled { opacity: .45; cursor: default; }
+.big.go { background: var(--mint); }
+.meter { width: min(260px, 100%); height: 14px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: linear-gradient(90deg, #7cc4f0, #3d8fd1); transition: width .2s; }
+.foods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 420px; }
+.food { border: 2px solid var(--line); background: var(--sheet); border-radius: 16px; padding: 6px 4px; display: grid; justify-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+.food .fe { font-size: 2.3rem; line-height: 1.1; pointer-events: none; }
+.food b { font-size: .9rem; pointer-events: none; }
+.food:hover { border-color: var(--sun); }
+.ghost { position: fixed; z-index: 50; font-size: 52px; line-height: 1; pointer-events: none; transform: translate(-50%, -50%); }
+.ghost.fly { transition: left .45s ease-in, top .45s ease-in, transform .45s ease-in; }
+.clock { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-size: 1.2rem; }
+.clock svg { width: 54px; height: 54px; }
+.clock .hand { transform-box: view-box; transform-origin: 30px 30px; animation: spin 1.6s ease-in-out both; }
+@keyframes spin { to { transform: rotate(720deg); } }
+.wig { transform-box: fill-box; transform-origin: center; animation: wig 1.6s ease-in-out infinite; }
+@keyframes wig { 50% { transform: translate(5px, -4px) rotate(14deg); } }
+.zapped .wig { animation: zap .45s ease-in forwards; }
+@keyframes zap { to { transform: scale(0) rotate(200deg); opacity: 0; } }
+.splash { transform-box: fill-box; transform-origin: center; animation: splash .5s ease-out forwards; }
+@keyframes splash { from { transform: scale(.2); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+.bob { transform-box: fill-box; transform-origin: center; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+.cell { animation: flow 3s linear infinite; }
+@keyframes flow { from { transform: translateX(-40px); } to { transform: translateX(340px); } }
+.bubble { transform-box: fill-box; transform-origin: center; animation: rise 4.5s linear infinite; }
+@keyframes rise { from { transform: translateY(0); opacity: 0; } 10% { opacity: .95; } 85% { opacity: .95; } to { transform: translateY(-95px); opacity: 0; } }
+.bubble.popped { animation: none; opacity: 0; }
+.ings { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ing { border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+.ing.ok { border-color: var(--good); background: var(--good-bg); }
+.ing.no { border-color: var(--bad); background: var(--bad-bg); animation: shake .35s; }
+.flush { font-size: 4rem; line-height: 1; }
+.flush.spin { animation: spin 1.2s ease-in-out; display: inline-block; }
+
+/* questions */
+.q { border: 2px solid var(--line); border-radius: 18px; padding: 12px; display: grid; gap: 10px; background: var(--sheet); }
+.qt { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 1.08rem; }
+.opts { display: grid; gap: 8px; }
+.opt { border: 2px solid var(--line); background: var(--sheet); border-radius: 14px; padding: 10px 14px; text-align: left; font-size: 1.02rem; }
+.opt:hover:not(:disabled) { border-color: var(--coral); }
+.opt.ok { border-color: var(--good); background: var(--good-bg); }
+.opt.no { border-color: var(--bad); background: var(--bad-bg); }
+.opt:disabled { cursor: default; color: inherit; }
+.fb { display: grid; gap: 8px; justify-items: start; }
+.fb .msg { margin: 0; font-weight: 700; }
+.fb .msg.ok { color: var(--good); } .fb .msg.no { color: var(--bad); }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* label / where / key words */
+.labchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lchip { border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 7px 16px; font-weight: 700; font-size: 1.02rem; }
+.lchip.sel { border-color: var(--coral); background: var(--coral); color: var(--on-accent); }
+.lchip:disabled { opacity: .35; text-decoration: line-through; cursor: default; }
+.labchips.nudge { animation: shake .35s; }
+.progress { color: var(--ink-soft); font-weight: 700; margin: 0; }
+.fact { display: flex; gap: 12px; align-items: center; border: 3px solid var(--sun); background: var(--sun-bg); border-radius: 18px; padding: 14px; }
+.fact p { margin: 0; font-family: var(--f-display); font-size: 1.35rem; line-height: 1.2; font-weight: 700; }
+.kwopts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.kwopts .opt { text-align: center; font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; }
+@media (max-width: 760px) {
+  .stage.label .panel, .stage.where .panel { position: sticky; bottom: 0; background: var(--sheet); padding: 10px 0 6px; border-top: 2px solid var(--line); z-index: 2; }
+  .stage.label .panel { order: -1; position: static; border: 0; padding: 0; }
+}
+
+/* end */
+.end { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 10px 0; }
+.end h2 { font-family: var(--f-display); font-size: 2.2rem; margin: 0; color: var(--coral); }
+.end .stars { font-size: 2.6rem; color: var(--sun); letter-spacing: 6px; }
+.end .score { margin: 0; font-size: 1.1rem; }
+.end .bag { justify-content: center; max-width: 640px; }
+.rule { border-left: 5px solid var(--sun); background: var(--sun-bg); border-radius: 10px; padding: 10px 14px; }
+.rule p { margin: 4px 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; } }
+</style>
+
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Digestion <span>Journey</span></h1>
+      <p class="sub">Feed the body and follow your food through the alimentary canal. Science, Grades 5–6.</p>
+    </div>
+    <div class="tools"><a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--coral);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--coral)}</style>
+    <button class="sound" id="soundBtn" aria-pressed="true"><span aria-hidden="true">🔊</span> <span id="soundLbl">Sound on</span></button></div>
+  </header>
+  <nav class="modes" aria-label="Game">
+    <button data-mode="journey"><span>Food journey</span><small>feed and follow</small></button>
+    <button data-mode="label"><span>Label it</span><small>name the parts</small></button>
+    <button data-mode="where"><span>Where does it happen?</span><small>tap the body</small></button>
+    <button data-mode="words"><span>Key words</span><small>match the meaning</small></button>
+  </nav>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<!-- Game content. make_audio.py reads this block to record the matching voice clips. -->
+<script type="application/json" id="content">
+{
+  "names": {"mouth": "mouth", "gullet": "gullet", "stomach": "stomach", "small": "small intestine", "large": "large intestine", "rectum": "rectum", "anus": "anus"},
+  "foods": [["🥪", "sandwich", "Yum, a sandwich!"], ["🍎", "apple", "Yum, an apple!"], ["🍕", "pizza", "Yum, pizza!"],
+            ["🍚", "rice", "Yum, rice!"], ["🍌", "banana", "Yum, a banana!"], ["🥕", "carrot", "Yum, a carrot!"]],
+  "stations": [
+    {"id": "mouth", "name": "Mouth",
+     "facts": ["Digestion starts in the mouth. Your teeth chew the food into small pieces.",
+               "Saliva mixes with the food and makes it soft.",
+               "Saliva contains an enzyme. It breaks starch into sugars."],
+     "words": ["teeth", "saliva", "enzyme", "starch → sugars"],
+     "do": "Tap the mouth to chew!",
+     "q": "What does the enzyme in saliva do?",
+     "opts": ["It breaks starch into sugars.", "It kills bacteria.", "It absorbs water."]},
+    {"id": "gullet", "name": "Gullet",
+     "facts": ["When you swallow, the food goes down the gullet to your stomach.",
+               "Muscles in the walls squeeze behind the food and relax in front of it. This pushes the food along.",
+               "That's why you can swallow even when you are upside down!"],
+     "words": ["gullet", "muscles squeeze", "muscles relax"],
+     "do": "Tap Squeeze to push the food down to the stomach.",
+     "q": "How does food move down the gullet?",
+     "opts": ["Muscles squeeze behind the food.", "Gravity pulls it down.", "Acid pushes it down."]},
+    {"id": "stomach", "name": "Stomach",
+     "facts": ["The stomach is a stretchy bag. It can get bigger to hold a whole meal.",
+               "Gastric juices mix with the food. They contain acid, which kills bacteria.",
+               "They also contain enzymes that start to digest protein. Food stays here for two to three hours."],
+     "words": ["gastric juices", "acid", "enzymes", "protein", "2–3 hours"],
+     "do": "Tap the bacteria to zap them with acid!",
+     "q": "What does the acid in the stomach do?",
+     "opts": ["It kills bacteria.", "It chews the food.", "It absorbs minerals."]},
+    {"id": "small", "name": "Small intestine",
+     "facts": ["Next, the food goes into the small intestine. More enzymes finish digesting it.",
+               "The walls have tiny folds with blood vessels inside. Digested food passes through the walls into the blood. This is called absorption.",
+               "The folds make the surface area bigger, so absorption is easier."],
+     "words": ["small intestine", "enzymes", "absorption", "folds", "blood vessels"],
+     "do": "Tap the digested food to send it into the blood.",
+     "q": "Where is most digested food absorbed?",
+     "opts": ["In the small intestine.", "In the gullet.", "In the rectum."]},
+    {"id": "large", "name": "Large intestine",
+     "facts": ["Food that is not digested passes into the large intestine.",
+               "Lots of bacteria live here. They digest some leftovers and often make gas!",
+               "Water and minerals are absorbed through the walls."],
+     "words": ["large intestine", "undigested food", "bacteria", "gas", "water", "minerals"],
+     "do": "Tap the water and minerals to absorb them.",
+     "q": "What happens to water in the large intestine?",
+     "opts": ["It is absorbed through the walls.", "It turns into acid.", "It goes back to the mouth."]},
+    {"id": "rectum", "name": "Rectum",
+     "facts": ["What is left moves into the rectum and becomes faeces.",
+               "Faeces are about equal parts water, bacteria and undigested food.",
+               "They are stored in the rectum until you go to the toilet."],
+     "words": ["rectum", "faeces", "stored"],
+     "do": "What are faeces made of? Tap the three right things.",
+     "q": "Where are faeces stored?",
+     "opts": ["In the rectum.", "In the stomach.", "In the gullet."]},
+    {"id": "anus", "name": "Anus",
+     "facts": ["Finally, faeces leave the body through the anus. That is the end of the alimentary canal.",
+               "The alimentary canal is one long tube. Laid out straight, it would be about seven metres long!"],
+     "words": ["anus", "alimentary canal", "7 metres"],
+     "do": "Tap the button to finish the journey!",
+     "q": "About how long is the alimentary canal?",
+     "opts": ["About 7 metres.", "About 7 centimetres.", "About 70 metres."]}
+  ],
+  "ingredients": [["water", true], ["bacteria", true], ["undigested food", true], ["acid", false], ["saliva", false], ["blood", false]],
+  "where": [
+    ["Teeth chew the food into small pieces.", "mouth"],
+    ["Saliva starts to break starch into sugars.", "mouth"],
+    ["Muscles squeeze the food down to the stomach.", "gullet"],
+    ["This tube joins the mouth to the stomach.", "gullet"],
+    ["Acid kills bacteria on the food.", "stomach"],
+    ["Food stays here for two to three hours.", "stomach"],
+    ["Enzymes start to digest protein.", "stomach"],
+    ["Enzymes finish digesting the food.", "small"],
+    ["Digested food passes into the blood.", "small"],
+    ["Tiny folds make the surface area bigger.", "small"],
+    ["Water and minerals are absorbed.", "large"],
+    ["Lots of bacteria make gas here.", "large"],
+    ["Faeces are stored here.", "rectum"],
+    ["Faeces leave the body here.", "anus"]
+  ],
+  "keywords": [
+    ["digestion", "Breaking food down into simpler substances that your body can use."],
+    ["absorption", "When digested food passes through the walls of the small intestine into the blood."],
+    ["alimentary canal", "The long tube that goes from your mouth to your anus."],
+    ["enzyme", "A special chemical that breaks food into smaller parts."],
+    ["acid", "It is in the stomach and kills bacteria on the food."],
+    ["saliva", "The liquid in your mouth that makes food soft."],
+    ["gullet", "The tube that carries food from your mouth to your stomach."],
+    ["faeces", "Waste made of water, bacteria and undigested food."],
+    ["bacteria", "Tiny living things. Lots of them live in the large intestine."],
+    ["gastric juices", "Liquids in the stomach that contain acid and enzymes."],
+    ["rectum", "The place where faeces are stored."],
+    ["small intestine", "The folded tube where most digested food is absorbed."]
+  ],
+  "fixed": {
+    "pick": "Choose a food and drag it into the mouth.",
+    "swallow_ready": "Great chewing! Now the food is a soft ball, ready to swallow.",
+    "two_hours": "Two to three hours later...",
+    "not_in": "No, that is not in faeces.",
+    "bye": "Bye bye, food!",
+    "correct": "Correct!", "not_quite": "Not quite.",
+    "lab_intro": "Tap a word, then tap that part of the alimentary canal.",
+    "first_word": "Tap a word first.",
+    "labelled": "You labelled the whole alimentary canal!",
+    "where_intro": "Where does it happen? Tap the right part of the body.",
+    "kw_intro": "Read the meaning. Which key word is it?",
+    "end_journey": "Journey complete! Your food travelled about seven metres through the alimentary canal.",
+    "perfect": "Perfect!", "great": "Great job!", "good": "Good work!", "nice_try": "Nice try!"
+  }
+}
+</script>
+
+<script>
+const DATA = JSON.parse(document.getElementById("content").textContent);
+const ORDER = ["mouth", "gullet", "stomach", "small", "large", "rectum", "anus"];
+const NAME = DATA.names, FX = DATA.fixed;
+const ST = Object.fromEntries(DATA.stations.map(s => [s.id, s]));
+const NS = "http://www.w3.org/2000/svg";
+const BEST_KEY = "digestion-journey-best";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dur = ms => RM ? Math.min(ms, 150) : ms;
+const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const narrow = () => matchMedia("(max-width: 760px)").matches;
+
+/* ---------- sound: Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py), browser voice as fallback ---------- */
+const L = (id, text) => ({ id, text });
+const F = id => L(id, FX[id]);
+let soundOn = true, voice = null;
+function loadVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny/i.test(v.name)) || vs[0] || null; } catch (e) {} }
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+let playToken = 0, curAudio = null, queue = [], playing = false;
+function stopSpeech() { playToken++; playing = false; queue = []; if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) {} }
+function say(...parts) {
+  stopSpeech(); if (!soundOn || !parts.length) return;
+  const tok = playToken; queue = parts.slice(); playing = true;
+  const next = () => {
+    if (tok !== playToken) return;
+    if (!queue.length) { playing = false; return; }
+    const p = queue.shift(); let done = false, fell = false;
+    const go = () => { if (done) return; done = true; setTimeout(next, 150); };
+    const fallback = () => { if (fell || done || tok !== playToken) return; fell = true;
+      try { const u = new SpeechSynthesisUtterance(p.text.replace(/faeces/gi, "feces")); if (voice) u.voice = voice; u.rate = .9; u.onend = go; u.onerror = go; speechSynthesis.speak(u); } catch (e) { go(); } };
+    const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
+    a.onended = go; a.onerror = fallback; a.play().catch(fallback);
+  };
+  next();
+}
+/* add to what is already being said, or start speaking */
+function sayMore(...parts) { if (playing && soundOn) queue.push(...parts); else say(...parts); }
+let actx = null;
+function beep(freqs, type = "triangle", gain = .16, len = .25, gap = .12) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * gap;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + len + .02);
+    });
+  } catch (e) {}
+}
+const tone = good => good ? beep([784, 1047]) : beep([300, 220], "sine");
+const crunch = () => beep([140, 110], "square", .07, .08, .06);
+const squish = () => beep([220, 330], "sine", .12, .2, .1);
+const pop = () => beep([900], "sine", .12, .1);
+
+/* ---------- animation helpers (runTok cancels everything when the mode changes) ---------- */
+let runTok = 0, moveTok = 0;
+const later = (fn, ms) => { const t = runTok; setTimeout(() => { if (t === runTok) fn(); }, ms); };
+const tween = (ms, fn) => new Promise(res => {
+  const t = runTok, t0 = performance.now();
+  const step = now => { if (t !== runTok) return; const k = Math.min(1, (now - t0) / ms); if (fn(k) === false) return; if (k < 1) requestAnimationFrame(step); else res(); };
+  requestAnimationFrame(step);
+});
+
+/* ---------- the body picture ---------- */
+const P = {
+  gullet: "M220,108 C220,135 222,160 226,195 C230,230 236,250 244,262",
+  stomach: "M244,262 C260,236 310,244 310,284 C310,316 288,332 262,334",
+  small: "M262,334 C290,336 292,360 292,380 Q292,400 278,400 L168,400 A11.5 11.5 0 0 0 168,423 L280,423 A11.5 11.5 0 0 1 280,446 L168,446 A11.5 11.5 0 0 0 168,469 L280,469 A11.5 11.5 0 0 1 280,492 L168,492 C152,492 144,502 140,512",
+  large: "M140,512 L140,386 Q140,374 152,374 L302,374 Q314,374 314,386 L314,515 C314,542 272,544 236,548",
+  rectum: "M236,548 C226,552 222,562 222,576",
+  anus: "M222,576 L222,600"
+};
+const BODY_VB = "0 0 440 890", BODY_VB_TOP = "10 14 420 650";  /* whole child / head-to-hips crop for the small pinned picture on phones */
+const W = { gullet: 13, stomach: 48, small: 12, large: 24, rectum: 20, anus: 11 };
+const PAD = { gullet: 18, stomach: 10, small: 9, large: 10, rectum: 14, anus: 16 };
+const COL = { mouth: ["#d8404f", "#8d2236"], gullet: ["#f07c97", "#b54862"], stomach: ["#f59b3f", "#b8661a"], small: ["#f5cb4d", "#b8901c"],
+  large: ["#d97b5f", "#9c4c33"], rectum: ["#bf6450", "#86392b"], anus: ["#94433a", "#5e2620"] };
+const LABELS = {
+  mouth: { x: 280, y: 100, a: "start", to: [238, 100] },
+  gullet: { x: 182, y: 200, a: "end", to: [225, 196] },
+  stomach: { x: 300, y: 214, a: "start", to: [288, 236] },
+  small: { x: 122, y: 566, a: "end", to: [168, 495] },
+  large: { x: 122, y: 432, a: "end", to: [134, 432] },
+  rectum: { x: 286, y: 566, a: "start", to: [232, 562] },
+  anus: { x: 286, y: 604, a: "start", to: [227, 598] }
+};
+function organSVG(o) {
+  const [c, dk] = COL[o], d = P[o], w = W[o];
+  return `<g class="org" data-org="${o}"><path d="${d}" stroke="${dk}" stroke-width="${w + 5}"/><path class="b" d="${d}" stroke="${c}" stroke-width="${w}"/>`
+    + `<path d="${d}" stroke="#fff" stroke-opacity=".35" stroke-width="${Math.max(2.5, w * .28)}" transform="translate(-1.5,-1.5)"/></g>`;
+}
+function bodySVG() {
+  const hits = ["gullet", "stomach", "large", "small", "rectum", "anus"].map(o =>
+    `<path class="hit" data-org="${o}" d="${P[o]}" stroke-width="${W[o] + PAD[o]}" tabindex="0" role="button" aria-label="${NAME[o]}"/>`).join("");
+  const glow = (id, c, s) => `<filter id="${id}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="${s}" flood-color="${c}" flood-opacity="1"/><feDropShadow dx="0" dy="0" stdDeviation="${s / 2}" flood-color="${c}" flood-opacity="1"/></filter>`;
+  const SK = `fill="#f9d3b4" stroke="#d9a27f" stroke-width="3"`;
+  const arm = d => `<path d="${d}" fill="none" stroke="#d9a27f" stroke-width="47"/><path d="${d}" fill="none" stroke="#f9d3b4" stroke-width="41"/>`;
+  const hand = (x, s) => `<ellipse cx="${x + s * 14}" cy="548" rx="7" ry="13" transform="rotate(${-s * 25} ${x + s * 14} 548)" ${SK}/><ellipse cx="${x}" cy="566" rx="19" ry="25" ${SK}/>`
+    + `<path d="M${x - 9},578 v10 M${x - 3},580 v11 M${x + 3},580 v11 M${x + 9},578 v10" stroke="#d9a27f" stroke-width="2" fill="none"/>`;
+  return `<svg class="body" viewBox="${BODY_VB}" role="img" aria-label="The alimentary canal inside a child's body">
+  <defs>${glow("gOn", "#ffd23f", 5)}${glow("gGood", "#2ecc71", 5)}${glow("gBad", "#ff3b30", 5)}
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d6323e"/></marker></defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98,560 L218,560 Q216,620 206,730 Q200,800 196,852 L132,852 Q126,800 120,730 Q104,650 98,560 Z" ${SK}/>
+    <path d="M342,560 L222,560 Q224,620 234,730 Q240,800 244,852 L308,852 Q314,800 320,730 Q336,650 342,560 Z" ${SK}/>
+    <path d="M196,840 Q200,872 182,876 L126,876 Q106,874 110,856 Q114,842 132,840 Z" fill="#e2574c" stroke="#9c3128" stroke-width="3"/>
+    <path d="M244,840 Q240,872 258,876 L314,876 Q334,874 330,856 Q326,842 308,840 Z" fill="#e2574c" stroke="#9c3128" stroke-width="3"/>
+    ${arm("M116,186 Q70,250 64,370 Q60,460 58,532")}${arm("M324,186 Q370,250 376,370 Q380,460 382,532")}
+    ${hand(58, -1)}${hand(382, 1)}
+    <rect x="202" y="112" width="36" height="60" rx="10" ${SK}/>
+    <path d="M150,158 Q104,160 96,196 Q92,300 98,420 Q100,500 96,570 L344,570 Q340,500 342,420 Q348,300 344,196 Q336,160 290,158 Z" ${SK}/>
+    <path d="M94,532 Q220,522 346,532 L352,676 L236,676 L222,630 L208,676 L88,676 Z" fill="#4f8fe6" stroke="#2c5fae" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="170" cy="76" r="11" ${SK}/><circle cx="270" cy="76" r="11" ${SK}/>
+    <circle cx="220" cy="72" r="50" ${SK}/>
+    <path d="M171,70 C166,34 196,20 222,21 C252,22 274,40 269,72 C258,50 238,42 220,46 C200,42 182,52 171,70 Z" fill="#6b4226"/>
+    <circle cx="203" cy="68" r="4.5" fill="#23263a"/><circle cx="237" cy="68" r="4.5" fill="#23263a"/>
+    <circle cx="194" cy="86" r="6" fill="#f4a3a3" opacity=".7"/><circle cx="246" cy="86" r="6" fill="#f4a3a3" opacity=".7"/>
+    <g fill="none">${["gullet", "small", "large", "stomach", "rectum", "anus"].map(organSVG).join("")}</g>
+    <g class="org" data-org="mouth"><g class="lips"><ellipse cx="220" cy="101" rx="16" ry="8" fill="#c0394f" stroke="#86233a" stroke-width="2.5"/><rect x="209" y="94" width="22" height="4" rx="1.5" fill="#fff"/></g></g>
+    <g id="saliva"></g><g id="squeeze"></g><g id="labels"></g>
+    <g id="bolus" class="bolus" style="display:none"><circle r="9" stroke="rgba(0,0,0,.35)" stroke-width="2"/><text text-anchor="middle" dominant-baseline="central"></text></g>
+    <g class="hits">${hits}<circle class="hit" data-org="mouth" cx="220" cy="100" r="24" tabindex="0" role="button" aria-label="mouth"/></g>
+  </g></svg>`;
+}
+let svg = null, onOrgan = () => {};
+const $s = sel => svg.querySelector(sel);
+const orgG = o => $s(`.org[data-org="${o}"]`);
+function pathOf(o) { return $s(`.org[data-org="${o}"] .b`); }
+function ptAt(o, f) { const p = pathOf(o); return p.getPointAtLength(p.getTotalLength() * f); }
+function setBolus(x, y) { $s("#bolus").setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`); }
+function bolusLook(color, r, emoji) {
+  const b = $s("#bolus"), c = b.querySelector("circle");
+  b.style.display = ""; b.style.opacity = 1;
+  c.setAttribute("r", r); c.setAttribute("fill", color || "none"); c.style.display = emoji ? "none" : "";
+  b.querySelector("text").textContent = emoji || "";
+  b.querySelector("text").style.fontSize = "";
+}
+let at = { o: null, f: 0 };
+function moveAlong(o, f0, f1, ms, r0, r1) {
+  const my = ++moveTok, p = pathOf(o), len = p.getTotalLength(), c = $s("#bolus circle");
+  return tween(dur(ms), k => {
+    if (my !== moveTok) return false;
+    const f = f0 + (f1 - f0) * ease(k), pt = p.getPointAtLength(len * f);
+    setBolus(pt.x, pt.y); at = { o, f };
+    if (r0 != null) c.setAttribute("r", (r0 + (r1 - r0) * k).toFixed(2));
+  });
+}
+function glow(o) { svg.querySelectorAll(".org").forEach(g => g.classList.toggle("on", g.dataset.org === o)); }
+function clearMarks() { svg.querySelectorAll(".org").forEach(g => g.classList.remove("on", "good", "bad")); }
+function flash(o, cls) { const g = orgG(o); g.classList.add(cls); later(() => g.classList.remove(cls), 900); }
+function placeLabel(o) {
+  if ($s(`.lab[data-org="${o}"]`)) return;
+  const l = LABELS[o], g = document.createElementNS(NS, "g");
+  g.setAttribute("class", "lab"); g.dataset.org = o;
+  g.innerHTML = `<line/><circle cx="${l.to[0]}" cy="${l.to[1]}" r="3" fill="#2a2230"/><rect rx="8"/><text x="${l.x}" y="${l.y}" text-anchor="${l.a}" dominant-baseline="central">${esc(NAME[o])}</text>`;
+  $s("#labels").appendChild(g);
+  const bb = g.querySelector("text").getBBox(), r = g.querySelector("rect"), ln = g.querySelector("line");
+  r.setAttribute("x", bb.x - 7); r.setAttribute("y", bb.y - 3); r.setAttribute("width", bb.width + 14); r.setAttribute("height", bb.height + 6);
+  ln.setAttribute("x1", l.a === "start" ? bb.x - 7 : bb.x + bb.width + 7); ln.setAttribute("y1", l.y);
+  ln.setAttribute("x2", l.to[0]); ln.setAttribute("y2", l.to[1]);
+}
+/* inward arrows on both sides of the tube, just behind the food */
+function showSqueeze(o, f) {
+  const p = pathOf(o), len = p.getTotalLength(), l = Math.max(2, len * f - 12);
+  const a = p.getPointAtLength(l - 1), b = p.getPointAtLength(l + 1), c = p.getPointAtLength(l);
+  let tx = b.x - a.x, ty = b.y - a.y; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
+  const nx = -ty, ny = tx, w = W[o] / 2 + 5;
+  const arrow = s => `<line x1="${(c.x + nx * s * (w + 16)).toFixed(1)}" y1="${(c.y + ny * s * (w + 16)).toFixed(1)}" x2="${(c.x + nx * s * w).toFixed(1)}" y2="${(c.y + ny * s * w).toFixed(1)}" stroke="#d6323e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ah)"/>`;
+  $s("#squeeze").innerHTML = arrow(1) + arrow(-1);
+}
+
+/* ---------- mode: food journey ---------- */
+let J = null;
+const CHEWS = 6;
+function startJourney() {
+  J = { i: 0, food: null, score: 0, words: [], missed: [], organTap: null };
+  view.innerHTML = `<div class="stage journey"><div class="bodywrap">${bodySVG()}</div><div class="panel" id="panel"></div></div>`;
+  svg = view.querySelector("svg.body");
+  if (narrow()) svg.setAttribute("viewBox", BODY_VB_TOP);
+  onOrgan = o => { if (J.organTap) J.organTap(o); };
+  enterStation(0);
+}
+function enterStation(i) {
+  J.i = i; J.organTap = null; J.churning = false;
+  const st = DATA.stations[i];
+  svg.querySelectorAll(".org").forEach(g => g.classList.remove("churn"));
+  glow(st.id); placeLabel(st.id);
+  st.words.forEach(w => { if (!J.words.includes(w)) J.words.push(w); });
+  $("#panel").innerHTML = `<div class="steps" aria-label="Stop ${i + 1} of ${ORDER.length}">${ORDER.map((o, k) => `<i class="${k < i ? "done" : k === i ? "now" : ""}" title="${NAME[o]}"></i>`).join("")}</div>
+    <div class="st-head"><span class="dot" style="background:${COL[st.id][0]}"></span><h2>${esc(st.name)}</h2><button class="hear" id="hearSt" aria-label="Listen again">🔊</button></div>
+    <div class="facts">${st.facts.map(f => `<p>${esc(f)}</p>`).join("")}</div>
+    <div class="chips">${st.words.map(w => `<span class="chip">${esc(w)}</span>`).join("")}</div>
+    <div class="act" id="act"></div><div id="qbox"></div>`;
+  const facts = st.facts.map((f, n) => L(`st_${st.id}_${n}`, f));
+  $("#hearSt").onclick = () => say(...facts);
+  if (i > 0 && narrow()) {  /* phone: the body picture is pinned at the top, so line the panel up just under it */
+    const bw = view.querySelector(".bodywrap");
+    window.scrollTo({ top: $("#panel").getBoundingClientRect().top + window.scrollY - bw.offsetHeight - 6, behavior: RM ? "auto" : "smooth" });
+  }
+  ACT[st.id](facts, L(`do_${st.id}`, st.do));
+}
+function doLine(st) { return `<p class="do">${esc(st.do)}</p>`; }
+function count(text) { const c = $("#cnt"); if (c) c.textContent = text; }
+
+const ACT = {
+  mouth(facts) {
+    $s("#bolus").style.display = "none";
+    $("#act").innerHTML = `<p class="do">${esc(FX.pick)}</p><div class="foods">${DATA.foods.map((f, k) =>
+      `<button class="food" data-k="${k}" aria-label="${esc(f[1])}"><span class="fe">${f[0]}</span><b>${esc(f[1])}</b></button>`).join("")}</div>`;
+    say(F("pick"));
+    $("#act").querySelectorAll(".food").forEach(b => dragFood(b, +b.dataset.k));
+    J.organTap = null;
+  },
+  gullet(facts, doClip) {
+    bolusLook("#c98a4b", 9); const p0 = ptAt("gullet", 0); setBolus(p0.x, p0.y); at = { o: "gullet", f: 0 };
+    const N = 5; let n = 0, busy = false;
+    $("#act").innerHTML = doLine(ST.gullet) + `<svg class="mini" viewBox="0 0 300 110" aria-hidden="true">
+      <rect width="300" height="110" fill="#fde8ec"/>
+      <path id="tTop" fill="none" stroke="#f07c97" stroke-width="9" stroke-linecap="round"/><path id="tBot" fill="none" stroke="#f07c97" stroke-width="9" stroke-linecap="round"/>
+      <circle id="tBall" cy="55" r="15" fill="#c98a4b" stroke="rgba(0,0,0,.3)" stroke-width="2"/>
+      <g id="tArr"><line x1="0" y1="4" x2="0" y2="24" stroke="#d6323e" stroke-width="4" marker-end="url(#ahm)"/><line x1="0" y1="106" x2="0" y2="86" stroke="#d6323e" stroke-width="4" marker-end="url(#ahm)"/>
+        <text x="8" y="14" font-size="12" font-weight="700" fill="#a3202c">squeeze</text></g>
+      <text id="tRelax" y="100" font-size="12" font-weight="700" fill="#2c7a5a">relax</text>
+      <defs><marker id="ahm" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d6323e"/></marker></defs>
+    </svg><button class="big" id="sqBtn">💪 Squeeze!</button><p class="count" id="cnt">0 / ${N}</p>`;
+    const drawTube = (bx, d) => {
+      const px = bx - 36;
+      const wall = f => `M6,${f(39)} H${px - 18} Q${px},${f(39 + 15 * d)} ${px + 18},${f(39)} Q${bx + 2},${f(20)} ${bx + 34},${f(39)} H294`;
+      $("#tTop").setAttribute("d", wall(y => y)); $("#tBot").setAttribute("d", wall(y => 110 - y));
+      $("#tBall").setAttribute("cx", bx); $("#tArr").setAttribute("transform", `translate(${px},0)`); $("#tArr").style.opacity = d;
+      $("#tRelax").setAttribute("x", bx + 24);
+    };
+    drawTube(60, 0);
+    say(...facts, doClip);
+    const squeeze = async () => {
+      if (busy || n >= N) return; busy = true; n++;
+      const f0 = (n - 1) / N, f1 = n / N, bx0 = 60 + (n - 1) * 44;
+      showSqueeze("gullet", f0 + .02); squish(); count(`${n} / ${N}`);
+      await Promise.all([moveAlong("gullet", f0, f1, 560), tween(dur(560), k => { drawTube(bx0 + 44 * ease(k), Math.sin(Math.PI * k)); })]);
+      $s("#squeeze").innerHTML = ""; busy = false;
+      if (n === N) { $("#sqBtn").disabled = true; askStation(); }
+    };
+    $("#sqBtn").onclick = squeeze;
+    J.organTap = o => { if (o === "gullet") squeeze(); };
+  },
+  stomach(facts, doClip) {
+    bolusLook("#e3b25c", 10); orgG("stomach").classList.add("churn");
+    const bugs = [[95, 72], [170, 58], [225, 100], [130, 118]];
+    $("#act").innerHTML = doLine(ST.stomach) + `<svg class="mini" viewBox="0 0 300 178">
+      <path d="M58,32 C90,4 160,14 176,44 C204,28 272,46 270,96 C268,150 190,166 120,150 C60,138 28,88 58,32 Z" fill="#f59b3f" stroke="#b8661a" stroke-width="4"/>
+      <path d="M72,42 C98,20 156,28 170,54 C196,42 256,58 254,96 C252,138 188,150 124,138 C74,128 50,86 72,42 Z" fill="#fbc27f"/>
+      <g fill="#c98a4b" opacity=".8"><circle cx="110" cy="96" r="6"/><circle cx="190" cy="76" r="5"/><circle cx="160" cy="128" r="7"/><circle cx="210" cy="122" r="4"/><circle cx="84" cy="70" r="4"/></g>
+      <text x="150" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#b8661a">gastric juices: acid + enzymes</text>
+      ${bugs.map(([x, y], k) => `<g class="bug tap" data-k="${k}" transform="translate(${x},${y})"><g class="wig" style="animation-delay:-${k * .4}s">
+        <circle r="20" fill="transparent"/><path d="M-15,0 h30 M0,-15 v30 M-11,-11 l22,22 M11,-11 l-22,22" stroke="#2f7a24" stroke-width="2.5" stroke-linecap="round"/>
+        <circle r="10" fill="#6cc04a" stroke="#2f7a24" stroke-width="2"/><circle cx="-3.5" cy="-2" r="2" fill="#1d3a14"/><circle cx="3.5" cy="-2" r="2" fill="#1d3a14"/></g></g>`).join("")}
+    </svg><p class="count" id="cnt">Bacteria zapped: 0 / ${bugs.length}</p>`;
+    say(...facts, doClip);
+    moveAlong("stomach", 0, .5, 900).then(() => { J.churning = !RM; churn(.5); });
+    let zapped = 0;
+    $("#act").querySelectorAll(".bug").forEach(b => b.addEventListener("click", () => {
+      if (b.classList.contains("zapped")) return;
+      b.classList.add("zapped"); zapped++; tone(true);
+      const [x, y] = bugs[+b.dataset.k], s = document.createElementNS(NS, "circle");
+      s.setAttribute("cx", x); s.setAttribute("cy", y); s.setAttribute("r", 12); s.setAttribute("fill", "#d7f25a"); s.setAttribute("class", "splash");
+      b.parentNode.appendChild(s);
+      count(`Bacteria zapped: ${zapped} / ${bugs.length}`);
+      if (zapped === bugs.length) {
+        const c = document.createElement("div"); c.className = "clock";
+        c.innerHTML = `<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#fff" stroke="#2a2230" stroke-width="4"/><line x1="30" y1="30" x2="30" y2="16" stroke="#2a2230" stroke-width="4" stroke-linecap="round"/><line class="hand" x1="30" y1="30" x2="30" y2="9" stroke="#d9483d" stroke-width="3" stroke-linecap="round"/></svg><span>${esc(FX.two_hours)}</span>`;
+        $("#act").appendChild(c); sayMore(F("two_hours"));
+        later(askStation, dur(1800));
+      }
+    }));
+  },
+  small(facts, doClip) {
+    bolusLook("#f0cf63", 10);
+    const FING = [30, 90, 150, 210, 270];
+    let d = "M0,200 V150"; FING.forEach(x => { d += ` H${x - 18} V96 Q${x - 18},76 ${x},76 Q${x + 18},76 ${x + 18},96 V150`; }); d += " H300 V200 Z";
+    const nuts = [30, 80, 125, 175, 222, 268].map((x, k) => [x, 26 + (k * 13) % 30, ["#f2c230", "#7cc35a", "#f08a3c"][k % 3]]);
+    $("#act").innerHTML = doLine(ST.small) + `<svg class="mini" viewBox="0 0 300 200">
+      <rect width="300" height="160" fill="#fdf0c2"/>
+      <text x="8" y="15" font-size="12" font-weight="700" fill="#8a6a10">digested food</text>
+      <path d="${d}" fill="#f2a0a8" stroke="#c26470" stroke-width="2.5"/>
+      ${FING.map(x => `<path d="M${x - 8},158 V98 Q${x - 8},88 ${x},88 Q${x + 8},88 ${x + 8},98 V158" fill="none" stroke="#d6323e" stroke-width="3.5"/>`).join("")}
+      <rect y="156" width="300" height="44" fill="#d6323e"/>
+      <g fill="#ff9aa2">${[0, 1, 2, 3, 4, 5].map(k => `<ellipse class="cell" cx="0" cy="${170 + (k % 3) * 9}" rx="7" ry="4" style="animation-delay:-${k * .5}s"/>`).join("")}</g>
+      <text x="292" y="194" text-anchor="end" font-size="12" font-weight="700" fill="#fff">blood stream →</text>
+      <g id="nuts">${nuts.map(([x, y, c], k) => `<g class="nut tap" data-k="${k}" transform="translate(${x},${y})"><g class="bob" style="animation-delay:-${k * .3}s"><circle r="17" fill="transparent"/><circle r="8" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><circle cx="-2.5" cy="-2.5" r="2.2" fill="#fff" opacity=".7"/></g></g>`).join("")}</g>
+    </svg><p class="count">Pink fingers = folds &nbsp;·&nbsp; red lines = blood vessels</p><p class="count" id="cnt">Absorbed: 0 / ${nuts.length}</p>`;
+    say(...facts, doClip);
+    moveAlong("stomach", at.o === "stomach" ? at.f : .5, 1, 450).then(() => moveAlong("small", 0, 1, 4500, 10, 7));
+    let n = 0;
+    $("#act").querySelectorAll(".nut").forEach(g => g.addEventListener("click", () => {
+      if (g.dataset.gone) return; g.dataset.gone = 1; n++; pop();
+      const [x0, y0] = nuts[+g.dataset.k], fx = FING.reduce((a, b) => Math.abs(b - x0) < Math.abs(a - x0) ? b : a);
+      const pts = [[x0, y0], [fx, 70], [fx, 128], [fx, 176], [330, 176]];
+      tween(dur(1500), k => {
+        const s = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(s)), t = s - i;
+        g.setAttribute("transform", `translate(${pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t},${pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t})`);
+      });
+      count(`Absorbed: ${n} / ${nuts.length}`);
+      if (n === nuts.length) later(askStation, dur(900));
+    }));
+  },
+  large(facts, doClip) {
+    bolusLook("#b07a45", 9);
+    const items = shuffle(["w", "w", "w", "m", "m"]).map((t, k) => [[45, 105, 160, 215, 262][k], [62, 88, 52, 84, 58][k], t]);
+    const drop = "M0,-12 C6,-4 9,1 9,5 A9,9 0 0 1 -9,5 C-9,1 -6,-4 0,-12Z";
+    $("#act").innerHTML = doLine(ST.large) + `<svg class="mini" viewBox="0 0 300 180">
+      <rect width="300" height="124" fill="#e9c99d"/>
+      <text x="8" y="15" font-size="12" font-weight="700" fill="#6b4a22">undigested food + bacteria</text>
+      ${[[70, 30], [190, 108], [240, 26], [120, 112], [30, 100]].map(([x, y], k) => `<g transform="translate(${x},${y})"><rect class="wig" x="-8" y="-3.5" width="16" height="7" rx="3.5" fill="#8a4fbf" style="animation-delay:-${k * .3}s"/></g>`).join("")}
+      ${[[60, 0], [140, 1.4], [205, 2.6], [280, 3.5]].map(([x, dl]) => `<circle class="bubble tap" cx="${x}" cy="112" r="8" fill="#fffbe8" stroke="#b9a36a" stroke-width="2" style="animation-delay:${dl}s"/>`).join("")}
+      <path d="M0,124 Q25,116 50,124 T100,124 T150,124 T200,124 T250,124 T300,124 V146 H0 Z" fill="#d97b5f" stroke="#9c4c33" stroke-width="2"/>
+      <rect y="146" width="300" height="34" fill="#f9d3b4"/>
+      <text x="150" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#86392b">absorbed into the body ↓</text>
+      ${items.map(([x, y, t], k) => `<g class="item tap" data-k="${k}" transform="translate(${x},${y})"><g class="bob" style="animation-delay:-${k * .35}s"><circle r="17" fill="transparent"/>
+        ${t === "w" ? `<path d="${drop}" fill="#4ea8e8" stroke="#1f6fae" stroke-width="2"/>` : `<path d="M0,-10 L9,0 L0,10 L-9,0Z" fill="#b8c2cc" stroke="#5d6975" stroke-width="2"/>`}</g></g>`).join("")}
+    </svg><p class="count">💧 water &nbsp; ◆ minerals &nbsp; ⚪ gas bubbles: tap to pop!</p><p class="count" id="cnt">Absorbed: 0 / ${items.length}</p>`;
+    say(...facts, doClip);
+    moveAlong("large", 0, 1, 3200);
+    $("#act").querySelectorAll(".bubble").forEach(b => b.addEventListener("click", () => { b.classList.add("popped"); pop(); setTimeout(() => b.classList.remove("popped"), 1500); }));
+    let n = 0;
+    $("#act").querySelectorAll(".item").forEach(g => g.addEventListener("click", () => {
+      if (g.dataset.gone) return; g.dataset.gone = 1; n++; tone(true);
+      const [x, y] = items[+g.dataset.k];
+      tween(dur(900), k => { g.setAttribute("transform", `translate(${x},${y + (165 - y) * ease(k)})`); g.style.opacity = 1 - k; });
+      count(`Absorbed: ${n} / ${items.length}`);
+      if (n === items.length) later(askStation, dur(900));
+    }));
+  },
+  rectum(facts, doClip) {
+    bolusLook("#7a4a26", 10);
+    const ings = shuffle(DATA.ingredients.map((g, k) => [...g, k]));
+    const slice = (a0, a1) => { const p = a => [100 + 62 * Math.sin(a * Math.PI / 180), 74 - 62 * Math.cos(a * Math.PI / 180)];
+      const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M100,74 L${x0.toFixed(1)},${y0.toFixed(1)} A62,62 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z`; };
+    $("#act").innerHTML = doLine(ST.rectum) + `<svg class="mini" viewBox="0 0 200 150" style="max-width:240px">
+      ${[0, 1, 2].map(k => `<path id="sl${k}" d="${slice(k * 120, k * 120 + 120)}" fill="none" stroke="#bf6450" stroke-width="2.5" stroke-dasharray="6 5"/>`).join("")}
+      <g id="slt" font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff"></g></svg>
+      <div class="ings">${ings.map(([w, , k]) => `<button class="ing" data-k="${k}">${esc(w)}</button>`).join("")}</div><p class="count" id="cnt">Found: 0 / 3</p>`;
+    say(...facts, doClip);
+    moveAlong("rectum", 0, 1, 800);
+    const SLC = { water: "#4ea8e8", bacteria: "#8a4fbf", "undigested food": "#a8703c" };
+    let n = 0;
+    $("#act").querySelectorAll(".ing").forEach(b => b.addEventListener("click", () => {
+      if (b.disabled || n >= 3) return;
+      const [w, ok] = DATA.ingredients[+b.dataset.k]; b.disabled = true;
+      if (!ok) { b.classList.add("no"); tone(false); say(L(`ing_${b.dataset.k}`, w), F("not_in")); return; }
+      b.classList.add("ok"); tone(true); say(L(`ing_${b.dataset.k}`, w));
+      const sl = $(`#sl${n}`); sl.setAttribute("fill", SLC[w]); sl.setAttribute("stroke-dasharray", ""); sl.setAttribute("stroke", "#fff");
+      const a = (n * 120 + 60) * Math.PI / 180, t = document.createElementNS(NS, "text");
+      t.setAttribute("x", (100 + 34 * Math.sin(a)).toFixed(1)); t.setAttribute("y", (78 - 34 * Math.cos(a)).toFixed(1)); t.textContent = w === "undigested food" ? "food" : w;
+      $("#slt").appendChild(t);
+      n++; count(`Found: ${n} / 3`);
+      if (n === 3) { $("#act").querySelectorAll(".ing").forEach(x => x.disabled = true); later(askStation, dur(700)); }
+    }));
+  },
+  anus(facts, doClip) {
+    $("#act").innerHTML = doLine(ST.anus) + `<div class="flush" id="flush" aria-hidden="true">🚽</div><button class="big" id="pushBtn">⬇ Push it out!</button>`;
+    say(...facts, doClip);
+    $("#pushBtn").onclick = async () => {
+      $("#pushBtn").disabled = true; squish();
+      await moveAlong("anus", 0, 1, 800);
+      const b = $s("#bolus"); await tween(dur(700), k => { setBolus(222, 600 + 30 * k); b.style.opacity = 1 - k; });
+      $("#flush").classList.add("spin"); sayMore(F("bye"));
+      const p = document.createElement("p"); p.className = "do"; p.textContent = FX.bye; $("#act").appendChild(p);
+      later(askStation, dur(900));
+    };
+  }
+};
+
+/* churn the food around inside the stomach until it moves on */
+function churn(f) {
+  if (!J || !J.churning) return;
+  const nf = .3 + Math.random() * .45;
+  moveAlong("stomach", f, nf, 900).then(() => churn(nf));
+}
+
+function mouthRect() { return $s('.hit[data-org="mouth"]').getBoundingClientRect(); }
+function nearMouth(ev) { const m = mouthRect(); return ev.clientX > m.left - 40 && ev.clientX < m.right + 40 && ev.clientY > m.top - 40 && ev.clientY < m.bottom + 40; }
+function dragFood(btn, k) {
+  btn.addEventListener("click", e => { if (e.detail === 0 && J.food == null) feed(k, null, btn); });  /* keyboard */
+  btn.addEventListener("pointerdown", e => {
+    if (J.food != null || e.button > 0) return;
+    e.preventDefault();
+    const sx = e.clientX, sy = e.clientY; let moved = false;
+    const ghost = document.createElement("div"); ghost.className = "ghost"; ghost.textContent = DATA.foods[k][0]; ghost.style.opacity = 0;
+    document.body.appendChild(ghost);
+    const place = ev => { ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px"; };
+    place(e);
+    try { btn.setPointerCapture(e.pointerId); } catch (er) {}
+    const mv = ev => { if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) { moved = true; ghost.style.opacity = 1; } place(ev); svg.classList.toggle("hungry", moved && nearMouth(ev)); };
+    const up = ev => {
+      btn.removeEventListener("pointermove", mv); btn.removeEventListener("pointerup", up); btn.removeEventListener("pointercancel", up);
+      svg.classList.remove("hungry");
+      if (ev.type === "pointercancel" || J.food != null) { ghost.remove(); return; }
+      if (!moved) feed(k, ghost, btn);
+      else if (nearMouth(ev)) feed(k, ghost, null);
+      else { ghost.remove(); }
+    };
+    btn.addEventListener("pointermove", mv); btn.addEventListener("pointerup", up); btn.addEventListener("pointercancel", up);
+  });
+}
+function feed(k, ghost, fromBtn) {
+  J.food = k;
+  if (!ghost) { ghost = document.createElement("div"); ghost.className = "ghost"; ghost.textContent = DATA.foods[k][0]; document.body.appendChild(ghost); }
+  if (fromBtn) { const r = fromBtn.getBoundingClientRect(); ghost.style.left = r.left + r.width / 2 + "px"; ghost.style.top = r.top + r.height / 2 + "px"; }
+  ghost.style.opacity = 1; ghost.getBoundingClientRect();
+  const m = mouthRect();
+  ghost.classList.add("fly"); ghost.style.left = m.left + m.width / 2 + "px"; ghost.style.top = m.top + m.height / 2 + "px"; ghost.style.transform = "translate(-50%,-50%) scale(.55)";
+  $("#act").querySelectorAll(".food").forEach(b => { b.disabled = true; if (+b.dataset.k !== k) b.style.opacity = .35; });
+  setTimeout(() => ghost.remove(), dur(460));
+  later(() => { bolusLook(null, 9, DATA.foods[k][0]); setBolus(220, 101); startChew(); }, dur(450));
+}
+function startChew() {
+  const st = ST.mouth, facts = st.facts.map((f, n) => L(`st_mouth_${n}`, f));
+  $("#act").innerHTML = `<p class="do">${esc(st.do)}</p><button class="big" id="chewBtn">😋 Chew!</button><div class="meter" aria-hidden="true"><i id="chewM" style="width:0%"></i></div><p class="count" id="cnt">Chews: 0 / ${CHEWS}</p>`;
+  say(L(`food_${J.food}`, DATA.foods[J.food][2]), L("do_mouth", st.do), ...facts);
+  let n = 0;
+  const chew = () => {
+    if (n >= CHEWS) return; n++; crunch();
+    const m = orgG("mouth"); m.classList.add("chomp"); setTimeout(() => m.classList.remove("chomp"), 150);
+    $s("#bolus text").style.fontSize = (30 - n * 3) + "px";
+    const a = Math.random() * Math.PI * 2, sx = 220 + Math.cos(a) * 24, sy = 102 + Math.sin(a) * 12;
+    const dp = document.createElementNS(NS, "path"); dp.setAttribute("d", "M0,-12 C6,-4 9,1 9,5 A9,9 0 0 1 -9,5 C-9,1 -6,-4 0,-12Z");
+    dp.setAttribute("transform", `translate(${sx.toFixed(1)},${sy.toFixed(1)}) scale(.45)`); dp.setAttribute("fill", "#7cc4f0"); dp.setAttribute("stroke", "#2f7fc0"); dp.setAttribute("stroke-width", "2");
+    $s("#saliva").appendChild(dp);
+    $("#chewM").style.width = (n / CHEWS * 100) + "%"; count(`Chews: ${n} / ${CHEWS}`);
+    if (n === CHEWS) {
+      $("#chewBtn").disabled = true;
+      later(() => {
+        $s("#saliva").innerHTML = ""; bolusLook("#c98a4b", 9);
+        const p = document.createElement("p"); p.className = "do"; p.textContent = FX.swallow_ready; $("#act").appendChild(p);
+        sayMore(F("swallow_ready")); askStation();
+      }, dur(350));
+    }
+  };
+  $("#chewBtn").onclick = chew;
+  J.organTap = o => { if (o === "mouth") chew(); };
+}
+
+function askStation() {
+  const st = DATA.stations[J.i], qb = $("#qbox"); if (!qb) return;
+  J.organTap = null;
+  const opts = shuffle(st.opts.map((t, k) => ({ t, ok: k === 0 })));
+  qb.innerHTML = `<div class="q"><p class="qt"><button class="hear" id="hearQ" aria-label="Listen">🔊</button><span><b>Quick check:</b> ${esc(st.q)}</span></p>
+    <div class="opts">${opts.map((o, k) => `<button class="opt" data-k="${k}">${esc(o.t)}</button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
+  const qc = L(`q_${st.id}`, st.q);
+  $("#hearQ").onclick = () => say(qc);
+  sayMore(qc);
+  let done = false;
+  qb.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    if (done) return; done = true;
+    const o = opts[+b.dataset.k];
+    qb.querySelectorAll(".opt").forEach((x, k) => { if (opts[k].ok) x.classList.add("ok"); else if (x === b) x.classList.add("no"); x.disabled = true; });
+    tone(o.ok);
+    if (o.ok) J.score++; else J.missed.push(`${st.q} ${st.opts[0]}`);
+    say(F(o.ok ? "correct" : "not_quite"), L(`a_${st.id}`, st.opts[0]));
+    const last = J.i === ORDER.length - 1;
+    $("#fb").innerHTML = `<p class="msg ${o.ok ? "ok" : "no"}">${o.ok ? "Correct!" : "Not quite."} ${esc(st.opts[0])}</p>
+      <button class="big go" id="nextBtn">${last ? "See my score ★" : J.i === 0 ? "Swallow! ⬇" : `Next stop: ${esc(NAME[ORDER[J.i + 1]])} →`}</button>`;
+    $("#nextBtn").onclick = () => last ? endJourney() : enterStation(J.i + 1);
+    $("#nextBtn").scrollIntoView({ block: "nearest", behavior: RM ? "auto" : "smooth" });
+  }));
+  qb.scrollIntoView({ block: "nearest", behavior: RM ? "auto" : "smooth" });
+}
+function endJourney() {
+  const food = DATA.foods[J.food] || DATA.foods[0];
+  renderEnd("journey", J.score, ORDER.length,
+    `<div style="font-size:3rem">${food[0]} → 🚽</div><p class="score">${esc(FX.end_journey)}</p>
+     <div class="chips bag"><b>Your key words:</b> ${J.words.map(w => `<span class="chip">${esc(w)}</span>`).join("")}</div>`,
+    [F("end_journey")], J.missed);
+}
+
+/* ---------- mode: label it ---------- */
+let G = null;
+function startLabel() {
+  G = { sel: null, done: new Set(), miss: 0 };
+  view.innerHTML = `<div class="stage label"><div class="bodywrap">${bodySVG()}</div><div class="panel">
+    <p class="do">${esc(FX.lab_intro)}</p>
+    <div class="labchips">${shuffle(ORDER).map(o => `<button class="lchip" data-org="${o}">${esc(NAME[o])}</button>`).join("")}</div>
+    <p class="count" id="cnt">Labelled: 0 / ${ORDER.length}</p><div class="fb" id="fb"></div></div></div>`;
+  svg = view.querySelector("svg.body");
+  say(F("lab_intro"));
+  const chips = view.querySelectorAll(".lchip");
+  chips.forEach(b => b.addEventListener("click", () => {
+    G.sel = G.sel === b.dataset.org ? null : b.dataset.org;
+    chips.forEach(x => x.classList.toggle("sel", x.dataset.org === G.sel));
+    if (G.sel) say(L(`org_${G.sel}`, NAME[G.sel]));
+  }));
+  onOrgan = o => {
+    if (G.done.has(o)) return;
+    if (!G.sel) { say(F("first_word")); const c = view.querySelector(".labchips"); c.classList.remove("nudge"); void c.offsetWidth; c.classList.add("nudge"); return; }
+    if (o === G.sel) {
+      G.done.add(o); placeLabel(o); flash(o, "good"); tone(true); say(L(`org_${o}`, NAME[o]));
+      const chip = view.querySelector(`.lchip[data-org="${o}"]`); chip.disabled = true; chip.classList.remove("sel"); G.sel = null;
+      count(`Labelled: ${G.done.size} / ${ORDER.length}`); $("#fb").innerHTML = `<p class="msg ok">Yes! That is the ${esc(NAME[o])}.</p>`;
+      if (G.done.size === ORDER.length) later(() => {
+        const s = G.miss === 0 ? 3 : G.miss <= 2 ? 2 : 1;
+        renderEnd("label", null, null, `<p class="score">${esc(FX.labelled)}</p><p class="score">Mistakes: ${G.miss}</p>`, [F("labelled")], [], s);
+      }, 1300);
+    } else {
+      G.miss++; flash(o, "bad"); tone(false); say(F("not_quite"));
+      $("#fb").innerHTML = `<p class="msg no">That is not the ${esc(NAME[G.sel])}. Try again!</p>`;
+      later(() => { const f = $("#fb"); if (f) f.innerHTML = ""; }, 1800);
+    }
+  };
+}
+
+/* ---------- mode: where does it happen? ---------- */
+const ROUND = 10;
+function startWhere() {
+  G = { list: shuffle(DATA.where.map((_, k) => k)).slice(0, ROUND), i: 0, score: 0, missed: [] };
+  view.innerHTML = `<div class="stage where"><div class="bodywrap">${bodySVG()}</div><div class="panel" id="panel"></div></div>`;
+  svg = view.querySelector("svg.body");
+  whereQ(true);
+}
+function whereQ(first) {
+  const k = G.list[G.i], [fact, org] = DATA.where[k], fc = L(`f_${k}`, fact);
+  let answered = false; clearMarks();
+  $("#panel").innerHTML = `<p class="progress">Question ${G.i + 1} of ${ROUND} · ⭐ ${G.score}</p>
+    <div class="fact"><button class="hear" id="hearF" aria-label="Listen">🔊</button><p>${esc(fact)}</p></div>
+    <p class="do">Tap the part of the body where this happens.</p><div class="fb" id="fb"></div>`;
+  $("#hearF").onclick = () => say(fc);
+  say(...(first ? [F("where_intro")] : []), fc);
+  onOrgan = o => {
+    if (answered) return; answered = true;
+    const ok = o === org; tone(ok);
+    if (ok) G.score++; else { orgG(o).classList.add("bad"); G.missed.push(`${fact} → ${NAME[org]}`); }
+    orgG(org).classList.add("good"); placeLabel(org);
+    say(F(ok ? "correct" : "not_quite"), L(`in_${org}`, `That happens in the ${NAME[org]}.`));
+    const last = G.i === ROUND - 1;
+    $("#fb").innerHTML = `<p class="msg ${ok ? "ok" : "no"}">${ok ? "Correct!" : "Not quite."} That happens in the ${esc(NAME[org])}.</p>
+      <button class="big go" id="nextBtn">${last ? "See my score ★" : "Next →"}</button>`;
+    $("#nextBtn").onclick = () => { if (last) renderEnd("where", G.score, ROUND, "", [], G.missed); else { G.i++; $s("#labels").innerHTML = ""; whereQ(false); } };
+    $("#nextBtn").scrollIntoView({ block: "nearest", behavior: RM ? "auto" : "smooth" });
+  };
+}
+
+/* ---------- mode: key words ---------- */
+function startWords() {
+  G = { list: shuffle(DATA.keywords.map((_, k) => k)).slice(0, ROUND), i: 0, score: 0, missed: [] };
+  onOrgan = () => {};
+  wordQ(true);
+}
+function wordQ(first) {
+  const k = G.list[G.i], [word, def] = DATA.keywords[k], dc = L(`def_${k}`, def);
+  const opts = shuffle([k, ...shuffle(DATA.keywords.map((_, j) => j).filter(j => j !== k)).slice(0, 3)]);
+  view.innerHTML = `<div class="panel" style="max-width:640px;margin:0 auto;width:100%">
+    <p class="progress">Question ${G.i + 1} of ${ROUND} · ⭐ ${G.score}</p>
+    <div class="fact"><button class="hear" id="hearD" aria-label="Listen">🔊</button><p>${esc(def)}</p></div>
+    <div class="kwopts">${opts.map(j => `<button class="opt" data-j="${j}">${esc(DATA.keywords[j][0])}</button>`).join("")}</div>
+    <div class="fb" id="fb"></div></div>`;
+  $("#hearD").onclick = () => say(dc);
+  say(...(first ? [F("kw_intro")] : []), dc);
+  let done = false;
+  view.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    if (done) return; done = true;
+    const ok = +b.dataset.j === k; tone(ok);
+    view.querySelectorAll(".opt").forEach(x => { if (+x.dataset.j === k) x.classList.add("ok"); else if (x === b) x.classList.add("no"); x.disabled = true; });
+    if (ok) G.score++; else G.missed.push(`${word}: ${def}`);
+    say(F(ok ? "correct" : "not_quite"), L(`kw_${k}`, word));
+    const last = G.i === ROUND - 1;
+    $("#fb").innerHTML = `<p class="msg ${ok ? "ok" : "no"}">${ok ? "Correct!" : "Not quite."} The key word is <b>${esc(word)}</b>.</p>
+      <button class="big go" id="nextBtn">${last ? "See my score ★" : "Next →"}</button>`;
+    $("#nextBtn").onclick = () => { if (last) renderEnd("words", G.score, ROUND, "", [], G.missed); else { G.i++; wordQ(false); } };
+  }));
+}
+
+/* ---------- end screen ---------- */
+function renderEnd(mode, n, total, extra, lead, missed, starsGiven) {
+  const r = total ? n / total : 0;
+  const stars = starsGiven || (r >= .9 ? 3 : r >= .6 ? 2 : 1);
+  const perfect = total ? n === total : stars === 3;
+  const [msgId, msg] = perfect ? ["perfect", "Perfect!"] : stars >= 2 ? ["great", "Great job!"] : r >= .5 ? ["good", "Good work!"] : ["nice_try", "Nice try!"];
+  let line = "";
+  if (total) {
+    let best = n, newBest = false;
+    try { const all = JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); newBest = all[mode] !== undefined && n > all[mode]; best = Math.max(n, all[mode] ?? 0); all[mode] = best; localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) {}
+    line = `<p class="score">You got ${n} out of ${total}.${newBest ? " New best score!" : ` Best: ${best} out of ${total}.`}</p>`;
+  }
+  view.innerHTML = `<div class="end">
+    <div class="stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+    <h2>${msg}</h2>${extra}${line}
+    ${missed.length ? `<div class="rule" style="text-align:left;max-width:600px;width:100%"><b>Remember:</b>${missed.map(m => `<p>${esc(m)}</p>`).join("")}</div>` : ""}
+    <button class="big" id="again">Play again</button></div>`;
+  say(...lead, L(msgId, msg), ...(total ? [L(`score_${n}_${total}`, `You got ${n} out of ${total}.`)] : []));
+  $("#again").addEventListener("click", () => setMode(mode));
+  view.scrollIntoView({ block: "start", behavior: RM ? "auto" : "smooth" });
+}
+
+/* ---------- wiring ---------- */
+const view = document.getElementById("view");
+view.addEventListener("click", e => { const h = e.target.closest(".hit"); if (h && svg && svg.contains(h)) onOrgan(h.dataset.org); });
+view.addEventListener("keydown", e => { const h = e.target.closest && e.target.closest(".hit"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onOrgan(h.dataset.org); } });
+const START = { journey: startJourney, label: startLabel, where: startWhere, words: startWords };
+function setMode(m) {
+  runTok++; moveTok++; stopSpeech(); onOrgan = () => {}; svg = null;
+  document.querySelectorAll(".ghost").forEach(g => g.remove());
+  document.querySelectorAll("nav.modes button").forEach(b => b.setAttribute("aria-current", b.dataset.mode === m));
+  START[m]();
+}
+document.querySelectorAll("nav.modes button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+document.getElementById("soundBtn").addEventListener("click", e => {
+  soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", soundOn);
+  document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
+  if (!soundOn) stopSpeech();
+});
+setMode("journey");
+</script>
+
+</body>
+</html>
