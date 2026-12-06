@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hungry Hedgehog: Irregular Verbs · Phonics Fun</title>
+<meta name="description" content="Irregular verbs maze game for Grades 3-5: eat the correct sentences, avoid the wrong ones and the beetles. Past simple, negatives, questions and have + past participle.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Irregular verbs maze game, Grades 3–5: steer the hedgehog through a garden maze, eat the leaves with correct
+   sentences, avoid the wrong ones and the beetles. Levels: past simple, negatives and questions, have/has + past participle. */
+:root {
+  --page: #f3fbe9; --sheet: #ffffff; --ink: #1d2b1f; --ink-soft: #55665a; --line: #dcebd2;
+  --pink: #ff2d87; --orange: #ff8a00; --yellow: #ffd400; --lime: #2fd24a; --cyan: #00b8ff; --purple: #8a4dff;
+  --leaf: #23a344; --leaf-dark: #146b2b; --hedge: #2f8f3e; --hedge-top: #3fb150; --path: #f6e7c1; --path-dot: #ecd9a8;
+  --good: #16a34a; --good-bg: #dcfce7; --bad: #e11d48; --bad-bg: #ffe4e6; --shadow: rgba(29,43,31,.16);
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #0f1a12; --sheet: #172419; --ink: #eef7ef; --ink-soft: #a9bfae; --line: #2c4331;
+  --good: #4ade80; --good-bg: #14361f; --bad: #fb7185; --bad-bg: #4a1622; --shadow: rgba(0,0,0,.5); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #0f1a12; --sheet: #172419; --ink: #eef7ef; --ink-soft: #a9bfae; --line: #2c4331;
+  --good: #4ade80; --good-bg: #14361f; --bad: #fb7185; --bad-bg: #4a1622; --shadow: rgba(0,0,0,.5); color-scheme: dark; }
+html { background: var(--page); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 1.05rem;
+  padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); padding-block: 18px 30px; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sheet { max-width: 800px; margin: 0 auto; border-radius: 24px; padding: clamp(12px, 3vw, 24px); border: 6px solid transparent;
+  background: linear-gradient(var(--sheet), var(--sheet)) padding-box,
+    linear-gradient(120deg, var(--lime), var(--yellow), var(--orange), var(--pink), var(--purple), var(--cyan)) border-box;
+  box-shadow: 0 8px 28px var(--shadow); display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.7rem, 6vw, 2.5rem); line-height: 1; margin: 0; }
+h1 span { display: inline-block; }
+.sub { margin: 4px 0 0; color: var(--ink-soft); }
+.sound { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
+.sound[aria-pressed="false"] { color: var(--ink-soft); }
+#view { display: grid; gap: 12px; min-width: 0; }
+
+/* start + end */
+.intro { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.intro .hero { width: 120px; height: 120px; }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; width: 100%; }
+.lv { border-radius: 16px; padding: 8px 10px; color: #fff; font-family: var(--f-display); font-weight: 700; line-height: 1.2; text-align: left; }
+.lv small { display: block; font-family: var(--f-body); font-weight: 400; font-size: .85rem; opacity: .95; }
+.lv1 { background: var(--lime); } .lv2 { background: var(--cyan); } .lv3 { background: var(--orange); } .lv4 { background: var(--pink); } .lv5 { background: var(--purple); }
+.howto { margin: 0; color: var(--ink-soft); max-width: 560px; }
+.go { border: 0; border-radius: 999px; padding: 14px 40px; font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; color: #fff;
+  background: linear-gradient(90deg, var(--lime), var(--leaf)); box-shadow: 0 5px 0 var(--leaf-dark); }
+.go:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--leaf-dark); }
+.go.alt { background: linear-gradient(90deg, var(--cyan), var(--purple)); box-shadow: 0 5px 0 #4b2aa8; font-size: 1.25rem; padding: 12px 28px; }
+.startrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.startrow button { border: 2px solid var(--line); background: var(--sheet); border-radius: 12px; padding: 4px 12px; font-family: var(--f-display); font-weight: 700; }
+.startrow button[aria-pressed="true"] { background: var(--leaf); color: #fff; border-color: var(--leaf); }
+
+/* game */
+.hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--f-display); font-weight: 800; }
+.pill { border-radius: 999px; padding: 3px 14px; color: #fff; font-size: 1.1rem; white-space: nowrap; }
+.pill.hearts { background: var(--pink); letter-spacing: 2px; } .pill.goal { background: var(--purple); } .pill.lvl { background: var(--orange); }
+.task { text-align: center; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; color: var(--leaf-dark); background: #e4f7e0; border-radius: 12px; padding: 4px 10px; margin: 0; }
+@media (prefers-color-scheme: dark) { .task { background: #1d3a22; color: #9be6a8; } }
+.near { min-height: 2.2em; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; font-family: var(--f-display); font-weight: 800;
+  font-size: clamp(1.25rem, 5.2vw, 1.7rem); border-radius: 14px; border: 3px dashed var(--leaf); padding: 2px 10px; line-height: 1.2; }
+.near small { font-family: var(--f-body); font-weight: 400; font-size: .85rem; color: var(--ink-soft); }
+.mazewrap { display: grid; place-items: center; }
+.maze { position: relative; background: var(--path); border-radius: 14px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  background-image: radial-gradient(var(--path-dot) 18%, transparent 20%); }
+.hedge { position: absolute; background: var(--hedge); border-radius: 30%; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18), inset 0 4px 0 var(--hedge-top); }
+.hedge i { position: absolute; font-style: normal; line-height: 1; }
+.leaf { position: absolute; display: grid; place-items: center; text-align: center; color: #fff; background: var(--leaf); border: 2px solid var(--leaf-dark);
+  border-radius: 999px 999px 999px 4px; font-family: var(--f-display); font-weight: 700; line-height: 1.05; padding: 0 4px; z-index: 1;
+  box-shadow: 0 3px 0 rgba(0,0,0,.18); transition: transform .25s ease, opacity .25s ease; }
+.leaf.gone { transform: scale(0); opacity: 0; }
+.leaf.near-now { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.sprite { position: absolute; left: 0; top: 0; z-index: 3; will-change: transform; transition: transform var(--step, 190ms) linear; pointer-events: none; }
+.sprite svg { width: 100%; height: 100%; display: block; }
+.sprite.face-left svg { transform: scaleX(-1); }
+.sprite.blink { animation: blink .25s steps(2) infinite; }
+.beetle { z-index: 2; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(16,40,20,.55); z-index: 6; text-align: center; color: #fff; padding: 12px; }
+.overlay[hidden] { display: none; }
+.overlay .big { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.8rem, 7vw, 3rem); margin: 0; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+.overlay p { margin: 4px 0 0; font-size: 1.1rem; }
+.fb { min-height: 3.1em; border-radius: 14px; padding: 6px 12px; text-align: center; display: grid; align-content: center; gap: 2px; border: 2px solid var(--line); }
+.fb b { font-family: var(--f-display); font-size: 1.25rem; }
+.fb.ok { background: var(--good-bg); border-color: var(--good); } .fb.ok b { color: var(--good); }
+.fb.no { background: var(--bad-bg); border-color: var(--bad); } .fb.no b { color: var(--bad); }
+.fb .fix { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; }
+.pad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 56px); gap: 8px; justify-content: center; }
+.pad button { border: 0; border-radius: 16px; color: #fff; font-size: 1.6rem; font-weight: 800; box-shadow: 0 4px 0 rgba(0,0,0,.2); }
+.pad button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
+.pad .u { grid-column: 2; background: var(--cyan); } .pad .l { grid-column: 1; grid-row: 2; background: var(--orange); }
+.pad .d { grid-column: 2; grid-row: 2; background: var(--purple); } .pad .r { grid-column: 3; grid-row: 2; background: var(--pink); }
+.pad .p { grid-column: 3; grid-row: 1; background: var(--ink-soft); font-size: 1.1rem; }
+.tip { color: var(--ink-soft); font-size: .9rem; margin: 0; text-align: center; }
+.spark { position: absolute; width: 9px; height: 9px; border-radius: 3px; pointer-events: none; z-index: 5; animation: spark .7s ease-out forwards; }
+.end { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.end .trophy { font-size: 4rem; line-height: 1; }
+.end h2 { font-family: var(--f-display); font-size: 2.1rem; margin: 0; color: var(--leaf); }
+.stars { font-size: 3rem; letter-spacing: 6px; color: var(--yellow); text-shadow: 0 2px 0 var(--orange); }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pill.ok { background: var(--lime); } .pill.no { background: var(--pink); } .pill.lv { background: var(--orange); }
+.practise { border: 3px dashed var(--pink); border-radius: 18px; padding: 12px 16px; text-align: left; width: 100%; max-width: 560px; display: grid; gap: 6px; }
+.practise > b { font-family: var(--f-display); font-size: 1.2rem; color: var(--pink); }
+.practise button { text-align: left; border: 2px solid var(--line); background: var(--sheet); border-radius: 12px; padding: 6px 12px; display: grid; gap: 2px; }
+.practise s { color: var(--bad); } .practise span { font-weight: 700; color: var(--good); } .practise small { color: var(--ink-soft); }
+@keyframes blink { 50% { opacity: .2; } }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) rotate(240deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sprite, .leaf { transition: none; } .spark { animation: none; display: none; } }
+</style>
+
+<main class="sheet">
+  <header>
+    <div>
+      <h1 id="title" aria-label="Hungry Hedgehog">Hungry Hedgehog</h1>
+      <p class="sub">Irregular verbs maze. Eat the right sentences! Grades 3–5.</p>
+    </div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--leaf);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--leaf)}</style>
+    <button class="sound" id="soundBtn" aria-pressed="true"><span aria-hidden="true">🔊</span> <span id="soundLbl">Sound on</span></button>
+  </header>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<!-- Game content. make_audio.py reads this block to record the matching voice clips.
+     verbs: [base, past, past participle, wrong past, subject, rest of sentence] -->
+<script type="application/json" id="content">
+{
+  "verbs": [
+    ["go", "went", "gone", "goed", "I", "home"],
+    ["eat", "ate", "eaten", "eated", "We", "pizza"],
+    ["see", "saw", "seen", "seed", "She", "a fox"],
+    ["buy", "bought", "bought", "buyed", "Dad", "some milk"],
+    ["swim", "swam", "swum", "swimmed", "They", "in the sea"],
+    ["write", "wrote", "written", "writed", "He", "a letter"],
+    ["have", "had", "had", "haved", "I", "a cold"],
+    ["make", "made", "made", "maked", "Mum", "a cake"],
+    ["take", "took", "taken", "taked", "We", "the bus"],
+    ["come", "came", "come", "comed", "Tom", "home"],
+    ["run", "ran", "run", "runned", "The dog", "away"],
+    ["drink", "drank", "drunk", "drinked", "I", "my milk"],
+    ["sing", "sang", "sung", "singed", "We", "a song"],
+    ["do", "did", "done", "doed", "I", "my homework"],
+    ["sleep", "slept", "slept", "sleeped", "The baby", "well"],
+    ["fly", "flew", "flown", "flied", "The bird", "away"],
+    ["find", "found", "found", "finded", "She", "her key"],
+    ["give", "gave", "given", "gived", "He", "me a gift"],
+    ["read", "read", "read", "readed", "I", "a book"],
+    ["ride", "rode", "ridden", "rided", "Sam", "a horse"],
+    ["get", "got", "got", "getted", "We", "a new car"],
+    ["break", "broke", "broken", "breaked", "Ben", "a cup"],
+    ["draw", "drew", "drawn", "drawed", "Lily", "a cat"],
+    ["win", "won", "won", "winned", "Our team", "the game"],
+    ["lose", "lost", "lost", "losed", "I", "my pen"],
+    ["throw", "threw", "thrown", "throwed", "He", "the ball"],
+    ["catch", "caught", "caught", "catched", "She", "the ball"],
+    ["teach", "taught", "taught", "teached", "Ms Lee", "us maths"],
+    ["bring", "brought", "brought", "bringed", "Tom", "his dog"],
+    ["tell", "told", "told", "telled", "Mum", "a story"],
+    ["wear", "wore", "worn", "weared", "She", "a hat"],
+    ["speak", "spoke", "spoken", "speaked", "He", "English"],
+    ["hear", "heard", "heard", "heared", "We", "a noise"],
+    ["leave", "left", "left", "leaved", "They", "early"],
+    ["meet", "met", "met", "meeted", "I", "my friend"],
+    ["feel", "felt", "felt", "feeled", "I", "happy"]
+  ],
+  "third": ["He", "She", "Dad", "Mum", "Tom", "Sam", "The dog", "The baby", "The bird", "Lily", "Ben", "Our team", "Ms Lee"],
+  "levels": [
+    {"kinds": ["p"], "pool": 14, "beetle": 600, "chase": 0.25, "name": "Past simple", "task": "Eat the right past simple sentences.", "say": "Level 1. Eat the right past simple sentences."},
+    {"kinds": ["p"], "pool": 99, "beetle": 520, "chase": 0.35, "name": "More past simple", "task": "More verbs! Eat the right past simple sentences.", "say": "Level 2. More past simple verbs!"},
+    {"kinds": ["n", "q"], "pool": 99, "beetle": 470, "chase": 0.42, "name": "didn't and Did …?", "task": "After didn't and Did, use the base form.", "say": "Level 3. Negatives and questions. After didn't and did, use the base form."},
+    {"kinds": ["pp"], "pool": 99, "beetle": 430, "chase": 0.48, "name": "have / has + past participle", "task": "have / has + past participle: I have eaten.", "say": "Level 4. Have and has with the past participle."},
+    {"kinds": ["p", "n", "q", "pp"], "pool": 99, "beetle": 390, "chase": 0.55, "name": "Everything mixed", "task": "Everything mixed! Read carefully.", "say": "Level 5. Everything mixed!"}
+  ]
+}
+</script>
+
+<script>
+const DATA = JSON.parse(document.getElementById("content").textContent);
+const V = DATA.verbs, THIRD = new Set(DATA.third), LEVELS = DATA.levels;
+const RIGHT_PER_LEVEL = 4, WRONG_PER_LEVEL = 2, HEARTS = 3, H_STEP = 190, BEST_KEY = "hungry-hedgehog-best";
+/* Wall patterns. The leaves are placed by chooseSlots() so that no leaf can ever block the way to another one. */
+const MAPS = [
+  ["###########",
+   "#B........#",
+   "#.##.#.##.#",
+   "#.........#",
+   "#.#.###.#.#",
+   "#....H....#",
+   "#.#.#.#.#.#",
+   "#........B#",
+   "###########"],
+  ["###########",
+   "#........B#",
+   "#.#.#.#.#.#",
+   "#.........#",
+   "#.#.#H#.#.#",
+   "#.........#",
+   "#.#.#.#.#.#",
+   "#B........#",
+   "###########"]
+];
+const flipH = m => m.map(r => [...r].reverse().join(""));
+const flipV = m => m.slice().reverse();
+const LAYOUTS = [MAPS[0], MAPS[1], flipH(MAPS[0]), flipV(MAPS[1]), flipV(flipH(MAPS[0]))];
+const view = document.getElementById("view");
+let soundOn = true, G = null, raf = 0;
+
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+(() => { const t = document.getElementById("title"), cols = ["--leaf", "--orange", "--pink", "--purple", "--cyan"]; let k = 0;
+  t.innerHTML = [...t.textContent].map(c => c === " " ? " " : `<span aria-hidden="true" style="color:var(${cols[k++ % cols.length]})">${c}</span>`).join(""); })();
+
+/* ---------- sentences (make_audio.py builds the same ones — keep in step) ---------- */
+const qSubj = S => ({ I: "you", We: "you", He: "he", She: "she", They: "they" }[S] ?? (/^(The|Our) /.test(S) ? S[0].toLowerCase() + S.slice(1) : S));
+const qRest = (S, O) => S === "I" ? O.replace(/^my /, "your ") : O;
+function sentence(vi, kind, wrong) {
+  const [b, p, pp, wp, S, O] = V[vi], has = THIRD.has(S) ? "has" : "have";
+  if (kind === "p") return `${S} ${wrong ? wp : p} ${O}.`;
+  if (kind === "n") return `${S} didn't ${wrong ? p : b} ${O}.`;
+  if (kind === "q") return `Did ${qSubj(S)} ${wrong ? p : b} ${qRest(S, O)}?`;
+  return `${S} ${has} ${wrong ? (p !== pp ? p : wp) : pp} ${O}.`;
+}
+const validKind = (vi, kind) => (kind === "n" || kind === "q") ? V[vi][1] !== V[vi][0] : true;
+function why(vi, kind) {
+  const [b, p, pp] = V[vi];
+  if (kind === "p") return `${b} → ${p}`;
+  if (kind === "n") return `After didn't, use the base form: ${b}.`;
+  if (kind === "q") return `After Did, use the base form: ${b}.`;
+  return `have / has + past participle: ${b} → ${pp}`;
+}
+
+/* ---------- pictures ---------- */
+const HOG = `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 38 L3 31 L11 28 L7 20 L16 20 L15 11 L23 15 L26 6 L32 13 L37 7 L39 16 L46 15 L44 24 Q52 30 50 40 Q44 50 28 50 Q12 50 8 38 Z" fill="#8a5427" stroke="#4a2a10" stroke-width="2" stroke-linejoin="round"/><path d="M14 30 l5 -4 M22 22 l4 -5 M30 20 l3 -6 M20 36 l5 -3 M28 30 l4 -4" stroke="#5c3412" stroke-width="2" stroke-linecap="round"/><ellipse cx="44" cy="38" rx="11" ry="9" fill="#f6c9a0" stroke="#4a2a10" stroke-width="2"/><circle cx="43" cy="35" r="2.6" fill="#1d1b33"/><circle cx="43.8" cy="34.2" r=".9" fill="#fff"/><circle cx="55" cy="39" r="3.2" fill="#1d1b33"/><circle cx="40" cy="41" r="2.4" fill="#f19a9a" opacity=".8"/><ellipse cx="22" cy="51" rx="4.5" ry="2.6" fill="#4a2a10"/><ellipse cx="36" cy="51" rx="4.5" ry="2.6" fill="#4a2a10"/></svg>`;
+const BUG = c => `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 20 l-9 -8 M40 20 l9 -8 M15 33 h-10 M45 33 h10 M17 45 l-9 7 M43 45 l9 7" stroke="#1d1b33" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="17" r="8" fill="#1d1b33"/><ellipse cx="30" cy="36" rx="16" ry="19" fill="${c}" stroke="#1d1b33" stroke-width="2.5"/><line x1="30" y1="18" x2="30" y2="55" stroke="#1d1b33" stroke-width="2.5"/><circle cx="23" cy="31" r="3.4" fill="#1d1b33"/><circle cx="37" cy="41" r="3.4" fill="#1d1b33"/><circle cx="37" cy="28" r="2.4" fill="#1d1b33"/><circle cx="26" cy="15" r="2.2" fill="#fff"/><circle cx="34" cy="15" r="2.2" fill="#fff"/></svg>`;
+const BUG_COLOURS = ["#ff2d55", "#8a4dff"];
+const FLOWERS = ["🌸", "🌼", "🌷", "🍄", "🌻"];
+
+/* ---------- sound: Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py), browser voice as fallback ---------- */
+const L = (id, text) => ({ id, text });
+let voice = null;
+function loadVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny/i.test(v.name)) || vs[0] || null; } catch (e) {} }
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+let playToken = 0, curAudio = null;
+function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) {} }
+function say(...parts) {
+  stopSpeech(); if (!soundOn) return;
+  const tok = playToken;
+  const next = i => {
+    if (tok !== playToken || i >= parts.length) return;
+    const p = parts[i]; let done = false, fell = false;
+    const go = () => { if (done) return; done = true; setTimeout(() => next(i + 1), 150); };
+    const fallback = () => { if (fell || done || tok !== playToken) return; fell = true;
+      try { const u = new SpeechSynthesisUtterance(p.text); if (voice) u.voice = voice; u.rate = .92; u.onend = go; u.onerror = go; speechSynthesis.speak(u); } catch (e) { go(); } };
+    const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
+    a.onended = go; a.onerror = fallback; a.play().catch(fallback);
+  };
+  next(0);
+}
+const sentClip = (vi, kind) => L(`s_${vi}_${kind}`, sentence(vi, kind, false));
+let actx = null;
+function beep(freqs, type = "triangle", len = .16, vol = .13) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .08;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + len + .02);
+    });
+  } catch (e) {}
+}
+document.getElementById("soundBtn").addEventListener("click", e => {
+  soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", soundOn);
+  e.currentTarget.firstElementChild.textContent = soundOn ? "🔊" : "🔇";
+  document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
+  if (!soundOn) stopSpeech();
+});
+
+/* ---------- start screen ---------- */
+function renderStart() {
+  stopGame();
+  let best = null; try { best = JSON.parse(localStorage.getItem(BEST_KEY) || "null"); } catch (e) {}
+  view.innerHTML = `<div class="intro">
+    <svg class="hero" viewBox="0 0 60 60" aria-hidden="true">${HOG.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>
+    <p class="howto">Steer the hedgehog with the arrows. <b>Eat the leaves with correct sentences</b> and leave the wrong ones. Watch out for the beetles! You have ${HEARTS} hearts.</p>
+    <div class="levels">${LEVELS.map((l, i) => `<div class="lv lv${i + 1}">Level ${i + 1}<small>${esc(l.name)}</small></div>`).join("")}</div>
+    <div class="startrow" aria-label="Start at level">${LEVELS.map((_, i) => `<button data-l="${i}" aria-pressed="${i === 0}">Start at ${i + 1}</button>`).join("")}</div>
+    <button class="go" id="goBtn">🦔 Let's go!</button>
+    ${best ? `<p class="tip">Your best: level ${best.level}, ${best.eaten} right sentences.</p>` : ""}</div>`;
+  let startAt = 0;
+  view.querySelectorAll(".startrow button").forEach(b => b.addEventListener("click", () => { startAt = +b.dataset.l; view.querySelectorAll(".startrow button").forEach(x => x.setAttribute("aria-pressed", x === b)); }));
+  document.getElementById("goBtn").addEventListener("click", () => startGame(startAt));
+}
+
+/* ---------- game ---------- */
+function startGame(level = 0) {
+  stopSpeech();
+  G = { level, startLevel: level, hearts: HEARTS, eaten: 0, mistakes: [], cleared: 0, paused: false, state: "intro", last: performance.now() };
+  view.innerHTML = `
+    <div class="hud"><span class="pill hearts" id="hearts"></span><span class="pill goal" id="goal"></span><span class="pill lvl" id="lvl"></span></div>
+    <p class="task" id="task"></p>
+    <div class="near" id="near"></div>
+    <div class="mazewrap"><div class="maze" id="maze"></div></div>
+    <div class="fb" id="fb"><span class="tip">Correct sentence? Eat it! Wrong sentence? Leave it.</span></div>
+    <div class="pad"><button class="u" data-d="u" aria-label="Up">▲</button><button class="p" id="pauseBtn" aria-label="Pause">⏸</button>
+      <button class="l" data-d="l" aria-label="Left">◀</button><button class="d" data-d="d" aria-label="Down">▼</button><button class="r" data-d="r" aria-label="Right">▶</button></div>
+    <p class="tip">Arrow keys or W A S D, swipe on the maze, or use the buttons. P = pause.</p>`;
+  view.querySelectorAll(".pad [data-d]").forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); steer(b.dataset.d); }));
+  document.getElementById("pauseBtn").addEventListener("click", togglePause);
+  const maze = document.getElementById("maze"); let sx = null, sy = null;
+  maze.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  maze.addEventListener("touchmove", e => {
+    if (sx === null) return; const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 22) { steer(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "r" : "l") : (dy > 0 ? "d" : "u")); sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+  }, { passive: true });
+  maze.addEventListener("touchend", () => { sx = null; }, { passive: true });
+  startLevel();
+  raf = requestAnimationFrame(loop);
+}
+function stopGame() { cancelAnimationFrame(raf); raf = 0; G = null; }
+const DIRS = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] };
+function steer(d) { if (!G) return; G.nextDir = d; if (!G.dir) G.dir = d; }
+document.addEventListener("keydown", e => {
+  if (!G) return;
+  const k = { ArrowUp: "u", ArrowDown: "d", ArrowLeft: "l", ArrowRight: "r", w: "u", s: "d", a: "l", d: "r", W: "u", S: "d", A: "l", D: "r" }[e.key];
+  if (k) { steer(k); e.preventDefault(); }
+  if (e.key === "p" || e.key === "P" || e.key === "Escape") togglePause();
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && G && G.state === "play" && !G.paused) togglePause(); });
+function togglePause() {
+  if (!G || G.state !== "play") return;
+  G.paused = !G.paused;
+  showOverlay(G.paused ? `<div><p class="big">⏸ Paused</p><p>Press ⏸ or P to keep playing.</p></div>` : null);
+  if (G.paused) stopSpeech();
+}
+function showOverlay(html) { const ov = document.getElementById("ov"); if (!ov) return; ov.hidden = !html; if (html) ov.innerHTML = html; }
+
+function makeItems(lv) {
+  const cfg = LEVELS[lv], pool = shuffle(V.map((_, i) => i).slice(0, Math.min(cfg.pool, V.length)));
+  const items = [];
+  for (const vi of pool) {
+    if (items.length >= RIGHT_PER_LEVEL + WRONG_PER_LEVEL) break;
+    const kinds = cfg.kinds.filter(k => validKind(vi, k)); if (!kinds.length) continue;
+    const kind = pick(kinds), right = items.length < RIGHT_PER_LEVEL;
+    items.push({ vi, kind, right, text: sentence(vi, kind, !right) });
+  }
+  return shuffle(items);
+}
+
+function startLevel() {
+  const lv = G.level, cfg = LEVELS[lv], map = LAYOUTS[lv % LAYOUTS.length];
+  G.map = map; G.rows = map.length; G.cols = map[0].length;
+  G.items = makeItems(lv); G.need = RIGHT_PER_LEVEL; G.got = 0;
+  G.dir = null; G.nextDir = null; G.hAcc = 0; G.bAcc = 0; G.inv = 0;
+  const bugs = [];
+  map.forEach((row, y) => [...row].forEach((c, x) => { if (c === "H") G.start = [x, y]; if (c === "B") bugs.push([x, y]); }));
+  const slots = chooseSlots(map, G.items.length);
+  G.items.forEach((it, k) => { [it.x, it.y] = slots[k]; it.eaten = false; });
+  G.bugStarts = bugs; G.hog = { x: G.start[0], y: G.start[1] };
+  G.bugs = bugs.map(([x, y], k) => ({ x, y, px: x, py: y, c: BUG_COLOURS[k % BUG_COLOURS.length] }));
+  drawMaze();
+  document.getElementById("task").textContent = cfg.task;
+  document.getElementById("lvl").textContent = `Level ${lv + 1}`;
+  updateHud();
+  G.state = "intro";
+  showOverlay(`<div><p class="big">Level ${lv + 1}</p><p>${esc(cfg.task)}</p></div>`);
+  say(L(`level_${lv + 1}`, cfg.say));
+  clearTimeout(G.introT);
+  G.introT = setTimeout(() => { if (!G) return; showOverlay(null); G.state = "play"; G.last = performance.now(); }, 2300);
+}
+
+/* Pick leaf centres: each leaf covers 3 path cells in a row. Rules: leaves don't touch each other or the start,
+   and with every leaf removed the rest of the maze is still one connected piece that touches every leaf —
+   so whatever leaves are wrong, every right leaf can still be reached without eating a wrong one. */
+function chooseSlots(map, n) {
+  const rows = map.length, cols = map[0].length, isOpen = (x, y) => map[y] && map[y][x] !== undefined && map[y][x] !== "#";
+  let H; const cand = [];
+  map.forEach((row, y) => [...row].forEach((c, x) => {
+    if (c === "H") H = [x, y];
+    if (x > 0 && [-1, 0, 1].every(d => map[y][x + d] === ".")) cand.push([x, y]);
+  }));
+  const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  for (let tries = 0; tries < 400; tries++) {
+    const chosen = [], covered = new Set();
+    for (const [x, y] of shuffle(cand)) {
+      if (chosen.length === n) break;
+      if (chosen.some(([cx, cy]) => cy === y && Math.abs(cx - x) < 4)) continue;
+      if ([-1, 0, 1].some(d => Math.abs(x + d - H[0]) + Math.abs(y - H[1]) < 2)) continue;
+      chosen.push([x, y]);
+    }
+    if (chosen.length < n) continue;
+    chosen.forEach(([x, y]) => [-1, 0, 1].forEach(d => covered.add((x + d) + "," + y)));
+    const seen = new Set([H + ""]), q = [H];
+    while (q.length) { const [x, y] = q.shift(); for (const [dx, dy] of N4) { const k = (x + dx) + "," + (y + dy); if (isOpen(x + dx, y + dy) && !covered.has(k) && !seen.has(k)) { seen.add(k); q.push([x + dx, y + dy]); } } }
+    const touches = ([x, y]) => [-1, 0, 1].some(d => N4.some(([dx, dy]) => seen.has((x + d + dx) + "," + (y + dy))));
+    if (!chosen.every(touches)) continue;  /* every leaf reachable even with all the others blocking */
+    return chosen;
+  }
+  throw new Error("No leaf layout found");
+}
+
+function cellSize() {
+  const wrap = view.querySelector(".mazewrap"), w = wrap ? wrap.clientWidth : 600;
+  return Math.max(26, Math.min(62, Math.floor(w / G.cols)));
+}
+function drawMaze() {
+  const maze = document.getElementById("maze"), c = cellSize(); G.cell = c;
+  maze.style.width = c * G.cols + "px"; maze.style.height = c * G.rows + "px"; maze.style.backgroundSize = `${c}px ${c}px`;
+  let html = "";
+  G.map.forEach((row, y) => [...row].forEach((ch, x) => {
+    if (ch !== "#") return;
+    const fl = (x * 7 + y * 13) % 5 === 0 ? `<i style="left:${c * .18}px;top:${c * .12}px;font-size:${c * .38}px">${FLOWERS[(x + y) % FLOWERS.length]}</i>` : "";
+    html += `<div class="hedge" style="left:${x * c + 1}px;top:${y * c + 1}px;width:${c - 2}px;height:${c - 2}px">${fl}</div>`;
+  }));
+  G.items.forEach((it, k) => {
+    const fs = Math.max(9.5, Math.min(16, c * .3 * (it.text.length > 18 ? .9 : 1)));
+    html += `<div class="leaf${it.eaten ? " gone" : ""}" id="leaf${k}" style="left:${(it.x - 1) * c + 3}px;top:${it.y * c + 3}px;width:${3 * c - 6}px;height:${c - 6}px;font-size:${fs}px">${esc(it.text)}</div>`;
+  });
+  html += `<div class="sprite hog" id="hog" style="width:${c}px;height:${c}px;--step:${H_STEP}ms">${HOG}</div>`;
+  G.bugs.forEach((b, k) => { html += `<div class="sprite beetle" id="bug${k}" style="width:${c * .9}px;height:${c * .9}px;--step:${LEVELS[G.level].beetle}ms">${BUG(b.c)}</div>`; });
+  html += `<div class="overlay" id="ov" hidden></div>`;
+  maze.innerHTML = html;
+  placeAll(true);
+}
+function place(el, x, y, off = 0, instant = false) {
+  if (instant) { el.style.transition = "none"; }
+  el.style.transform = `translate(${x * G.cell + off}px, ${y * G.cell + off}px)`;
+  if (instant) { void el.offsetWidth; el.style.transition = ""; }
+}
+function placeAll(instant) {
+  place(document.getElementById("hog"), G.hog.x, G.hog.y, 0, instant);
+  G.bugs.forEach((b, k) => place(document.getElementById("bug" + k), b.x, b.y, G.cell * .05, instant));
+  updateNear();
+}
+window.addEventListener("resize", () => { if (G && G.map) { clearTimeout(G.rz); G.rz = setTimeout(() => { if (G) { const ov = document.getElementById("ov"), keep = ov && !ov.hidden ? ov.innerHTML : null; drawMaze(); if (keep) showOverlay(keep); } }, 150); } });
+
+const open = (x, y) => y >= 0 && y < G.rows && x >= 0 && x < G.cols && G.map[y][x] !== "#";
+function updateHud() {
+  document.getElementById("hearts").textContent = "♥".repeat(G.hearts) + "♡".repeat(Math.max(0, HEARTS - G.hearts));
+  document.getElementById("goal").textContent = `Right sentences: ${G.got} of ${G.need}`;
+}
+function updateNear() {
+  let best = null, bd = 99;
+  G.items.forEach((it, k) => { if (it.eaten) return; const d = Math.min(Math.abs(G.hog.x - it.x - 1), Math.abs(G.hog.x - it.x), Math.abs(G.hog.x - it.x + 1)) + Math.abs(G.hog.y - it.y); if (d < bd) { bd = d; best = k; } });
+  view.querySelectorAll(".leaf.near-now").forEach(l => l.classList.remove("near-now"));
+  const near = document.getElementById("near");
+  if (best === null) { near.innerHTML = ""; return; }
+  document.getElementById("leaf" + best).classList.add("near-now");
+  if (G.nearK !== best) { G.nearK = best; near.innerHTML = `<span aria-hidden="true">🍃</span> ${esc(G.items[best].text)}`; }
+}
+
+function stepHog() {
+  const h = G.hog;
+  if (G.nextDir && open(h.x + DIRS[G.nextDir][0], h.y + DIRS[G.nextDir][1])) G.dir = G.nextDir;
+  if (!G.dir || !open(h.x + DIRS[G.dir][0], h.y + DIRS[G.dir][1])) return;
+  h.x += DIRS[G.dir][0]; h.y += DIRS[G.dir][1];
+  const el = document.getElementById("hog");
+  if (G.dir === "l") el.classList.add("face-left"); if (G.dir === "r") el.classList.remove("face-left");
+  place(el, h.x, h.y);
+  const k = G.items.findIndex(it => !it.eaten && it.y === h.y && Math.abs(it.x - h.x) <= 1);  /* a leaf covers 3 cells */
+  if (k >= 0) eat(k);
+  updateNear(); checkBugs();
+}
+function stepBugs() {
+  const cfg = LEVELS[G.level];
+  G.bugs.forEach((b, k) => {
+    const opts = Object.values(DIRS).map(([dx, dy]) => [b.x + dx, b.y + dy]).filter(([x, y]) => open(x, y));
+    let choices = opts.filter(([x, y]) => !(x === b.px && y === b.py)); if (!choices.length) choices = opts;
+    let nxt;
+    if (Math.random() < cfg.chase && G.inv <= 0) {
+      choices.sort((a, c) => (Math.abs(a[0] - G.hog.x) + Math.abs(a[1] - G.hog.y)) - (Math.abs(c[0] - G.hog.x) + Math.abs(c[1] - G.hog.y)));
+      nxt = choices[0];
+    } else nxt = pick(choices);
+    b.px = b.x; b.py = b.y; [b.x, b.y] = nxt;
+    place(document.getElementById("bug" + k), b.x, b.y, G.cell * .05);
+  });
+  checkBugs();
+}
+function checkBugs() {
+  if (G.inv > 0 || G.state !== "play") return;
+  if (G.bugs.some(b => b.x === G.hog.x && b.y === G.hog.y)) {
+    G.hearts--; updateHud(); beep([392, 262, 196], "sawtooth", .22, .09);
+    setFb("no", `<b>Ouch! A beetle!</b><span>You lost a heart.</span>`);
+    if (G.hearts <= 0) return gameOver();
+    say(L("ouch", "Ouch! Watch out for the beetles!"));
+    G.hog.x = G.start[0]; G.hog.y = G.start[1]; G.dir = null; G.nextDir = null;
+    G.bugs.forEach((b, k) => { [b.x, b.y] = G.bugStarts[k]; b.px = b.x; b.py = b.y; });
+    placeAll(true); G.inv = 1600; document.getElementById("hog").classList.add("blink");
+  }
+}
+function eat(k) {
+  const it = G.items[k]; it.eaten = true;
+  document.getElementById("leaf" + k).classList.add("gone");
+  if (it.right) {
+    G.got++; G.eaten++; beep([660, 880, 1175]); sparks();
+    setFb("ok", `<b>Yum! ${esc(it.text)}</b><span>${esc(why(it.vi, it.kind))}</span>`);
+    say(sentClip(it.vi, it.kind));
+    updateHud();
+    if (G.got >= G.need) levelClear();
+  } else {
+    G.hearts--; updateHud(); beep([330, 220], "sawtooth", .25, .09);
+    const fix = sentence(it.vi, it.kind, false);
+    G.mistakes.push({ bad: it.text, fix, why: why(it.vi, it.kind), vi: it.vi, kind: it.kind });
+    setFb("no", `<b>Yuck! “${esc(it.text)}” is wrong.</b><span class="fix">✅ ${esc(fix)}</span><span>${esc(why(it.vi, it.kind))}</span>`);
+    if (G.hearts <= 0) return gameOver();
+    say(L("oops", "Oops!"), sentClip(it.vi, it.kind));
+    G.inv = 900; document.getElementById("hog").classList.add("blink");
+  }
+}
+function setFb(cls, html) { const fb = document.getElementById("fb"); fb.className = "fb " + cls; fb.innerHTML = html; }
+function sparks() {
+  if (reduced()) return;
+  const maze = document.getElementById("maze"), c = G.cell, cols = ["#ff2d87", "#ffd400", "#00b8ff", "#2fd24a", "#ff8a00", "#8a4dff"];
+  for (let k = 0; k < 12; k++) {
+    const s = document.createElement("span"); s.className = "spark"; s.style.background = pick(cols);
+    s.style.left = G.hog.x * c + c / 2 + "px"; s.style.top = G.hog.y * c + c / 2 + "px";
+    const a = Math.PI * 2 * k / 12; s.style.setProperty("--dx", Math.cos(a) * c * 1.2 + "px"); s.style.setProperty("--dy", Math.sin(a) * c * 1.2 + "px");
+    maze.appendChild(s); setTimeout(() => s.remove(), 700);
+  }
+}
+function levelClear() {
+  G.state = "clear"; G.cleared++;
+  beep([523, 659, 784, 1047], "triangle", .25);
+  if (G.level >= LEVELS.length - 1) { setTimeout(() => G && renderEnd(true), 1600); showOverlay(`<div><p class="big">🎉 You did it!</p></div>`); return; }
+  G.hearts = Math.min(HEARTS, G.hearts + 1); updateHud();
+  showOverlay(`<div><p class="big">⭐ Level clear!</p><p>+1 heart</p></div>`);
+  setTimeout(() => { if (!G) return; say(L("level_clear", "Level clear!")); }, 1500);
+  setTimeout(() => { if (!G) return; G.level++; startLevel(); }, 2900);
+}
+function gameOver() {
+  G.state = "over"; showOverlay(`<div><p class="big">Game over</p></div>`);
+  setTimeout(() => G && renderEnd(false), 1500);
+}
+
+function loop(ts) {
+  if (!G) return;
+  const dt = Math.min(100, ts - G.last); G.last = ts;
+  if (G.state === "play" && !G.paused) {
+    if (G.inv > 0) { G.inv -= dt; if (G.inv <= 0) document.getElementById("hog").classList.remove("blink"); }
+    G.hAcc += dt; if (G.hAcc >= H_STEP) { G.hAcc -= H_STEP; stepHog(); }
+    if (G && G.state === "play") { G.bAcc += dt; const bs = LEVELS[G.level].beetle; if (G.bAcc >= bs) { G.bAcc -= bs; stepBugs(); } }
+  }
+  raf = requestAnimationFrame(loop);
+}
+
+function renderEnd(win) {
+  const eaten = G.eaten, mistakes = G.mistakes, levelReached = G.level + 1, cleared = G.cleared;
+  stopGame();
+  const stars = win ? (mistakes.length === 0 ? 3 : mistakes.length <= 3 ? 2 : 1) : (cleared >= 2 ? 2 : 1);
+  try { const b = JSON.parse(localStorage.getItem(BEST_KEY) || "null"); if (!b || levelReached > b.level || (levelReached === b.level && eaten > b.eaten)) localStorage.setItem(BEST_KEY, JSON.stringify({ level: levelReached, eaten })); } catch (e) {}
+  view.innerHTML = `<div class="end">
+    <div class="trophy" aria-hidden="true">${win ? "🏆" : "🦔"}</div>
+    <h2>${win ? "You finished all the levels!" : "Game over"}</h2>
+    <div class="stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+    <div class="stats"><span class="pill ok">🍃 ${eaten} right sentences</span><span class="pill lv">Level ${levelReached}</span><span class="pill no">${mistakes.length} wrong ${mistakes.length === 1 ? "leaf" : "leaves"}</span></div>
+    ${mistakes.length ? `<div class="practise"><b>Practise these:</b>${mistakes.map((m, k) => `<button data-k="${k}"><s>${esc(m.bad)}</s><span>✅ ${esc(m.fix)} 🔊</span><small>${esc(m.why)}</small></button>`).join("")}</div>` : ""}
+    <div class="startrow"><button class="go" id="again">🦔 Play again</button>${!win && levelReached > 1 ? `<button class="go alt" id="retry">Try level ${levelReached} again</button>` : ""}</div></div>`;
+  view.querySelectorAll(".practise button").forEach(b => b.addEventListener("click", () => { const m = mistakes[+b.dataset.k]; say(sentClip(m.vi, m.kind)); }));
+  document.getElementById("again").addEventListener("click", renderStart);
+  const rt = document.getElementById("retry"); if (rt) rt.addEventListener("click", () => startGame(levelReached - 1));
+  say(win ? L("you_win", "You finished all the levels!") : L("game_over", "Game over."), L(`eat_${eaten}`, `You ate ${eaten} right ${eaten === 1 ? "sentence" : "sentences"}.`));
+}
+
+renderStart();
+</script>
+
+</body>
+</html>
