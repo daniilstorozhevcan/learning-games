@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winter Holiday Fun · Phonics Fun</title>
+<meta name="description" content="Winter vocabulary game for Grades 3-5: winter words, listen and find, dress for the snow, spell words to build a snowman, and holiday sentences.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Winter vocabulary and holiday language for Grades 3–5 ESL: learn the words, listen and find,
+   dress a child for the snow ("Put on your…"), spell words to build a snowman, and choose the word in holiday sentences. */
+:root {
+  --page: #eef4f9; --sheet: #fdfeff; --ink: #1f2a3a; --ink-soft: #586579; --line: #d6e2ec;
+  --frost: #2a7fc0; --frost-bg: #e3f1fb; --frost-mid: #9cc8e8;
+  --berry: #c8384a; --berry-bg: #fbe3e6; --pine: #2f8a52; --pine-bg: #e0f3e6; --gold: #f2b233;
+  --scene: #e6f2fb;
+  --good: #2e9a55; --good-bg: #dcf4e4; --bad: #d1453b; --bad-bg: #fde4e0;
+  --on-accent: #ffffff; --shadow: rgba(31,42,58,.13);
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #0f1620; --sheet: #172230; --ink: #e9f0f7; --ink-soft: #a7b6c7; --line: #2c3c50;
+  --frost: #7cc0f0; --frost-bg: #17283a; --frost-mid: #2f5878;
+  --berry: #ff8593; --berry-bg: #3e1f25; --pine: #6fd394; --pine-bg: #1c3526; --gold: #ffcf5a;
+  --scene: #1b2d40;
+  --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #0d1722; --shadow: rgba(0,0,0,.45); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #0f1620; --sheet: #172230; --ink: #e9f0f7; --ink-soft: #a7b6c7; --line: #2c3c50;
+  --frost: #7cc0f0; --frost-bg: #17283a; --frost-mid: #2f5878;
+  --berry: #ff8593; --berry-bg: #3e1f25; --pine: #6fd394; --pine-bg: #1c3526; --gold: #ffcf5a;
+  --scene: #1b2d40;
+  --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #0d1722; --shadow: rgba(0,0,0,.45); color-scheme: dark; }
+html { background: var(--page); }
+body { background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 1.05rem; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 32px; overflow-x: hidden; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* falling snow behind the sheet */
+#snowfall { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+#snowfall span { position: absolute; top: -40px; color: var(--frost-mid); animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(var(--drift), 110vh) rotate(200deg); } }
+
+.sheet { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; background: var(--sheet); border: 6px solid var(--frost); border-radius: 22px;
+  box-shadow: 0 6px 24px var(--shadow); padding: clamp(16px, 4vw, 30px); display: grid; gap: 18px; min-width: 0; }
+.sheet::before { content: ""; position: absolute; inset: -6px -6px auto; height: 14px; border-radius: 22px 22px 0 0;
+  background: repeating-linear-gradient(90deg, var(--berry) 0 18px, #fff 18px 36px); opacity: .9; }
+.sheet > *, #view > * { min-width: 0; }
+#view { display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 6px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 6vw, 2.7rem); line-height: 1; margin: 0; color: var(--frost); }
+h1 span { color: var(--berry); }
+.sub { margin: 6px 0 0; color: var(--ink-soft); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sound { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
+.sound[aria-pressed="false"] { color: var(--ink-soft); }
+nav.modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+nav.modes button { border: 2px solid var(--line); background: var(--sheet); border-radius: 16px; padding: 8px 6px; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; display: grid; justify-items: center; line-height: 1.15; }
+nav.modes button small { font-family: var(--f-body); font-weight: 400; font-size: .78rem; color: var(--ink-soft); }
+nav.modes button[aria-current="true"] { border-color: var(--frost); background: var(--frost-bg); box-shadow: inset 0 -4px 0 var(--frost); }
+@media (max-width: 700px) { nav.modes { grid-template-columns: repeat(2, 1fr); } nav.modes button:first-child { grid-column: 1 / -1; } }
+.hear { border: 2px solid var(--line); background: var(--sheet); border-radius: 50%; width: 42px; height: 42px; display: inline-grid; place-items: center; font-size: 1.15rem; flex: none; vertical-align: middle; }
+.emo { display: inline-grid; place-items: center; line-height: 1; }
+.emo svg { width: 1.15em; height: 1.15em; display: block; }
+
+/* winter words */
+.cat h2 { font-family: var(--f-display); font-size: 1.35rem; margin: 0 0 8px; color: var(--frost); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.card { border: 2px solid var(--line); background: var(--sheet); border-radius: 16px; padding: 10px 6px 8px; display: grid; justify-items: center; gap: 4px; transition: transform .12s ease; }
+.card:hover { transform: translateY(-3px); }
+.card .emo { font-size: 2.6rem; }
+.card b { font-family: var(--f-display); font-size: 1.2rem; line-height: 1.1; }
+.card .ex { display: none; font-size: .85rem; color: var(--ink-soft); line-height: 1.25; }
+.card.open { border-color: var(--frost); background: var(--frost-bg); grid-column: span 2; }
+.card.open .ex { display: block; }
+.tip { color: var(--ink-soft); font-size: .95rem; margin: 0; text-align: center; }
+
+/* quizzes */
+.hud { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.score { font-family: var(--f-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stage { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); background: var(--sheet); }
+.dot.now { border-color: var(--ink); } .dot.ok { background: var(--good); border-color: var(--good); } .dot.no { background: var(--bad); border-color: var(--bad); }
+.strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; background: var(--frost-bg); border: 2px solid var(--frost-mid); border-radius: 16px; padding: 14px 18px; font-size: clamp(1.2rem, 4.4vw, 1.6rem); width: 100%; max-width: 680px; margin: 0; line-height: 1.5; }
+.strip .blank { min-width: 3.4em; padding: 0 10px; border: 3px solid var(--ink); border-radius: 8px; background: var(--sheet); font-family: var(--f-display); font-weight: 800; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 560px; }
+.choices.two { grid-template-columns: repeat(2, 1fr); max-width: 440px; }
+.choices.four { grid-template-columns: repeat(4, 1fr); max-width: 640px; }
+@media (max-width: 560px) { .choices.four { grid-template-columns: repeat(2, 1fr); max-width: 340px; } }
+.choice { border: 3px solid var(--frost-mid); background: var(--sheet); border-radius: 18px; padding: 12px 6px; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.15rem, 4.6vw, 1.6rem); transition: transform .12s ease; }
+.choice.pic { display: grid; justify-items: center; gap: 2px; padding: 14px 6px 8px; }
+.choice.pic .emo { font-size: 3.4rem; }
+.choice.pic small { font-size: 1.05rem; min-height: 1.4em; }
+.choice:hover:not(:disabled) { transform: translateY(-3px); }
+.choice:disabled { cursor: default; opacity: .5; }
+.choice.right { opacity: 1; border-color: var(--good); background: var(--good-bg); }
+.choice.wrong { opacity: 1; border-color: var(--bad); background: var(--bad-bg); animation: shake .4s ease; }
+.bigear { border: 0; background: var(--frost); color: var(--on-accent); border-radius: 999px; padding: 10px 24px; font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; box-shadow: 0 4px 0 var(--shadow); }
+.feedback { min-height: 2.4em; margin: 0; font-size: 1.1rem; display: grid; gap: 4px; width: 100%; max-width: 680px; }
+.feedback b { font-family: var(--f-display); font-size: 1.4rem; }
+.feedback .ok { color: var(--good); } .feedback .no { color: var(--bad); }
+
+/* dress for the snow + build a snowman: picture on the left, task on the right */
+.play2 { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 18px; align-items: start; }
+@media (max-width: 640px) { .play2 { grid-template-columns: 1fr; } }
+.scene { background: linear-gradient(var(--scene), var(--sheet)); border: 2px solid var(--line); border-radius: 18px; padding: 10px; display: grid; place-items: center; }
+.scene svg { width: 100%; max-width: 260px; height: auto; display: block; }
+@media (max-width: 640px) { .scene svg { max-height: 190px; } }
+.side { display: grid; gap: 14px; justify-items: center; text-align: center; align-content: start; }
+.layer, .part { opacity: 0; transform: scale(.7); transform-box: fill-box; transform-origin: center; transition: opacity .35s ease, transform .35s cubic-bezier(.3,1.6,.5,1); }
+.layer.on, .part.on { opacity: 1; transform: none; }
+.wardrobe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 420px; }
+.item { border: 3px solid var(--frost-mid); background: var(--sheet); border-radius: 16px; padding: 8px 4px 6px; display: grid; justify-items: center; gap: 2px; transition: transform .12s ease; }
+.item .emo { font-size: 2.6rem; }
+.item small { font-weight: 700; font-size: .95rem; }
+.item:hover:not(:disabled) { transform: translateY(-3px); }
+.item.worn { border-color: var(--good); background: var(--good-bg); opacity: .55; cursor: default; }
+.item.wrong { border-color: var(--bad); background: var(--bad-bg); animation: shake .4s ease; }
+.target { display: flex; align-items: center; gap: 14px; }
+.target .emo { font-size: 3.6rem; }
+.lslots { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.lslot { width: 42px; height: 50px; border-bottom: 4px solid var(--frost); font-family: var(--f-display); font-weight: 800; font-size: 2rem; display: grid; place-items: end center; line-height: 1.2; }
+.lslot.done { color: var(--good); border-color: var(--good); }
+.flakes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 440px; }
+.flake { width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--frost-mid); background: var(--frost-bg); font-family: var(--f-display); font-weight: 800; font-size: 1.7rem; display: grid; place-items: center; transition: transform .12s ease; }
+.flake:hover:not(:disabled) { transform: translateY(-3px) rotate(8deg); }
+.flake:disabled { opacity: .25; cursor: default; }
+.flake.wrong { border-color: var(--bad); background: var(--bad-bg); animation: shake .4s ease; }
+.flake.hint { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold); }
+
+.next { border: 0; background: var(--berry); color: var(--on-accent); border-radius: 999px; padding: 12px 30px; font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; box-shadow: 0 4px 0 var(--shadow); }
+.next:active { transform: translateY(2px); }
+.rule { border: 2px dashed var(--frost-mid); border-radius: 16px; padding: 12px 16px; display: grid; gap: 4px; }
+.rule p { margin: 0; }
+.end { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.end .scene { width: min(240px, 70vw); }
+.stars { font-size: 3rem; letter-spacing: 6px; color: var(--gold); }
+.end h2 { font-family: var(--f-display); font-size: 2.1rem; margin: 0; }
+.burst { position: fixed; pointer-events: none; font-size: 1.6rem; animation: fly 1s ease-out forwards; z-index: 5; }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)) scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } #snowfall { display: none; } }
+</style>
+
+<div id="snowfall" aria-hidden="true"></div>
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Winter <span>Holiday</span> Fun</h1>
+      <p class="sub">Winter words, warm clothes and holiday sentences. Grades 3–5.</p>
+    </div>
+    <div class="tools"><a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--frost);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--frost)}</style>
+    <button class="sound" id="soundBtn" aria-pressed="true"><span aria-hidden="true">🔊</span> <span id="soundLbl">Sound on</span></button></div>
+  </header>
+  <nav class="modes" aria-label="Game">
+    <button data-mode="learn"><span>Winter words</span><small>tap and listen</small></button>
+    <button data-mode="find"><span>Listen and find</span><small>hear it, tap it</small></button>
+    <button data-mode="dress"><span>Dress for the snow</span><small>put on your…</small></button>
+    <button data-mode="spell"><span>Build a snowman</span><small>spell the words</small></button>
+    <button data-mode="sent"><span>Holiday sentences</span><small>choose the word</small></button>
+  </nav>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<!-- Game content. make_audio.py reads this block to record the matching voice clips. -->
+<script type="application/json" id="content">
+{
+  "words": [
+    {"w": "snow", "pic": "❄️", "cat": "weather", "ex": "The snow is white and soft."},
+    {"w": "ice", "pic": "🧊", "cat": "weather", "ex": "Be careful! The ice is slippery."},
+    {"w": "cold", "pic": "🥶", "cat": "weather", "ex": "It's very cold today. Brr!"},
+    {"w": "wind", "pic": "🌬️", "cat": "weather", "ex": "The wind is very strong today."},
+    {"w": "snowman", "pic": "⛄", "cat": "weather", "ex": "Let's build a snowman!"},
+    {"w": "polar bear", "pic": "🐻‍❄️", "cat": "weather", "ex": "A polar bear lives in the snow and ice."},
+    {"w": "penguin", "pic": "🐧", "cat": "weather", "ex": "A penguin can swim, but it can't fly."},
+    {"w": "reindeer", "pic": "🦌", "cat": "weather", "ex": "A reindeer has big antlers."},
+    {"w": "hat", "pic": "svg:hat", "cat": "clothes", "ex": "My hat keeps my head warm."},
+    {"w": "scarf", "pic": "🧣", "cat": "clothes", "ex": "I put on my scarf when it's windy."},
+    {"w": "gloves", "pic": "🧤", "cat": "clothes", "ex": "My gloves keep my hands warm."},
+    {"w": "coat", "pic": "🧥", "cat": "clothes", "ex": "Put on your coat. It's cold outside!"},
+    {"w": "boots", "pic": "🥾", "cat": "clothes", "ex": "I wear boots in the snow."},
+    {"w": "socks", "pic": "🧦", "cat": "clothes", "ex": "I've got warm woolly socks."},
+    {"w": "sweater", "pic": "svg:sweater", "cat": "clothes", "ex": "My grandma made this sweater for me."},
+    {"w": "sledge", "pic": "🛷", "cat": "fun", "ex": "We go down the hill on a sledge."},
+    {"w": "skates", "pic": "⛸️", "cat": "fun", "ex": "I go ice skating with my skates."},
+    {"w": "skis", "pic": "🎿", "cat": "fun", "ex": "My dad goes skiing in the mountains."},
+    {"w": "fire", "pic": "🔥", "cat": "fun", "ex": "We sit by the fire and get warm."},
+    {"w": "hot chocolate", "pic": "☕", "cat": "fun", "ex": "I drink hot chocolate after playing in the snow."},
+    {"w": "tree", "pic": "🎄", "cat": "holiday", "ex": "We decorate the tree with lights."},
+    {"w": "present", "pic": "🎁", "cat": "holiday", "ex": "This present is for you!"},
+    {"w": "star", "pic": "⭐", "cat": "holiday", "ex": "There's a star on top of the tree."},
+    {"w": "candle", "pic": "🕯️", "cat": "holiday", "ex": "The candle gives a warm light."},
+    {"w": "bell", "pic": "🔔", "cat": "holiday", "ex": "Listen! The bells are ringing."},
+    {"w": "cookie", "pic": "🍪", "cat": "holiday", "ex": "Mum and I bake cookies."},
+    {"w": "cake", "pic": "🎂", "cat": "holiday", "ex": "We eat cake at the party."},
+    {"w": "card", "pic": "💌", "cat": "holiday", "ex": "I write a card to my friend."},
+    {"w": "fireworks", "pic": "🎆", "cat": "holiday", "ex": "We watch the fireworks at midnight."},
+    {"w": "ribbon", "pic": "🎀", "cat": "holiday", "ex": "The present has a red ribbon."}
+  ],
+  "dress": ["hat", "scarf", "gloves", "coat", "boots", "sweater"],
+  "summer": [
+    {"w": "shorts", "pic": "🩳", "say": "Brr! Shorts are for summer!"},
+    {"w": "flip-flops", "pic": "🩴", "say": "Brr! Flip-flops are for summer!"},
+    {"w": "sun hat", "pic": "👒", "say": "A sun hat is for summer!"}
+  ],
+  "sent": [
+    {"s": "It's cold. Put ___ your coat.", "opts": ["on", "in", "at"], "a": "on", "why": "For clothes we say put on: put on your coat."},
+    {"s": "Look! It ___ snowing.", "opts": ["is", "are", "am"], "a": "is", "why": "It is snowing. Use is with it."},
+    {"s": "There ___ a big snowman in the park.", "opts": ["is", "are"], "a": "is", "why": "One snowman, so there is."},
+    {"s": "There ___ five presents under the tree.", "opts": ["is", "are"], "a": "are", "why": "Five presents, so there are."},
+    {"s": "The star is ___ top of the tree.", "opts": ["on", "in", "at"], "a": "on", "why": "We say on top of: the star is on top of the tree."},
+    {"s": "The presents are ___ the tree.", "opts": ["under", "in", "at"], "a": "under", "why": "Presents go under the tree."},
+    {"s": "My hands are cold. Where are my ___?", "opts": ["gloves", "socks", "boots"], "a": "gloves", "why": "We wear gloves on our hands."},
+    {"s": "My feet are cold. I need my ___.", "opts": ["boots", "hat", "scarf"], "a": "boots", "why": "We wear boots on our feet."},
+    {"s": "We ___ a snowman every winter.", "opts": ["make", "do", "play"], "a": "make", "why": "We make (or build) a snowman."},
+    {"s": "My brother ___ hot chocolate.", "opts": ["like", "likes"], "a": "likes", "why": "My brother = he. Add -s: likes."},
+    {"s": "We ___ ice skating on Saturdays.", "opts": ["go", "goes"], "a": "go", "why": "With we, use the base form: go."},
+    {"s": "I'm going ___ build a snowman tomorrow.", "opts": ["to", "for", "at"], "a": "to", "why": "going to + verb: I'm going to build."},
+    {"s": "___ you ski?", "opts": ["Can", "Are", "Is"], "a": "Can", "why": "Can you …? asks if you are able to do it."},
+    {"s": "Penguins can swim, but they ___ fly.", "opts": ["can't", "aren't", "don't"], "a": "can't", "why": "can't = cannot. Penguins can't fly."},
+    {"s": "Thank you ___ the present!", "opts": ["for", "to", "at"], "a": "for", "why": "We say thank you for something."},
+    {"s": "We decorate the tree ___ December.", "opts": ["in", "on", "at"], "a": "in", "why": "Use in with months: in December."},
+    {"s": "New Year's Day is ___ the first of January.", "opts": ["on", "in", "at"], "a": "on", "why": "Use on with dates and days."},
+    {"s": "Happy New ___!", "opts": ["Year", "Day", "Tree"], "a": "Year", "why": "On January the first we say Happy New Year!"},
+    {"s": "How ___ presents did you get?", "opts": ["many", "much"], "a": "many", "why": "We can count presents, so we say how many."},
+    {"s": "Look! The children ___ playing in the snow.", "opts": ["are", "is"], "a": "are", "why": "The children = they. They are playing."},
+    {"s": "Winter is ___ than summer.", "opts": ["colder", "cold", "coldest"], "a": "colder", "why": "To compare two things: cold → colder than."},
+    {"s": "This is ___ present for you.", "opts": ["a", "an"], "a": "a", "why": "present starts with a consonant sound, so use a."}
+  ]
+}
+</script>
+
+<script>
+const DATA = JSON.parse(document.getElementById("content").textContent);
+const W = DATA.words, byW = Object.fromEntries(W.map((x, i) => [x.w, i]));
+const ROUND = { find: 10, dress: 6, spell: 8, sent: 10 };
+const BEST_KEY = "winter-holiday-best";
+const view = document.getElementById("view");
+let soundOn = true, game = null;
+
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+/* falling snow */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = document.getElementById("snowfall");
+  for (let i = 0; i < 22; i++) {
+    const s = document.createElement("span"); s.textContent = pick(["❄", "❅", "❆", "•"]);
+    s.style.left = Math.random() * 100 + "vw"; s.style.fontSize = 10 + Math.random() * 16 + "px";
+    s.style.animationDuration = 9 + Math.random() * 10 + "s"; s.style.animationDelay = -Math.random() * 18 + "s";
+    s.style.setProperty("--drift", (Math.random() * 120 - 60) + "px"); box.appendChild(s);
+  }
+})();
+
+/* pictures: emoji, or a small drawing where no emoji exists (woolly hat, sweater) */
+const SVGP = {
+  hat: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="11" r="7" fill="#fff" stroke="#1d3550" stroke-width="2.5"/><path d="M11 44 Q11 17 32 17 Q53 17 53 44 Z" fill="#2a7fc0" stroke="#1d3550" stroke-width="2.5"/><path d="M22 22 V42 M32 18 V42 M42 22 V42" stroke="#5fa8e0" stroke-width="3"/><rect x="7" y="40" width="50" height="13" rx="6.5" fill="#e8eef4" stroke="#1d3550" stroke-width="2.5"/></svg>`,
+  sweater: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M21 9 L27 7 Q32 13 37 7 L43 9 L59 22 L52 33 L46 29 L46 57 L18 57 L18 29 L12 33 L5 22 Z" fill="#3f9b6a" stroke="#1b4a31" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 37 l7 -5 l7 5 l7 -5 l7 5" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M18 51 H46" stroke="#2a6f4a" stroke-width="3"/></svg>`
+};
+const pic = p => p.startsWith("svg:") ? `<span class="emo">${SVGP[p.slice(4)]}</span>` : `<span class="emo">${p}</span>`;
+
+/* the child for "Dress for the snow": base drawing + one hidden layer per item */
+const KID = `<svg viewBox="0 0 200 300" role="img" aria-label="A child getting dressed for the snow">
+  <ellipse cx="100" cy="286" rx="78" ry="10" fill="#fff" stroke="#cfe0ee" stroke-width="2"/>
+  <rect x="76" y="176" width="22" height="94" rx="9" fill="#4a5a8a"/><rect x="102" y="176" width="22" height="94" rx="9" fill="#4a5a8a"/>
+  <ellipse cx="86" cy="274" rx="15" ry="8" fill="#f4f4f4" stroke="#9fb0c0" stroke-width="2"/><ellipse cx="114" cy="274" rx="15" ry="8" fill="#f4f4f4" stroke="#9fb0c0" stroke-width="2"/>
+  <rect x="50" y="112" width="20" height="80" rx="10" fill="#f5c9a5"/><rect x="130" y="112" width="20" height="80" rx="10" fill="#f5c9a5"/>
+  <rect x="68" y="104" width="64" height="84" rx="12" fill="#9ad0f5"/><rect x="52" y="106" width="22" height="30" rx="10" fill="#9ad0f5"/><rect x="126" y="106" width="22" height="30" rx="10" fill="#9ad0f5"/>
+  <rect x="92" y="92" width="16" height="16" fill="#f5c9a5"/>
+  <circle cx="100" cy="64" r="34" fill="#f5c9a5"/>
+  <path d="M66 62 Q68 28 100 28 Q132 28 134 62 Q124 44 100 44 Q78 44 66 62 Z" fill="#7a4a2a"/>
+  <circle cx="88" cy="68" r="4" fill="#23263a"/><circle cx="112" cy="68" r="4" fill="#23263a"/>
+  <circle cx="80" cy="80" r="5" fill="#f19a9a" opacity=".7"/><circle cx="120" cy="80" r="5" fill="#f19a9a" opacity=".7"/>
+  <path d="M90 81 Q100 90 110 81" stroke="#23263a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="60" cy="198" r="10" fill="#f5c9a5"/><circle cx="140" cy="198" r="10" fill="#f5c9a5"/>
+  <g class="layer" data-l="sweater"><rect x="49" y="108" width="22" height="84" rx="10" fill="#3f9b6a" stroke="#1b4a31" stroke-width="2"/><rect x="129" y="108" width="22" height="84" rx="10" fill="#3f9b6a" stroke="#1b4a31" stroke-width="2"/><rect x="66" y="102" width="68" height="90" rx="12" fill="#3f9b6a" stroke="#1b4a31" stroke-width="2"/><path d="M68 140 l11 -8 l11 8 l11 -8 l11 8 l11 -8 l10 7" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/></g>
+  <g class="layer" data-l="coat"><rect x="46" y="108" width="28" height="84" rx="12" fill="#c8384a" stroke="#7d1f2b" stroke-width="2"/><rect x="126" y="108" width="28" height="84" rx="12" fill="#c8384a" stroke="#7d1f2b" stroke-width="2"/><rect x="60" y="100" width="35" height="110" rx="10" fill="#c8384a" stroke="#7d1f2b" stroke-width="2"/><rect x="105" y="100" width="35" height="110" rx="10" fill="#c8384a" stroke="#7d1f2b" stroke-width="2"/><circle cx="87" cy="128" r="4" fill="#f2b233"/><circle cx="87" cy="152" r="4" fill="#f2b233"/><circle cx="87" cy="176" r="4" fill="#f2b233"/><rect x="46" y="180" width="28" height="10" rx="5" fill="#fff"/><rect x="126" y="180" width="28" height="10" rx="5" fill="#fff"/></g>
+  <g class="layer" data-l="scarf"><rect x="72" y="96" width="56" height="16" rx="8" fill="#f2b233" stroke="#a8740c" stroke-width="2"/><rect x="106" y="104" width="15" height="54" rx="5" fill="#f2b233" stroke="#a8740c" stroke-width="2"/><path d="M107 140 H120 M107 148 H120" stroke="#c8384a" stroke-width="4"/><path d="M108 158 v7 M113 158 v7 M118 158 v7" stroke="#a8740c" stroke-width="2.5"/></g>
+  <g class="layer" data-l="gloves"><circle cx="60" cy="198" r="12" fill="#7a4bc2" stroke="#46267a" stroke-width="2"/><circle cx="51" cy="191" r="5" fill="#7a4bc2" stroke="#46267a" stroke-width="2"/><circle cx="140" cy="198" r="12" fill="#7a4bc2" stroke="#46267a" stroke-width="2"/><circle cx="149" cy="191" r="5" fill="#7a4bc2" stroke="#46267a" stroke-width="2"/></g>
+  <g class="layer" data-l="boots"><rect x="73" y="244" width="27" height="30" rx="6" fill="#6b4226" stroke="#3a2212" stroke-width="2"/><rect x="62" y="264" width="38" height="16" rx="8" fill="#6b4226" stroke="#3a2212" stroke-width="2"/><rect x="100" y="244" width="27" height="30" rx="6" fill="#6b4226" stroke="#3a2212" stroke-width="2"/><rect x="100" y="264" width="38" height="16" rx="8" fill="#6b4226" stroke="#3a2212" stroke-width="2"/><rect x="73" y="244" width="27" height="7" rx="3" fill="#f4f4f4"/><rect x="100" y="244" width="27" height="7" rx="3" fill="#f4f4f4"/></g>
+  <g class="layer" data-l="hat"><path d="M64 54 Q64 22 100 22 Q136 22 136 54 Z" fill="#2a7fc0" stroke="#1d3550" stroke-width="2"/><path d="M82 28 V52 M100 23 V52 M118 28 V52" stroke="#5fa8e0" stroke-width="4"/><rect x="60" y="46" width="80" height="15" rx="7.5" fill="#e8eef4" stroke="#1d3550" stroke-width="2"/><circle cx="100" cy="18" r="11" fill="#fff" stroke="#1d3550" stroke-width="2"/></g>
+</svg>`;
+
+/* the snowman for "Build a snowman": one hidden part per word spelled */
+const SNOWMAN = `<svg viewBox="0 0 200 270" role="img" aria-label="A snowman">
+  <ellipse cx="100" cy="254" rx="92" ry="13" fill="#fff" stroke="#cfe0ee" stroke-width="2"/>
+  <circle class="part" cx="100" cy="205" r="48" fill="#fff" stroke="#a9c6dd" stroke-width="3"/>
+  <circle class="part" cx="100" cy="135" r="36" fill="#fff" stroke="#a9c6dd" stroke-width="3"/>
+  <circle class="part" cx="100" cy="80" r="26" fill="#fff" stroke="#a9c6dd" stroke-width="3"/>
+  <g class="part"><circle cx="91" cy="74" r="3.5" fill="#23263a"/><circle cx="109" cy="74" r="3.5" fill="#23263a"/><circle cx="88" cy="88" r="2" fill="#23263a"/><circle cx="94" cy="92" r="2" fill="#23263a"/><circle cx="100" cy="93" r="2" fill="#23263a"/><circle cx="106" cy="92" r="2" fill="#23263a"/><circle cx="112" cy="88" r="2" fill="#23263a"/></g>
+  <polygon class="part" points="100,79 126,84 100,88" fill="#f08a24" stroke="#b5600f" stroke-width="1.5"/>
+  <g class="part"><circle cx="100" cy="122" r="4" fill="#23263a"/><circle cx="100" cy="138" r="4" fill="#23263a"/><circle cx="100" cy="154" r="4" fill="#23263a"/><path d="M66 128 L36 104 M44 110 L36 100 M134 128 L164 104 M156 110 L166 102" stroke="#6b4226" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="part"><rect x="72" y="100" width="56" height="13" rx="6.5" fill="#c8384a"/><rect x="110" y="106" width="13" height="32" rx="4" fill="#c8384a"/><path d="M111 130 H122" stroke="#fff" stroke-width="3"/></g>
+  <g class="part"><rect x="70" y="54" width="60" height="8" rx="4" fill="#23263a"/><rect x="80" y="20" width="40" height="38" rx="3" fill="#23263a"/><rect x="80" y="46" width="40" height="7" fill="#2f8a52"/></g>
+</svg>`;
+
+/* ---------- sound: Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py), browser voice as fallback ---------- */
+const L = (id, text) => ({ id, text });
+let voice = null;
+function loadVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny/i.test(v.name)) || vs[0] || null; } catch (e) {} }
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+let playToken = 0, curAudio = null;
+function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) {} }
+function say(...parts) {
+  stopSpeech(); if (!soundOn) return;
+  const tok = playToken;
+  const next = i => {
+    if (tok !== playToken || i >= parts.length) return;
+    const p = parts[i]; let done = false, fell = false;
+    const go = () => { if (done) return; done = true; setTimeout(() => next(i + 1), 150); };
+    const fallback = () => { if (fell || done || tok !== playToken) return; fell = true;
+      try { const u = new SpeechSynthesisUtterance(p.text); if (voice) u.voice = voice; u.rate = .9; u.onend = go; u.onerror = go; speechSynthesis.speak(u); } catch (e) { go(); } };
+    const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
+    a.onended = go; a.onerror = fallback; a.play().catch(fallback);
+  };
+  next(0);
+}
+const wordClip = i => L(`w_${i}`, W[i].w);
+const exClip = i => L(`ex_${i}`, W[i].ex);
+const dressClip = w => L(`put_${w}`, `Put on your ${w}.`);
+let actx = null;
+function tone(good) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    (good ? [784, 1047] : [300, 220]).forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .12;
+      o.type = good ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .25);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .27);
+    });
+  } catch (e) {}
+}
+function burst(el) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement("span"); s.className = "burst"; s.textContent = pick(["❄️", "⭐", "✨"]);
+    s.style.left = r.left + r.width / 2 - 12 + "px"; s.style.top = r.top + r.height / 2 - 12 + "px";
+    const ang = Math.PI * 2 * i / 8; s.style.setProperty("--dx", Math.cos(ang) * 110 + "px"); s.style.setProperty("--dy", Math.sin(ang) * 90 + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+document.getElementById("soundBtn").addEventListener("click", e => {
+  soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", soundOn);
+  e.currentTarget.firstElementChild.textContent = soundOn ? "🔊" : "🔇";
+  document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
+  if (!soundOn) stopSpeech();
+});
+
+/* ---------- modes ---------- */
+const navBtns = [...document.querySelectorAll("nav.modes button")];
+navBtns.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+function setMode(m) {
+  stopSpeech(); clearTimeout(window._dressT); navBtns.forEach(b => b.setAttribute("aria-current", b.dataset.mode === m));
+  ({ learn: renderLearn, find: startFind, dress: startDress, spell: startSpell, sent: startSent })[m]();
+}
+
+/* Winter words: picture cards, tap to hear the word and a sentence. */
+const CATS = [["weather", "❄️ Winter weather and animals"], ["clothes", "🧣 Warm clothes"], ["fun", "🛷 Winter fun"], ["holiday", "🎄 Holiday time"]];
+function renderLearn() {
+  game = null;
+  view.innerHTML = `<p class="tip">Tap a picture to hear the word and a sentence.</p>` + CATS.map(([c, t]) => `<section class="cat"><h2>${t}</h2><div class="cards">${
+    W.map((x, i) => x.cat === c ? `<button class="card" data-i="${i}">${pic(x.pic)}<b>${esc(x.w)}</b><span class="ex">${esc(x.ex)}</span></button>` : "").join("")}</div></section>`).join("");
+  view.querySelectorAll(".card").forEach(b => b.addEventListener("click", () => {
+    const was = b.classList.contains("open");
+    view.querySelectorAll(".card.open").forEach(c => c.classList.remove("open"));
+    b.classList.add("open"); const i = +b.dataset.i;
+    say(wordClip(i), exClip(i));
+    if (!was) b.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }));
+}
+
+/* shared quiz bits */
+function hud(total) {
+  return `<div class="hud"><div class="dots">${Array.from({ length: total }, (_, k) =>
+    `<span class="dot ${game.results[k] === true ? "ok" : game.results[k] === false ? "no" : k === game.i ? "now" : ""}"></span>`).join("")}</div>
+    <span class="score">⭐ ${game.score} / ${total}</span></div>`;
+}
+function newGame(mode, qs) { game = { mode, i: 0, score: 0, results: [], missed: [], qs: shuffle(qs).slice(0, ROUND[mode]) }; }
+function mark(ok) {
+  game.results[game.i] = ok; if (ok) game.score++;
+  document.querySelector(".score").textContent = `⭐ ${game.score} / ${ROUND[game.mode]}`;
+  const dots = view.querySelectorAll(".dot"); dots[game.i].className = "dot " + (ok ? "ok" : "no");
+  if (dots[game.i + 1]) dots[game.i + 1].classList.add("now");
+}
+function nextButton(render) {
+  const last = game.i === ROUND[game.mode] - 1;
+  document.getElementById("nextWrap").innerHTML = `<button class="next" id="nextBtn">${last ? "See my stars" : "Next"} →</button>`;
+  const nb = document.getElementById("nextBtn"); nb.focus({ preventScroll: true });
+  nb.addEventListener("click", () => { game.i++; render(); });
+}
+
+/* Listen and find: hear a word, tap its picture. */
+function startFind() { newGame("find", W.map((_, i) => i)); renderFind(); }
+function renderFind() {
+  if (game.i >= ROUND.find) return renderEnd();
+  const qi = game.qs[game.i];
+  const opts = shuffle([qi, ...shuffle(W.map((_, i) => i).filter(i => i !== qi)).slice(0, 3)]);
+  view.innerHTML = `${hud(ROUND.find)}
+    <div class="stage">
+      <button class="bigear" id="ear">👂 Listen again</button>
+      <div class="choices four">${opts.map(i => `<button class="choice pic" data-i="${i}" aria-label="Picture ${opts.indexOf(i) + 1}">${pic(W[i].pic)}<small></small></button>`).join("")}</div>
+      <p class="feedback" id="fb"></p><div id="nextWrap"></div>
+    </div>`;
+  document.getElementById("ear").addEventListener("click", () => say(wordClip(qi)));
+  if (game.i === 0) say(L("listen_find", "Listen and find the picture."), wordClip(qi)); else say(wordClip(qi));
+  view.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => {
+    const ok = +btn.dataset.i === qi;
+    view.querySelectorAll(".choice").forEach(b => { b.disabled = true; b.querySelector("small").textContent = W[+b.dataset.i].w; if (+b.dataset.i === qi) b.classList.add("right"); });
+    if (!ok) { btn.classList.add("wrong"); game.missed.push(`${W[qi].w}: ${W[qi].ex}`); } else burst(btn);
+    tone(ok); mark(ok);
+    document.getElementById("fb").innerHTML = `<b class="${ok ? "ok" : "no"}">${ok ? "Well done!" : "Oops!"}</b><span>${esc(W[qi].ex)}</span>`;
+    setTimeout(() => say(ok ? L("well_done", "Well done!") : L("oops", "Oops!"), wordClip(qi), exClip(qi)), 250);
+    nextButton(renderFind);
+  }));
+}
+
+/* Dress for the snow: "Put on your …" — tap the right clothes; each one appears on the child. */
+function startDress() { newGame("dress", DATA.dress); game.tries = 0; renderDress(); }
+function renderDress() {
+  const items = shuffle([...DATA.dress.map(w => ({ w, pic: W[byW[w]].pic })), ...DATA.summer]);
+  view.innerHTML = `${hud(ROUND.dress)}
+    <div class="play2">
+      <div class="scene">${KID}</div>
+      <div class="side">
+        <p class="strip" id="instr"></p>
+        <button class="bigear" id="ear">👂 Listen again</button>
+        <div class="wardrobe">${items.map(x => `<button class="item" data-w="${esc(x.w)}">${pic(x.pic)}<small>${esc(x.w)}</small></button>`).join("")}</div>
+        <p class="feedback" id="fb"></p>
+      </div>
+    </div>`;
+  document.getElementById("ear").addEventListener("click", () => game.i < ROUND.dress && say(dressClip(game.qs[game.i])));
+  view.querySelectorAll(".item").forEach(btn => btn.addEventListener("click", () => {
+    if (game.i >= ROUND.dress || btn.classList.contains("worn")) return;
+    const want = game.qs[game.i], w = btn.dataset.w, fb = document.getElementById("fb");
+    if (w === want) {
+      const ok = game.tries === 0;
+      if (!ok) game.missed.push(`Put on your ${want}.`);
+      btn.classList.remove("wrong"); btn.classList.add("worn"); btn.disabled = true;
+      view.querySelector(`.layer[data-l="${want}"]`).classList.add("on");
+      tone(true); burst(btn); mark(ok); game.tries = 0;
+      fb.innerHTML = `<b class="ok">${ok ? "Well done!" : "Yes, that's it!"}</b>`;
+      game.i++;
+      if (game.i >= ROUND.dress) { say(L(`w_${byW[want]}`, want)); window._dressT = setTimeout(renderEnd, 1300); }
+      else window._dressT = setTimeout(stepDress, 900);
+    } else {
+      game.tries++; tone(false);
+      btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+      const summer = DATA.summer.findIndex(x => x.w === w);
+      fb.innerHTML = summer >= 0 ? `<b class="no">${esc(DATA.summer[summer].say)}</b>` : `<b class="no">Not that one. Listen again.</b>`;
+      say(summer >= 0 ? L(`summer_${summer}`, DATA.summer[summer].say) : L("not_that", "Not that one. Listen again."), dressClip(want));
+      if (game.tries >= 2) view.querySelector(`.item[data-w="${want}"]`).classList.add("wrong");
+    }
+  }));
+  stepDress(true);
+}
+function stepDress(first) {
+  if (!document.getElementById("instr")) return;
+  const want = game.qs[game.i];
+  document.getElementById("instr").textContent = `Put on your ${want}.`;
+  document.getElementById("fb").innerHTML = "";
+  if (first) say(L("dress_intro", "Brr! It's cold. Let's get dressed for the snow."), dressClip(want)); else say(dressClip(want));
+}
+
+/* Build a snowman: spell the word with the snowflake letters; every word adds a part to the snowman. */
+function startSpell() { newGame("spell", W.map((_, i) => i).filter(i => /^[a-z]{3,7}$/.test(W[i].w))); renderSpell(); }
+function renderSpell() {
+  if (game.i >= ROUND.spell) return renderEnd();
+  const qi = game.qs[game.i], word = W[qi].w;
+  let mix; do { mix = shuffle([...word]); } while (mix.join("") === word);
+  const st = { pos: 0, errs: 0, done: false };
+  view.innerHTML = `${hud(ROUND.spell)}
+    <div class="play2">
+      <div class="scene">${SNOWMAN}</div>
+      <div class="side">
+        <div class="target">${pic(W[qi].pic)}<button class="hear" aria-label="Listen">🔊</button></div>
+        <div class="lslots" id="slots">${[...word].map(() => `<span class="lslot"></span>`).join("")}</div>
+        <div class="flakes">${mix.map(c => `<button class="flake" data-c="${c}">${c}</button>`).join("")}</div>
+        <p class="feedback" id="fb"></p><div id="nextWrap"></div>
+      </div>
+    </div>`;
+  view.querySelectorAll(".part").forEach((p, k) => { if (k < game.i) p.classList.add("on"); });
+  view.querySelector(".hear").addEventListener("click", () => say(wordClip(qi)));
+  if (game.i === 0) say(L("spell_intro", "Spell the word. Every word builds the snowman!"), wordClip(qi)); else say(wordClip(qi));
+  view.querySelectorAll(".flake").forEach(btn => btn.addEventListener("click", () => {
+    if (st.done) return;
+    const slots = view.querySelectorAll(".lslot");
+    if (btn.dataset.c === word[st.pos]) {
+      btn.disabled = true; slots[st.pos].textContent = word[st.pos]; st.pos++;
+      view.querySelectorAll(".flake.hint").forEach(f => f.classList.remove("hint"));
+      if (st.pos === word.length) {
+        st.done = true; const ok = st.errs === 0;
+        slots.forEach(s => s.classList.add("done"));
+        view.querySelectorAll(".part")[game.i].classList.add("on");
+        if (!ok) game.missed.push(`${word}: ${W[qi].ex}`);
+        tone(true); burst(document.getElementById("slots")); mark(ok);
+        document.getElementById("fb").innerHTML = `<b class="ok">${ok ? "Well done!" : "You did it!"}</b><span>${esc(W[qi].ex)}</span>`;
+        setTimeout(() => say(wordClip(qi), exClip(qi)), 250);
+        nextButton(renderSpell);
+      }
+    } else {
+      st.errs++; tone(false);
+      btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+      if (st.errs >= 2) { const h = [...view.querySelectorAll(".flake:not(:disabled)")].find(f => f.dataset.c === word[st.pos]); if (h) h.classList.add("hint"); }
+    }
+  }));
+}
+
+/* Holiday sentences: choose the word. */
+const sentFull = i => DATA.sent[i].s.replace("___", DATA.sent[i].a);
+function startSent() { newGame("sent", DATA.sent.map((_, i) => i)); renderSent(); }
+function renderSent() {
+  if (game.i >= ROUND.sent) return renderEnd();
+  const qi = game.qs[game.i], q = DATA.sent[qi];
+  view.innerHTML = `${hud(ROUND.sent)}
+    <div class="stage">
+      <p class="strip">${esc(q.s).replace("___", `<span class="blank" id="blank">?</span>`)}</p>
+      <div class="choices ${q.opts.length === 2 ? "two" : ""}">${shuffle(q.opts).map(o => `<button class="choice" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      <p class="feedback" id="fb"></p><div id="nextWrap"></div>
+    </div>`;
+  if (game.i === 0) say(L("choose_word", "Choose the right word."));
+  view.querySelectorAll(".choice").forEach(btn => btn.addEventListener("click", () => {
+    const ok = btn.dataset.o === q.a;
+    view.querySelectorAll(".choice").forEach(b => { b.disabled = true; if (b.dataset.o === q.a) b.classList.add("right"); });
+    if (!ok) { btn.classList.add("wrong"); game.missed.push(`${sentFull(qi)} ${q.why}`); } else burst(btn);
+    document.getElementById("blank").textContent = q.a;
+    tone(ok); mark(ok);
+    document.getElementById("fb").innerHTML = `<b class="${ok ? "ok" : "no"}">${ok ? "Well done!" : "Oops!"}</b><span>${esc(q.why)}</span>`;
+    setTimeout(() => say(ok ? L("well_done", "Well done!") : L("oops", "Oops!"), L(`hs_${qi}`, sentFull(qi))), 250);
+    nextButton(renderSent);
+  }));
+}
+
+function renderEnd() {
+  if (!game) return;
+  const total = ROUND[game.mode], n = game.score, r = n / total, stars = r >= .9 ? 3 : r >= .6 ? 2 : 1;
+  const [msgId, msg] = n === total ? ["perfect", "Perfect!"] : r >= .75 ? ["great", "Great job!"] : r >= .5 ? ["good", "Good work!"] : ["nice_try", "Nice try!"];
+  let best = n, newBest = false;
+  try { const all = JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); newBest = all[game.mode] !== undefined && n > all[game.mode]; best = Math.max(n, all[game.mode] ?? 0); all[game.mode] = best; localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) {}
+  const extra = game.mode === "dress" ? `<div class="scene">${KID}</div><p class="score">You're ready for the snow!</p>`
+    : game.mode === "spell" ? `<div class="scene">${SNOWMAN}</div><p class="score">You built a snowman!</p>` : "";
+  view.innerHTML = `<div class="end">
+    <div class="stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+    <h2>${msg}</h2>${extra}
+    <p class="score">You got ${n} out of ${total}.${newBest ? " New best score!" : ` Best: ${best} out of ${total}.`}</p>
+    ${game.missed.length ? `<div class="rule" style="text-align:left;max-width:560px;width:100%"><b>Remember:</b>${game.missed.map(m => `<p>${esc(m)}</p>`).join("")}</div>` : ""}
+    <button class="next" id="again">Play again</button></div>`;
+  view.querySelectorAll(".end .layer, .end .part").forEach(p => p.classList.add("on"));
+  const lead = game.mode === "dress" ? [L("ready", "You're ready for the snow!")] : game.mode === "spell" ? [L("built", "You built a snowman!")] : [];
+  say(...lead, L(msgId, msg), L(`score_${n}_${total}`, `You got ${n} out of ${total}.`));
+  const mode = game.mode;
+  document.getElementById("again").addEventListener("click", () => setMode(mode));
+}
+
+setMode("learn");
+</script>
+
+</body>
+</html>
