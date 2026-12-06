@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Times Table Racer · Phonics Fun</title>
+<meta name="description" content="Racing game for times tables x2 to x12: steer the car into the right answer, beat your best time and practise the facts you missed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Times tables racing game, Grades 2–5: a question appears, three answer gates come down the road,
+   steer the car into the right one. Right answers boost the car; wrong ones slow it down. Vivid colours on purpose. */
+:root {
+  --page: #fff6e8; --sheet: #ffffff; --ink: #1d1b33; --ink-soft: #5b5875; --line: #ece4f5;
+  --pink: #ff2d87; --orange: #ff8a00; --yellow: #ffd400; --lime: #2fd24a; --cyan: #00b8ff; --purple: #8a4dff;
+  --pink-bg: #ffe3ef; --cyan-bg: #def5ff; --purple-bg: #efe6ff; --yellow-bg: #fff5c2;
+  --good: #16a34a; --good-bg: #dcfce7; --bad: #e11d48; --bad-bg: #ffe4e6;
+  --shadow: rgba(29,27,51,.16);
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #140f24; --sheet: #1e1834; --ink: #f4f0ff; --ink-soft: #bdb4d9; --line: #3a3060;
+  --pink-bg: #4a1530; --cyan-bg: #0d3346; --purple-bg: #2e1f5a; --yellow-bg: #463a0c;
+  --good: #4ade80; --good-bg: #14361f; --bad: #fb7185; --bad-bg: #4a1622; --shadow: rgba(0,0,0,.5); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #140f24; --sheet: #1e1834; --ink: #f4f0ff; --ink-soft: #bdb4d9; --line: #3a3060;
+  --pink-bg: #4a1530; --cyan-bg: #0d3346; --purple-bg: #2e1f5a; --yellow-bg: #463a0c;
+  --good: #4ade80; --good-bg: #14361f; --bad: #fb7185; --bad-bg: #4a1622; --shadow: rgba(0,0,0,.5); color-scheme: dark; }
+html { background: var(--page); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 1.05rem;
+  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); padding-block: 18px 30px; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sheet { max-width: 760px; margin: 0 auto; border-radius: 24px; padding: clamp(14px, 3.5vw, 26px); border: 6px solid transparent;
+  background: linear-gradient(var(--sheet), var(--sheet)) padding-box,
+    linear-gradient(120deg, var(--pink), var(--orange), var(--yellow), var(--lime), var(--cyan), var(--purple)) border-box;
+  box-shadow: 0 8px 28px var(--shadow); display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.9rem, 6.5vw, 2.7rem); line-height: 1; margin: 0; letter-spacing: .5px; }
+h1 span { display: inline-block; }
+.sub { margin: 4px 0 0; color: var(--ink-soft); }
+.tools { display: flex; gap: 8px; }
+.sound { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
+.sound[aria-pressed="false"] { color: var(--ink-soft); }
+#view { display: grid; gap: 14px; min-width: 0; }
+
+/* start screen */
+.panel { border-radius: 20px; padding: 14px 16px; display: grid; gap: 10px; }
+.panel h2 { font-family: var(--f-display); font-size: 1.3rem; margin: 0; }
+.p-tables { background: var(--pink-bg); } .p-tables h2 { color: var(--pink); }
+.p-level { background: var(--cyan-bg); } .p-level h2 { color: var(--cyan); }
+.p-car { background: var(--purple-bg); } .p-car h2 { color: var(--purple); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 3px solid transparent; background: var(--sheet); border-radius: 14px; padding: 6px 14px; font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; min-width: 58px; transition: transform .12s ease; }
+.chip:hover { transform: translateY(-2px); }
+.chip[aria-pressed="true"] { color: #fff; border-color: rgba(0,0,0,.12); }
+.p-tables .chip[aria-pressed="true"] { background: var(--pink); }
+.p-level .chip[aria-pressed="true"] { background: var(--cyan); }
+.carpick { padding: 6px 10px; min-width: 0; }
+.carpick svg { width: 34px; height: 56px; display: block; }
+.carpick[aria-pressed="true"] { background: var(--purple); }
+.go { justify-self: center; border: 0; border-radius: 999px; padding: 14px 44px; font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; color: #fff;
+  background: linear-gradient(90deg, var(--pink), var(--orange)); box-shadow: 0 5px 0 #b3175b; transition: transform .1s ease; }
+.go:active { transform: translateY(3px); box-shadow: 0 2px 0 #b3175b; }
+.err { color: var(--bad); font-weight: 700; margin: 0; min-height: 1.2em; text-align: center; }
+.best { text-align: center; color: var(--ink-soft); margin: 0; }
+
+/* race */
+.hud { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; }
+.pill { border-radius: 999px; padding: 4px 14px; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 480px) { .hud { gap: 8px; font-size: 1.05rem; } .pill { padding: 3px 10px; } }
+.pill.time { background: var(--purple); } .pill.score { background: var(--orange); }
+.prog { position: relative; height: 22px; border-radius: 999px; background: repeating-linear-gradient(90deg, var(--line) 0 12px, transparent 12px 20px); border: 2px solid var(--line); }
+.prog .fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, var(--lime), var(--cyan)); width: 0; transition: width .3s ease; }
+.prog .flag { position: absolute; right: -6px; top: -10px; font-size: 1.3rem; }
+.qbar { text-align: center; font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 9vw, 3rem); line-height: 1.1; border-radius: 18px; padding: 8px 10px;
+  background: var(--yellow-bg); border: 3px solid var(--yellow); min-height: 1.6em; transition: background .2s ease, border-color .2s ease; }
+.qbar .n1 { color: var(--pink); } .qbar .n2 { color: var(--cyan); } .qbar .op { color: var(--orange); } .qbar .ans { color: var(--purple); }
+.qbar.ok { background: var(--good-bg); border-color: var(--good); } .qbar.no { background: var(--bad-bg); border-color: var(--bad); }
+.track { position: relative; height: clamp(340px, 58vh, 540px); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 13% 1fr 13%;
+  background: #47c45a; touch-action: none; user-select: none; -webkit-user-select: none; }
+.grass { position: relative; overflow: hidden; background: repeating-linear-gradient(0deg, #4fcf62 0 40px, #45bd57 40px 80px); }
+.grass span { position: absolute; left: 50%; font-size: clamp(1.2rem, 4.5vw, 1.9rem); transform: translateX(-50%); will-change: transform; }
+.road { position: relative; overflow: hidden; background: #4b4f6b; cursor: pointer; }
+.kerb { position: absolute; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(0deg, #ff2d55 0 22px, #fff 22px 44px); }
+.kerb.l { left: 0; } .kerb.r { right: 0; }
+.lane-line { position: absolute; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: repeating-linear-gradient(0deg, #ffe45c 0 30px, transparent 30px 60px); }
+.gate { position: absolute; left: 10px; right: 10px; top: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 6px; will-change: transform; }
+.gbox { border-radius: 14px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; color: #fff; font-size: clamp(1.6rem, 7vw, 2.4rem);
+  text-shadow: 0 2px 0 rgba(0,0,0,.25); border: 4px solid rgba(255,255,255,.75); box-shadow: 0 5px 0 rgba(0,0,0,.22); transition: transform .2s ease, opacity .3s ease; }
+.gbox.hit-ok { background: var(--good) !important; transform: scale(1.12); }
+.gbox.hit-no { background: #6b7280 !important; opacity: .6; }
+.gbox.was-right { outline: 5px solid #fff; outline-offset: 2px; animation: pulse .5s ease 3; }
+.gate.finish { left: 0; right: 0; padding: 0; display: block; }
+.gate.finish div { height: 100%; background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / 28px 28px; display: grid; place-items: center; }
+.gate.finish b { background: var(--pink); color: #fff; padding: 2px 16px; border-radius: 999px; font-family: var(--f-display); font-size: 1.4rem; }
+.car { position: absolute; bottom: 16px; width: clamp(44px, 11vw, 62px); transform: translateX(-50%); transition: left .16s ease-out; will-change: left; z-index: 2; }
+.car svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 4px rgba(0,0,0,.3)); }
+.car.wobble svg { animation: wobble .55s ease; }
+.car.boost::after { content: "🔥"; position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%) rotate(180deg); font-size: 1.5rem; animation: flick .25s ease infinite alternate; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,15,36,.45); z-index: 5; text-align: center; color: #fff; }
+.overlay[hidden] { display: none; }
+.lights { display: flex; gap: 12px; background: #1d1b33; padding: 12px 16px; border-radius: 20px; justify-content: center; }
+.lights i { width: 46px; height: 46px; border-radius: 50%; background: #3a3655; }
+.lights i.r { background: #ff2d55; box-shadow: 0 0 18px #ff2d55; } .lights i.y { background: var(--yellow); box-shadow: 0 0 18px var(--yellow); } .lights i.g { background: var(--lime); box-shadow: 0 0 18px var(--lime); }
+.overlay .big { font-family: var(--f-display); font-weight: 800; font-size: 3.4rem; margin: 6px 0 0; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+.pads { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; }
+.pad { border: 0; border-radius: 18px; padding: 12px; font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; color: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+.pad:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.pad.l { background: var(--cyan); } .pad.r { background: var(--pink); } .pad.p { background: var(--purple); font-size: 1.2rem; padding: 12px 18px; }
+.tip { color: var(--ink-soft); font-size: .92rem; margin: 0; text-align: center; }
+.spark { position: absolute; width: 10px; height: 10px; border-radius: 3px; pointer-events: none; z-index: 4; animation: spark .8s ease-out forwards; }
+
+/* end */
+.end { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.end .trophy { font-size: 4.2rem; line-height: 1; }
+.end h2 { font-family: var(--f-display); font-size: 2.2rem; margin: 0; background: linear-gradient(90deg, var(--pink), var(--orange), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stars { font-size: 3rem; letter-spacing: 6px; color: var(--yellow); text-shadow: 0 2px 0 var(--orange); }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.stats .pill { font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; }
+.pill.ok { background: var(--lime); } .pill.best { background: var(--cyan); }
+.practise { border: 3px dashed var(--pink); border-radius: 18px; padding: 12px 16px; text-align: left; width: 100%; max-width: 520px; }
+.practise b { font-family: var(--f-display); font-size: 1.2rem; color: var(--pink); }
+.practise ul { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.practise li button { border: 2px solid var(--line); background: var(--sheet); border-radius: 12px; padding: 4px 12px; font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.go.alt { background: linear-gradient(90deg, var(--cyan), var(--purple)); box-shadow: 0 5px 0 #4b2aa8; font-size: 1.3rem; padding: 12px 30px; }
+@keyframes wobble { 20% { transform: rotate(-16deg); } 45% { transform: rotate(13deg); } 70% { transform: rotate(-8deg); } }
+@keyframes flick { to { transform: translateX(-50%) rotate(180deg) scale(1.25); } }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) rotate(260deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .car, .gbox, .prog .fill { transition: none; } .car.wobble svg, .gbox.was-right, .car.boost::after, .spark { animation: none; } }
+</style>
+
+<main class="sheet">
+  <header>
+    <div>
+      <h1 id="title" aria-label="Times Table Racer">Times Table Racer</h1>
+      <p class="sub">Steer into the right answer. Grades 2–5.</p>
+    </div>
+    <div class="tools"><a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--pink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--pink)}</style>
+    <button class="sound" id="soundBtn" aria-pressed="true"><span aria-hidden="true">🔊</span> <span id="soundLbl">Sound on</span></button></div>
+  </header>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<script>
+const TOTAL = 15;
+const LEVELS = { easy: { v: .20, ico: "🐢", name: "Easy" }, medium: { v: .28, ico: "🚗", name: "Medium" }, fast: { v: .38, ico: "🚀", name: "Fast" } };
+const CAR_COLOURS = ["#ff2d55", "#ff8a00", "#1e90ff", "#22c55e", "#a855f7", "#ff4fb8"];
+const GATE_COLOURS = ["#ff2d87", "#ff8a00", "#00b8ff", "#8a4dff", "#14b8a6", "#f43f5e", "#eab308"];
+const SCENERY = ["🌳", "🌷", "🌻", "🏠", "🌲", "🎈", "🍄", "🌼", "🏁", "🐄", "🌈"];
+const CFG_KEY = "times-racer-setup", BEST_KEY = "times-racer-best";
+const view = document.getElementById("view");
+let soundOn = true, cfg = { tables: [2, 3, 4, 5], level: "easy", car: 0 }, R = null, raf = 0;
+try { Object.assign(cfg, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) {}
+
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* rainbow title */
+(() => { const t = document.getElementById("title"), cols = ["--pink", "--orange", "--lime", "--cyan", "--purple"]; let k = 0;
+  t.innerHTML = [...t.textContent].map(c => c === " " ? " " : `<span aria-hidden="true" style="color:var(${cols[k++ % cols.length]})">${c}</span>`).join(""); })();
+
+const carSvg = c => `<svg viewBox="0 0 60 100" aria-hidden="true">
+  <rect x="3" y="14" width="11" height="22" rx="4" fill="#1d1b33"/><rect x="46" y="14" width="11" height="22" rx="4" fill="#1d1b33"/>
+  <rect x="3" y="64" width="11" height="22" rx="4" fill="#1d1b33"/><rect x="46" y="64" width="11" height="22" rx="4" fill="#1d1b33"/>
+  <rect x="9" y="3" width="42" height="94" rx="17" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+  <rect x="25" y="3" width="10" height="94" fill="#fff" opacity=".9"/>
+  <path d="M15 34 Q30 24 45 34 L42 47 H18 Z" fill="#bfe8ff" stroke="#1d1b33" stroke-width="1.5"/>
+  <rect x="17" y="70" width="26" height="11" rx="4" fill="#bfe8ff" stroke="#1d1b33" stroke-width="1.5"/>
+  <circle cx="30" cy="58" r="8" fill="#fff" stroke="#1d1b33" stroke-width="1.5"/><text x="30" y="62" font-size="11" font-weight="800" text-anchor="middle" fill="#1d1b33" font-family="sans-serif">×</text>
+  <circle cx="17" cy="8" r="3.5" fill="#fff59d"/><circle cx="43" cy="8" r="3.5" fill="#fff59d"/></svg>`;
+
+/* ---------- sound: Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py), browser voice as fallback ---------- */
+const L = (id, text) => ({ id, text });
+let voice = null;
+function loadVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny/i.test(v.name)) || vs[0] || null; } catch (e) {} }
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+let playToken = 0, curAudio = null;
+function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) {} }
+function say(...parts) {
+  stopSpeech(); if (!soundOn) return;
+  const tok = playToken;
+  const next = i => {
+    if (tok !== playToken || i >= parts.length) return;
+    const p = parts[i]; let done = false, fell = false;
+    const go = () => { if (done) return; done = true; setTimeout(() => next(i + 1), 150); };
+    const fallback = () => { if (fell || done || tok !== playToken) return; fell = true;
+      try { const u = new SpeechSynthesisUtterance(p.text); if (voice) u.voice = voice; u.rate = .95; u.onend = go; u.onerror = go; speechSynthesis.speak(u); } catch (e) { go(); } };
+    const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
+    a.onended = go; a.onerror = fallback; a.play().catch(fallback);
+  };
+  next(0);
+}
+const factClip = (a, b) => L(`f_${a}_${b}`, `${a} times ${b} is ${a * b}.`);
+let actx = null;
+function beep(freqs, type = "triangle", len = .18, vol = .14) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .09;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + len + .02);
+    });
+  } catch (e) {}
+}
+document.getElementById("soundBtn").addEventListener("click", e => {
+  soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", soundOn);
+  e.currentTarget.firstElementChild.textContent = soundOn ? "🔊" : "🔇";
+  document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
+  if (!soundOn) stopSpeech();
+});
+const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {} };
+const loadBest = () => { try { return JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); } catch (e) { return {}; } };
+
+/* ---------- start screen ---------- */
+function renderStart() {
+  stopRace();
+  const best = loadBest()[cfg.level];
+  view.innerHTML = `
+    <div class="panel p-tables"><h2>1. Which times tables?</h2>
+      <div class="chips">${Array.from({ length: 11 }, (_, k) => k + 2).map(n => `<button class="chip tbl" data-n="${n}" aria-pressed="${cfg.tables.includes(n)}">×${n}</button>`).join("")}
+        <button class="chip" id="allBtn" aria-pressed="false">All</button></div></div>
+    <div class="panel p-level"><h2>2. How fast?</h2>
+      <div class="chips">${Object.entries(LEVELS).map(([k, l]) => `<button class="chip lvl" data-l="${k}" aria-pressed="${cfg.level === k}">${l.ico} ${l.name}</button>`).join("")}</div></div>
+    <div class="panel p-car"><h2>3. Pick your car</h2>
+      <div class="chips">${CAR_COLOURS.map((c, i) => `<button class="chip carpick" data-c="${i}" aria-pressed="${cfg.car === i}" aria-label="Car ${i + 1}">${carSvg(c)}</button>`).join("")}</div></div>
+    <p class="err" id="err"></p>
+    <button class="go" id="goBtn">🏁 Start the race!</button>
+    <p class="best">${best ? `Best time on ${LEVELS[cfg.level].name}: ${best.toFixed(1)} s` : `${TOTAL} questions. Right answers make your car faster!`}</p>`;
+  const refresh = () => {
+    view.querySelectorAll(".tbl").forEach(b => b.setAttribute("aria-pressed", cfg.tables.includes(+b.dataset.n)));
+    document.getElementById("err").textContent = "";
+  };
+  view.querySelectorAll(".tbl").forEach(b => b.addEventListener("click", () => {
+    const n = +b.dataset.n; cfg.tables = cfg.tables.includes(n) ? cfg.tables.filter(x => x !== n) : [...cfg.tables, n].sort((a, b) => a - b); refresh(); saveCfg();
+  }));
+  document.getElementById("allBtn").addEventListener("click", () => { cfg.tables = cfg.tables.length === 11 ? [] : Array.from({ length: 11 }, (_, k) => k + 2); refresh(); saveCfg(); });
+  view.querySelectorAll(".lvl").forEach(b => b.addEventListener("click", () => { cfg.level = b.dataset.l; saveCfg(); renderStart(); }));
+  view.querySelectorAll(".carpick").forEach(b => b.addEventListener("click", () => { cfg.car = +b.dataset.c; saveCfg(); view.querySelectorAll(".carpick").forEach(x => x.setAttribute("aria-pressed", x === b)); }));
+  document.getElementById("goBtn").addEventListener("click", () => {
+    if (!cfg.tables.length) { document.getElementById("err").textContent = "Pick at least one times table first."; return; }
+    startRace();
+  });
+}
+
+/* ---------- questions ---------- */
+function makeQuestions() {
+  let pool = [];
+  cfg.tables.forEach(a => { for (let b = 1; b <= 12; b++) pool.push([a, b]); });
+  pool = shuffle(pool);
+  const out = [];
+  while (out.length < TOTAL) out.push(...pool.slice(0, TOTAL - out.length));
+  return out.map(([a, b]) => {
+    if (Math.random() < .5 && b !== 1) [a, b] = [b, a];
+    const ans = a * b;
+    const near = shuffle([a * (b + 1), a * (b - 1), (a + 1) * b, (a - 1) * b].filter(v => v > 0 && v !== ans));
+    const far = shuffle([ans + 1, ans - 1, ans + 10, ans - 10, a + b, ans + 2].filter(v => v > 0 && v !== ans));
+    const wrong = [...new Set([...near, ...far])].slice(0, 2);
+    return { a, b, ans, opts: shuffle([ans, ...wrong]) };
+  });
+}
+
+/* ---------- race ---------- */
+function startRace() {
+  stopSpeech();
+  view.innerHTML = `
+    <div class="hud"><span class="pill time" id="time">0.0 s</span>
+      <div class="prog" aria-label="Race progress"><div class="fill" id="progFill"></div><span class="flag">🏁</span></div>
+      <span class="pill score" id="stars">⭐ 0</span></div>
+    <div class="qbar" id="qbar">Get ready!</div>
+    <div class="track" id="track">
+      <div class="grass" id="gl"></div>
+      <div class="road" id="road">
+        <div class="kerb l"></div><div class="kerb r"></div>
+        <div class="lane-line" style="left:33.333%"></div><div class="lane-line" style="left:66.666%"></div>
+        <div class="car" id="car">${carSvg(CAR_COLOURS[cfg.car])}</div>
+      </div>
+      <div class="grass" id="gr"></div>
+      <div class="overlay" id="ov"><div><div class="lights"><i></i><i></i><i></i></div><p class="big" id="ovText">3</p></div></div>
+    </div>
+    <div class="pads"><button class="pad l" id="leftBtn" aria-label="Move left">◀</button><button class="pad p" id="pauseBtn">⏸ Pause</button><button class="pad r" id="rightBtn" aria-label="Move right">▶</button></div>
+    <p class="tip">Use ◀ ▶, the arrow keys, or tap a lane on the road.</p>`;
+  const track = document.getElementById("track"), road = document.getElementById("road");
+  R = { qs: makeQuestions(), i: 0, lane: 1, base: LEVELS[cfg.level].v, speed: LEVELS[cfg.level].v, dist: 0, t: 0, gate: null, spawnIn: .4,
+        correct: 0, missed: [], running: false, paused: false, done: false, last: 0, scenery: [], track, road, car: document.getElementById("car") };
+  ["gl", "gr"].forEach(id => { const g = document.getElementById(id); for (let k = 0; k < 4; k++) { const s = document.createElement("span"); s.textContent = pick(SCENERY); g.appendChild(s); R.scenery.push({ el: s, y0: Math.random() * 1000 + k * 140 }); } });
+  setLane(1);
+  document.getElementById("leftBtn").addEventListener("click", () => setLane(R.lane - 1));
+  document.getElementById("rightBtn").addEventListener("click", () => setLane(R.lane + 1));
+  document.getElementById("pauseBtn").addEventListener("click", togglePause);
+  road.addEventListener("pointerdown", e => { const r = road.getBoundingClientRect(); setLane(Math.floor((e.clientX - r.left) / r.width * 3)); });
+  let sx = null;
+  track.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) setLane(R.lane + (dx > 0 ? 1 : -1)); sx = null; }, { passive: true });
+  countdown();
+  R.last = performance.now(); raf = requestAnimationFrame(loop);
+}
+function stopRace() { cancelAnimationFrame(raf); raf = 0; if (R) R.running = false; R = null; }
+function setLane(l) { if (!R || R.done) return; R.lane = Math.max(0, Math.min(2, l)); R.car.style.left = (R.lane * 33.333 + 16.666) + "%"; }
+document.addEventListener("keydown", e => {
+  if (!R) return;
+  if (["ArrowLeft", "a", "A"].includes(e.key)) { setLane(R.lane - 1); e.preventDefault(); }
+  if (["ArrowRight", "d", "D"].includes(e.key)) { setLane(R.lane + 1); e.preventDefault(); }
+  if (e.key === "p" || e.key === "P" || e.key === "Escape") togglePause();
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && R && R.running && !R.paused) togglePause(); });
+function togglePause() {
+  if (!R || !R.running || R.done) return;
+  R.paused = !R.paused;
+  const ov = document.getElementById("ov");
+  ov.hidden = !R.paused; ov.innerHTML = `<div><p class="big">⏸ Paused</p><p>Press ⏸ again to keep racing.</p></div>`;
+  document.getElementById("pauseBtn").textContent = R.paused ? "▶ Go" : "⏸ Pause";
+  if (R.paused) stopSpeech();
+}
+function countdown() {
+  const lights = [...R.track.querySelectorAll(".lights i")], txt = document.getElementById("ovText");
+  const steps = [["r", "3", 523], ["y", "2", 523], ["g", "GO!", 1047]];
+  steps.forEach(([c, t, f], k) => setTimeout(() => {
+    if (!R) return;
+    lights[k].className = c; txt.textContent = t; beep([f], "square", k === 2 ? .35 : .15, .08);
+    if (k === 2) setTimeout(() => { if (!R) return; document.getElementById("ov").hidden = true; R.running = true; R.last = performance.now(); }, 450);
+  }, 300 + k * 750));
+}
+
+function spawn() {
+  const H = R.track.clientHeight, gh = Math.round(H * .13), el = document.createElement("div");
+  if (R.i >= TOTAL) {
+    el.className = "gate finish"; el.style.height = gh + "px"; el.innerHTML = `<div><b>FINISH</b></div>`;
+    R.gate = { el, y: -gh, h: gh, finish: true };
+  } else {
+    const q = R.qs[R.i], cols = shuffle(GATE_COLOURS);
+    el.className = "gate"; el.style.height = gh + "px";
+    el.innerHTML = q.opts.map((o, k) => `<div class="gbox" style="background:${cols[k]}">${o}</div>`).join("");
+    R.gate = { el, y: -gh, h: gh, q };
+    const qb = document.getElementById("qbar"); qb.className = "qbar";
+    qb.innerHTML = `<span class="n1">${q.a}</span> <span class="op">×</span> <span class="n2">${q.b}</span> <span class="op">=</span> <span class="ans">?</span>`;
+  }
+  R.gate.el.style.transform = `translateY(${R.gate.y}px)`;
+  R.road.insertBefore(el, R.car);
+}
+
+function resolve() {
+  const g = R.gate; g.resolved = true;
+  if (g.finish) { finish(); return; }
+  const q = g.q, ok = q.opts[R.lane] === q.ans, boxes = g.el.querySelectorAll(".gbox"), qb = document.getElementById("qbar");
+  qb.innerHTML = `<span class="n1">${q.a}</span> <span class="op">×</span> <span class="n2">${q.b}</span> <span class="op">=</span> <span class="ans">${q.ans}</span> ${ok ? "✅" : ""}`;
+  qb.classList.add(ok ? "ok" : "no");
+  if (ok) {
+    R.correct++; R.speed = Math.min(R.base * 1.8, R.speed * 1.18 + .015);
+    boxes[R.lane].classList.add("hit-ok"); beep([784, 988, 1319]); sparks();
+    R.car.classList.add("boost"); clearTimeout(R.boostT); R.boostT = setTimeout(() => R && R.car.classList.remove("boost"), 1100);
+  } else {
+    R.speed = R.base * .45; R.missed.push([q.a, q.b]);
+    boxes[R.lane].classList.add("hit-no"); boxes[q.opts.indexOf(q.ans)].classList.add("was-right");
+    beep([330, 196], "sawtooth", .25, .1);
+    R.car.classList.remove("wobble"); void R.car.offsetWidth; R.car.classList.add("wobble");
+  }
+  say(factClip(q.a, q.b));
+  R.i++;
+  document.getElementById("progFill").style.width = (R.i / TOTAL * 100) + "%";
+  document.getElementById("stars").textContent = `⭐ ${R.correct}`;
+  R.nextGap = ok ? .35 : 1.4;
+}
+
+function sparks() {
+  if (reduced()) return;
+  const cols = ["#ff2d87", "#ffd400", "#00b8ff", "#2fd24a", "#ff8a00", "#8a4dff"], c = R.car;
+  for (let k = 0; k < 14; k++) {
+    const s = document.createElement("span"); s.className = "spark"; s.style.background = pick(cols);
+    s.style.left = c.offsetLeft + "px"; s.style.top = c.offsetTop + "px";
+    const a = Math.PI * 2 * k / 14; s.style.setProperty("--dx", Math.cos(a) * 70 + "px"); s.style.setProperty("--dy", Math.sin(a) * 70 - 30 + "px");
+    R.road.appendChild(s); setTimeout(() => s.remove(), 800);
+  }
+}
+
+function loop(ts) {
+  if (!R) return;
+  const dt = Math.min(.05, (ts - R.last) / 1000); R.last = ts;
+  if (R.running && !R.paused && !R.done) {
+    const H = R.track.clientHeight;
+    R.t += dt;
+    R.speed += (R.base - R.speed) * dt * .35;
+    const px = R.speed * H * dt; R.dist += px;
+    R.road.querySelectorAll(".lane-line, .kerb").forEach(el => el.style.backgroundPositionY = (R.dist % 88) + "px");
+    R.track.querySelectorAll(".grass").forEach(el => el.style.backgroundPositionY = (R.dist % 80) + "px");
+    R.scenery.forEach(s => { const span = H + 120; const y = ((s.y0 + R.dist) % span) - 60; s.el.style.transform = `translate(-50%, ${y}px)`; });
+    document.getElementById("time").textContent = R.t.toFixed(1) + " s";
+    if (!R.gate) { R.spawnIn -= dt; if (R.spawnIn <= 0) spawn(); }
+    else {
+      const g = R.gate; g.y += px; g.el.style.transform = `translateY(${g.y}px)`;
+      const carTop = H - 16 - R.car.offsetHeight;
+      if (!g.resolved && g.y + g.h >= carTop + 10) resolve();
+      if (R && !R.done && g.y > H) { g.el.remove(); R.gate = null; R.spawnIn = R.nextGap || .4; }
+    }
+  }
+  raf = requestAnimationFrame(loop);
+}
+
+function finish() {
+  R.done = true; R.running = false;
+  const t = R.t, n = R.correct, missed = R.missed;
+  beep([523, 659, 784, 1047], "triangle", .3);
+  setTimeout(() => renderEnd(t, n, missed), 600);
+}
+
+function renderEnd(t, n, missed) {
+  stopRace();
+  const r = n / TOTAL, stars = r >= .9 ? 3 : r >= .6 ? 2 : 1;
+  const [msgId, msg] = n === TOTAL ? ["perfect", "Perfect race!"] : r >= .75 ? ["great", "Great driving!"] : r >= .5 ? ["good", "Good race!"] : ["nice_try", "Nice try!"];
+  const all = loadBest(), prev = all[cfg.level], newBest = r >= .6 && (prev === undefined || t < prev);
+  if (newBest) { all[cfg.level] = t; try { localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) {} }
+  const uniq = [...new Map(missed.map(([a, b]) => [`${a}x${b}`, [a, b]])).values()];
+  view.innerHTML = `<div class="end">
+    <div class="trophy" aria-hidden="true">${stars === 3 ? "🏆" : stars === 2 ? "🥈" : "🏁"}</div>
+    <h2>${msg}</h2>
+    <div class="stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+    <div class="stats"><span class="pill ok">✅ ${n} out of ${TOTAL}</span><span class="pill time">⏱ ${t.toFixed(1)} s</span>
+      ${newBest ? `<span class="pill best">🎉 New best time!</span>` : prev !== undefined ? `<span class="pill best">Best: ${prev.toFixed(1)} s</span>` : ""}</div>
+    ${uniq.length ? `<div class="practise"><b>Practise these:</b><ul>${uniq.map(([a, b]) => `<li><button data-a="${a}" data-b="${b}">${a} × ${b} = ${a * b} 🔊</button></li>`).join("")}</ul></div>` : ""}
+    <div class="row"><button class="go" id="again">🏁 Race again</button><button class="go alt" id="change">Change tables</button></div>
+    <p class="tip">${r < .6 ? "Get at least 9 right to set a best time." : "Right answers make your car faster, so a better score means a faster time!"}</p></div>`;
+  view.querySelectorAll(".practise button").forEach(b => b.addEventListener("click", () => say(factClip(+b.dataset.a, +b.dataset.b))));
+  document.getElementById("again").addEventListener("click", startRace);
+  document.getElementById("change").addEventListener("click", renderStart);
+  say(L(msgId, msg), L(`score_${n}`, `You got ${n} out of ${TOTAL}.`), ...(newBest ? [L("new_best", "New best time!")] : []));
+}
+
+renderStart();
+</script>
+
+</body>
+</html>
