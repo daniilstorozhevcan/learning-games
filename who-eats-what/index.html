@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Eats What? · Phonics Fun</title>
+<meta name="description" content="Science game for Grades 1-3: plant eaters and meat eaters. Meet the animals, sort them, feed them the right food and find who eats what.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* What do animals eat? Plant eaters and meat eaters for Grades 1–3 Science: meet the animals, sort them, feed them, and listen and find.
+   The animal and food pictures are semi-realistic illustrations in img/ (cut from two AI sheets by cut_images.py). */
+:root {
+  --page: #f1f7e6; --sheet: #fffef9; --ink: #243019; --ink-soft: #5d6b52; --line: #dfe8cf;
+  --leaf: #2f8a3a; --leaf-bg: #e2f4dc; --meat: #c0462e; --meat-bg: #fbe4dc; --sun: #e9a21f; --sun-bg: #fff3d6;
+  --card: #ffffff;
+  --good: #2e9a55; --good-bg: #dcf4e4; --bad: #d1453b; --bad-bg: #fde4e0;
+  --on-accent: #ffffff; --shadow: rgba(40,60,20,.14);
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #131a10; --sheet: #1c2618; --ink: #eef5e6; --ink-soft: #b2c0a6; --line: #34442c;
+  --leaf: #7fd58a; --leaf-bg: #1d3420; --meat: #ff8d74; --meat-bg: #3d221b; --sun: #ffc04d; --sun-bg: #3a2f14;
+  --card: #fbfaf4;
+  --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #131a10; --shadow: rgba(0,0,0,.45); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #131a10; --sheet: #1c2618; --ink: #eef5e6; --ink-soft: #b2c0a6; --line: #34442c;
+  --leaf: #7fd58a; --leaf-bg: #1d3420; --meat: #ff8d74; --meat-bg: #3d221b; --sun: #ffc04d; --sun-bg: #3a2f14;
+  --card: #fbfaf4;
+  --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #131a10; --shadow: rgba(0,0,0,.45); color-scheme: dark; }
+html { background: var(--page); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 1.08rem; margin: 0;
+  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); padding-block: 20px 32px; overflow-x: hidden; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+img { -webkit-user-drag: none; user-select: none; }
+
+.sheet { position: relative; max-width: 960px; margin: 0 auto; background: var(--sheet); border: 6px solid var(--leaf); border-radius: 22px;
+  box-shadow: 0 6px 24px var(--shadow); padding: clamp(14px, 3.5vw, 28px); display: grid; gap: 16px; min-width: 0; }
+.sheet::before { content: ""; position: absolute; inset: -6px -6px auto; height: 14px; border-radius: 22px 22px 0 0;
+  background: repeating-linear-gradient(90deg, var(--leaf) 0 40px, var(--sun) 40px 80px, var(--meat) 80px 120px); }
+.sheet > *, #view > * { min-width: 0; }
+#view { display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 6px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.1rem, 6.5vw, 2.8rem); line-height: 1; margin: 0; color: var(--leaf); }
+h1 span { color: var(--meat); }
+.sub { margin: 6px 0 0; color: var(--ink-soft); }
+.sound { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
+.sound[aria-pressed="false"] { color: var(--ink-soft); }
+nav.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+nav.modes button { border: 2px solid var(--line); background: var(--sheet); border-radius: 16px; padding: 8px 6px; font-family: var(--f-display); font-weight: 700; font-size: 1.08rem; display: grid; justify-items: center; line-height: 1.15; }
+nav.modes button small { font-family: var(--f-body); font-weight: 400; font-size: .78rem; color: var(--ink-soft); }
+nav.modes button[aria-current="true"] { border-color: var(--leaf); background: var(--leaf-bg); box-shadow: inset 0 -4px 0 var(--leaf); }
+@media (max-width: 700px) { nav.modes { grid-template-columns: repeat(2, 1fr); } }
+.hear { border: 2px solid var(--line); background: var(--sheet); border-radius: 50%; width: 42px; height: 42px; display: inline-grid; place-items: center; font-size: 1.1rem; flex: none; padding: 0; }
+.tip { margin: 0; text-align: center; color: var(--ink-soft); }
+.progress { margin: 0; text-align: center; font-weight: 700; color: var(--ink-soft); }
+
+/* picture cards: always a white card, so the painted pictures look right in light and dark mode */
+.pic { background: var(--card); border: 3px solid var(--line); border-radius: 20px; display: grid; justify-items: center; align-content: center;
+  padding: 8px; color: #243019; box-shadow: 0 3px 0 var(--shadow); touch-action: none; user-select: none; -webkit-user-select: none; }
+.pic img { width: 100%; height: 100%; min-height: 0; object-fit: contain; pointer-events: none; display: block; }
+.pic b { font-family: var(--f-display); font-size: 1.2rem; line-height: 1.1; pointer-events: none; }
+.ghost { position: fixed; z-index: 60; pointer-events: none; opacity: .92; transform: rotate(-4deg) scale(1.05); box-shadow: 0 12px 24px rgba(0,0,0,.25); margin: 0; }
+.lifted { opacity: .35; }
+.shake { animation: shake .4s; }
+@keyframes shake { 20% { transform: translateX(-8px) rotate(-3deg); } 60% { transform: translateX(8px) rotate(3deg); } }
+.pop { animation: pop .5s; }
+@keyframes pop { 40% { transform: scale(1.12); } }
+
+/* learn */
+.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.filters button { border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.acard { min-height: 190px; grid-template-rows: 130px auto auto auto; gap: 4px; cursor: pointer; transition: transform .12s; touch-action: manipulation; }
+.acard:hover { transform: translateY(-3px); }
+.badge { border-radius: 999px; padding: 1px 10px; font-size: .8rem; font-weight: 700; color: #fff; pointer-events: none; }
+.badge.p { background: #2f8a3a; } .badge.m { background: #c0462e; }
+.acard .eats { display: none; align-items: center; gap: 6px; font-size: .9rem; pointer-events: none; }
+.acard .eats img { width: 44px; height: 38px; }
+.acard.open { border-color: var(--sun); }
+.acard.open .eats { display: flex; }
+.acard.p.open { background: #f1fbec; } .acard.m.open { background: #fdf0ea; }
+
+/* sort */
+.sortbox { display: grid; gap: 14px; justify-items: center; }
+.big { width: min(260px, 70vw); height: min(240px, 60vw); grid-template-rows: minmax(0, 1fr) auto; cursor: grab; }
+.zones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.zone { border: 4px dashed; border-radius: 22px; padding: 10px; min-height: 170px; display: grid; align-content: start; gap: 8px; justify-items: center; background: var(--sheet); transition: transform .15s; }
+.zone.p { border-color: var(--leaf); background: var(--leaf-bg); } .zone.m { border-color: var(--meat); background: var(--meat-bg); }
+.zone.hover { transform: scale(1.04); border-style: solid; }
+.zone h2 { font-family: var(--f-display); font-size: 1.45rem; margin: 0; display: flex; align-items: center; gap: 8px; }
+.zone.p h2 { color: var(--leaf); } .zone.m h2 { color: var(--meat); }
+.zone h2 img { width: 44px; height: 40px; object-fit: contain; background: #fff; border-radius: 10px; padding: 2px; }
+@media (max-width: 640px) { .zone h2 { flex-direction: column; gap: 2px; font-size: 1.25rem; line-height: 1.05; text-align: center; } .zone { min-height: 150px; } }
+.pile { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.pile img { width: 54px; height: 46px; object-fit: contain; background: #fff; border-radius: 10px; padding: 2px; animation: pop .45s; }
+.zone button.pickz { border: 0; background: transparent; padding: 0; width: 100%; display: grid; justify-items: center; gap: 6px; }
+
+/* feed */
+.feedbox { display: grid; gap: 14px; justify-items: center; }
+.hungry { position: relative; width: min(300px, 76vw); height: min(260px, 64vw); }
+.bubble { position: absolute; top: -12px; right: -10px; background: var(--sun); color: #2a2000; font-family: var(--f-display); font-weight: 700; border-radius: 16px; padding: 4px 12px; font-size: 1.05rem; z-index: 2; }
+.hungry.munch { animation: munch .7s; }
+@keyframes munch { 20% { transform: scale(1.08) rotate(-3deg); } 45% { transform: scale(.96); } 70% { transform: scale(1.06) rotate(3deg); } }
+.hungry.nope { animation: shake .45s; }
+.hungry.hover { border-color: var(--sun); }
+.foods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(520px, 100%); }
+.fcard { height: 140px; grid-template-rows: minmax(0, 1fr) auto; cursor: grab; }
+.fcard.no { border-color: var(--bad); background: #fde4e0; opacity: .55; cursor: default; }
+.fcard.ok { border-color: var(--good); background: #dcf4e4; }
+.fcard.eaten { transition: transform .55s ease-in, opacity .55s ease-in; opacity: 0; }
+
+/* find */
+.prompt { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.prompt .pic { width: 120px; height: 100px; box-shadow: none; }
+.prompt p { margin: 0; font-family: var(--f-display); font-size: 2rem; font-weight: 800; }
+.choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ccard { height: 170px; grid-template-rows: minmax(0, 1fr) auto; touch-action: manipulation; }
+.ccard.ok { border-color: var(--good); background: #dcf4e4; } .ccard.no { border-color: var(--bad); background: #fde4e0; }
+.fb { display: grid; justify-items: center; gap: 8px; min-height: 30px; text-align: center; }
+.fb p { margin: 0; font-weight: 700; font-size: 1.1rem; }
+.fb .ok { color: var(--good); } .fb .no { color: var(--bad); }
+.next { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; border: none; border-radius: 999px; padding: 9px 28px; background: var(--leaf); color: var(--on-accent); box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+
+/* end */
+.end { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 10px 0; }
+.end h2 { font-family: var(--f-display); font-size: 2.3rem; margin: 0; color: var(--leaf); }
+.end .stars { font-size: 2.6rem; color: var(--sun); letter-spacing: 6px; }
+.end .score { margin: 0; font-size: 1.1rem; }
+.rule { border-left: 5px solid var(--sun); background: var(--sun-bg); border-radius: 10px; padding: 10px 14px; text-align: left; max-width: 560px; width: 100%; }
+.rule p { margin: 4px 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; transition-duration: .01s !important; } }
+</style>
+
+<main class="sheet">
+  <header>
+    <div>
+      <h1>Who Eats <span>What?</span></h1>
+      <p class="sub">Plant eaters and meat eaters. Science, Grades 1–3.</p>
+    </div>
+    <div class="tools"><a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--leaf);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--leaf)}</style>
+    <button class="sound" id="soundBtn" aria-pressed="true"><span aria-hidden="true">🔊</span> <span id="soundLbl">Sound on</span></button></div>
+  </header>
+  <nav class="modes" aria-label="Game">
+    <button data-mode="learn"><span>Meet the animals</span><small>tap and listen</small></button>
+    <button data-mode="sort"><span>Sort them</span><small>plant or meat?</small></button>
+    <button data-mode="feed"><span>Feed me!</span><small>give the right food</small></button>
+    <button data-mode="find"><span>Who eats it?</span><small>listen and find</small></button>
+  </nav>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<!-- Game content. make_audio.py reads this block to record the matching voice clips. -->
+<script type="application/json" id="content">
+{
+  "foods": {"grass": "grass", "leaves": "leaves", "cabbage": "cabbage", "carrot": "carrots", "bananas": "bananas",
+            "fish": "fish", "fly": "flies", "mouse": "mice", "meat": "meat"},
+  "animals": [
+    ["giraffe", "giraffe", "p", "leaves"], ["goat", "goat", "p", "grass"], ["caterpillar", "caterpillar", "p", "cabbage"],
+    ["rabbit", "rabbit", "p", "carrot"], ["cow", "cow", "p", "grass"], ["elephant", "elephant", "p", "bananas"],
+    ["crocodile", "crocodile", "m", "fish"], ["spider", "spider", "m", "fly"], ["leopard", "leopard", "m", "meat"],
+    ["lion", "lion", "m", "meat"], ["eagle", "eagle", "m", "mouse"], ["frog", "frog", "m", "fly"]
+  ],
+  "fixed": {
+    "plant": "Plant eaters", "meat": "Meat eaters",
+    "learn_intro": "Tap an animal to find out what it eats.",
+    "sort_intro": "Is it a plant eater or a meat eater? Drag it to the right group.",
+    "feed_intro": "Feed the hungry animal! Drag the right food to it.",
+    "find_intro": "Listen, then tap the animal.",
+    "correct": "Correct!", "not_quite": "Not quite.", "yum": "Yum!", "no_thanks": "No, thank you!",
+    "perfect": "Perfect!", "great": "Great job!", "good": "Good work!", "nice_try": "Nice try!"
+  }
+}
+</script>
+
+<script>
+const DATA = JSON.parse(document.getElementById("content").textContent);
+const FOOD = DATA.foods, FX = DATA.fixed;
+const AN = DATA.animals.map(([id, name, type, food]) => ({ id, name, type, food }));
+const BY = Object.fromEntries(AN.map(a => [a.id, a]));
+const BEST_KEY = "who-eats-what-best";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const img = id => `<img src="img/${id}.webp" alt="">`;
+const typeWord = t => t === "p" ? "plant" : "meat";
+const factText = a => `The ${a.name} is a ${typeWord(a.type)} eater. It eats ${FOOD[a.food]}.`;
+
+/* ---------- sound: Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py), browser voice as fallback ---------- */
+const L = (id, text) => ({ id, text });
+const F = id => L(id, FX[id]);
+const nameClip = a => L(`an_${a.id}`, a.name);
+const factClip = a => L(`fact_${a.id}`, factText(a));
+const hungryClip = a => L(`hungry_${a.id}`, `I'm a ${a.name}, and I'm hungry!`);
+const whoClip = f => L(`who_${f}`, `Who eats ${FOOD[f]}?`);
+let soundOn = true, voice = null;
+function loadVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny/i.test(v.name)) || vs[0] || null; } catch (e) {} }
+if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+let playToken = 0, curAudio = null;
+function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) {} }
+function say(...parts) {
+  stopSpeech(); if (!soundOn) return;
+  const tok = playToken;
+  const next = i => {
+    if (tok !== playToken || i >= parts.length) return;
+    const p = parts[i]; let done = false, fell = false;
+    const go = () => { if (done) return; done = true; setTimeout(() => next(i + 1), 150); };
+    const fallback = () => { if (fell || done || tok !== playToken) return; fell = true;
+      try { const u = new SpeechSynthesisUtterance(p.text); if (voice) u.voice = voice; u.rate = .9; u.onend = go; u.onerror = go; speechSynthesis.speak(u); } catch (e) { go(); } };
+    const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
+    a.onended = go; a.onerror = fallback; a.play().catch(fallback);
+  };
+  next(0);
+}
+let actx = null;
+function tone(good) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    (good ? [784, 1047] : [300, 220]).forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .12;
+      o.type = good ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .25);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .27);
+    });
+  } catch (e) {}
+}
+
+let runTok = 0;
+const later = (fn, ms) => { const t = runTok; setTimeout(() => { if (t === runTok) fn(); }, ms); };
+const view = document.getElementById("view");
+function nudge(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+/* drag a card onto one of the targets; a tap without moving calls onTap */
+function draggable(el, targets, onDrop, onTap) {
+  el.addEventListener("pointerdown", e => {
+    if (el.dataset.locked || e.button > 0) return;
+    e.preventDefault();
+    const r = el.getBoundingClientRect(), sx = e.clientX, sy = e.clientY; let ghost = null;
+    try { el.setPointerCapture(e.pointerId); } catch (er) {}
+    const over = ev => targets().find(t => { const b = t.getBoundingClientRect(); return ev.clientX >= b.left && ev.clientX <= b.right && ev.clientY >= b.top && ev.clientY <= b.bottom; });
+    const mv = ev => {
+      if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) {
+        ghost = el.cloneNode(true); ghost.classList.add("ghost"); ghost.style.width = r.width + "px"; ghost.style.height = r.height + "px";
+        document.body.appendChild(ghost); el.classList.add("lifted");
+      }
+      if (ghost) { ghost.style.left = ev.clientX - r.width / 2 + "px"; ghost.style.top = ev.clientY - r.height / 2 + "px"; const t = over(ev); targets().forEach(x => x.classList.toggle("hover", x === t)); }
+    };
+    const up = ev => {
+      el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
+      targets().forEach(x => x.classList.remove("hover")); el.classList.remove("lifted");
+      const t = ghost && ev.type !== "pointercancel" ? over(ev) : null;
+      if (ghost) ghost.remove();
+      if (ev.type === "pointercancel") return;
+      if (!ghost) { if (onTap) onTap(); return; }
+      if (t) onDrop(t);
+    };
+    el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+  });
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && onTap) { e.preventDefault(); onTap(); } });
+}
+
+/* ---------- meet the animals ---------- */
+function startLearn() {
+  let filter = "all";
+  const draw = () => {
+    const list = AN.filter(a => filter === "all" || a.type === filter);
+    view.innerHTML = `<p class="tip">${esc(FX.learn_intro)}</p>
+      <div class="filters">${[["all", "All animals"], ["p", "🌿 Plant eaters"], ["m", "🍖 Meat eaters"]].map(([k, t]) => `<button data-f="${k}" aria-pressed="${k === filter}">${t}</button>`).join("")}</div>
+      <div class="grid">${list.map(a => `<button class="pic acard ${a.type}" data-id="${a.id}">${img(a.id)}<b>${esc(a.name)}</b>
+        <span class="badge ${a.type}">${typeWord(a.type)} eater</span><span class="eats">eats ${img(a.food)} <b style="font-size:1rem">${esc(FOOD[a.food])}</b></span></button>`).join("")}</div>`;
+    view.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; draw(); if (filter !== "all") say(F(filter === "p" ? "plant" : "meat")); }));
+    view.querySelectorAll(".acard").forEach(c => c.addEventListener("click", () => {
+      const a = BY[c.dataset.id]; view.querySelectorAll(".acard").forEach(x => x.classList.toggle("open", x === c)); nudge(c, "pop"); say(factClip(a));
+    }));
+  };
+  draw(); say(F("learn_intro"));
+}
+
+/* ---------- sort them ---------- */
+let G = null;
+function startSort() {
+  G = { list: shuffle(AN), i: 0, score: 0, missed: [], piles: { p: [], m: [] } };
+  sortRound(true);
+}
+function sortRound(first) {
+  const a = G.list[G.i];
+  let answered = false;
+  view.innerHTML = `<p class="progress">${G.i + 1} of ${G.list.length} · ⭐ ${G.score}</p>
+    <div class="sortbox">
+      <div style="display:flex;align-items:center;gap:10px"><div class="pic big" id="card" tabindex="0" role="button" aria-label="${esc(a.name)}">${img(a.id)}<b>${esc(a.name)}</b></div><button class="hear" id="hearA" aria-label="Listen">🔊</button></div>
+      <p class="tip">Drag the ${esc(a.name)} to its group, or tap a group.</p>
+      <div class="zones">${["p", "m"].map(t => `<div class="zone ${t}" data-t="${t}"><button class="pickz" data-t="${t}"><h2>${img(t === "p" ? "leaves" : "meat")}${t === "p" ? "Plant eaters" : "Meat eaters"}</h2></button>
+        <div class="pile">${G.piles[t].map(id => img(id)).join("")}</div></div>`).join("")}</div>
+      <div class="fb" id="fb"></div></div>`;
+  $("#hearA").onclick = () => say(nameClip(a));
+  say(...(first ? [F("sort_intro")] : []), nameClip(a));
+  const zones = () => [...view.querySelectorAll(".zone")];
+  const choose = t => {
+    if (answered) return; answered = true;
+    const ok = t === a.type, card = $("#card"); card.dataset.locked = 1;
+    tone(ok);
+    if (ok) G.score++; else { G.missed.push(factText(a)); nudge(view.querySelector(`.zone[data-t="${t}"]`), "shake"); }
+    G.piles[a.type].push(a.id);
+    view.querySelector(`.zone[data-t="${a.type}"] .pile`).insertAdjacentHTML("beforeend", img(a.id));
+    card.parentNode.style.visibility = "hidden";
+    say(F(ok ? "correct" : "not_quite"), factClip(a));
+    const last = G.i === G.list.length - 1;
+    $("#fb").innerHTML = `<p class="${ok ? "ok" : "no"}">${ok ? "Correct!" : "Not quite."} ${esc(factText(a))}</p><button class="next" id="nextBtn">${last ? "See my score ★" : "Next →"}</button>`;
+    $("#nextBtn").onclick = () => { if (last) renderEnd("sort", G.score, G.list.length, G.missed); else { G.i++; sortRound(false); } };
+    $("#nextBtn").focus({ preventScroll: true });
+  };
+  draggable($("#card"), zones, z => choose(z.dataset.t), () => say(nameClip(a)));
+  view.querySelectorAll(".pickz").forEach(b => b.addEventListener("click", () => choose(b.dataset.t)));
+}
+
+/* ---------- feed me ---------- */
+const FEED_ROUND = 10;
+function startFeed() {
+  G = { list: shuffle(AN).slice(0, FEED_ROUND), i: 0, score: 0, missed: [] };
+  feedRound(true);
+}
+function feedRound(first) {
+  const a = G.list[G.i];
+  const other = shuffle(Object.keys(FOOD).filter(f => !AN.some(x => x.food === f && x.type === a.type)));
+  const foods = shuffle([a.food, ...other.slice(0, 2)]);
+  let tries = 0, done = false;
+  view.innerHTML = `<p class="progress">${G.i + 1} of ${G.list.length} · ⭐ ${G.score}</p>
+    <div class="feedbox">
+      <div class="pic hungry" id="animal" aria-label="${esc(a.name)}">${img(a.id)}<b>${esc(a.name)}</b><span class="bubble">I'm hungry!</span></div>
+      <p class="tip">Drag the right food to the ${esc(a.name)}, or tap it. <button class="hear" id="hearA" aria-label="Listen" style="width:34px;height:34px;font-size:.95rem">🔊</button></p>
+      <div class="foods">${foods.map(f => `<div class="pic fcard" data-f="${f}" tabindex="0" role="button" aria-label="${esc(FOOD[f])}">${img(f)}<b>${esc(FOOD[f])}</b></div>`).join("")}</div>
+      <div class="fb" id="fb"></div></div>`;
+  $("#hearA").onclick = () => say(hungryClip(a));
+  say(...(first ? [F("feed_intro")] : []), hungryClip(a));
+  const animal = $("#animal");
+  const give = card => {
+    if (done || card.dataset.locked) return;
+    const f = card.dataset.f;
+    if (f !== a.food) {
+      tries++; tone(false); card.dataset.locked = 1; card.classList.add("no"); nudge(animal, "nope");
+      say(F("no_thanks")); $("#fb").innerHTML = `<p class="no">The ${esc(a.name)} does not eat ${esc(FOOD[f])}. Try again!</p>`;
+      return;
+    }
+    done = true; tone(true);
+    if (tries === 0) G.score++; else G.missed.push(factText(a));
+    view.querySelectorAll(".fcard").forEach(c => c.dataset.locked = 1);
+    const cr = card.getBoundingClientRect(), ar = animal.getBoundingClientRect();
+    card.classList.add("ok"); card.classList.add("eaten");
+    card.style.transform = `translate(${ar.left + ar.width / 2 - (cr.left + cr.width / 2)}px, ${ar.top + ar.height / 2 - (cr.top + cr.height / 2)}px) scale(.2)`;
+    later(() => { nudge(animal, "munch"); animal.querySelector(".bubble").textContent = "Yum! 😋"; }, 450);
+    say(F("yum"), factClip(a));
+    const last = G.i === G.list.length - 1;
+    $("#fb").innerHTML = `<p class="ok">${esc(factText(a))}</p><button class="next" id="nextBtn">${last ? "See my score ★" : "Next →"}</button>`;
+    $("#nextBtn").onclick = () => { if (last) renderEnd("feed", G.score, G.list.length, G.missed); else { G.i++; feedRound(false); } };
+  };
+  view.querySelectorAll(".fcard").forEach(c => draggable(c, () => [animal], () => give(c), () => give(c)));
+}
+
+/* ---------- who eats it? ---------- */
+const FIND_ROUND = 10;
+function startFind() {
+  G = { list: shuffle(AN).slice(0, FIND_ROUND), i: 0, score: 0, missed: [] };
+  findRound(true);
+}
+function findRound(first) {
+  const a = G.list[G.i];
+  const opts = shuffle([a, ...shuffle(AN.filter(x => x.food !== a.food)).slice(0, 3)]);
+  let answered = false;
+  view.innerHTML = `<p class="progress">${G.i + 1} of ${G.list.length} · ⭐ ${G.score}</p>
+    <div class="prompt"><div class="pic">${img(a.food)}</div><p>Who eats ${esc(FOOD[a.food])}?</p><button class="hear" id="hearQ" aria-label="Listen">🔊</button></div>
+    <div class="choices">${opts.map(o => `<button class="pic ccard" data-id="${o.id}">${img(o.id)}<b>${esc(o.name)}</b></button>`).join("")}</div>
+    <div class="fb" id="fb"></div>`;
+  $("#hearQ").onclick = () => say(whoClip(a.food));
+  say(...(first ? [F("find_intro")] : []), whoClip(a.food));
+  view.querySelectorAll(".ccard").forEach(b => b.addEventListener("click", () => {
+    if (answered) return; answered = true;
+    const ok = b.dataset.id === a.id; tone(ok);
+    view.querySelectorAll(".ccard").forEach(x => { if (x.dataset.id === a.id) x.classList.add("ok"); else if (x === b) x.classList.add("no"); x.disabled = true; });
+    if (ok) G.score++; else G.missed.push(factText(a));
+    say(F(ok ? "correct" : "not_quite"), factClip(a));
+    const last = G.i === G.list.length - 1;
+    $("#fb").innerHTML = `<p class="${ok ? "ok" : "no"}">${ok ? "Correct!" : "Not quite."} ${esc(factText(a))}</p><button class="next" id="nextBtn">${last ? "See my score ★" : "Next →"}</button>`;
+    $("#nextBtn").onclick = () => { if (last) renderEnd("find", G.score, G.list.length, G.missed); else { G.i++; findRound(false); } };
+  }));
+}
+
+/* ---------- end ---------- */
+function renderEnd(mode, n, total, missed) {
+  const r = n / total, stars = r >= .9 ? 3 : r >= .6 ? 2 : 1;
+  const [msgId, msg] = n === total ? ["perfect", "Perfect!"] : r >= .75 ? ["great", "Great job!"] : r >= .5 ? ["good", "Good work!"] : ["nice_try", "Nice try!"];
+  let best = n, newBest = false;
+  try { const all = JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); newBest = all[mode] !== undefined && n > all[mode]; best = Math.max(n, all[mode] ?? 0); all[mode] = best; localStorage.setItem(BEST_KEY, JSON.stringify(all)); } catch (e) {}
+  view.innerHTML = `<div class="end">
+    <div class="stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+    <h2>${msg}</h2>
+    <p class="score">You got ${n} out of ${total}.${newBest ? " New best score!" : ` Best: ${best} out of ${total}.`}</p>
+    ${missed.length ? `<div class="rule"><b>Remember:</b>${missed.map(m => `<p>${esc(m)}</p>`).join("")}</div>` : ""}
+    <button class="next" id="again">Play again</button></div>`;
+  say(L(msgId, msg), L(`score_${n}_${total}`, `You got ${n} out of ${total}.`));
+  $("#again").addEventListener("click", () => setMode(mode));
+}
+
+/* ---------- wiring ---------- */
+const START = { learn: startLearn, sort: startSort, feed: startFeed, find: startFind };
+function setMode(m) {
+  runTok++; stopSpeech();
+  document.querySelectorAll(".ghost").forEach(g => g.remove());
+  document.querySelectorAll("nav.modes button").forEach(b => b.setAttribute("aria-current", b.dataset.mode === m));
+  START[m]();
+}
+document.querySelectorAll("nav.modes button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+document.getElementById("soundBtn").addEventListener("click", e => {
+  soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", soundOn);
+  document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
+  if (!soundOn) stopSpeech();
+});
+setMode("learn");
+</script>
+
+</body>
+</html>
