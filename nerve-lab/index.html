@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nerve Lab · Phonics Fun</title>
+<meta name="description" content="Science game about the nervous system: send signals along real-looking nerves, watch a reflex arc, test your reaction time with a ruler drop and learn the key words.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Six stations for the lesson "Nervous system". Calm violet page; signals are blue (sensory) and red (motor) sparks
+   that really travel along the nerves of a realistic glass body. */
+:root{
+  --bg:#f7f5ff; --card:#ffffff; --ink:#24213a; --muted:#666079; --line:#e1dcf3; --soft:#eeebfb;
+  --nv:#6a4bc4; --nv-d:#45288f; --nv-soft:#e9e3fc; --photo:#e8e8ea;
+  --blue:#2f7fc1; --blue-soft:#e2f0fb; --red:#d9483b; --red-soft:#fde3dd; --ok:#1f8a55; --ok-soft:#dcf4e6; --bad:#c2412c; --bad-soft:#fde3dc; --gold:#e0a113;
+  --display:"Baloo 2","Comic Sans MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#18162a; --card:#24213a; --ink:#f1eefc; --muted:#bdb6d6; --line:#3d3858; --soft:#2d2948;
+  --nv:#a48cf0; --nv-d:#d6caff; --nv-soft:#342c5c; --blue:#6fb3ef; --blue-soft:#1e3347; --red:#ff8a78; --red-soft:#45231f; --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#18162a; --card:#24213a; --ink:#f1eefc; --muted:#bdb6d6; --line:#3d3858; --soft:#2d2948;
+  --nv:#a48cf0; --nv-d:#d6caff; --nv-soft:#342c5c; --blue:#6fb3ef; --blue-soft:#1e3347; --red:#ff8a78; --red-soft:#45231f; --ok:#5fd3a0; --ok-soft:#173a30; --bad:#ff8c70; --bad-soft:#40231d; --gold:#f2bc4b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:clamp(38px,7vw,60px);font-weight:800;color:var(--nv)}
+.top p{margin:4px 0 0;color:var(--muted)}
+.total{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:22px}
+.star{width:24px;height:24px;fill:var(--line)} .star.on{fill:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+.st{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.st:hover{transform:translateY(-3px);border-color:var(--nv)}
+.st .ic{font-size:40px;line-height:1}
+.st h3{font-size:24px}
+.st p{margin:0;color:var(--muted);font-size:15px}
+.st .foot{margin-top:auto;padding-top:6px}
+.st .foot .star{width:20px;height:20px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 16px;font-weight:800;font-size:15px}
+.back:hover{border-color:var(--nv)}
+.bar h2{font-size:26px}
+.bar .score{margin-left:auto;font-family:var(--display);font-weight:800;font-size:20px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,24px);display:flex;flex-direction:column;gap:14px}
+.ask{font-weight:800;font-size:19px}
+.ask small{display:block;font-weight:500;color:var(--muted);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:9px 16px;font-weight:800;font-size:16px}
+.btn:hover:not(:disabled){border-color:var(--nv)}
+.btn.main{background:var(--nv);border-color:var(--nv);color:#fff}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.btn.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.btn:disabled{cursor:default;opacity:.6}
+.btn.ok:disabled,.btn.bad:disabled{opacity:1}
+.msg{border-radius:14px;padding:10px 14px;font-weight:700}
+.msg.ok{background:var(--ok-soft);color:var(--ok)} .msg.bad{background:var(--bad-soft);color:var(--bad)} .msg.info{background:var(--nv-soft);color:var(--nv-d)}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:800;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* lab layout: picture + controls */
+.lab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:700px){.lab{grid-template-columns:1fr}}
+.side{display:flex;flex-direction:column;gap:12px}
+/* the realistic body picture with an SVG layer on top */
+.body{position:relative;width:min(100%,320px);margin:0 auto;border-radius:18px;background:var(--photo)}
+.body.crop{overflow:hidden}
+@media (max-width:700px){.body{width:min(100%,250px)}}
+.inner{position:relative}
+.inner img{width:100%;height:auto;display:block;border-radius:18px}
+.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trail{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.cns{fill:none;stroke:#ffd23a;stroke-width:26;stroke-linecap:round;opacity:.55;animation:glowp 1.4s infinite}
+@keyframes glowp{50%{opacity:.25}}
+.flash{animation:flash .9s ease-out forwards}
+@keyframes flash{from{opacity:.9}to{opacity:0}}
+.inner.flinch{animation:flinch .45s ease-out}
+@keyframes flinch{30%{transform:translate(6px,-10px) rotate(1.2deg)}}
+.pan{transition:transform .35s ease-out}
+.pan.away{transform:translate(-30px,46px)}
+.steam{animation:steam 1.2s infinite}
+@keyframes steam{50%{opacity:.3;transform:translateY(-6px)}}
+.hotspot{position:absolute;transform:translate(-50%,-50%);width:22%;aspect-ratio:1;border-radius:50%;border:3px dashed var(--nv);background:rgba(106,75,196,.12);padding:0;animation:ring 1.6s infinite}
+.hotspot:disabled{animation:none;opacity:.35}
+@keyframes ring{50%{box-shadow:0 0 0 8px rgba(106,75,196,.18)}}
+.bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#b3261e;border:3px solid #b3261e;border-radius:14px;padding:2px 10px;font-family:var(--display);font-weight:800;font-size:22px;white-space:nowrap;pointer-events:none;animation:pop .35s}
+.ball{position:absolute;transform:translate(-50%,-50%);font-size:34px;line-height:1;pointer-events:none;transition:left 1.6s linear,top 1.6s cubic-bezier(.3,-.6,.7,1)}
+@keyframes pop{from{transform:translate(-50%,-100%) scale(.3)}}
+.goals{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.goals li{display:flex;gap:8px;align-items:center;font-weight:700}
+.goals li i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:14px}
+.goals li.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.goals li.now{color:var(--nv)} .goals li.now i{border-color:var(--nv);background:var(--nv-soft)}
+/* labels */
+.spot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:var(--nv);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3);padding:0}
+.spot.hot{animation:pulse 1s infinite}
+.spot.done{background:var(--ok)}
+.spot.bad{background:var(--bad)}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.15)}}
+.tag{position:absolute;transform:translateY(-50%);background:var(--card);border:2px solid var(--ok);color:var(--ok);border-radius:10px;padding:1px 8px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none;z-index:2}
+.tag.d{transform:translate(-50%,0)}
+.neur{position:relative;border-radius:18px;background:#f1f1f3}
+.neur img{width:100%;height:auto;display:block;border-radius:18px}
+.labgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:700px){.labgrid{grid-template-columns:1fr}}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.word{border:2px solid var(--nv);background:var(--nv-soft);color:var(--nv-d);border-radius:12px;padding:6px 12px;font-weight:800;font-size:16px}
+.word.sel{background:var(--nv);color:#fff}
+.word.used{opacity:.3;pointer-events:none}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.para{font-size:clamp(18px,2.4vw,21px);line-height:2.2}
+.gap{display:inline-block;min-width:110px;border:0;border-bottom:3px solid var(--nv);text-align:center;font-weight:800;color:var(--nv);background:none;padding:0 6px}
+.gap.ok{color:var(--ok);border-color:var(--ok)}
+/* reflex steps */
+.chain{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.chain li{border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:700;display:flex;gap:10px;align-items:center;transition:background .3s,border-color .3s}
+.chain li b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-family:var(--display)}
+.chain li.on{border-color:var(--nv);background:var(--nv-soft)}
+.chain li.s.on{border-color:var(--blue);background:var(--blue-soft)}
+.chain li.m.on{border-color:var(--red);background:var(--red-soft)}
+.pick{display:flex;flex-direction:column;gap:8px}
+.pick .btn{text-align:left;font-weight:700}
+/* ruler drop */
+#rsvg{width:100%;max-width:300px;display:block;margin:0 auto;touch-action:manipulation}
+@media (max-width:700px){#rsvg{max-width:210px}}
+.catch{width:100%;max-width:300px;display:block;margin:10px auto 0;font-size:26px;padding:14px;border-radius:18px;font-family:var(--display);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tries{display:flex;flex-wrap:wrap;gap:8px}
+.tries span{border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:800;font-size:15px}
+.tries span.now{border-color:var(--nv);background:var(--nv-soft)}
+.rtab{max-height:240px;overflow:auto;border:2px solid var(--line);border-radius:14px}
+.rtab table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.rtab th,.rtab td{padding:3px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.rtab th{position:sticky;top:0;background:var(--soft)}
+.rtab tr.hi td{background:var(--gold);color:#241d00;font-weight:800}
+/* sorting */
+.scard{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:20px;padding:16px 18px;background:var(--soft)}
+.scard .em{font-size:52px;line-height:1}
+.scard b{font-family:var(--display);font-size:clamp(22px,3.4vw,28px);line-height:1.15;flex:1}
+.sound{border:2px solid var(--line);background:var(--card);border-radius:50%;width:44px;height:44px;flex:none;font-size:20px;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .btn{padding:14px;font-size:20px;font-family:var(--display);display:flex;flex-direction:column;align-items:center;gap:0}
+.two .btn small{font-family:var(--body);font-size:14px;font-weight:700;opacity:.85}
+.done{align-items:center;text-align:center}
+.done .big{font-family:var(--display);font-size:56px;font-weight:800;line-height:1}
+.done .stars .star{width:46px;height:46px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs .btn[aria-selected="true"]{background:var(--nv);border-color:var(--nv);color:#fff}
+.tabs .btn .seen{margin-left:6px}
+.zoom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px;align-items:start}
+.zoom.tall{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+@media (max-width:700px){.zoom,.zoom.tall{grid-template-columns:1fr}}
+.zpic{position:relative;border-radius:18px;background:#f4f4f6;margin:0 auto;width:100%}
+.zoom.tall .zpic{max-width:300px}
+.zpic img{width:100%;height:auto;display:block;border-radius:18px}
+.spot.seen{background:var(--ok)}
+.thumb{display:flex;gap:12px;align-items:center;margin-top:8px}
+.thumb img{width:150px;border-radius:12px;background:#f4f4f6;flex:none}
+.src{margin-top:24px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div><h1>Nerve Lab</h1><p>Living things: Human body · Lesson 7: Nervous system</p></div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--nv);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--nv)}</style>
+    <div class="total" id="total"></div>
+  </header>
+  <main id="app"></main>
+  <p class="src">Pictures made with AI. Based on the lesson "Nervous system": neurones, the brain and spinal cord, reflexes and reaction time.</p>
+</div>
+
+<script type="application/json" id="content">
+{"say": {
+  "well_done": "Well done!",
+  "sig_feel": "The skin felt it! Sensory neurones carried the signal to the spinal cord, and up to the brain.",
+  "sig_move": "The brain sent a signal down the spinal cord, and along a motor neurone to the arm muscle.",
+  "sig_ball": "Your eyes saw the ball. Your brain sent a signal to your arm, and you caught it!",
+  "sig_cns": "The brain and the spinal cord make the central nervous system.",
+  "sig_q": "Which neurones carry signals to the muscles?",
+  "motor": "Motor neurones carry signals to the muscles.",
+  "rx_touch": "Hot!",
+  "rx_away": "Hand away!",
+  "rx_ouch": "Ouch!",
+  "rx_explain": "Your hand moved before you felt the pain. That is a reflex.",
+  "rx_order": "Now put the steps of the reflex arc in order.",
+  "st_1": "Your skin touches the hot pan.",
+  "st_2": "A sensory neurone carries a signal to the spinal cord.",
+  "st_3": "The spinal cord sends a signal straight back along a motor neurone.",
+  "st_4": "Your arm muscle pulls your hand away.",
+  "st_5": "The signal reaches your brain, and you feel the pain.",
+  "ru_ready": "Get ready. Catch the ruler when it falls!",
+  "ru_early": "Too early! Wait for the ruler to fall.",
+  "ru_caught": "Caught it!",
+  "ru_missed": "Too slow! The ruler fell.",
+  "ru_avg": "Now work out your average reaction time.",
+  "w_brain": "brain",
+  "w_spinal_cord": "spinal cord",
+  "w_nerve": "nerve",
+  "w_skin": "skin",
+  "w_cell_body": "cell body",
+  "w_nerve_fibre": "nerve fibre",
+  "w_autonomic": "autonomic",
+  "w_nervous_system": "nervous system",
+  "w_neurones": "neurones",
+  "w_reaction_time": "reaction time",
+  "w_reflex": "reflex",
+  "w_voluntary": "voluntary",
+  "vol": "Voluntary. You choose to do it.",
+  "auto": "Autonomic. It happens by itself.",
+  "so_0": "kicking a ball",
+  "so_1": "writing your name",
+  "so_2": "doing an experiment",
+  "so_3": "driving a car",
+  "so_4": "waving to a friend",
+  "so_5": "pulling your hand away from a sharp blade",
+  "so_6": "jumping when you hear a loud explosion",
+  "so_7": "blinking when dust flies at your eye",
+  "so_8": "your heart beating",
+  "so_9": "sneezing",
+  "z_spine_0": "The brain is the control centre. It sorts out the signals and decides what to do.",
+  "z_spine_1": "The spinal cord is a thick bundle of nerves. It runs from the base of the brain down inside the backbone.",
+  "z_spine_2": "The backbone, or spine, is made of small bones. It protects the soft spinal cord.",
+  "z_spine_3": "Nerves branch out from the spinal cord to every part of the body.",
+  "z_bundle_0": "A nerve looks like a cable. It carries signals between the central nervous system and the rest of the body.",
+  "z_bundle_1": "Inside, a nerve is a bundle of many nerve fibres. Each fibre is part of one neurone.",
+  "z_bundle_2": "A cover wraps around the nerve fibres. It holds them together and protects them.",
+  "z_motor_0": "The cell body of a motor neurone is in the brain or the spinal cord.",
+  "z_motor_1": "Its long nerve fibre carries the signal all the way to a muscle. Some are about a metre long!",
+  "z_motor_2": "At the end, the nerve fibre touches the muscle fibres. The signal makes the muscle contract.",
+  "z_tap": "Tap each number to find out what it is."
+}}
+</script>
+
+<script>
+const SAY = JSON.parse(document.getElementById('content').textContent).say;
+const STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const $app = document.getElementById('app');
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const starsFor = (s, t) => { const p = t ? s / t : 0; return p >= .9 ? 3 : p >= .7 ? 2 : p >= .4 ? 1 : 0; };
+const starRow = n => [0,1,2].map(k => STAR.replace('class="star"', `class="star${k < n ? ' on' : ''}"`)).join('');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// next animation frame, with a timer as backup (some browsers pause frames for hidden pages)
+const nextFrame = cb => { let done = false; const go = () => { if (!done) { done = true; cb(performance.now()); } }; requestAnimationFrame(go); setTimeout(go, 50); };
+let best = {};
+try { best = JSON.parse(localStorage.getItem('nervelab-best') || '{}') || {}; } catch (e) {}
+const saveBest = () => { try { localStorage.setItem('nervelab-best', JSON.stringify(best)); } catch (e) {} };
+
+// ---------- sound ----------
+let AC = null;
+function tone(f, d, type='triangle', v=.08) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {} }
+const good = () => { tone(660, .12); setTimeout(() => tone(990, .18), 90); };
+const bad = () => tone(200, .25, 'sawtooth', .05);
+const zap = () => { tone(1200, .08, 'square', .03); setTimeout(() => tone(1500, .08, 'square', .03), 70); };
+let cur = null;
+function say(id) {
+  if (cur) cur.pause(); try { speechSynthesis.cancel(); } catch (e) {}
+  const text = SAY[id] || id.replace(/_/g, ' ');
+  const a = new Audio('audio/' + id + '.mp3'); cur = a;
+  const fb = () => { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u); } catch (e) {} };
+  a.onerror = fb; a.play().catch(fb);
+}
+const wid = w => 'w_' + w.replace(/ /g, '_');
+
+// ---------- the body picture (540 x 1202 px) and the nerve paths drawn on it ----------
+const W = 540, H = 1202;
+const PATH = {
+  handUp:   'M86 640 L92 590 L106 500 L122 420 L140 335 L160 265 L200 236 L250 210 L281 192',
+  spineUp:  'M281 192 L281 140 L283 70',
+  brainDown:'M283 70 L281 140 L281 194',
+  toArm:    'M281 194 L250 214 L200 240 L165 272 L146 332',
+  eye:      'M330 104 L300 96 L284 74',
+};
+const SENS = '#2f9be0', MOT = '#e2463a';
+// the spinal cord, drawn over the backbone so it is easy to see: a thick cream cord with pairs of nerves leaving it
+const CORD = (() => { let roots = '';
+  for (let y = 150; y <= 540; y += 30) roots += `M${271} ${y} L${252} ${y + 14} M${291} ${y} L${310} ${y + 14} `;
+  return `<g class="cord"><path d="${roots}" stroke="#d9a400" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M282 104 C283 160 281 300 281 420 L280 560" stroke="#a87a00" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <path d="M282 104 C283 160 281 300 281 420 L280 560" stroke="#fff3c2" stroke-width="15" stroke-linecap="round" fill="none"/></g>`; })();
+function bodyFig(crop, svg = '', extra = '') {
+  return `<div class="body${crop < 1 ? ' crop' : ''}" style="aspect-ratio:${W}/${Math.round(H * crop)}"><div class="inner" id="inner">
+    <img src="img/body.webp" width="${W}" height="${H}" alt="A see-through body showing the brain, the spinal cord and the nerves">
+    <svg class="ov" id="ov" viewBox="0 0 ${W} ${H}" aria-hidden="true">${CORD}${svg}</svg>${extra}</div></div>`;
+}
+const at = (x, y) => `left:${x / W * 100}%;top:${y / H * 100}%`;
+let gen = 0;                       // goes up whenever the screen changes, so old animations stop
+function pulse(d, color, dur = 1300) {
+  const my = gen, ov = $('ov'); if (!ov) return Promise.resolve(false);
+  const NS = 'http://www.w3.org/2000/svg';
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'trail'); p.style.stroke = color; ov.appendChild(p);
+  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+  const dots = [0, 1, 2].map(i => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 13 - i * 3); c.setAttribute('fill', i ? color : '#fff'); c.setAttribute('stroke', color); c.setAttribute('stroke-width', 5); ov.appendChild(c); return c; });
+  zap();
+  return new Promise(res => { const t0 = performance.now();
+    const step = now => { if (my !== gen) return res(false);
+      const k = Math.min(1, (now - t0) / dur); p.style.strokeDashoffset = L * (1 - k);
+      dots.forEach((c, i) => { const pt = p.getPointAtLength(L * Math.max(0, k - i * .05)); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); });
+      if (k < 1) nextFrame(step); else { dots.forEach(c => c.remove()); res(true); } };
+    nextFrame(step); });
+}
+function flash(x, y, r, color) {
+  const ov = $('ov'); if (!ov) return;
+  ov.insertAdjacentHTML('beforeend', `<circle class="flash" cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`);
+  const c = ov.lastElementChild; setTimeout(() => c.remove(), 1000);
+}
+const clearTrails = () => document.querySelectorAll('#ov .trail').forEach(p => p.remove());
+function bubble(x, y, text) {
+  const b = document.createElement('div'); b.className = 'bubble'; b.style.cssText = at(x, y); b.textContent = text;
+  $('inner').appendChild(b); setTimeout(() => b.remove(), 1800);
+}
+
+// ---------- stations ----------
+const STATIONS = [
+  {id:'signal', ic:'⚡', title:'Signal Lab', sub:'Send signals from your skin to your brain, and from your brain to your muscles.'},
+  {id:'reflex', ic:'🔥', title:'Reflex Arc', sub:'Touch a hot pan and watch the fastest signal in your body.'},
+  {id:'ruler', ic:'📏', title:'Ruler Drop', sub:'Catch the falling ruler and find your reaction time.'},
+  {id:'zoom', ic:'🔬', title:'Zoom In', sub:'Look closely at the spinal cord, a bundle of nerve fibres and a motor neurone.'},
+  {id:'label', ic:'🏷️', title:'Label It', sub:'Name the parts of the nervous system and of a neurone.'},
+  {id:'sort', ic:'🤔', title:'Voluntary or Autonomic?', sub:'Do you choose to do it, or does it happen by itself?'},
+  {id:'words', ic:'✏️', title:'Key words quiz', sub:'Fill the gaps, then check your progress.'},
+];
+let keyH = null;
+function cleanup() { gen++; if (keyH) { removeEventListener('keydown', keyH); keyH = null; } }
+function home() {
+  cleanup();
+  let tot = 0; STATIONS.forEach(s => tot += best[s.id] || 0);
+  $('total').innerHTML = STAR.replace('class="star"', 'class="star on"') + `${tot} / ${STATIONS.length * 3}`;
+  $app.innerHTML = `<div class="grid">${STATIONS.map((s, k) => `<button class="st" data-k="${k}"><span class="ic" aria-hidden="true">${s.ic}</span><h3>${s.title}</h3><p>${s.sub}</p><span class="foot">${starRow(best[s.id] || 0)}</span></button>`).join('')}</div>`;
+  $app.querySelectorAll('.st').forEach(b => b.onclick = () => open(STATIONS[+b.dataset.k]));
+}
+function frame(st, inner) {
+  cleanup();
+  $app.innerHTML = `<div class="bar"><button class="back" id="back">← All stations</button><h2>${st.ic} ${st.title}</h2><span class="score" id="score"></span></div><section class="panel">${inner}</section>`;
+  $('back').onclick = home;
+  window.scrollTo({top: Math.min(window.scrollY, $app.offsetTop - 10)});
+}
+const setScore = (a, b) => { const e = $('score'); if (e) e.textContent = `${a} / ${b}`; };
+const msg = (t, c = 'info') => { const m = $('msg'); if (m) m.innerHTML = `<div class="msg ${c}">${t}</div>`; };
+function open(st) { ({signal, reflex, ruler, zoom, label, sort, words})[st.id](st); }
+function finish(st, score, total, tip) {
+  const n = starsFor(score, total);
+  if (n > (best[st.id] || 0)) { best[st.id] = n; saveBest(); }
+  [523, 659, 784, 1047].forEach((f, k) => setTimeout(() => tone(f, .25, 'triangle', .07), k * 110));
+  say('well_done');
+  const k = STATIONS.indexOf(st), nx = STATIONS[k + 1];
+  frame(st, `<div class="done panel" style="border:0;padding:0"><div class="stars">${starRow(n)}</div><div class="big">${score} / ${total}</div>
+    <div class="msg info" style="max-width:620px">${tip}</div>
+    <div class="row" style="justify-content:center"><button class="btn" id="again">Play again</button>${nx ? `<button class="btn main" id="nx">Next: ${nx.title}</button>` : '<button class="btn main" id="hm">All stations</button>'}</div></div>`);
+  $('again').onclick = () => open(st);
+  if (nx) $('nx').onclick = () => open(nx); else $('hm').onclick = home;
+}
+// a multiple-choice question in a box; calls back with true/false
+function mcq(box, title, q, opts, ans, then) {
+  box.innerHTML = `<div class="panel" style="padding:16px"><div class="ask">${title}<small>${esc(q)}</small></div>
+    <div class="row" id="opts">${opts.map((x, k) => `<button class="btn" data-k="${k}">${esc(x)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  box.querySelectorAll('#opts .btn').forEach(b => b.onclick = () => {
+    const ok = +b.dataset.k === ans; ok ? good() : bad();
+    box.querySelectorAll('#opts .btn').forEach(x => { x.disabled = true; if (+x.dataset.k === ans) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+    then(ok);
+  });
+}
+
+// ===================== 1. SIGNAL LAB =====================
+function signal(st) {
+  const done = {feel: false, move: false, ball: false, q: false}; let busy = false, cnsOn = false;
+  frame(st, `<div class="lab"><div>${bodyFig(.6, '', `<button class="hotspot" id="hHand" style="${at(92, 620)}" aria-label="Touch something with the hand"></button><button class="hotspot" id="hBrain" style="${at(283, 64)}" aria-label="Use the brain to move the arm"></button>`)}</div>
+    <div class="side"><div class="ask">Send signals around the nervous system.<small>Signals travel along nerves as tiny pulses of electricity.</small></div>
+      <div class="key"><span><i style="background:${SENS}"></i>sensory neurones: to the spinal cord and brain</span><span><i style="background:${MOT}"></i>motor neurones: to the muscles</span></div>
+      <div class="row"><button class="btn blue" id="feel">✋ Touch something</button><button class="btn red" id="move">🧠 Move the arm</button><button class="btn" id="ball">⚾ Catch a ball</button></div>
+      <div class="row"><button class="btn" id="cns" aria-pressed="false">Show the central nervous system</button></div>
+      <div id="msg"></div><ul class="goals" id="goals"></ul><div id="q"></div></div></div>`);
+  const goals = () => {
+    const n = Object.values(done).filter(Boolean).length; setScore(n, 4);
+    $('goals').innerHTML = [['feel', 'Feel something with the hand'], ['move', 'Make the brain move the arm'], ['ball', 'Catch a ball'], ['q', 'Answer the question']]
+      .map(([k, t]) => `<li class="${done[k] ? 'done' : ''}"><i>${done[k] ? '✓' : ''}</i>${t}</li>`).join('');
+    if (n === 3 && !done.q && !$('opts')) mcq($('q'), 'Question', SAY.sig_q, ['sensory neurones', 'motor neurones', 'bones'], 1, ok => {
+      say('motor'); done.q = true; goals();
+      setTimeout(() => finish(st, ok ? 4 : 3, 4, '<b>Sensory neurones</b> carry signals from your senses to the spinal cord and brain. The <b>brain</b> is the control centre. <b>Motor neurones</b> carry signals to the muscles.'), 1600);
+    });
+  };
+  const lock = v => { busy = v; ['feel', 'move', 'ball', 'hHand', 'hBrain'].forEach(id => $(id).disabled = v); };
+  const run = async (fn) => { if (busy) return; lock(true); clearTrails(); const my = gen; await fn(); if (my === gen) { lock(false); goals(); } };
+  const feel = () => run(async () => {
+    msg('The skin on the hand touches something soft…');
+    flash(86, 640, 40, SENS);
+    if (!await pulse(PATH.handUp, SENS)) return;
+    if (!await pulse(PATH.spineUp, SENS, 600)) return;
+    flash(283, 62, 70, '#ffd23a'); say('sig_feel');
+    msg('The skin felt it! <b>Sensory neurones</b> carried the signal along the arm to the <b>spinal cord</b>, then up to the <b>brain</b>. Now the brain knows: it is soft!', 'ok');
+    done.feel = true;
+  });
+  const move = () => run(async () => {
+    msg('The brain decides to move the arm…'); flash(283, 62, 70, '#ffd23a');
+    if (!await pulse(PATH.brainDown, MOT, 600)) return;
+    if (!await pulse(PATH.toArm, MOT)) return;
+    flash(146, 332, 45, MOT); $('inner').classList.remove('flinch'); void $('inner').offsetWidth; $('inner').classList.add('flinch');
+    say('sig_move'); msg('The brain sent a signal down the spinal cord and along a <b>motor neurone</b> to the arm muscle. The muscle moves the arm!<div class="thumb"><img src="img/motor.webp" alt="A motor neurone touching muscle fibres"><span>Zoom in: a motor neurone. Its long nerve fibre ends on the muscle.</span></div>', 'ok');
+    done.move = true;
+  });
+  const ball = () => run(async () => {
+    const b = document.createElement('div'); b.className = 'ball'; b.textContent = '⚾'; b.style.cssText = at(520, 40); $('inner').appendChild(b);
+    msg('A ball is coming! Your eyes see it…');
+    await wait(60); b.style.cssText = at(110, 600);
+    if (!await pulse(PATH.eye, SENS, 450)) return;
+    flash(283, 62, 70, '#ffd23a');
+    if (!await pulse(PATH.brainDown, MOT, 450)) return;
+    if (!await pulse(PATH.toArm, MOT, 700)) return;
+    flash(146, 332, 45, MOT); bubble(110, 560, 'Caught!'); good(); say('sig_ball');
+    msg('Eyes → brain → spinal cord → motor neurone → arm muscle. The time this whole trip takes is your <b>reaction time</b>.', 'ok');
+    setTimeout(() => b.remove(), 1500);
+    done.ball = true;
+  });
+  $('feel').onclick = $('hHand').onclick = feel;
+  $('move').onclick = $('hBrain').onclick = move;
+  $('ball').onclick = ball;
+  $('cns').onclick = () => {
+    cnsOn = !cnsOn; $('cns').setAttribute('aria-pressed', cnsOn);
+    $('cns').textContent = cnsOn ? 'Hide the central nervous system' : 'Show the central nervous system';
+    const old = $('cnsg'); if (old) old.remove();
+    if (cnsOn) { $('ov').insertAdjacentHTML('afterbegin', `<g id="cnsg"><path class="cns" d="M281 120 L281 520"/><circle class="cns" cx="283" cy="62" r="52" style="stroke-width:20"/></g>`); say('sig_cns');
+      msg('The <b>brain</b> and the <b>spinal cord</b> make the <b>central nervous system</b>. The spinal cord runs from the base of the brain down inside your spine (backbone).'); }
+  };
+  goals();
+}
+
+// ===================== 2. REFLEX ARC =====================
+function reflex(st) {
+  const pan = `<g class="pan" id="pan"><path d="M150 676 L250 690" stroke="#333" stroke-width="16" stroke-linecap="round"/><ellipse cx="80" cy="676" rx="80" ry="18" fill="#3b3b40"/><ellipse cx="80" cy="671" rx="70" ry="12" fill="#55555c"/>
+    <g id="steam" style="display:none"><path class="steam" d="M60 650 q-10 -16 0 -30 q10 -14 0 -28" stroke="#ff7a3d" stroke-width="5" fill="none"/><path class="steam" d="M100 652 q-10 -16 0 -30 q10 -14 0 -28" stroke="#ff7a3d" stroke-width="5" fill="none" style="animation-delay:.4s"/></g></g>`;
+  frame(st, `<div class="lab"><div>${bodyFig(.6, pan)}</div>
+    <div class="side"><div class="ask">What happens when you touch something hot?<small>Press the button and watch the signals. Look at what happens first!</small></div>
+      <div class="row"><button class="btn red" id="go">🔥 Touch the hot pan</button></div>
+      <ol class="chain" id="chain">
+        <li class="s"><b>1</b>A sensory neurone carries a signal to the spinal cord.</li>
+        <li class="m"><b>2</b>The spinal cord sends it straight back along a motor neurone. The arm muscle pulls the hand away.</li>
+        <li class="s"><b>3</b>Only now does a signal reach the brain. You feel the pain!</li></ol>
+      <div id="msg"></div></div></div>`);
+  setScore(0, 5);
+  const chain = k => document.querySelectorAll('#chain li').forEach((li, i) => li.classList.toggle('on', i === k));
+  $('go').onclick = async () => {
+    const my = gen; $('go').disabled = true; clearTrails(); $('pan').classList.remove('away'); msg('Your fingers touch the hot pan…');
+    await wait(400); if (my !== gen) return;
+    $('steam').style.display = ''; flash(86, 640, 45, '#ff7a3d'); say('rx_touch');
+    chain(0); if (!await pulse(PATH.handUp, SENS, 900)) return;
+    flash(281, 192, 40, '#ffd23a');
+    chain(1); if (!await pulse(PATH.toArm.replace('M281 194', 'M281 192'), MOT, 650)) return;
+    $('inner').classList.remove('flinch'); void $('inner').offsetWidth; $('inner').classList.add('flinch');
+    $('pan').classList.add('away'); bubble(120, 560, 'Hand away!'); say('rx_away');
+    await wait(900); if (my !== gen) return;
+    chain(2); if (!await pulse(PATH.spineUp, SENS, 1400)) return;
+    flash(283, 62, 75, '#ff7a3d'); bubble(283, 20, 'OUCH!'); say('rx_ouch'); bad();
+    $('steam').style.display = 'none';
+    await wait(1200); if (my !== gen) return;
+    say('rx_explain');
+    msg(`Your hand moved <b>before</b> you felt the pain! The signal took a shortcut through the <b>spinal cord</b>, so the brain didn't have to decide. This fast, automatic action is a <b>reflex</b>, and the path the signal takes is a <b>reflex arc</b>.
+      <div class="row" style="margin-top:10px"><button class="btn" id="re">Watch again</button><button class="btn main" id="ord">Next: put the steps in order</button></div>`, 'ok');
+    $('re').onclick = () => { $('msg').innerHTML = ''; chain(-1); $('go').disabled = false; $('go').click(); };
+    $('ord').onclick = order;
+  };
+  function order() {
+    const S = [1, 2, 3, 4, 5].map(i => SAY['st_' + i]);
+    let next = 0, score = 0, miss = false;
+    frame(st, `<div class="ask">Put the reflex arc in order.<small>Tap the step that comes next.</small></div>
+      <ol class="chain" id="done"></ol><div class="pick" id="pick">${shuffle(S.map((s, i) => [s, i])).map(([s, i]) => `<button class="btn" data-i="${i}">${esc(s)}</button>`).join('')}</div><div id="msg"></div>`);
+    setScore(0, 5); say('rx_order');
+    document.querySelectorAll('#pick .btn').forEach(b => b.onclick = () => {
+      const i = +b.dataset.i;
+      if (i === next) {
+        if (!miss) score++; miss = false; good(); say('st_' + (i + 1)); setScore(score, 5);
+        $('done').insertAdjacentHTML('beforeend', `<li class="${i === 2 || i === 3 ? 'm' : 's'} on"><b>${i + 1}</b>${esc(S[i])}</li>`); b.remove(); next++;
+        if (next === 5) setTimeout(() => finish(st, score, 5, 'A <b>reflex</b> is an <b>autonomic</b> action: it happens without you deciding. The signal goes skin → sensory neurone → <b>spinal cord</b> → motor neurone → muscle. You feel the pain afterwards, when the signal reaches the <b>brain</b>.'), 1500);
+      } else { miss = true; bad(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+    });
+  }
+}
+
+// ===================== 3. RULER DROP =====================
+const TABLE = [0, .045, .064, .078, .090, .101, .111, .119, .128, .135, .143, .150, .156, .163, .169, .175, .181, .186, .192, .197, .202, .207, .212, .217, .221, .226, .230, .235, .239, .243, .247];
+const secs = cm => cm <= 30 ? TABLE[cm] : Math.sqrt(cm / 490);
+const fmt = s => s.toFixed(3) + ' s';
+function ruler(st) {
+  const PX = 7, LEN = 50, FY = 440, TRIES = 5, top = FY - LEN * PX - 6;
+  let marks = '';
+  for (let k = 0; k <= LEN; k++) { const y = FY - k * PX; marks += `<line x1="120" x2="${k % 5 ? 131 : 141}" y1="${y}" y2="${y}" stroke="#5a4310" stroke-width="${k % 5 ? 1.2 : 2}"/>` + (k % 5 ? '' : `<text x="146" y="${y + 5}" font-size="14" font-weight="800" fill="#5a4310" font-family="Nunito,sans-serif">${k}</text>`); }
+  const rul = `<rect x="118" y="${top}" width="62" height="${LEN * PX + 10}" rx="4" fill="#f3cf6b" stroke="#b8902a" stroke-width="2"/>${marks}`;
+  const hand = `<g fill="#e9b996" stroke="#9c6b4a" stroke-width="2"><ellipse cx="236" cy="${FY + 26}" rx="70" ry="40"/><ellipse id="thumb" cx="176" cy="${FY + 6}" rx="44" ry="12"/><ellipse id="finger" cx="168" cy="${FY - 8}" rx="54" ry="12"/></g>`;
+  frame(st, `<div class="lab"><div>
+      <svg id="rsvg" viewBox="0 0 300 560" role="img" aria-label="A ruler held above a hand"><rect width="300" height="560" rx="18" fill="var(--soft)"/>
+        <clipPath id="rclip"><rect width="300" height="560" rx="18"/></clipPath>
+        <g clip-path="url(#rclip)"><g id="rul">${rul}</g></g>${hand}
+        <line x1="10" x2="110" y1="${FY}" y2="${FY}" stroke="var(--nv)" stroke-width="2" stroke-dasharray="5 5"/></svg>
+      <button class="btn main catch" id="catch">Start</button></div>
+    <div class="side"><div class="ask">The ruler drop test<small>When the ruler starts to fall, tap CATCH (or press the space bar) as fast as you can. Read the ruler at your fingers, then use the table to find your reaction time.</small></div>
+      <div class="tries" id="tries"></div><div id="msg"></div>
+      <div class="rtab" id="rtab"><table><thead><tr><th>Distance (cm)</th><th>Reaction time (s)</th></tr></thead><tbody>${TABLE.map((t, cm) => `<tr id="r${cm}"><td>${cm}</td><td>${t.toFixed(3)}</td></tr>`).join('')}</tbody></table></div>
+      <div id="q"></div></div></div>`);
+  const total = 5; setScore(0, total);
+  const R = [];                    // one entry per try: {cm, t} or null for a miss
+  let phase = 'idle', t0 = 0, timer = 0, tryId = 0; const my = gen;
+  const place = cm => $('rul').setAttribute('transform', `translate(0 ${cm * PX})`);
+  const showTries = () => $('tries').innerHTML = Array.from({length: TRIES}, (_, i) => { const r = R[i];
+    return `<span class="${i === R.length && R.length < TRIES ? 'now' : ''}">Try ${i + 1}: ${r === undefined ? '…' : r ? `${r.cm} cm · ${fmt(r.t)}` : 'missed'}</span>`; }).join('');
+  const hi = cm => { document.querySelectorAll('.rtab tr.hi').forEach(r => r.classList.remove('hi')); const r = $('r' + cm); if (r) { r.classList.add('hi'); $('rtab').scrollTop = r.offsetTop - 90; } };
+  const btn = $('catch');
+  const start = () => {
+    phase = 'wait'; tryId++; place(0); hi(-1); btn.textContent = 'CATCH!'; btn.className = 'btn red catch';
+    msg('Get ready… watch the ruler!'); say('ru_ready');
+    timer = setTimeout(drop, 1800 + Math.random() * 2500);
+  };
+  const drop = () => { if (my !== gen) return; phase = 'fall'; t0 = performance.now(); const id = tryId;
+    const fall = now => {   // keeps falling (out of sight) after a miss, until a new try starts
+      if (my !== gen || id !== tryId || phase === 'caught') return;
+      const t = (now - t0) / 1000, cm = 490 * t * t; place(Math.min(cm, 90));
+      if (phase === 'fall' && cm > LEN) { R.push(null); bad(); say('ru_missed'); msg('Too slow! The ruler fell past your fingers. That try counts as missed.', 'bad'); after(); }
+      if (cm < 90) nextFrame(fall);
+    };
+    nextFrame(fall); };
+  const grab = e => {
+    if (e) e.preventDefault();
+    if (phase === 'idle') return start();
+    if (phase === 'wait') { clearTimeout(timer); phase = 'idle'; bad(); say('ru_early'); msg('Too early! Wait until the ruler starts to fall. Try again.', 'bad'); btn.textContent = 'Start again'; btn.className = 'btn main catch'; return; }
+    if (phase !== 'fall') return;
+    const t = (performance.now() - t0) / 1000, cmExact = 490 * t * t, cm = Math.round(cmExact);
+    phase = 'caught'; place(cmExact); good(); say('ru_caught');
+    const s = secs(cm); R.push({cm, t: s}); hi(cm);
+    msg(`Caught at <b>${cm} cm</b>. ${cm <= 30 ? `The table says <b>${fmt(s)}</b>.` : `That is past the end of the table: about <b>${fmt(s)}</b>.`}`, 'ok');
+    after();
+  };
+  const after = () => {
+    showTries();
+    if (phase === 'fall') phase = 'missed';
+    if (R.length < TRIES) { btn.textContent = `Next try (${R.length + 1} of ${TRIES})`; btn.className = 'btn main catch';
+      const p = phase; setTimeout(() => { if (phase === p) phase = 'idle'; }, 600); return; }
+    btn.disabled = true; btn.textContent = 'Test finished';
+    const ok = R.filter(Boolean), avg = ok.length ? ok.reduce((a, r) => a + r.t, 0) / ok.length : 0;
+    setTimeout(() => {
+      say('ru_avg');
+      msg(ok.length ? `Average = add your times and divide by how many: (${ok.map(r => r.t.toFixed(3)).join(' + ')}) ÷ ${ok.length} = <b>${fmt(avg)}</b>. Try again with your other hand some time and compare!` : 'Every try was missed. Screen tests are harder than a real ruler, because your finger has to press the screen. Play again and keep your finger ready!', 'info');
+      quiz();
+    }, 900);
+  };
+  btn.addEventListener('pointerdown', grab);
+  btn.addEventListener('click', e => { if (e.detail === 0) grab(e); });   // keyboard Enter on the button
+  keyH = e => { if (e.code === 'Space' && !e.repeat) grab(e); }; addEventListener('keydown', keyH);
+  showTries();
+  function quiz() {
+    let a = 5 + (Math.random() * 10 | 0), b = 16 + (Math.random() * 12 | 0);
+    const look = cm => { const opts = shuffle([cm, cm - 3, cm + 3]); return [opts.map(c => fmt(TABLE[c])), opts.indexOf(cm)]; };
+    const QS = [[`The ruler fell ${a} cm. Use the table: what is the reaction time?`, ...look(a)],
+      [`The ruler fell ${b} cm. What is the reaction time?`, ...look(b)],
+      ['Ali caught the ruler at 8 cm. Sara caught it at 20 cm. Who reacted faster?', ['Ali', 'Sara', 'They were the same'], 0],
+      ['Why do we repeat the test and take an average?', ['To make the result more reliable', 'To make the ruler fall faster', 'To make the hand tired'], 0]];
+    let q = 0, score = 1; setScore(score, total);
+    const show = () => mcq($('q'), `Question ${q + 1} of ${QS.length}`, QS[q][0], QS[q][1], QS[q][2], ok => {
+      if (ok) score++; setScore(score, total);
+      if (q < 2) hi(q ? b : a);
+      $('fb').innerHTML = `<div class="row" style="margin-top:10px"><button class="btn main" id="next">${q < QS.length - 1 ? 'Next' : 'See results'}</button></div>`;
+      $('next').onclick = () => { q++; q < QS.length ? show() : finish(st, score, total, `Your <b>reaction time</b> is the time between seeing something and moving. The further the ruler falls, the slower you were. Repeating the test and taking an <b>average</b> gives a more reliable result.`); };
+      $('next').focus();
+    });
+    show();
+  }
+}
+
+// ===================== ZOOM IN =====================
+function zoom(st) {
+  const PICS = [
+    {id: 'spine', tab: '🧠 Brain and spinal cord', w: 420, h: 796, tall: true, alt: 'The brain with the spinal cord hanging down inside the backbone, and nerves branching out',
+     spots: [['brain', .45, .12], ['spinal cord', .505, .355], ['backbone', .52, .70], ['nerves', .22, .62]],
+     qs: [['Which two parts make the central nervous system?', ['the brain and the spinal cord', 'the brain and the nerves', 'the backbone and the nerves']],
+          ['What protects the soft spinal cord?', ['the backbone', 'the skin', 'the nerves']]]},
+    {id: 'bundle', tab: '🧵 A nerve', w: 900, h: 483, alt: 'A nerve cut open: many nerve fibres bundled together inside a cover',
+     spots: [['nerve', .30, .33], ['nerve fibres', .70, .65], ['cover', .51, .62, 'u']],
+     qs: [['What is a nerve?', ['a bundle of many nerve fibres', 'one single cell', 'a kind of muscle']],
+          ['How do signals travel along nerve fibres?', ['as pulses of electricity', 'as drops of water', 'as sound waves']]]},
+    {id: 'motor', tab: '⚡ A motor neurone', w: 900, h: 366, alt: 'A motor neurone: a cell body, a long nerve fibre and muscle fibres at the end',
+     spots: [['cell body', .218, .488], ['nerve fibre', .488, .469], ['muscle fibres', .869, .513]],
+     qs: [['Where does a motor neurone carry signals?', ['from the brain or spinal cord to a muscle', 'from the skin to the brain', 'from the eyes to the ears']],
+          ['What happens when the signal reaches the muscle?', ['the muscle contracts and moves', 'the muscle feels pain', 'the signal goes back to the skin']]]}];
+  const total = PICS.reduce((a, p) => a + p.qs.length, 0);
+  const seen = PICS.map(p => new Set()), answered = PICS.map(() => 0);
+  let score = 0, cur = 0, said = false;
+  frame(st, `<div class="ask">Zoom in on the nervous system.<small>Pick a picture, tap every number to find out what it is, then answer the questions.</small></div>
+    <div class="tabs" role="tablist">${PICS.map((p, i) => `<button class="btn" role="tab" data-i="${i}">${p.tab}<span class="seen" id="ok${i}"></span></button>`).join('')}</div><div id="zbox"></div>`);
+  setScore(0, total);
+  document.querySelectorAll('.tabs .btn').forEach(b => b.onclick = () => show(+b.dataset.i));
+  const allDone = () => answered.every((n, i) => n === PICS[i].qs.length);
+  function show(i) {
+    cur = i; const P = PICS[i];
+    document.querySelectorAll('.tabs .btn').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i));
+    $('zbox').innerHTML = `<div class="zoom${P.tall ? ' tall' : ''}"><div class="zpic"><img src="img/${P.id}.webp" width="${P.w}" height="${P.h}" alt="${P.alt}">
+      ${P.spots.map(([n, x, y], k) => `<button class="spot hot" data-k="${k}" style="left:${x * 100}%;top:${y * 100}%" aria-label="Part ${k + 1}">${k + 1}</button>`).join('')}</div>
+      <div class="side"><div id="msg"></div><div id="q"></div></div></div>`;
+    const tagFor = k => { const [n, x, y] = P.spots[k], s = document.querySelector(`.zpic .spot[data-k="${k}"]`);
+      s.classList.remove('hot'); s.classList.add('seen');
+      const up = P.spots[k][3] === 'u';
+      if (!document.querySelector(`.zpic .tag[data-k="${k}"]`)) s.parentElement.insertAdjacentHTML('beforeend', `<span class="tag d" data-k="${k}" style="left:${x * 100}%;top:calc(${y * 100}% ${up ? '- 46px' : '+ 18px'})">${esc(n)}</span>`); };
+    seen[i].forEach(tagFor);
+    document.querySelectorAll('.zpic .spot').forEach(s => s.onclick = () => {
+      const k = +s.dataset.k; seen[i].add(k); tagFor(k); tone(700, .1);
+      say(`z_${P.id}_${k}`); msg(`<b>${esc(P.spots[k][0])}</b>: ${esc(SAY[`z_${P.id}_${k}`])}`);
+      if (seen[i].size === P.spots.length && answered[i] === 0 && !$('opts')) setTimeout(() => ask(i), 400);
+    });
+    if (answered[i] === P.qs.length) msg('You finished this picture. ' + (allDone() ? '' : 'Try another one!'), 'ok');
+    else if (seen[i].size === P.spots.length) ask(i);
+    else { msg('Tap each number on the picture.'); if (!said) { said = true; say('z_tap'); } }
+  }
+  function ask(i) {
+    if (cur !== i) return;
+    const P = PICS[i], [q, opts] = P.qs[answered[i]], sh = shuffle(opts);
+    mcq($('q'), `Question ${answered[i] + 1} of ${P.qs.length}`, q, sh, sh.indexOf(opts[0]), ok => {
+      if (ok) score++; answered[i]++; setScore(score, total);
+      const last = answered[i] === P.qs.length;
+      if (last) $('ok' + i).textContent = '✓';
+      const nxt = PICS.findIndex((p, j) => answered[j] < p.qs.length);
+      $('fb').innerHTML = `<div class="row" style="margin-top:10px"><button class="btn main" id="next">${!last ? 'Next question' : nxt < 0 ? 'See results' : 'Next picture'}</button></div>`;
+      $('next').onclick = () => { if (!last) ask(i); else if (nxt < 0) finish(st, score, total, 'The <b>spinal cord</b> runs from the base of the brain down inside the <b>backbone</b>. A <b>nerve</b> is a bundle of nerve fibres. A <b>motor neurone</b> carries signals from the brain or spinal cord to a muscle.'); else show(nxt); };
+      $('next').focus();
+    });
+  }
+  show(0);
+}
+
+// ===================== 4. LABEL IT =====================
+function label(st) {
+  // [name, where, x, y (px on its picture), side of the tag]
+  const Z = [['brain', 'body', 283, 62, 'r'], ['spinal cord', 'body', 281, 400, 'r'], ['nerve', 'body', 227, 745, 'l'], ['skin', 'body', 474, 640, 'l'],
+             ['cell body', 'neur', .267, .463, 'd'], ['nerve fibre', 'neur', .64, .48, 'd']];
+  const pos = z => z[1] === 'body' ? [z[2] / W, z[3] / H] : [z[2], z[3]];
+  const spot = (z, i) => { const [x, y] = pos(z); return `<button class="spot" data-i="${i}" style="left:${x * 100}%;top:${y * 100}%" aria-label="Part ${i + 1}">${i + 1}</button>`; };
+  frame(st, `<div class="ask">Tap a name, then tap its number on the pictures.<small>The big picture shows the nervous system. The small one shows a single neurone (nerve cell).</small></div>
+    <div class="words" id="bank">${shuffle(Z.map(z => z[0])).map(m => `<button class="word" data-m="${esc(m)}">${esc(m)}</button>`).join('')}</div>
+    <div class="labgrid"><div>${bodyFig(1, '', Z.map((z, i) => z[1] === 'body' ? spot(z, i) : '').join(''))}</div>
+      <div class="side"><div class="neur" id="neurfig"><img src="img/neurone.webp" width="900" height="378" alt="One neurone: a cell body with short branches and one long nerve fibre">${Z.map((z, i) => z[1] === 'neur' ? spot(z, i) : '').join('')}</div>
+        <div class="msg info">A <b>neurone</b> is a nerve cell. Its long, thin <b>nerve fibre</b> carries signals. Many nerve fibres bundled together make a <b>nerve</b>.</div><div id="msg"></div></div></div>`);
+  let sel = null, score = 0, placed = 0; const tried = new Set();
+  setScore(0, Z.length);
+  document.querySelectorAll('#bank .word').forEach(b => b.onclick = () => { sel = b; document.querySelectorAll('#bank .word').forEach(x => x.classList.toggle('sel', x === b)); say(wid(b.dataset.m)); document.querySelectorAll('.spot:not(.done)').forEach(s => s.classList.add('hot')); });
+  document.querySelectorAll('.spot').forEach(s => s.onclick = () => {
+    if (!sel || s.classList.contains('done')) return;
+    const z = Z[+s.dataset.i], m = z[0];
+    if (sel.dataset.m === m) {
+      if (!tried.has(m)) score++; placed++; good();
+      s.classList.add('done'); s.textContent = '✓';
+      const [x, y] = pos(z), side = z[4];
+      const css = side === 'd' ? `left:${x * 100}%;top:calc(${y * 100}% + 20px)` : side === 'r' ? `top:${y * 100}%;left:calc(${x * 100}% + 18px)` : `top:${y * 100}%;right:calc(${(1 - x) * 100}% + 18px)`;
+      s.parentElement.insertAdjacentHTML('beforeend', `<span class="tag ${side === 'd' ? 'd' : ''}" style="${css}">${esc(m)}</span>`);
+      sel.classList.add('used'); sel.classList.remove('sel'); sel = null;
+      document.querySelectorAll('.spot').forEach(x => x.classList.remove('hot'));
+      setScore(score, Z.length);
+      if (placed === Z.length) setTimeout(() => finish(st, score, Z.length, 'The <b>brain</b> and <b>spinal cord</b> are the central nervous system. <b>Nerves</b> carry signals between them and the rest of the body. Your <b>skin</b> is a sense organ. A neurone has a <b>cell body</b> and a long <b>nerve fibre</b>.'), 1000);
+    } else {
+      tried.add(sel.dataset.m); bad(); s.classList.add('bad'); setTimeout(() => s.classList.remove('bad'), 500);
+      sel.classList.remove('shake'); void sel.offsetWidth; sel.classList.add('shake');
+    }
+  });
+}
+
+// ===================== 5. VOLUNTARY OR AUTONOMIC? =====================
+function sort(st) {
+  const ITEMS = [['⚽', 'v', 'You decide when and how hard to kick.'], ['✍️', 'v', 'You choose the letters and move the pencil.'], ['🧪', 'v', 'You choose each step, and your senses help you work safely.'],
+    ['🚗', 'v', 'The driver chooses to steer and brake, using their eyes and ears.'], ['👋', 'v', 'You decide to wave.'],
+    ['🔪', 'a', 'A reflex! Your hand moves away before you feel the pain.'], ['💥', 'a', 'A loud sound makes you jump before you think. That is a reflex.'],
+    ['👁️', 'a', 'Blinking protects your eye. It happens by itself.'], ['❤️', 'a', 'Your heart beats all day and night without you thinking about it.'], ['🤧', 'a', 'A sneeze happens by itself to clear your nose.']];
+  const order = shuffle(ITEMS.map((_, i) => i)); let n = 0, score = 0;
+  const show = () => {
+    const i = order[n], [em] = ITEMS[i];
+    frame(st, `<div class="ask">${n + 1} of ${order.length}: Is it voluntary or autonomic?<small>Voluntary = you choose to do it. Autonomic = it happens by itself, without you deciding.</small></div>
+      <div class="scard"><span class="em" aria-hidden="true">${em}</span><b>${esc(SAY['so_' + i])}</b><button class="sound" id="snd" aria-label="Listen">🔊</button></div>
+      <div class="two"><button class="btn" data-a="v">🙋 Voluntary<small>I choose to do it</small></button><button class="btn" data-a="a">⚡ Autonomic<small>it happens by itself</small></button></div><div id="msg"></div>`);
+    setScore(score, order.length); say('so_' + i);
+    $('snd').onclick = () => say('so_' + i);
+    document.querySelectorAll('.two .btn').forEach(b => b.onclick = () => {
+      const want = ITEMS[i][1], ok = b.dataset.a === want; if (ok) score++; setScore(score, order.length);
+      ok ? good() : bad(); say(want === 'v' ? 'vol' : 'auto');
+      document.querySelectorAll('.two .btn').forEach(x => { x.disabled = true; if (x.dataset.a === want) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
+      msg(`${ok ? 'Yes!' : 'Not quite.'} <b>${want === 'v' ? 'Voluntary' : 'Autonomic'}</b>. ${esc(ITEMS[i][2])} <button class="btn main" id="next" style="margin-left:8px">${n < order.length - 1 ? 'Next' : 'See results'}</button>`, ok ? 'ok' : 'bad');
+      $('next').onclick = () => { n++; n < order.length ? show() : finish(st, score, order.length, '<b>Voluntary</b> actions are ones you choose, like writing or kicking a ball. <b>Autonomic</b> actions happen by themselves, like your heartbeat. A <b>reflex</b> is a fast autonomic action that keeps you safe.'); };
+      $('next').focus();
+    });
+  };
+  show();
+}
+
+// ===================== 6. KEY WORDS QUIZ =====================
+function words(st) {
+  const P = [['Your ', 'nervous system'], [' is made of millions of nerve cells called ', 'neurones'], ['. The ', 'brain'], [' is the control centre. Actions you choose to do, like kicking a ball, are ', 'voluntary'],
+    ['. Actions that happen without you deciding, like your heartbeat, are ', 'autonomic'], ['. A ', 'reflex'], [' is a very fast automatic action that keeps you safe. The time between noticing something and moving is your ', 'reaction time'], ['.', null]];
+  const KW = P.filter(p => p[1]).map(p => p[1]);
+  let score = 0, filled = 0, sel = null; const tried = new Set();
+  frame(st, `<div class="ask">Part 1: fill the gaps.<small>Tap a key word, then tap its gap.</small></div>
+    <div class="words" id="bank">${shuffle(KW).map(w => `<button class="word" data-w="${w}">${w}</button>`).join('')}</div>
+    <div class="para">${P.map(([t, g], k) => esc(t) + (g ? `<button class="gap" data-k="${k}">?</button>` : '')).join('')}</div><div id="quiz"></div>`);
+  const total = KW.length + 6; setScore(0, total);
+  document.querySelectorAll('#bank .word').forEach(b => b.onclick = () => { sel = b; document.querySelectorAll('#bank .word').forEach(x => x.classList.toggle('sel', x === b)); say(wid(b.dataset.w)); });
+  document.querySelectorAll('.gap').forEach(g => g.onclick = () => {
+    if (!sel || g.classList.contains('ok')) return;
+    const want = P[+g.dataset.k][1];
+    if (sel.dataset.w === want) { if (!tried.has(want)) score++; filled++; g.textContent = want; g.classList.add('ok'); sel.classList.add('used'); sel = null; good(); setScore(score, total); if (filled === KW.length) setTimeout(quiz, 700); }
+    else { tried.add(sel.dataset.w); bad(); sel.classList.remove('shake'); void sel.offsetWidth; sel.classList.add('shake'); }
+  });
+  function quiz() {
+    const QS = [['What are the two parts of the central nervous system?', ['the brain and the spinal cord', 'the heart and the lungs', 'the eyes and the ears'], 0],
+      ['Which cells carry signals from the central nervous system to the muscles?', ['sensory neurones', 'motor neurones', 'muscle cells'], 1],
+      ['Is a reflex voluntary or autonomic?', ['voluntary', 'autonomic'], 1],
+      ['How do signals travel along the nerves?', ['as tiny drops of blood', 'as pulses of electricity', 'as sound waves'], 1],
+      ['Where does the spinal cord run?', ['from the base of the brain down the spine', 'from the heart to the feet', 'along the arms'], 0],
+      ['You pull your hand off a hot pan. When do you feel the pain?', ['before your arm moves', 'after your arm moves', 'you never feel it'], 1]];
+    let q = 0;
+    const show = () => mcq($('quiz'), `Part 2: Check your progress (${q + 1} of ${QS.length})`, QS[q][0], QS[q][1], QS[q][2], ok => {
+      if (ok) score++; setScore(score, total);
+      $('fb').innerHTML = `<div class="row" style="margin-top:10px"><button class="btn main" id="next">${q < QS.length - 1 ? 'Next' : 'See results'}</button></div>`;
+      $('next').onclick = () => { q++; q < QS.length ? show() : finish(st, score, total, 'Key words: <b>nervous system, neurones, brain, voluntary, autonomic, reflex, reaction time</b>. The brain and spinal cord are the <b>central nervous system</b>.'); };
+      $('next').focus();
+    });
+    show();
+  }
+}
+
+home();
+</script>
+
+</body>
+</html>
