@@ -16,7 +16,7 @@ img{max-width:100%}
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
 <style>
 /* Layout: the textbook's "Rules of divisibility" box — a teal frame, the nine rules as tappable cards, a number made of
    digit tiles that light up when a rule looks at them. Grades 4–5 ESL: short sentences, everything read aloud. */
@@ -126,6 +126,22 @@ nav.modes button[aria-current="true"] { border-color: var(--teal); background: v
 .burst { position: fixed; pointer-events: none; font-size: 1.6rem; animation: fly 1s ease-out forwards; z-index: 5; }
 @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
 @keyframes fly { to { transform: translate(var(--dx), var(--dy)) scale(.6); opacity: 0; } }
+/* meme pop-ups: original, kid-safe captions in the classic big-white-letters style */
+.meme { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 16px; width: min(210px, 56vw); z-index: 6; padding: 0;
+  border: 4px solid #fff; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  animation: memeIn .4s cubic-bezier(.3,1.6,.5,1); }
+.meme.out { animation: memeOut .3s ease-in forwards; }
+.meme .pic { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: var(--bg); }
+.meme .big { font-size: min(100px, 26vw); line-height: 1; animation: wob 1.1s ease-in-out infinite; }
+.meme .prop { position: absolute; right: 10%; top: 34%; font-size: min(42px, 11vw); animation: wob 1.1s ease-in-out infinite reverse; }
+.meme .cap { position: absolute; left: 6px; right: 6px; margin: 0; text-align: center; color: #fff; text-transform: uppercase;
+  font-family: "Anton", Impact, "Arial Black", sans-serif; font-weight: 400; letter-spacing: .5px; line-height: 1.08; font-size: min(1.32rem, 5.4vw);
+  text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 0 2px 0 #000, 0 -2px 0 #000, 2px 0 0 #000, -2px 0 0 #000; }
+.meme .top { top: 6px; } .meme .bot { bottom: 6px; }
+@media (max-width: 560px) { .meme { left: 0; right: 0; margin: 0 auto; bottom: 12px; } }
+@keyframes memeIn { from { transform: scale(.3) rotate(-12deg); opacity: 0; } }
+@keyframes memeOut { to { transform: scale(.6) translateY(40px); opacity: 0; } }
+@keyframes wob { 50% { transform: rotate(-7deg) scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 
@@ -135,7 +151,7 @@ nav.modes button[aria-current="true"] { border-color: var(--teal); background: v
       <h1>Divisibility <span>Detective</span></h1>
       <p class="sub">Rules of divisibility for 2 to 10. Grades 4–5.</p>
     </div>
-    <div class="tools"><a class="back-all" href="../">&larr; All games</a>
+    <div class="tools"><button class="sound" id="memeBtn" aria-pressed="true"><span aria-hidden="true">😂</span> <span id="memeLbl">Memes on</span></button><a class="back-all" href="../">&larr; All games</a>
 <style>.back-all{font-weight:700;font-size:15px;color:var(--teal);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--teal)}</style>
     <button class="sound" id="soundBtn" aria-pressed="true"><span aria-hidden="true">🔊</span> <span id="soundLbl">Sound on</span></button></div>
   </header>
@@ -176,24 +192,19 @@ const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 const divsOf = n => DIVS.filter(d => n % d === 0);
 const digitSum = n => String(n).split("").reduce((s, c) => s + +c, 0);
 
-/* ---------- sound: Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py), browser voice as fallback ---------- */
+/* ---------- sound: recorded Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py) only; no browser voice ---------- */
 const L = (id, text) => ({ id, text });
-let voice = null;
-function loadVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny/i.test(v.name)) || vs[0] || null; } catch (e) {} }
-if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
 let playToken = 0, curAudio = null;
-function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) {} }
+function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } }
 function say(...parts) {
   stopSpeech(); if (!soundOn) return;
   const tok = playToken;
   const next = i => {
     if (tok !== playToken || i >= parts.length) return;
-    const p = parts[i]; let done = false, fell = false;
+    const p = parts[i]; let done = false;
     const go = () => { if (done) return; done = true; setTimeout(() => next(i + 1), 150); };
-    const fallback = () => { if (fell || done || tok !== playToken) return; fell = true;
-      try { const u = new SpeechSynthesisUtterance(p.text); if (voice) u.voice = voice; u.rate = .9; u.onend = go; u.onerror = go; speechSynthesis.speak(u); } catch (e) { go(); } };
     const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
-    a.onended = go; a.onerror = fallback; a.play().catch(fallback);
+    a.onended = a.onerror = go; a.play().catch(go);
   };
   next(0);
 }
@@ -228,6 +239,94 @@ document.getElementById("soundBtn").addEventListener("click", e => {
   document.getElementById("soundLbl").textContent = soundOn ? "Sound on" : "Sound off";
   if (!soundOn) stopSpeech();
 });
+
+/* ---------- memes: [picture, prop, top line, bottom line, background] ---------- */
+const MEMES = {
+  right: [
+    ["🐶", "😎", "the number tried to hide", "detective: i see you"],
+    ["🐱", "🧠", "my brain right now", "running at 100%"],
+    ["🦖", "✅", "rawr means", "that was correct"],
+    ["🐸", "☕", "calculator?", "no thanks, i know the rules"],
+    ["🐼", "🎉", "me after that answer", "happy roll"],
+    ["🦉", "🔍", "who solved it?", "hoo hoo... you did"],
+    ["🐹", "💪", "small hamster", "big math skills"],
+    ["🐧", "🕺", "when you get it right", "victory waddle"],
+    ["🐵", "🤓", "teacher: that's hard", "me: easy peasy"],
+    ["🦁", "👑", "king of", "divisibility"],
+  ],
+  wrong: [
+    ["🐱", "😳", "me: says yes", "the number: actually no"],
+    ["🐌", "⏳", "brain loading...", "please try again"],
+    ["🦆", "🤔", "wait a minute...", "that's not it"],
+    ["🙈", "🔢", "oops!", "the digits tricked me"],
+    ["🐧", "🍌", "slipped on a digit", "get up, try again"],
+    ["🐹", "😮", "plot twist:", "it wasn't that one"],
+    ["🦥", "💤", "still waking up", "the next one is mine"],
+    ["🐶", "❓", "me looking at", "the last digit again"],
+    ["🐸", "🫠", "that answer", "melted a bit"],
+  ],
+  streak: [
+    ["🕵️", "🔥", "3 in a row!", "detective on fire"],
+    ["🚀", "⭐", "5 in a row!", "to the moon"],
+    ["🦸", "💥", "7 in a row!", "super detective"],
+    ["🏆", "🎯", "10 in a row!", "case closed"],
+  ],
+  d: {
+    2: ["🦆", "2️⃣", "even last digit?", "easy. next."],
+    3: ["🐢", "➕", "adding all the digits", "slow but correct"],
+    4: ["🐙", "👀", "only the last two digits", "the other digits: 😢"],
+    5: ["🐒", "🖐️", "ends in 0 or 5?", "high five!"],
+    6: ["🦄", "✌️", "even and divisible by 3", "two rules, one boss"],
+    7: ["🐉", "🗺️", "the rule for 7", "is a whole adventure"],
+    8: ["🕷️", "😴", "last three digits", "the rest can take a nap"],
+    9: ["🦉", "9️⃣", "digit sum is 9, 18, 27...", "i see what you did"],
+    10: ["🐧", "🔟", "ends in zero", "ten out of ten"],
+  },
+  endTop: [["🐱", "🏆", "all correct?", "legend status"], ["🐶", "🥇", "perfect score", "dog-tective of the year"]],
+  endGood: [["🐼", "⭐", "not bad", "not bad at all"], ["🐸", "👍", "good job", "now do it again"]],
+  endLow: [["🐨", "💛", "it's ok", "detectives practise too"], ["🐢", "🏁", "slow and steady", "wins the race"]],
+};
+const MEME_BG = ["#ffcf5c", "#7fd3ff", "#ff9fb3", "#a8e6a1", "#c7b2ff", "#ffb36b", "#8fe3d4"];
+const MEME_KEY = "divisibility-detective-memes";
+let memesOn = true, memeEl = null, memeTimer = 0;
+try { memesOn = localStorage.getItem(MEME_KEY) !== "off"; } catch (e) {}
+const bags = {};
+function draw(name, list) { /* shuffled bag: no repeats until the list runs out */
+  if (!bags[name] || !bags[name].length) bags[name] = shuffle(list);
+  return bags[name].pop();
+}
+function hideMeme() {
+  clearTimeout(memeTimer); const el = memeEl; memeEl = null; if (!el) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return el.remove();
+  el.classList.add("out"); setTimeout(() => el.remove(), 300);
+}
+function showMeme([pic, prop, top, bot]) {
+  if (!memesOn) return;
+  hideMeme();
+  const el = document.createElement("button"); el.className = "meme"; el.type = "button";
+  const end = t => /[.!?:]$/.test(t) ? t : t + "."; el.setAttribute("aria-label", `Meme: ${end(top)} ${end(bot)} Tap to close.`);
+  el.style.setProperty("--bg", pick(MEME_BG));
+  el.innerHTML = `<div class="pic"><span class="big" aria-hidden="true">${pic}</span><span class="prop" aria-hidden="true">${prop}</span>
+    <p class="cap top" aria-hidden="true">${top}</p><p class="cap bot" aria-hidden="true">${bot}</p></div>`;
+  el.addEventListener("click", hideMeme);
+  document.body.appendChild(el); memeEl = el;
+  memeTimer = setTimeout(hideMeme, 3200);
+}
+/* After each answer: a streak meme at 3/5/7/10 in a row, else a rule meme (sometimes) or a general one. */
+function answerMeme(ok, d) {
+  if (!ok) return showMeme(draw("wrong", MEMES.wrong));
+  const at = { 3: 0, 5: 1, 7: 2, 10: 3 }[game.streak];
+  if (at !== undefined) return showMeme(MEMES.streak[at]);
+  if (d && Math.random() < .5) return showMeme(MEMES.d[d]);
+  showMeme(draw("right", MEMES.right));
+}
+document.getElementById("memeBtn").addEventListener("click", e => {
+  memesOn = !memesOn; e.currentTarget.setAttribute("aria-pressed", memesOn);
+  document.getElementById("memeLbl").textContent = memesOn ? "Memes on" : "Memes off";
+  try { localStorage.setItem(MEME_KEY, memesOn ? "on" : "off"); } catch (e) {}
+  if (!memesOn) hideMeme();
+});
+if (!memesOn) { document.getElementById("memeBtn").setAttribute("aria-pressed", "false"); document.getElementById("memeLbl").textContent = "Memes off"; }
 
 /* ---------- the rules, worked out on a number ---------- */
 /* Which digits a rule looks at (index from the right, 0 = last digit). */
@@ -273,7 +372,7 @@ const workHTML = (n, d) => { const w = work(n, d); return `${w.steps.map(t => `<
 const navBtns = [...document.querySelectorAll("nav.modes button")];
 navBtns.forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
 function setMode(m) {
-  stopSpeech(); navBtns.forEach(b => b.setAttribute("aria-current", b.dataset.mode === m));
+  stopSpeech(); hideMeme(); navBtns.forEach(b => b.setAttribute("aria-current", b.dataset.mode === m));
   ({ learn: renderLearn, yesno: startYesNo, all: startAll, missing: startMissing })[m]();
 }
 
@@ -312,8 +411,9 @@ function hud(total) {
     `<span class="dot ${game.results[k] === true ? "ok" : game.results[k] === false ? "no" : k === game.i ? "now" : ""}"></span>`).join("")}</div>
     <span class="score">⭐ ${game.score} / ${total}</span></div>`;
 }
-function mark(ok) {
+function mark(ok, d) {
   game.results[game.i] = ok; if (ok) game.score++;
+  game.streak = ok ? (game.streak || 0) + 1 : 0; answerMeme(ok, d);
   document.querySelector(".score").textContent = `⭐ ${game.score} / ${ROUND[game.mode]}`;
   view.querySelectorAll(".dot")[game.i].className = "dot " + (ok ? "ok" : "no");
 }
@@ -321,7 +421,7 @@ function nextButton(render) {
   const last = game.i === ROUND[game.mode] - 1;
   document.getElementById("nextWrap").innerHTML = `<button class="next" id="nextBtn">${last ? "See my stars" : "Next"} →</button>`;
   const nb = document.getElementById("nextBtn"); nb.focus({ preventScroll: true });
-  nb.addEventListener("click", () => { game.i++; render(); });
+  nb.addEventListener("click", () => { hideMeme(); game.i++; render(); });
 }
 
 /* Yes or no: one number, one rule. */
@@ -346,7 +446,7 @@ function renderYesNo() {
     const yes = n % d === 0, ok = (btn.dataset.o === "1") === yes;
     view.querySelectorAll(".choice").forEach(b => { b.disabled = true; if ((b.dataset.o === "1") === yes) b.classList.add("right"); });
     if (!ok) { btn.classList.add("wrong"); game.missed.push(`${fmt(n)} ÷ ${d}: ${work(n, d).steps.join(" ")}`); } else burst(btn);
-    tone(ok); mark(ok);
+    tone(ok); mark(ok, d);
     view.querySelector(".num").outerHTML = numTiles(n, looksAt(n, d));
     const fb = document.getElementById("fb"); fb.hidden = false;
     fb.innerHTML = `<p class="verdict ${ok ? "ok" : "no"}" style="font-size:1.5rem">${ok ? "Well done!" : "Oops!"}</p><p class="rule">${RULES[d]}</p>${workHTML(n, d)}`;
@@ -431,7 +531,7 @@ function renderMissing() {
     view.querySelectorAll(".key").forEach(x => { x.disabled = true; if (q.works.includes(+x.dataset.k)) x.classList.add(+x.dataset.k === k ? "right" : "missed"); });
     const list = q.works.length === 1 ? `Only ${q.works[0]} works.` : `These digits work: ${q.works.join(", ")}.`;
     if (!ok) { b.classList.add("wrong"); game.missed.push(`${fmt(withDigit(q, k))} is not divisible by ${q.d}. ${list}`); } else burst(b);
-    tone(ok); mark(ok);
+    tone(ok); mark(ok, q.d);
     view.querySelector(".num").outerHTML = numTiles(full, looksAt(full, q.d));
     const fb = document.getElementById("fb"); fb.hidden = false;
     fb.innerHTML = `<p class="verdict ${ok ? "ok" : "no"}" style="font-size:1.5rem">${ok ? "Well done!" : "Oops!"}</p><p class="work">${list}</p><p class="rule">${RULES[q.d]}</p>${workHTML(full, q.d)}`;
@@ -452,6 +552,7 @@ function renderEnd() {
     ${game.missed.length ? `<div class="explain" style="text-align:left;max-width:560px;width:100%"><b>Remember:</b>${game.missed.map(m => `<p>${m}</p>`).join("")}</div>` : ""}
     <button class="next" id="again">Play again</button></div>`;
   say(L(msgId, msg), L(`score_${n}_${total}`, `You got ${n} out of ${total}.`));
+  setTimeout(() => showMeme(draw("end" + stars, stars === 3 ? MEMES.endTop : stars === 2 ? MEMES.endGood : MEMES.endLow)), 400);
   const mode = game.mode;
   document.getElementById("again").addEventListener("click", () => setMode(mode));
 }
