@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Math Word Hop · Phonics Fun</title>
+<meta name="description" content="Math game for Grade 1: learn the words add, take away, together, more than, fewer, less, same, equal, difference and how many, then pop balloons and hop frogs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Grade 1 math words: how many, add, together, take away, more than, fewer, less, same, equal, difference.
+   Learn the words with pictures, then two action games: Balloon Pop (pop the missing word) and Frog Hop (hop to the answer).
+   The counting pictures in img/ are the semi-realistic pictures from Who Eats What? and Bug Lab (prep_images.py). */
+:root {
+  --page: #e6f4fb; --sheet: #fffefa; --ink: #1e2b3a; --ink-soft: #566577; --line: #d5e6ef;
+  --pond: #1b78b5; --pond-bg: #dcefff; --lily: #3c9a3e; --lily-bg: #e1f4dc; --sun: #e99a1c; --berry: #d6457a;
+  --good: #2e9a55; --good-bg: #dcf4e4; --bad: #d1453b; --bad-bg: #fde4e0;
+  --on-accent: #ffffff; --shadow: rgba(20,50,80,.14);
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #0f1820; --sheet: #17232e; --ink: #eaf3fa; --ink-soft: #a8b8c6; --line: #2c3d4c;
+  --pond: #6cc0f5; --pond-bg: #183247; --lily: #7fd58a; --lily-bg: #1d3420; --sun: #ffc04d; --berry: #ff7fab;
+  --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
+  --on-accent: #0f1820; --shadow: rgba(0,0,0,.45); color-scheme: dark; } }
+html { background: var(--page); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 1.08rem; margin: 0;
+  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); padding-block: 20px 32px; overflow-x: hidden; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+img { -webkit-user-drag: none; user-select: none; }
+
+.sheet { position: relative; max-width: 960px; margin: 0 auto; background: var(--sheet); border: 6px solid var(--pond); border-radius: 22px;
+  box-shadow: 0 6px 24px var(--shadow); padding: clamp(14px, 3.5vw, 28px); display: grid; gap: 16px; min-width: 0; }
+.sheet::before { content: ""; position: absolute; inset: -6px -6px auto; height: 14px; border-radius: 22px 22px 0 0;
+  background: repeating-linear-gradient(90deg, var(--pond) 0 40px, var(--lily) 40px 80px, var(--sun) 80px 120px, var(--berry) 120px 160px); }
+.sheet > *, #view > * { min-width: 0; }
+#view { display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 6px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.1rem, 6.5vw, 2.8rem); line-height: 1; margin: 0; color: var(--pond); }
+h1 span { color: var(--lily); }
+.sub { margin: 6px 0 0; color: var(--ink-soft); }
+.sound { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
+.sound[aria-pressed="false"] { color: var(--ink-soft); }
+nav.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+nav.modes button { border: 2px solid var(--line); background: var(--sheet); border-radius: 16px; padding: 8px 6px; font-family: var(--f-display); font-weight: 700; font-size: 1.12rem; display: grid; justify-items: center; line-height: 1.15; }
+nav.modes button small { font-family: var(--f-body); font-weight: 400; font-size: .78rem; color: var(--ink-soft); }
+nav.modes button[aria-current="true"] { border-color: var(--pond); background: var(--pond-bg); box-shadow: inset 0 -4px 0 var(--pond); }
+.hear { border: 2px solid var(--line); background: var(--sheet); border-radius: 50%; width: 42px; height: 42px; display: inline-grid; place-items: center; font-size: 1.1rem; flex: none; padding: 0; }
+.tip { margin: 0; text-align: center; color: var(--ink-soft); }
+.btn { border: 0; background: var(--pond); color: var(--on-accent); border-radius: 999px; padding: 10px 22px; font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; }
+.btn.alt { background: transparent; color: var(--pond); border: 2px solid var(--pond); }
+
+/* learn */
+.wordgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+@media (max-width: 640px) { .wordgrid { grid-template-columns: repeat(2, 1fr); } }
+.wbtn { border: 2px solid var(--line); background: var(--sheet); border-radius: 14px; padding: 8px 4px; font-family: var(--f-display); font-weight: 700; font-size: 1.08rem; }
+.wbtn[aria-pressed="true"] { border-color: var(--lily); background: var(--lily-bg); box-shadow: inset 0 -4px 0 var(--lily); }
+.card { border: 2px solid var(--line); border-radius: 18px; padding: clamp(12px, 3vw, 20px); display: grid; gap: 10px; background: var(--sheet); }
+.lhead { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.lhead h2 { margin: 0; font-family: var(--f-display); font-size: clamp(1.9rem, 6vw, 2.5rem); color: var(--lily); line-height: 1; }
+.sent { margin: 0; text-align: center; font-size: 1.15rem; }
+.nav2 { display: flex; justify-content: space-between; gap: 10px; }
+
+/* picture scenes: always a white card so the painted pictures look right in light and dark mode */
+.scn { --it: 46px; background: #fff; color: #1e2b3a; border-radius: 16px; border: 2px solid var(--line); padding: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; min-height: 120px; }
+.game .scn { --it: 40px; min-height: 0; padding: 8px; }
+@media (max-width: 560px) { .scn { --it: 34px; } .game .scn { --it: 28px; } }
+.grp { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: calc(5 * var(--it) + 16px); }
+.grp.big { max-width: calc(5 * var(--it) * 1.35 + 16px); }
+.grp.big .it { width: calc(var(--it) * 1.35); height: calc(var(--it) * 1.35); }
+.it { width: var(--it); max-width: 100%; height: var(--it); display: grid; place-items: center; transition: transform .6s, opacity .6s; }
+.it img { max-width: 100%; max-height: 100%; }
+.op { font-family: var(--f-display); font-size: calc(var(--it) * 1.1); color: #1b78b5; line-height: 1; }
+.lasso { border: 3px dashed #3c9a3e; border-radius: 999px; padding: 10px 22px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: center; background: #f0f9ec; }
+.grp.tint { background: #fff3d6; border-radius: 12px; padding: 3px; }
+.it.gone { opacity: .35; transform: translate(14px, -16px) rotate(-12deg); filter: grayscale(1); }
+.it.gone::after { content: ""; }
+.away { font-family: var(--f-display); font-weight: 700; color: #d1453b; font-size: .95rem; }
+.rows { display: grid; gap: 6px; }
+.rows { width: min(100%, calc(10 * var(--it) + 60px)); }
+.row { display: grid; grid-template-columns: repeat(10, minmax(0, var(--it))); gap: 4px; padding: 4px 6px; border-radius: 12px; border: 3px solid transparent; }
+.row.hi { border-color: #e99a1c; background: #fff6e0; }
+.it.extra { background: #ffe0e8; border-radius: 10px; box-shadow: 0 0 0 2px #d6457a; }
+.it.blank { visibility: hidden; }
+.scn svg { width: min(100%, 420px); height: auto; max-height: 220px; }
+.game .scn svg { max-height: 160px; }
+.cap { margin: 0; text-align: center; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.5rem, 5vw, 2rem); color: var(--pond); line-height: 1.1; }
+
+/* games */
+.hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; color: var(--ink-soft); }
+.hud .stars { color: var(--sun); font-family: var(--f-display); font-size: 1.3rem; }
+.qbar { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.qtext { margin: 0; text-align: center; font-size: clamp(1.15rem, 4vw, 1.4rem); font-weight: 700; }
+.blank-w { display: inline-block; min-width: 3.2em; border-bottom: 3px solid var(--berry); color: var(--berry); text-align: center; font-family: var(--f-display); }
+.blank-w.filled { border-color: var(--good); color: var(--good); }
+.field { position: relative; overflow: hidden; border-radius: 18px; height: clamp(300px, 46vh, 380px); touch-action: manipulation; user-select: none; }
+.sky { background: radial-gradient(ellipse 90px 30px at 18% 22%, #fff 60%, transparent 62%), radial-gradient(ellipse 120px 34px at 76% 14%, #fff 60%, transparent 62%), linear-gradient(#a9dcff, #e9f7ff); }
+.pond { background: radial-gradient(ellipse 60px 12px at 20% 30%, rgba(255,255,255,.25) 60%, transparent 62%), radial-gradient(ellipse 80px 14px at 70% 60%, rgba(255,255,255,.2) 60%, transparent 62%), linear-gradient(#5bb5e3, #2777b4);
+  border-bottom: 34px solid #6a9b48; }
+.field.pond { height: clamp(330px, 50vh, 400px); }
+.mover { position: absolute; left: 0; top: 0; border: 0; background: none; padding: 0; will-change: transform; }
+.balloon { width: 96px; height: 150px; }
+.balloon svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.balloon span { position: absolute; left: 0; right: 0; top: 42px; text-align: center; font-family: var(--f-display); font-weight: 800; font-size: 1.18rem; line-height: 1; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); padding: 0 6px; }
+.balloon.popped { pointer-events: none; animation: pop .35s ease-out forwards; }
+@keyframes pop { 40% { transform: var(--pos) scale(1.25); opacity: 1; } 100% { transform: var(--pos) scale(1.6); opacity: 0; } }
+.bit { position: absolute; width: 10px; height: 10px; border-radius: 3px; pointer-events: none; animation: fly .7s ease-out forwards; }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(200deg); opacity: 0; } }
+.pad { width: 104px; height: 72px; }
+.pad svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pad span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-width: 46px; height: 46px; padding: 0 6px; border-radius: 999px; background: #fff; color: #1e2b3a;
+  display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 1.55rem; box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.pad span.word { font-size: 1.05rem; }
+.pad.ok span { background: #2e9a55; color: #fff; }
+.pad.sink { pointer-events: none; transition: opacity .6s; opacity: 0; }
+#frog { position: absolute; width: 124px; height: 100px; pointer-events: none; transition: left .5s ease-in-out, top .5s ease-in-out; z-index: 3; }
+#frog img { width: 100%; height: 100%; object-fit: contain; }
+#frog.flip img { transform: scaleX(-1); }
+#frog.jump { animation: hop .5s ease-in-out; }
+@keyframes hop { 50% { transform: scale(1.45) translateY(-12px); } }
+#frog.splash { animation: sinkf .7s ease-in forwards; }
+@keyframes sinkf { to { transform: translateY(24px) scale(.6); opacity: 0; } }
+.ripple { position: absolute; width: 20px; height: 8px; border: 3px solid rgba(255,255,255,.85); border-radius: 50%; pointer-events: none; animation: rip .8s ease-out forwards; }
+@keyframes rip { to { transform: scale(6); opacity: 0; } }
+.msg { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: rgba(255,255,255,.92); color: #1e2b3a; border-radius: 999px; padding: 4px 16px; font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; z-index: 4; pointer-events: none; }
+@media (max-width: 560px) {
+  .balloon { width: 82px; height: 130px; } .balloon span { font-size: 1rem; top: 36px; }
+  .pad { width: 88px; height: 62px; } .pad span { min-width: 40px; height: 40px; font-size: 1.3rem; }
+  #frog { width: 92px; height: 74px; }
+}
+
+/* finish */
+.finish { text-align: center; display: grid; gap: 10px; justify-items: center; }
+.finish .big { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.2rem, 8vw, 3rem); color: var(--sun); margin: 0; line-height: 1; }
+.finish p { margin: 0; }
+.row-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+</style>
+
+<div class="sheet">
+  <header>
+    <div>
+      <h1>Math <span>Word</span> Hop</h1>
+      <p class="sub">Grade 1 math words with pictures: count, add, take away and compare.</p>
+    </div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--pond);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--pond)}</style>
+    <button class="sound" id="soundBtn" aria-pressed="true">🔊 Sound on</button>
+  </header>
+  <nav class="modes" id="modes" aria-label="Games">
+    <button data-m="learn">📖 Learn<small>the 10 words</small></button>
+    <button data-m="pop">🎈 Balloon Pop<small>pop the missing word</small></button>
+    <button data-m="hop">🐸 Frog Hop<small>hop to the answer</small></button>
+  </nav>
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<script type="application/json" id="content">
+{
+  "items": [["carrot", "carrot", "carrots"], ["frog", "frog", "frogs"], ["ladybird", "ladybird", "ladybirds"],
+            ["butterfly", "butterfly", "butterflies"], ["bee", "bee", "bees"], ["mouse", "mouse", "mice"], ["rabbit", "rabbit", "rabbits"]],
+  "words": [
+    ["howmany", "How many?", "How many", {"k": "count", "n": 4, "it": "ladybird"}, "4 ladybirds",
+     "How many ladybirds? Count them: one, two, three, four. There are four ladybirds."],
+    ["add", "Add", "add", {"k": "add", "a": 3, "b": 2, "it": "carrot"}, "3 + 2 = 5",
+     "Add means put more with them. Three carrots add two carrots makes five carrots."],
+    ["together", "Together", "together", {"k": "tog", "a": 2, "b": 3, "it": "frog"}, "2 and 3 together make 5",
+     "Together means all of them in one group. Two frogs and three frogs make five frogs together."],
+    ["takeaway", "Take away", "take away", {"k": "take", "a": 5, "b": 2, "it": "rabbit"}, "5 − 2 = 3",
+     "Take away means some go away. Five rabbits take away two rabbits leaves three rabbits."],
+    ["more", "More than", "more", {"k": "rows", "a": 6, "b": 3, "it": "bee", "mark": "top"}, "6 is more than 3",
+     "More than means a bigger number. Six bees are more than three bees."],
+    ["fewer", "Fewer", "fewer", {"k": "rows", "a": 5, "b": 2, "it": "mouse", "mark": "bottom"}, "2 is fewer than 5",
+     "Fewer means not as many. Two mice are fewer than five mice."],
+    ["less", "Less", "less", {"k": "towers", "a": 2, "b": 6, "mark": "a"}, "2 is less than 6",
+     "Less means a smaller number. Two is less than six."],
+    ["same", "Same", "same", {"k": "rows", "a": 4, "b": 4, "it": "butterfly", "mark": "both"}, "4 and 4 are the same",
+     "Same means just as many. Both rows have four butterflies. They are the same."],
+    ["equal", "Equal", "equal", {"k": "balance", "a": 2, "b": 2, "c": 4}, "2 + 2 = 4",
+     "Equal means the same amount on both sides. Two add two is equal to four. We write it with the equals sign."],
+    ["difference", "Difference", "difference", {"k": "diff", "a": 6, "b": 4, "it": "carrot"}, "6 − 4 = 2",
+     "The difference is how many more one group has. Six carrots and four carrots. The difference is two."]
+  ],
+  "tpl": {
+    "add": "{a} add {b}. How many altogether?",
+    "tog": "{a} and {b} together. How many is that?",
+    "take": "{a} take away {b}. How many are left?",
+    "diff": "What is the difference between {a} and {b}?",
+    "eq": "{a} add {b} is equal to what number?"
+  },
+  "fixed": {
+    "intro_pop": "Look at the picture. Pop the balloon with the missing word!",
+    "intro_hop": "Help the frog! Count, then tap the lily pad with the answer.",
+    "q_more": "Which row has more?",
+    "q_fewer": "Which row has fewer?",
+    "q_less": "Which number is less?",
+    "same": "Same!",
+    "good_1": "Great job!",
+    "good_2": "Yes! Well done!",
+    "good_3": "That's right!",
+    "hop_1": "Great hop!",
+    "hop_2": "Ribbit! Well done!",
+    "oops": "Oops! Try again.",
+    "splash": "Splash! Try again."
+  }
+}
+</script>
+
+<script>
+const D = JSON.parse(document.getElementById('content').textContent);
+const ITEMS = Object.fromEntries(D.items.map(([id, s, p]) => [id, { s, p }]));
+const IT_IDS = D.items.map(x => x[0]);
+const WORDS = D.words.map(([id, label, fill, scene, cap, sent]) => ({ id, label, fill, scene, cap, sent }));
+const W = Object.fromEntries(WORDS.map(w => [w.id, w]));
+const $ = s => document.querySelector(s);
+const view = $('#view');
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// requestAnimationFrame stops in hidden tabs and some embedded panes, so a timer backs it up
+const nextFrame = cb => { let done = false; const go = () => { if (!done) { done = true; cb(performance.now()); } }; requestAnimationFrame(go); setTimeout(go, 50); };
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sound ---------- */
+let soundOn = localStorage.getItem('mathwordhop-sound') !== 'off';
+const soundBtn = $('#soundBtn');
+function showSound() { soundBtn.setAttribute('aria-pressed', soundOn); soundBtn.textContent = soundOn ? '🔊 Sound on' : '🔇 Sound off'; }
+soundBtn.onclick = () => { soundOn = !soundOn; localStorage.setItem('mathwordhop-sound', soundOn ? 'on' : 'off'); if (!soundOn) hush(); showSound(); };
+showSound();
+let audio = null, sayTok = 0, sayDone = null;
+function hush() { sayTok++; if (audio) { audio.pause(); audio = null; } if (sayDone) { const d = sayDone; sayDone = null; d(); } }  // a cut-off clip still counts as finished
+function say(id) {   // recorded Kokoro clips only (no robot voice): a missing clip just stays quiet
+  hush();
+  if (!soundOn || !id) return Promise.resolve();
+  return new Promise(res => {
+    const done = () => { if (sayDone === done) sayDone = null; res(); };
+    sayDone = done;
+    audio = new Audio('audio/' + id + '.mp3');
+    audio.onended = audio.onerror = done;
+    audio.play().catch(done);
+  });
+}
+async function sayAll(...ids) { for (const id of ids) { const t = sayTok; await say(id); if (sayTok !== t + 1) return; } }
+
+/* ---------- pictures ---------- */
+const pic = it => `<span class="it"><img src="img/${it}.webp" alt=""></span>`;
+const grp = (n, it, cls = '') => `<div class="grp ${cls}">${pic(it).repeat(n)}</div>`;
+const many = (n, it) => n + ' ' + (n === 1 ? ITEMS[it].s : ITEMS[it].p);
+function row(n, it, hi, extraFrom = 99) {
+  let h = '';
+  for (let i = 0; i < n; i++) h += i >= extraFrom ? pic(it).replace('class="it"', 'class="it extra"') : pic(it);
+  return `<div class="row${hi ? ' hi' : ''}">${h}</div>`;
+}
+function towers(a, b, mark) {
+  const c = 22, base = 232, cols = ['#f2994a', '#56a3e8'];
+  let s = '';
+  [[a, 70], [b, 170]].forEach(([n, x], k) => {
+    if (mark === (k ? 'b' : 'a')) s += `<rect x="${x - 22}" y="${base - n * c - 10}" width="${c + 44}" height="${n * c + 16}" rx="10" fill="#fff6e0" stroke="#e99a1c" stroke-width="3"/>`;
+    for (let i = 0; i < n; i++) s += `<rect x="${x}" y="${base - (i + 1) * c}" width="${c}" height="${c}" rx="3" fill="${cols[k]}" stroke="#fff" stroke-width="2"/>`;
+    s += `<text x="${x + c / 2}" y="${base + 30}" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="28" fill="#1e2b3a">${n}</text>`;
+  });
+  return `<svg viewBox="0 0 260 272" role="img" aria-label="towers of ${a} and ${b} blocks">${s}</svg>`;
+}
+function balance(a, b, c) {
+  const cube = (x, y, f) => `<rect x="${x}" y="${y}" width="16" height="16" rx="2" fill="${f}" stroke="#fff" stroke-width="1.5"/>`;
+  const pile = (cx, list) => {   // cubes in rows of 5 sitting on the pan
+    let s = '';
+    list.forEach((f, i) => { const r = Math.floor(i / 5), k = i % 5, inRow = Math.min(5, list.length - r * 5); s += cube(cx - inRow * 8 + k * 16, 112 - (r + 1) * 17, f); });
+    return s;
+  };
+  const left = [...Array(a).fill('#f2994a'), ...Array(b).fill('#56a3e8')];
+  const right = c == null ? '' : pile(240, Array(c).fill('#3c9a3e'));
+  const q = c == null ? `<text x="240" y="100" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="40" fill="#d6457a">?</text>` : '';
+  return `<svg viewBox="24 18 272 172" role="img" aria-label="a balance with ${a} and ${b} blocks on one side">
+    <path d="M160 74 L134 186 H186 Z" fill="#8a6b4a"/><rect x="40" y="70" width="240" height="8" rx="4" fill="#6b4f33"/>
+    <circle cx="160" cy="74" r="8" fill="#e99a1c"/>
+    <path d="M80 78 L52 112 M80 78 L108 112 M240 78 L212 112 M240 78 L268 112" stroke="#6b4f33" stroke-width="2"/>
+    <path d="M40 112 H120 Q80 136 40 112 Z M200 112 H280 Q240 136 200 112 Z" fill="#c9a36a"/>
+    ${pile(80, left)}${right}${q}
+    <text x="160" y="40" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="34" fill="#1b78b5">=</text></svg>`;
+}
+function scene(s) {
+  const it = s.it;
+  switch (s.k) {
+    case 'count': return `<div class="scn" role="img" aria-label="${many(s.n, it)}">${grp(s.n, it, 'big')}</div>`;
+    case 'add': return `<div class="scn" role="img" aria-label="${many(s.a, it)} and ${many(s.b, it)}">${grp(s.a, it)}<b class="op">+</b>${grp(s.b, it)}</div>`;
+    case 'tog': return `<div class="scn" role="img" aria-label="${many(s.a, it)} and ${many(s.b, it)} in one group"><div class="lasso">${grp(s.a, it)}${grp(s.b, it, 'tint')}</div></div>`;
+    case 'take': {
+      let h = '';
+      for (let i = 0; i < s.a; i++) h += i >= s.a - s.b ? pic(it).replace('class="it"', 'class="it gone"') : pic(it);
+      return `<div class="scn" role="img" aria-label="${many(s.a, it)}, ${s.b} going away"><div class="grp" style="max-width:calc(5 * var(--it) + 24px)">${h}</div><span class="away">${s.b} go away ↗</span></div>`;
+    }
+    case 'rows': return `<div class="scn" role="img" aria-label="a row of ${many(s.a, it)} and a row of ${many(s.b, it)}"><div class="rows">${row(s.a, it, s.mark === 'top' || s.mark === 'both')}${row(s.b, it, s.mark === 'bottom' || s.mark === 'both')}</div></div>`;
+    case 'diff': return `<div class="scn" role="img" aria-label="${many(s.a, it)} and ${many(s.b, it)}, ${s.a - s.b} more in the top row"><div class="rows">${row(s.a, it, false, s.b)}${row(s.b, it, false)}</div></div>`;
+    case 'towers': return `<div class="scn">${towers(s.a, s.b, s.mark)}</div>`;
+    case 'balance': return `<div class="scn">${balance(s.a, s.b, s.c)}</div>`;
+  }
+}
+
+/* ---------- modes ---------- */
+let loopTok = 0;
+function setMode(m) {
+  loopTok++; hush();
+  document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-current', b.dataset.m === m));
+  ({ learn: showLearn, pop: startPop, hop: startHop })[m]();
+}
+document.querySelectorAll('#modes button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+const best = JSON.parse(localStorage.getItem('mathwordhop-best') || '{}');
+
+/* ---------- learn ---------- */
+function showLearn(i = 0, speak = false) {
+  const w = WORDS[i];
+  view.innerHTML = `<p class="tip">Tap a word. Look at the picture and listen.</p>
+    <div class="wordgrid">${WORDS.map((x, j) => `<button class="wbtn" data-i="${j}" aria-pressed="${j === i}">${x.label}</button>`).join('')}</div>
+    <article class="card">
+      <div class="lhead"><h2>${w.label}</h2><button class="hear" id="hearL" aria-label="Hear it">🔊</button></div>
+      ${scene(w.scene)}
+      <p class="cap">${w.cap}</p>
+      <p class="sent">${w.sent}</p>
+      <div class="nav2"><button class="btn alt" id="prevL">← Back</button><button class="btn" id="nextL">Next →</button></div>
+    </article>`;
+  view.querySelectorAll('.wbtn').forEach(b => b.onclick = () => showLearn(+b.dataset.i, true));
+  $('#hearL').onclick = () => say('learn_' + w.id);
+  $('#prevL').onclick = () => showLearn((i + WORDS.length - 1) % WORDS.length, true);
+  $('#nextL').onclick = () => showLearn((i + 1) % WORDS.length, true);
+  if (speak) say('learn_' + w.id);
+}
+
+/* ---------- shared game bits ---------- */
+const pairSum = () => { let a, b; do { a = 1 + rnd(7); b = 1 + rnd(6); } while (a + b > 10); return [a, b]; };   // a + b <= 10
+const pairSub = () => { const a = 3 + rnd(8); return [a, 1 + rnd(a - 1)]; };                                    // a 3..10, b < a
+function finish(game, stars, total, again) {
+  const prev = best[game] || 0;
+  if (stars > prev) { best[game] = stars; localStorage.setItem('mathwordhop-best', JSON.stringify(best)); }
+  view.innerHTML = `<div class="card finish">
+    <p class="big">⭐ ${stars} / ${total}</p>
+    <p>${stars === total ? 'Perfect! Every answer right first time.' : stars >= total * .7 ? 'Great work!' : 'Good try! Play again to get more stars.'}</p>
+    <p class="tip">Best: ${Math.max(prev, stars)} / ${total}</p>
+    <div class="row-btns"><button class="btn" id="again">Play again</button><button class="btn alt" id="toLearn">Learn the words</button></div></div>`;
+  $('#again').onclick = again;
+  $('#toLearn').onclick = () => setMode('learn');
+  say(`score_${stars}_${total}`);
+}
+function burst(field, x, y, color) {
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement('span'); b.className = 'bit';
+    const ang = i / 12 * Math.PI * 2, d = 40 + rnd(40);
+    b.style.cssText = `left:${x}px;top:${y}px;background:${i % 3 ? color : '#ffd23f'};--dx:${Math.cos(ang) * d}px;--dy:${Math.sin(ang) * d}px`;
+    field.appendChild(b); setTimeout(() => b.remove(), 750);
+  }
+}
+function flash(field, text) {
+  field.querySelector('.msg')?.remove();
+  const m = document.createElement('div'); m.className = 'msg'; m.textContent = text; field.appendChild(m); setTimeout(() => m.remove(), 1300);
+}
+
+/* ---------- balloon pop: pop the missing word ---------- */
+const DIS = { howmany: ['add', 'takeaway', 'difference', 'equal'], add: ['takeaway', 'equal', 'same', 'difference'], together: ['difference', 'equal', 'same', 'fewer'],
+  takeaway: ['add', 'together', 'equal', 'difference'], more: ['fewer', 'same', 'equal'], fewer: ['more', 'same', 'equal'], less: ['more', 'same', 'equal'],
+  same: ['more', 'fewer', 'difference'], equal: ['add', 'takeaway', 'more', 'difference'], difference: ['add', 'together', 'equal', 'same'] };
+function popQ(wid) {
+  const it = pick(IT_IDS), P = ITEMS[it].p;
+  let a, b;
+  switch (wid) {
+    case 'howmany': { const n = 3 + rnd(7); return { scene: { k: 'count', n, it }, sent: `___ ${P}? There are ${n}.` }; }
+    case 'add': [a, b] = pairSum(); return { scene: { k: 'add', a, b, it }, sent: `${a} ___ ${b} makes ${a + b}.` };
+    case 'together': [a, b] = pairSum(); return { scene: { k: 'tog', a, b, it }, sent: `Put them ___ and there are ${a + b} ${P}.` };
+    case 'takeaway': [a, b] = pairSub(); return { scene: { k: 'take', a, b, it }, sent: `${a} ___ ${b} leaves ${a - b}.` };
+    case 'more': [a, b] = pairSub(); return { scene: { k: 'rows', a, b, it, mark: 'top' }, sent: `The top row has ___ ${P} than the bottom row.` };
+    case 'fewer': [a, b] = pairSub(); return { scene: { k: 'rows', a, b, it, mark: 'bottom' }, sent: `The bottom row has ___ ${P} than the top row.` };
+    case 'less': [b, a] = pairSub(); return { scene: { k: 'towers', a, b, mark: 'a' }, sent: `${a} is ___ than ${b}.` };
+    case 'same': a = 2 + rnd(7); return { scene: { k: 'rows', a, b: a, it, mark: 'both' }, sent: `Both rows have the ___ number of ${P}.` };
+    case 'equal': [a, b] = pairSum(); return { scene: { k: 'balance', a, b, c: a + b }, sent: `${a} + ${b} is ___ to ${a + b}.` };
+    case 'difference': [a, b] = pairSub(); return { scene: { k: 'diff', a, b, it }, sent: `The ___ between ${a} and ${b} is ${a - b}.` };
+  }
+}
+const BCOL = ['#e8476b', '#f2994a', '#3c9a3e', '#1b78b5', '#8e5bd6', '#e0b000'];
+function startPop() {
+  const tok = loopTok, total = 10, order = shuffle(WORDS.map(w => w.id));
+  let qi = 0, stars = 0;
+  say('intro_pop');
+  const next = () => {
+    if (tok !== loopTok) return;
+    if (qi >= total) return finish('pop', stars, total, () => setMode('pop'));
+    const wid = order[qi], q = popQ(wid), ans = W[wid].fill;
+    let first = true, locked = false;
+    view.innerHTML = `<div class="hud"><span>Balloon ${qi + 1} of ${total}</span><span class="stars">⭐ ${stars}</span></div>
+      <div class="game">${scene(q.scene)}</div>
+      <p class="qtext">${q.sent.replace('___', '<span class="blank-w" id="blank">?</span>')}</p>
+      <div class="field sky" id="field"></div>`;
+    const field = $('#field');
+    if (qi === 0) view.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    const n = field.clientWidth > 560 ? 4 : 3;
+    const opts = shuffle([wid, ...shuffle(DIS[wid]).slice(0, n - 1)]);
+    const speed = (34 + qi * 3) * (REDUCED ? .6 : 1);
+    const balloons = opts.map((id, k) => {
+      const el = document.createElement('button');
+      el.className = 'mover balloon';
+      el.setAttribute('aria-label', W[id].fill);
+      const col = BCOL[(k + qi) % BCOL.length];
+      el.innerHTML = `<svg viewBox="0 0 96 150" aria-hidden="true"><path d="M48 104 Q44 122 52 134 Q58 144 50 150" fill="none" stroke="#8a8a8a" stroke-width="2"/>
+        <ellipse cx="48" cy="52" rx="44" ry="52" fill="${col}"/><ellipse cx="32" cy="30" rx="9" ry="15" fill="#fff" opacity=".35"/><path d="M42 102 L54 102 L48 110 Z" fill="${col}"/></svg><span>${W[id].fill}</span>`;
+      field.appendChild(el);
+      const B = { el, id, col, y: field.clientHeight * .45 + k * 55 + rnd(40), v: speed * (0.85 + Math.random() * .3), ph: Math.random() * 6, alive: true };
+      el.onclick = () => popIt(B);
+      return B;
+    });
+    let paused = false;
+    function place(B, t) {
+      const wF = field.clientWidth, bw = B.el.offsetWidth;
+      const lane = opts.indexOf(B.id), slot = wF / n;
+      const x = Math.max(0, Math.min(wF - bw, slot * lane + (slot - bw) / 2 + Math.sin(t / 700 + B.ph) * Math.min(16, (slot - bw) / 2)));
+      B.pos = `translate(${x}px, ${B.y}px)`; B.el.style.setProperty('--pos', B.pos); B.el.style.transform = B.pos; B.x = x;
+    }
+    let last = performance.now();
+    const tick = t => {
+      if (tok !== loopTok || !field.isConnected) return;
+      const dt = Math.min(.1, (t - last) / 1000); last = t;
+      for (const B of balloons) {
+        if (!B.alive) continue;
+        if (!paused) { B.y -= B.v * dt; if (B.y < -B.el.offsetHeight) B.y = field.clientHeight + 10 + rnd(30); }
+        place(B, t);
+      }
+      nextFrame(tick);
+    };
+    nextFrame(tick);
+    async function popIt(B) {
+      if (locked || !B.alive) return;
+      B.alive = false; B.el.classList.add('popped');
+      burst(field, B.x + B.el.offsetWidth / 2, B.y + B.el.offsetHeight * .35, B.col);
+      if (B.id === wid) {
+        locked = true; paused = true;
+        if (first) stars++;
+        view.querySelector('.stars').textContent = '⭐ ' + stars;
+        const bl = $('#blank'); bl.textContent = ans; bl.classList.add('filled');
+        flash(field, first ? '⭐ Pop!' : 'Pop!');
+        await Promise.all([sayAll('word_' + wid, pick(['good_1', 'good_2', 'good_3'])), wait(1100)]);
+        await wait(300);
+        if (tok !== loopTok) return;
+        qi++; next();
+      } else {
+        first = false;
+        flash(field, 'Oops!');
+        say('oops');
+      }
+    }
+  };
+  next();
+}
+
+/* ---------- frog hop: hop to the lily pad with the answer ---------- */
+function numOpts(ans) {
+  const s = new Set([ans]);
+  for (const x of shuffle([ans - 1, ans + 1, ans - 2, ans + 2, ans + 3, ans - 3]).filter(x => x >= 0 && x <= 10)) { if (s.size >= 3) break; s.add(x); }
+  return shuffle([...s]);
+}
+function compareOpts(a, b, ans) {
+  if (a !== b) return shuffle([a, b, 'same']);
+  return shuffle([a, a > 1 ? a - 1 : a + 1, 'same']);
+}
+function hopQ(type) {
+  const it = pick(IT_IDS);
+  let a, b;
+  switch (type) {
+    case 'count': { const n = 3 + rnd(8); return { scene: { k: 'count', n, it }, cap: 'How many?', clip: 'how_' + it, ans: n, opts: numOpts(n), done: `There are ${n}!` }; }
+    case 'add': [a, b] = pairSum(); return { scene: { k: 'add', a, b, it }, cap: `${a} + ${b} = ?`, clip: `add_${a}_${b}`, ans: a + b, opts: numOpts(a + b) };
+    case 'tog': [a, b] = pairSum(); return { scene: { k: 'tog', a, b, it }, cap: `${a} and ${b} together = ?`, clip: `tog_${a}_${b}`, ans: a + b, opts: numOpts(a + b) };
+    case 'take': [a, b] = pairSub(); return { scene: { k: 'take', a, b, it }, cap: `${a} − ${b} = ?`, clip: `take_${a}_${b}`, ans: a - b, opts: numOpts(a - b) };
+    case 'diff': [a, b] = pairSub(); return { scene: { k: 'diff', a, b, it }, cap: `Difference of ${a} and ${b} = ?`, clip: `diff_${a}_${b}`, ans: a - b, opts: numOpts(a - b) };
+    case 'eq': [a, b] = pairSum(); return { scene: { k: 'balance', a, b, c: null }, cap: `${a} + ${b} = ?`, clip: `eq_${a}_${b}`, ans: a + b, opts: numOpts(a + b) };
+    case 'more': case 'fewer': {
+      a = 1 + rnd(10); b = Math.random() < .25 ? a : 1 + rnd(10); if (b === a && Math.random() < .5) b = a < 10 ? a + 1 : a - 1;
+      const ans = a === b ? 'same' : type === 'more' ? Math.max(a, b) : Math.min(a, b);
+      return { scene: { k: 'rows', a, b, it }, cap: type === 'more' ? 'Which row has more?' : 'Which row has fewer?', clip: 'q_' + type, ans, opts: compareOpts(a, b, ans), word: type === 'more' ? 'more' : 'fewer' };
+    }
+    case 'less': {
+      a = 1 + rnd(9); b = Math.random() < .2 ? a : 1 + rnd(9);
+      const ans = a === b ? 'same' : Math.min(a, b);
+      return { scene: { k: 'towers', a, b }, cap: 'Which number is less?', clip: 'q_less', ans, opts: compareOpts(a, b, ans), word: 'less' };
+    }
+  }
+}
+const LILY = `<svg viewBox="0 0 104 72" aria-hidden="true"><ellipse cx="52" cy="40" rx="50" ry="30" fill="#2d6e2f"/>
+  <path d="M52 36 L52 6 A50 32 0 1 0 78 10 Z" fill="#4caf50"/><path d="M52 36 L30 20 M52 36 L72 22 M52 36 L22 46 M52 36 L84 48" stroke="#3a8a3d" stroke-width="2"/></svg>`;
+function startHop() {
+  const tok = loopTok, total = 10;
+  const types = shuffle(['count', 'add', 'tog', 'take', 'diff', 'eq', 'more', 'fewer', 'less', pick(['add', 'take', 'count', 'more'])]);
+  let qi = 0, stars = 0;
+  const next = () => {
+    if (tok !== loopTok) return;
+    if (qi >= total) return finish('hop', stars, total, () => setMode('hop'));
+    const q = hopQ(types[qi]);
+    let first = true, locked = false, paused = false;
+    view.innerHTML = `<div class="hud"><span>Hop ${qi + 1} of ${total}</span><span class="stars">⭐ ${stars}</span></div>
+      <div class="game">${scene(q.scene)}</div>
+      <div class="qbar"><p class="cap">${q.cap}</p><button class="hear" id="hearQ" aria-label="Hear the question">🔊</button></div>
+      <div class="field pond" id="field"><div id="frog"><img src="img/frog_big.webp" alt="the frog"></div></div>`;
+    const field = $('#field'), frog = $('#frog');
+    if (qi === 0) view.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    $('#hearQ').onclick = () => say(q.clip);
+    if (qi === 0) sayAll('intro_hop', q.clip); else say(q.clip);
+    const H = () => field.clientHeight;
+    const home = () => { frog.style.left = (field.clientWidth - frog.offsetWidth) / 2 + 'px'; frog.style.top = (H() - frog.offsetHeight - 2) + 'px'; };
+    frog.style.transition = 'none'; home(); frog.offsetWidth; frog.style.transition = '';
+    const speed = (42 + qi * 4) * (REDUCED ? .6 : 1);
+    const lanes = shuffle([0, 1, 2]);
+    const pads = q.opts.map((val, k) => {
+      const el = document.createElement('button');
+      el.className = 'mover pad';
+      el.setAttribute('aria-label', String(val));
+      el.innerHTML = LILY + `<span class="${typeof val === 'string' ? 'word' : ''}">${val}</span>`;
+      field.appendChild(el);
+      const lane = lanes[k], dir = lane % 2 ? -1 : 1;
+      const P = { el, val, lane, dir, v: speed * (0.8 + Math.random() * .4), x: Math.random() * Math.max(10, field.clientWidth - 110), alive: true };
+      el.onclick = () => hop(P);
+      return P;
+    });
+    const laneY = lane => 10 + lane * (H() - 120) / 3;
+    let last = performance.now();
+    const tick = t => {
+      if (tok !== loopTok || !field.isConnected) return;
+      const dt = Math.min(.1, (t - last) / 1000); last = t;
+      const wF = field.clientWidth;
+      for (const P of pads) {
+        const pw = P.el.offsetWidth;
+        if (!paused) { P.x += P.v * P.dir * dt; if (P.x > wF + 4) P.x = -pw - 4; if (P.x < -pw - 4) P.x = wF + 4; }
+        P.y = laneY(P.lane);
+        P.el.style.transform = `translate(${P.x}px, ${P.y}px)`;
+      }
+      nextFrame(tick);
+    };
+    nextFrame(tick);
+    async function hop(P) {
+      if (locked || !P.alive) return;
+      locked = true; paused = true;
+      const pw = P.el.offsetWidth, ph = P.el.offsetHeight;
+      const tx = Math.max(0, Math.min(field.clientWidth - frog.offsetWidth, P.x + pw / 2 - frog.offsetWidth / 2));
+      frog.classList.toggle('flip', tx + frog.offsetWidth / 2 < field.clientWidth / 2 - 4);
+      frog.classList.remove('jump'); frog.offsetWidth; frog.classList.add('jump');
+      frog.style.left = tx + 'px'; frog.style.top = Math.max(0, P.y - frog.offsetHeight * .55) + 'px';
+      await wait(520);
+      if (tok !== loopTok) return;
+      if (P.val === q.ans) {
+        P.el.classList.add('ok');
+        if (first) stars++;
+        view.querySelector('.stars').textContent = '⭐ ' + stars;
+        view.querySelector('.cap').textContent = q.ans === 'same' ? 'They are the same!' : q.done ? q.done : q.word ? `${q.ans} is ${q.word}` : q.cap.replace('?', q.ans);
+        burst(field, P.x + pw / 2, P.y + ph / 2, '#4caf50');
+        flash(field, first ? '⭐ Great hop!' : 'Great hop!');
+        await Promise.all([sayAll(q.ans === 'same' ? 'same' : 'n_' + q.ans, pick(['hop_1', 'hop_2', 'good_1'])), wait(1100)]);
+        await wait(300);
+        if (tok !== loopTok) return;
+        qi++; next();
+      } else {
+        first = false; P.alive = false;
+        P.el.classList.add('sink');
+        frog.classList.add('splash');
+        const r = document.createElement('span'); r.className = 'ripple';
+        r.style.left = (P.x + pw / 2 - 10) + 'px'; r.style.top = (P.y + ph / 2) + 'px'; field.appendChild(r); setTimeout(() => r.remove(), 850);
+        flash(field, 'Splash!');
+        say('splash');
+        await wait(800);
+        if (tok !== loopTok) return;
+        frog.style.transition = 'none'; frog.classList.remove('splash', 'jump', 'flip'); home(); frog.offsetWidth; frog.style.transition = '';
+        P.el.remove(); pads.splice(pads.indexOf(P), 1);
+        locked = false; paused = false;
+      }
+    }
+  };
+  next();
+}
+
+setMode('learn');
+</script>
+
+</body>
+</html>
