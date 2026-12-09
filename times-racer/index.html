@@ -89,7 +89,7 @@ h1 span { display: inline-block; }
   background: var(--yellow-bg); border: 3px solid var(--yellow); min-height: 1.6em; transition: background .2s ease, border-color .2s ease; }
 .qbar .n1 { color: var(--pink); } .qbar .n2 { color: var(--cyan); } .qbar .op { color: var(--orange); } .qbar .ans { color: var(--purple); }
 .qbar.ok { background: var(--good-bg); border-color: var(--good); } .qbar.no { background: var(--bad-bg); border-color: var(--bad); }
-.track { position: relative; height: clamp(340px, 58vh, 540px); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 13% 1fr 13%;
+.track { position: relative; height: clamp(380px, min(68vh, 100svh - 300px), 680px); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 13% 1fr 13%;
   background: #47c45a; touch-action: none; user-select: none; -webkit-user-select: none; }
 .grass { position: relative; overflow: hidden; background: repeating-linear-gradient(0deg, #4fcf62 0 40px, #45bd57 40px 80px); }
 .grass span { position: absolute; left: 50%; font-size: clamp(1.2rem, 4.5vw, 1.9rem); transform: translateX(-50%); will-change: transform; }
@@ -121,6 +121,26 @@ h1 span { display: inline-block; }
 .pad:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
 .pad.l { background: var(--cyan); } .pad.r { background: var(--pink); } .pad.p { background: var(--purple); font-size: 1.2rem; padding: 12px 18px; }
 .tip { color: var(--ink-soft); font-size: .92rem; margin: 0; text-align: center; }
+/* crash: the car blows up in a cartoon explosion, then blinks back onto the road */
+.car.boom svg { animation: blowup .55s ease-in forwards; }
+.car.respawn svg { animation: blink .18s steps(2) 5; }
+.track.shake { animation: shake .45s ease; }
+.blast { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 4; }
+.blast .flash { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 18%, #ffe45c 30%, #ff8a00 52%, rgba(255,45,85,.7) 66%, rgba(255,45,85,0) 72%); animation: flash .6s ease-out forwards; }
+.blast .ring { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 6px solid #ffd400; animation: ring .55s ease-out forwards; }
+.blast .kaboom { position: absolute; left: 0; top: -20px; transform: translate(-50%, -50%); font-family: var(--f-display); font-weight: 800; font-size: 2rem; color: #ffd400;
+  -webkit-text-stroke: 2px #e11d48; paint-order: stroke fill; white-space: nowrap; animation: kaboom 1s ease-out forwards; }
+.blast .bit { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 4px; animation: bit .9s cubic-bezier(.2,.7,.4,1) forwards; }
+.blast .puff { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: rgba(90,90,110,.75); animation: puff 1.3s ease-out forwards; }
+@keyframes blowup { 0% { transform: scale(1) rotate(0); } 35% { transform: scale(1.35) rotate(-25deg); filter: brightness(2.5); } 100% { transform: scale(.2) rotate(200deg); opacity: 0; } }
+@keyframes blink { 50% { opacity: .15; } }
+@keyframes shake { 15% { transform: translate(-8px, 4px); } 30% { transform: translate(7px, -5px); } 45% { transform: translate(-6px, -3px); } 60% { transform: translate(5px, 4px); } 80% { transform: translate(-2px, 1px); } }
+@keyframes flash { 0% { transform: scale(.2); opacity: 1; } 60% { opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes ring { to { transform: scale(2.8); opacity: 0; border-width: 1px; } }
+@keyframes kaboom { 0% { transform: translate(-50%, -50%) scale(.3) rotate(-12deg); } 25% { transform: translate(-50%, -90%) scale(1.25) rotate(-6deg); } 75% { opacity: 1; } 100% { transform: translate(-50%, -140%) scale(1) rotate(-6deg); opacity: 0; } }
+@keyframes bit { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
+@keyframes puff { 0% { transform: scale(.3); opacity: 0; } 25% { opacity: .9; } 100% { transform: translate(var(--dx), var(--dy)) scale(2.2); opacity: 0; } }
 .spark { position: absolute; width: 10px; height: 10px; border-radius: 3px; pointer-events: none; z-index: 4; animation: spark .8s ease-out forwards; }
 
 /* end */
@@ -141,7 +161,8 @@ h1 span { display: inline-block; }
 @keyframes flick { to { transform: translateX(-50%) rotate(180deg) scale(1.25); } }
 @keyframes pulse { 50% { transform: scale(1.1); } }
 @keyframes spark { to { transform: translate(var(--dx), var(--dy)) rotate(260deg); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .car, .gbox, .prog .fill { transition: none; } .car.wobble svg, .gbox.was-right, .car.boost::after, .spark { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .car, .gbox, .prog .fill { transition: none; } .car.wobble svg, .gbox.was-right, .car.boost::after, .spark, .track.shake, .car.respawn svg { animation: none; }
+  .car.boom svg { animation: none; opacity: .25; } .blast .ring, .blast .bit, .blast .puff { display: none; } .blast .flash, .blast .kaboom { animation-duration: 1.4s; } }
 </style>
 
 <main class="sheet">
@@ -159,11 +180,14 @@ h1 span { display: inline-block; }
 
 <script>
 const TOTAL = 15;
-const LEVELS = { easy: { v: .20, ico: "🐢", name: "Easy" }, medium: { v: .28, ico: "🚗", name: "Medium" }, fast: { v: .38, ico: "🚀", name: "Fast" } };
+/* v = share of the track height covered per second. Kept low so each answer gate takes a long road to reach the car
+   (Easy about 8 s, Medium about 5.5 s, Fast about 4 s) and children have time to work the fact out. */
+const LEVELS = { easy: { v: .105, ico: "🐢", name: "Easy" }, medium: { v: .155, ico: "🚗", name: "Medium" }, fast: { v: .22, ico: "🚀", name: "Fast" } };
+const BOOST_MAX = 1.35;
 const CAR_COLOURS = ["#ff2d55", "#ff8a00", "#1e90ff", "#22c55e", "#a855f7", "#ff4fb8"];
 const GATE_COLOURS = ["#ff2d87", "#ff8a00", "#00b8ff", "#8a4dff", "#14b8a6", "#f43f5e", "#eab308"];
 const SCENERY = ["🌳", "🌷", "🌻", "🏠", "🌲", "🎈", "🍄", "🌼", "🏁", "🐄", "🌈"];
-const CFG_KEY = "times-racer-setup", BEST_KEY = "times-racer-best";
+const CFG_KEY = "times-racer-setup", BEST_KEY = "times-racer-best-v2"; /* v2: longer track, so old best times don't carry over */
 const view = document.getElementById("view");
 let soundOn = true, cfg = { tables: [2, 3, 4, 5], level: "easy", car: 0 }, R = null, raf = 0;
 try { Object.assign(cfg, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) {}
@@ -314,7 +338,7 @@ function startRace() {
   R.last = performance.now(); raf = requestAnimationFrame(loop);
 }
 function stopRace() { cancelAnimationFrame(raf); raf = 0; if (R) R.running = false; R = null; }
-function setLane(l) { if (!R || R.done) return; R.lane = Math.max(0, Math.min(2, l)); R.car.style.left = (R.lane * 33.333 + 16.666) + "%"; }
+function setLane(l) { if (!R || R.done || R.crashed) return; R.lane = Math.max(0, Math.min(2, l)); R.car.style.left = (R.lane * 33.333 + 16.666) + "%"; }
 document.addEventListener("keydown", e => {
   if (!R) return;
   if (["ArrowLeft", "a", "A"].includes(e.key)) { setLane(R.lane - 1); e.preventDefault(); }
@@ -364,20 +388,58 @@ function resolve() {
   qb.innerHTML = `<span class="n1">${q.a}</span> <span class="op">×</span> <span class="n2">${q.b}</span> <span class="op">=</span> <span class="ans">${q.ans}</span> ${ok ? "✅" : ""}`;
   qb.classList.add(ok ? "ok" : "no");
   if (ok) {
-    R.correct++; R.speed = Math.min(R.base * 1.8, R.speed * 1.18 + .015);
+    R.correct++; R.speed = Math.min(R.base * BOOST_MAX, R.speed * 1.12 + R.base * .05);
     boxes[R.lane].classList.add("hit-ok"); beep([784, 988, 1319]); sparks();
     R.car.classList.add("boost"); clearTimeout(R.boostT); R.boostT = setTimeout(() => R && R.car.classList.remove("boost"), 1100);
   } else {
     R.speed = R.base * .45; R.missed.push([q.a, q.b]);
     boxes[R.lane].classList.add("hit-no"); boxes[q.opts.indexOf(q.ans)].classList.add("was-right");
-    beep([330, 196], "sawtooth", .25, .1);
-    R.car.classList.remove("wobble"); void R.car.offsetWidth; R.car.classList.add("wobble");
+    explode();
   }
   say(factClip(q.a, q.b));
   R.i++;
   document.getElementById("progFill").style.width = (R.i / TOTAL * 100) + "%";
   document.getElementById("stars").textContent = `⭐ ${R.correct}`;
   R.nextGap = ok ? .35 : 1.4;
+}
+
+/* wrong answer: the car blows up (flash, KABOOM!, flying bits, smoke, shaking road), then blinks back in its lane */
+function boomSound() {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime, len = 1.1, buf = actx.createBuffer(1, Math.floor(actx.sampleRate * len), actx.sampleRate), d = buf.getChannelData(0);
+    for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 2.2);
+    const src = actx.createBufferSource(), lp = actx.createBiquadFilter(), g = actx.createGain();
+    src.buffer = buf; lp.type = "lowpass"; lp.frequency.setValueAtTime(1800, t); lp.frequency.exponentialRampToValueAtTime(120, t + len);
+    g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+    src.connect(lp).connect(g).connect(actx.destination); src.start(t);
+    const o = actx.createOscillator(), og = actx.createGain();   /* low thump under the noise */
+    o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + .4);
+    og.gain.setValueAtTime(.45, t); og.gain.exponentialRampToValueAtTime(.001, t + .45);
+    o.connect(og).connect(actx.destination); o.start(t); o.stop(t + .5);
+  } catch (e) {}
+}
+function explode() {
+  /* drawn on the whole track (not just the road) so the blast can spill over the grass in the outside lanes */
+  const c = R.car, x = R.road.offsetLeft + c.offsetLeft, y = c.offsetTop + c.offsetHeight * .35, carCol = CAR_COLOURS[cfg.car];
+  R.crashed = true;
+  boomSound();
+  clearTimeout(R.boostT); c.classList.remove("boost", "respawn", "boom"); void c.offsetWidth; c.classList.add("boom");
+  const b = document.createElement("div"); b.className = "blast"; b.style.left = x + "px"; b.style.top = y + "px";
+  let html = `<div class="flash"></div><div class="ring"></div>`;
+  const bitCols = [carCol, carCol, "#1d1b33", "#ffd400", "#ff8a00", "#ff2d55", "#bfe8ff"];
+  for (let k = 0; k < 18; k++) {
+    const a = Math.PI * 2 * k / 18 + Math.random() * .3, r = 70 + Math.random() * 70;
+    html += `<span class="bit" style="background:${pick(bitCols)};--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r - 40).toFixed(0)}px;--rot:${Math.round(Math.random() * 720 - 360)}deg"></span>`;
+  }
+  for (let k = 0; k < 6; k++) html += `<span class="puff" style="--dx:${Math.round(Math.random() * 80 - 40)}px;--dy:${Math.round(-30 - Math.random() * 70)}px;animation-delay:${(k * .06).toFixed(2)}s"></span>`;
+  html += `<span class="kaboom">KABOOM!</span>`;
+  b.innerHTML = html; R.track.appendChild(b);
+  if (!reduced()) { R.track.classList.remove("shake"); void R.track.offsetWidth; R.track.classList.add("shake"); }
+  setTimeout(() => b.remove(), 1400);
+  setTimeout(() => { if (!R || R.car !== c) return; c.classList.remove("boom"); c.classList.add("respawn"); R.crashed = false; }, 950);
+  setTimeout(() => { if (R && R.car === c) c.classList.remove("respawn"); }, 1900);
 }
 
 function sparks() {
