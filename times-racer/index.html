@@ -210,24 +210,20 @@ const carSvg = c => `<svg viewBox="0 0 60 100" aria-hidden="true">
   <circle cx="30" cy="58" r="8" fill="#fff" stroke="#1d1b33" stroke-width="1.5"/><text x="30" y="62" font-size="11" font-weight="800" text-anchor="middle" fill="#1d1b33" font-family="sans-serif">×</text>
   <circle cx="17" cy="8" r="3.5" fill="#fff59d"/><circle cx="43" cy="8" r="3.5" fill="#fff59d"/></svg>`;
 
-/* ---------- sound: Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py), browser voice as fallback ---------- */
+/* ---------- sound: recorded Kokoro af_bella clips only, in audio/<id>.mp3 (make_audio.py).
+   No browser (robot) voice: if a clip can't play, it is skipped silently. ---------- */
 const L = (id, text) => ({ id, text });
-let voice = null;
-function loadVoice() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); voice = vs.find(v => /female|zira|samantha|libby|sonia|aria|jenny/i.test(v.name)) || vs[0] || null; } catch (e) {} }
-if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
 let playToken = 0, curAudio = null;
-function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } try { speechSynthesis.cancel(); } catch (e) {} }
+function stopSpeech() { playToken++; if (curAudio) { curAudio.pause(); curAudio = null; } }
 function say(...parts) {
   stopSpeech(); if (!soundOn) return;
   const tok = playToken;
   const next = i => {
     if (tok !== playToken || i >= parts.length) return;
-    const p = parts[i]; let done = false, fell = false;
+    const p = parts[i]; let done = false;
     const go = () => { if (done) return; done = true; setTimeout(() => next(i + 1), 150); };
-    const fallback = () => { if (fell || done || tok !== playToken) return; fell = true;
-      try { const u = new SpeechSynthesisUtterance(p.text); if (voice) u.voice = voice; u.rate = .95; u.onend = go; u.onerror = go; speechSynthesis.speak(u); } catch (e) { go(); } };
     const a = new Audio(`audio/${p.id}.mp3`); curAudio = a;
-    a.onended = go; a.onerror = fallback; a.play().catch(fallback);
+    a.onended = go; a.onerror = go; a.play().catch(go);
   };
   next(0);
 }
