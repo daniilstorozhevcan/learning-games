@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trash Detective · Мусорный детектив · Learning Games</title>
+<meta name="description" content="Bilingual (Russian and English) science game about garbage and recycling: sort trash, follow its journey, guess how long it lasts and film an eco vlog.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Trash Detective: a bilingual (Russian + English) science game about garbage
+   and recycling for a 10-year-old beginner. Instructions are in Russian, the
+   English is kept to about 20 words and a few short phrases, and every English
+   word is spoken by Bella (Kokoro af_bella, recorded clips in audio/).
+   Photos are real ones from Wikimedia Commons (credits at the bottom). */
+:root{
+  --bg:#FFF8EC; --card:#FFFFFF; --ink:#22313A; --muted:#5C6B70; --line:#EFE2C8;
+  --accent:#2B8A3E; --accent-d:#1F6B2F; --accent-t:#E3F6E7; --gold:#F59F00; --gold-t:#FFF3D6;
+  --ok:#2B8A3E; --ok-t:#E3F6E7; --bad:#D6336C; --bad-t:#FDE6EE; --stage:#FFFDF8; --blue:#1C7ED6; --blue-t:#E1EEFC;
+  --display:"Baloo 2","Comic Sans MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+/* Always bright: light beige page, no dark theme. */
+*{box-sizing:border-box}
+body{background:linear-gradient(180deg,#EAF6E4 0,#FFF8EC 260px,#FFFDF7 100%) fixed;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding-block:18px 48px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1}
+.en{font-family:var(--display);font-weight:800;color:var(--blue)}
+.ru{color:var(--muted);font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:clamp(30px,6.4vw,48px);font-weight:800;color:var(--accent)}
+.top h1 small{display:block;font-size:.5em;color:var(--muted)}
+.tools{display:flex;gap:8px;align-items:center}
+.snd{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-weight:800;font-size:15px}
+.snd[aria-pressed="false"]{opacity:.6}
+.total{font-family:var(--display);font-weight:800;font-size:20px;color:var(--gold);background:var(--card);border:2px solid var(--line);border-radius:99px;padding:4px 12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px}
+.btn{border:0;border-radius:14px;padding:12px 22px;font-family:var(--display);font-weight:800;font-size:21px;background:var(--accent);color:#fff}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:12px 0}
+.q{font-family:var(--display);font-size:clamp(22px,4.6vw,30px);font-weight:800;margin:0 0 2px;text-align:center}
+.sub{color:var(--muted);margin:0 0 12px;font-size:17px;text-align:center}
+.back{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:800;font-size:16px;margin-bottom:10px}
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 12px}
+.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.ear{border:0;background:var(--blue-t);color:var(--blue);border-radius:99px;width:44px;height:44px;font-size:22px;flex:none}
+
+/* home: mission cards */
+.hello{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.hello img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.12);flex:none}
+.hello p{margin:0}
+.missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mi{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.mi:hover{transform:translateY(-3px);border-color:var(--accent)}
+.mi img{width:100%;height:120px;object-fit:cover;display:block}
+.mi div{padding:8px 12px 12px}
+.mi h3{font-size:22px}
+.mi .num{font-family:var(--display);font-weight:800;color:var(--accent);font-size:15px}
+.mi .st{color:var(--gold);font-size:20px;letter-spacing:1px}
+
+/* word cards */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.wc{border:2px solid var(--line);background:var(--stage);border-radius:16px;padding:6px;text-align:center}
+.wc:hover{border-color:var(--blue)}
+.wc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.wc .en{display:block;font-size:24px;margin-top:4px}
+.wc .ru{display:block;font-size:15px}
+.wc.now{border-color:var(--blue);background:var(--blue-t)}
+
+/* pick a photo / pick an answer */
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:620px;margin:0 auto}
+.op{border:3px solid var(--line);background:var(--stage);border-radius:18px;padding:6px;text-align:center}
+.op img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.op:hover{border-color:var(--blue)}
+.op.good{border-color:var(--ok);background:var(--ok-t)}
+.op.bad{border-color:var(--bad);background:var(--bad-t)}
+.tx{border:3px solid var(--line);background:var(--stage);border-radius:16px;padding:10px 14px;text-align:center;min-width:160px}
+.tx .en{display:block;font-size:26px}.tx .ru{display:block;font-size:15px}
+.tx:hover{border-color:var(--blue)}
+.tx.good{border-color:var(--ok);background:var(--ok-t)}
+.tx.bad{border-color:var(--bad);background:var(--bad-t)}
+.big-ear{display:flex;justify-content:center;margin:4px 0 12px}
+.big-ear button{border:0;background:var(--blue);color:#fff;border-radius:99px;padding:12px 26px;font-family:var(--display);font-weight:800;font-size:24px}
+
+/* what is it: zoomed photo */
+.zoom{width:min(420px,100%);aspect-ratio:1;margin:0 auto 12px;border-radius:24px;overflow:hidden;border:4px solid var(--line);background:#fff;position:relative}
+.zoom img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(5);transition:transform 9s linear}
+.zoom.out img{transform:scale(1)}
+.zoom.show img{transform:scale(1);transition:transform .5s ease-out}
+.zoom .mag{position:absolute;right:10px;top:8px;font-size:34px}
+
+/* sorting */
+.sortbox{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:12px;min-height:250px}
+.thing{width:200px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative;z-index:5;text-align:center;animation:pop .3s ease-out}
+.thing img{width:200px;height:170px;object-fit:cover;border-radius:18px;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18);display:block;pointer-events:none}
+.thing .en{display:block;font-size:24px}.thing .ru{display:block;font-size:15px}
+.thing.drag{cursor:grabbing;transition:none}
+.thing.home{transition:transform .25s}
+.bins{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (max-width:720px){.bins{grid-template-columns:repeat(3,1fr)}}
+.bn{border:0;border-radius:16px 16px 22px 22px;padding:10px 4px 12px;color:#fff;text-align:center;position:relative;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15);min-height:112px}
+.bn .ic{font-size:34px;display:block;line-height:1.1}
+.bn .en{color:#fff;display:block;font-size:21px}
+.bn .ru{color:rgba(255,255,255,.92);display:block;font-size:14px}
+.bn.hot{outline:4px solid var(--gold);transform:scale(1.05)}
+.bn.bad{animation:shake .35s}
+.bn .cnt{position:absolute;top:4px;right:8px;font-weight:800;font-size:14px;background:rgba(255,255,255,.3);border-radius:99px;padding:0 7px}
+.b-plastic{background:#E8A500}.b-paper{background:#1C7ED6}.b-glass{background:#2B8A3E}.b-metal{background:#6C7A86}.b-food{background:#8B5A2B}.b-special{background:#D6336C}
+.say-line{min-height:40px;text-align:center;font-family:var(--display);font-weight:800;font-size:26px;color:var(--ok)}
+.fact{background:var(--gold-t);border:2px solid #F7D58A;border-radius:16px;padding:10px 14px;margin:10px auto;max-width:640px;animation:pop .35s ease-out}
+
+/* journey */
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.slot{border:3px dashed var(--line);border-radius:16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--stage);padding:4px;position:relative}
+.slot .n{font-family:var(--display);font-weight:800;font-size:30px;color:var(--line)}
+.slot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.slot .en{font-size:18px}.slot .ru{font-size:13px}
+.slot.full{border-style:solid;border-color:var(--ok);background:var(--ok-t);animation:pop .3s}
+.slot:not(:last-child)::after{content:'➜';position:absolute;right:-12px;top:44%;font-size:20px;color:var(--accent);z-index:2}
+.pool{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pool .op .en{display:block;font-size:20px}.pool .op .ru{display:block;font-size:13px}
+.pool .op[disabled]{visibility:hidden}
+@media (max-width:560px){.slots,.pool{grid-template-columns:repeat(2,1fr)}.slot:nth-child(2)::after{display:none}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.two figure{margin:0;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--stage)}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.two figcaption{padding:8px 12px}
+
+/* how long */
+.hl{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.hl img{width:220px;height:180px;object-fit:cover;border-radius:18px;border:4px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:760px;margin:0 auto}
+@media (max-width:620px){.times{grid-template-columns:repeat(2,1fr)}}
+.times .tx .en{font-size:22px}
+.line-wrap{margin-top:14px;overflow-x:auto}
+.tline{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;min-width:520px}
+.tcol{border-top:6px solid var(--accent);padding-top:6px;text-align:center}
+.tcol:nth-child(2){border-color:var(--gold)}.tcol:nth-child(3){border-color:#F76707}.tcol:nth-child(4){border-color:var(--bad)}
+.tcol b{font-family:var(--display);font-size:17px;display:block}
+.tcol img{width:64px;height:64px;object-fit:cover;border-radius:12px;margin:4px 2px;animation:pop .35s}
+
+/* yes / no */
+.yn-pic{width:min(360px,100%);aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.15);display:block;margin:0 auto 10px}
+.yn{display:flex;gap:14px;justify-content:center}
+.yn button{border:0;border-radius:20px;padding:14px 34px;font-family:var(--display);font-weight:800;font-size:32px;color:#fff;min-width:150px}
+.yn .y{background:var(--ok)}.yn .n{background:var(--bad)}
+.yn button small{display:block;font-size:15px;font-family:var(--body);opacity:.9}
+
+/* vlog */
+.vl{display:grid;gap:8px}
+.vline{display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--stage);border-radius:16px;padding:6px 10px 6px 6px;text-align:left}
+.vline .pic{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:38px;background:var(--gold-t)}
+.vline .en{font-size:24px;display:block}.vline .ru{font-size:15px;display:block}
+.vline.now{border-color:var(--blue);background:var(--blue-t)}
+.prompter{position:fixed;inset:0;background:#10221A;color:#fff;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.prompter .en{color:#fff;font-size:clamp(40px,10vw,96px);line-height:1.05}
+.prompter .ru{color:#B9D3C4;font-size:clamp(18px,3.6vw,30px);margin-top:10px}
+.prompter .pn{position:absolute;top:14px;left:0;right:0;font-weight:800;color:#8FB3A0}
+.prompter .row{position:absolute;bottom:18px;left:0;right:0}
+.prompter .btn.ghost{color:#fff;border-color:#3C5A4B}
+.prompter .rec{position:absolute;top:10px;right:16px;font-size:26px}
+@keyframes blink{50%{opacity:.3}}
+.tips{margin:12px 0 0;padding-left:22px}
+.tips li{margin:4px 0}
+
+/* end of a mission */
+.done-box{text-align:center;padding:12px 8px}
+.done-box .big{font-size:64px;line-height:1}
+.done-box h2{font-size:32px;color:var(--accent);margin:8px 0 2px}
+.stars{font-size:36px;color:var(--gold);letter-spacing:3px}
+.credits{font-size:13px;color:var(--muted);margin-top:26px}
+.credits summary{cursor:pointer;font-weight:800}
+.credits li{margin:2px 0}
+@media (max-width:520px){body{font-size:17px}.card{padding:12px}.hello img{width:84px;height:84px}.thing,.thing img{width:170px}.thing img{height:140px}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <h1>🕵️ Trash Detective<small>Мусорный детектив</small></h1>
+    <div class="tools">
+      <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--accent)}</style>
+    <div class="total" id="total"></div>
+      <button type="button" class="snd" id="snd" aria-pressed="true">🔊 Звук</button>
+    </div>
+  </div>
+  <main id="stage"></main>
+
+  <details class="credits">
+    <summary>Фото / Picture credits</summary>
+    <p>Все фотографии взяты с Wikimedia Commons по свободным лицензиям. Спасибо фотографам! / All photos come from Wikimedia Commons under free licences. Thank you to the photographers:</p>
+    <ul id="credits"><li>Apple: <a href="https://commons.wikimedia.org/wiki/File:Pink_lady_and_cross_section.jpg" target="_blank" rel="noopener">fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm f/2.8</a>, GFDL 1.2</li><li>Bag: <a href="https://commons.wikimedia.org/wiki/File:White_plastic_bag_on_brown_wooden_table.jpg" target="_blank" rel="noopener">999real</a>, CC0</li><li>Banana: <a href="https://commons.wikimedia.org/wiki/File:Banana_(partially_peeled).jpg" target="_blank" rel="noopener">(Original author: User:Fir0002.) This is a modified version sourced from the ori</a>, GFDL 1.2</li><li>Battery: <a href="https://commons.wikimedia.org/wiki/File:AA_matchstick-1.jpg" target="_blank" rel="noopener">Lead holder</a>, CC BY-SA 3.0</li><li>Bin: <a href="https://commons.wikimedia.org/wiki/File:Waste_container_in_Japan.jpg" target="_blank" rel="noopener">Hyeonyoung Lee 21</a>, CC BY-SA 4.0</li><li>Plastic bottle: <a href="https://commons.wikimedia.org/wiki/File:Water_Bottle_(51308317077).jpg" target="_blank" rel="noopener">Alabama Extension</a>, CC0</li><li>Box: <a href="https://commons.wikimedia.org/wiki/File:Box.agr.jpg" target="_blank" rel="noopener">ArnoldReinhold</a>, CC BY-SA 3.0</li><li>Can: <a href="https://commons.wikimedia.org/wiki/File:Drinking_can_ring-pull_tab.jpg" target="_blank" rel="noopener">Marcos André</a>, CC BY 2.0</li><li>Earth: <a href="https://commons.wikimedia.org/wiki/File:Meteosat-12-fci-march-equinox-2025-noon.jpg" target="_blank" rel="noopener">EUMETSAT</a>, Attribution</li><li>Eggshell: <a href="https://commons.wikimedia.org/wiki/File:Egg-rmh.jpg" target="_blank" rel="noopener">unknown</a>, CC BY 2.0</li><li>Glass bottle: <a href="https://commons.wikimedia.org/wiki/File:Bouteille.jpg" target="_blank" rel="noopener">Aurélien Mole</a>, CC BY-SA 3.0</li><li>Jar: <a href="https://commons.wikimedia.org/wiki/File:Jar_of_yeast_extract.jpg" target="_blank" rel="noopener">SKopp</a>, CC BY-SA 3.0</li><li>Landfill: <a href="https://commons.wikimedia.org/wiki/File:Landfill.jpg" target="_blank" rel="noopener">Michelle Arseneault</a>, CC BY-SA 3.0</li><li>Newspaper: <a href="https://commons.wikimedia.org/wiki/File:NYTimes-Page1-11-11-1918.jpg" target="_blank" rel="noopener">Charles Ransom Miller</a>, Public domain</li><li>Paper: <a href="https://commons.wikimedia.org/wiki/File:Various_products_made_from_paper.JPG" target="_blank" rel="noopener">Meganbeckett27</a>, CC BY-SA 3.0</li><li>Pollution (beach): <a href="https://commons.wikimedia.org/wiki/File:Beach_in_Sharm_el-Naga02.jpg" target="_blank" rel="noopener">Vberger</a>, Public domain</li><li>Recycle (watering can made from bottles): <a href="https://commons.wikimedia.org/wiki/File:Watering_can_made_from_12_recycled_bottles,_Intratuin_Winschoten_(2020)_01.jpg" target="_blank" rel="noopener">Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 Intern</a>, CC BY-SA 4.0</li><li>Recycling bins: <a href="https://commons.wikimedia.org/wiki/File:NEA_recycling_bins,_Orchard_Road.JPG" target="_blank" rel="noopener">Terence Ong</a>, CC BY 2.5</li><li>Sorting: <a href="https://commons.wikimedia.org/wiki/File:Municipal_recycling_facilities,_Montgomery_County,_MD._2007,_Credit_USEPA_(14410405277).jpg" target="_blank" rel="noopener">USEPA Environmental-Protection-Agency</a>, Public domain</li><li>Tin can: <a href="https://commons.wikimedia.org/wiki/File:Empty_tin_can2009-01-19.jpg" target="_blank" rel="noopener">Sun Ladder</a>, CC BY-SA 3.0</li><li>Truck: <a href="https://commons.wikimedia.org/wiki/File:LA-City-Sanitation-trash-truck-1.jpg" target="_blank" rel="noopener">Bdonjc</a>, CC BY-SA 4.0</li></ul>
+  </details>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='dch-trash-detective';
+function $(s,r){return (r||document).querySelector(s);}
+function h(tag,attrs,html){var el=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='cls')el.className=attrs[k];else el.setAttribute(k,attrs[k]);}if(html!=null)el.innerHTML=html;return el;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pic(n,alt){return '<img src="img/'+n+'.webp" alt="'+(alt||'')+'" loading="lazy" draggable="false">';}
+function two(en,ru){return '<span class="en">'+en+'</span><span class="ru">'+ru+'</span>';}
+
+/* Sound: recorded Kokoro clips (af_bella) only. No robot voice: if a clip
+   cannot play, the game stays quiet. */
+var soundOn=true;try{soundOn=localStorage.getItem(KEY+'-sound')!=='off';}catch(e){}
+var AC=null,voice=null,tok=0;
+function tone(f,d,type,v){if(!soundOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type||'triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.07,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);}catch(e){}}
+function good(){tone(660,.12);setTimeout(function(){tone(990,.2);},100);}
+function bad(){tone(220,.22,'sawtooth',.04);}
+function fanfare(){[523,659,784,1047].forEach(function(f,k){setTimeout(function(){tone(f,.22);},k*130);});}
+function say(id,onClip,onEnd){
+  var my=++tok;
+  if(voice){try{voice.pause();}catch(e){}voice=null;}
+  if(!soundOn||!id){if(onEnd)onEnd();return;}
+  var list=[].concat(id);
+  (function next(){
+    if(my!==tok)return;
+    if(!list.length){if(onEnd)onEnd();return;}
+    var cur=list.shift();if(onClip)onClip(cur);
+    /* adv() moves on once per clip: when it ends, fails, or a watchdog fires
+       (a blocked or stalled clip must never freeze the game). */
+    try{var a=new Audio('audio/'+cur+'.mp3'),moved=false,wd;voice=a;
+      var adv=function(){if(moved)return;moved=true;clearTimeout(wd);if(voice===a)setTimeout(next,300);};
+      wd=setTimeout(adv,6000);
+      a.onloadedmetadata=function(){if(isFinite(a.duration)){clearTimeout(wd);wd=setTimeout(adv,a.duration*1000+1500);}};
+      a.onended=a.onerror=adv;var p=a.play();if(p&&p.catch)p.catch(adv);}catch(e){setTimeout(next,300);}
+  })();
+}
+function praise(){return 'ok'+(1+Math.floor(Math.random()*3));}
+function setSound(on){soundOn=on;try{localStorage.setItem(KEY+'-sound',on?'on':'off');}catch(e){}
+  var b=$('#snd');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'🔊 Звук':'🔇 Без звука';if(!on)say(null);}
+
+/* ---------- data ---------- */
+var WORDS=[
+  {id:'bin',img:'bin',en:'bin',ru:'мусорный контейнер'},
+  {id:'truck',img:'truck',en:'garbage truck',ru:'мусоровоз'},
+  {id:'sorting',img:'sorting',en:'sorting',ru:'сортировка'},
+  {id:'recycle',img:'recycle',en:'recycle',ru:'перерабатывать'},
+  {id:'landfill',img:'landfill',en:'landfill',ru:'свалка'},
+  {id:'earth',img:'earth',en:'Earth',ru:'Земля'},
+  {id:'pollution',img:'pollution',en:'pollution',ru:'загрязнение'},
+  {id:'plastic',img:'bottle',en:'plastic',ru:'пластик'},
+  {id:'paper',img:'paper',en:'paper',ru:'бумага'},
+  {id:'glass',img:'glassbottle',en:'glass',ru:'стекло'},
+  {id:'metal',img:'tin',en:'metal',ru:'металл'},
+  {id:'food',img:'banana',en:'food',ru:'еда, пищевые отходы'}];
+var THINGS={
+  bottle:{en:'bottle',ru:'пластиковая бутылка',bin:'plastic'},
+  bag:{en:'bag',ru:'пакет',bin:'plastic'},
+  newspaper:{en:'newspaper',ru:'газета',bin:'paper'},
+  box:{en:'box',ru:'картонная коробка',bin:'paper'},
+  jar:{en:'jar',ru:'стеклянная банка',bin:'glass'},
+  glassbottle:{en:'bottle',ru:'стеклянная бутылка',bin:'glass',snd:'bottle'},
+  can:{en:'can',ru:'банка из-под сока',bin:'metal'},
+  tin:{en:'can',ru:'консервная банка',bin:'metal',snd:'can'},
+  banana:{en:'banana',ru:'банан, кожура',bin:'food'},
+  apple:{en:'apple',ru:'яблоко, огрызок',bin:'food'},
+  eggshell:{en:'eggshell',ru:'яичная скорлупа',bin:'food'},
+  battery:{en:'battery',ru:'батарейка',bin:'special'}};
+var BINS=[
+  {id:'plastic',ic:'🧴',en:'plastic',ru:'пластик'},
+  {id:'paper',ic:'📰',en:'paper',ru:'бумага'},
+  {id:'glass',ic:'🍾',en:'glass',ru:'стекло'},
+  {id:'metal',ic:'🥫',en:'metal',ru:'металл'},
+  {id:'food',ic:'🍌',en:'food',ru:'еда → компост'},
+  {id:'special',ic:'🔋',en:'special',ru:'сдать отдельно'}];
+function snd(k){return 'w_'+(THINGS[k].snd||k);}
+
+var MISSIONS=[
+  {id:'words',img:'bin',title:'Words',ru:'12 новых слов',run:mWords},
+  {id:'what',img:'banana',title:'What is it?',ru:'Что на фото?',run:mWhat},
+  {id:'sort',img:'recyclebins',title:'Sort it!',ru:'Разложи мусор',run:mSort},
+  {id:'journey',img:'truck',title:'Where does it go?',ru:'Путь мусора',run:mJourney},
+  {id:'long',img:'bottle',title:'How long?',ru:'Сколько лет?',run:mLong},
+  {id:'yesno',img:'jar',title:'Yes or No?',ru:'Да или нет?',run:mYesNo},
+  {id:'vlog',img:'earth',title:'My Eco Vlog',ru:'Видео для блога',run:mVlog}];
+
+/* stars saved per mission: 0..3 */
+var best={};try{best=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){best={};}
+function saveStars(id,n){if(n>(best[id]||0)){best[id]=n;try{localStorage.setItem(KEY,JSON.stringify(best));}catch(e){}}showTotal();}
+function showTotal(){var t=0;MISSIONS.forEach(function(m){t+=best[m.id]||0;});$('#total').textContent='★ '+t+' / '+(MISSIONS.length*3);}
+function starsFor(right,total){var r=right/total;return r>=.9?3:r>=.6?2:1;}
+
+var stage=$('#stage');
+function screen(title,sub){
+  stage.innerHTML='';say(null);window.scrollTo(0,0);
+  var b=h('button',{type:'button',cls:'back'},'← Миссии / Missions');b.onclick=home;stage.appendChild(b);
+  var c=h('section',{cls:'card'});stage.appendChild(c);
+  if(title)c.appendChild(h('p',{cls:'q'},title));
+  if(sub)c.appendChild(h('p',{cls:'sub'},sub));
+  return c;
+}
+function progress(c){var p=h('div',{cls:'prog'},'<i style="width:0"></i>');c.appendChild(p);return function(k,n){p.firstChild.style.width=(100*k/n)+'%';};}
+function finish(c,m,right,total){
+  var n=starsFor(right,total);saveStars(m.id,n);fanfare();
+  c.innerHTML='<div class="done-box"><div class="big">'+(n===3?'🏆':'🕵️')+'</div><h2>Super! Молодец!</h2><div class="stars">'+'★'.repeat(n)+'<span style="opacity:.25">'+'★'.repeat(3-n)+'</span></div><p>С первого раза: <b>'+right+' из '+total+'</b></p></div>';
+  var r=h('div',{cls:'row'}),again=h('button',{type:'button',cls:'btn ghost'},'↻ Ещё раз'),nx=MISSIONS[MISSIONS.indexOf(m)+1];
+  again.onclick=function(){m.run(m);};r.appendChild(again);
+  if(nx){var b=h('button',{type:'button',cls:'btn'},'Дальше: '+nx.ru+' ▶');b.onclick=function(){nx.run(nx);};r.appendChild(b);}
+  else{var hm=h('button',{type:'button',cls:'btn'},'Все миссии');hm.onclick=home;r.appendChild(hm);}
+  c.appendChild(r);setTimeout(function(){say('done');},600);
+}
+
+/* ---------- home ---------- */
+function home(){
+  stage.innerHTML='';say(null);window.scrollTo(0,0);
+  var hi=h('div',{cls:'hello card'},pic('pollution','Пляж, засыпанный пластиковым мусором')+
+    '<div><h2 style="font-size:26px;color:var(--accent)">Привет, детектив! 🕵️</h2><p>Куда девается мусор, который мы выбрасываем? Пройди 7 миссий, выучи английские слова и сними своё эко-видео.</p><p class="ru" style="font-size:15px;margin-top:4px">Нажимай 🔊, чтобы услышать слово по-английски. Играем вместе с учителем!</p></div>');
+  stage.appendChild(hi);
+  var g=h('div',{cls:'missions'});
+  MISSIONS.forEach(function(m,i){
+    var s=best[m.id]||0,b=h('button',{type:'button',cls:'mi'},pic(m.img,'')+'<div><span class="num">Миссия '+(i+1)+'</span><h3>'+m.title+'</h3><span class="ru">'+m.ru+'</span><br><span class="st">'+'★'.repeat(s)+'<span style="opacity:.25">'+'★'.repeat(3-s)+'</span></span></div>');
+    b.onclick=function(){m.run(m);};g.appendChild(b);});
+  stage.appendChild(g);showTotal();
+}
+
+/* ---------- 1. Words: learn, then "Show me!" ---------- */
+function mWords(m){
+  var c=screen('Слова / Words','Нажми на картинку и послушай слово. Повтори вслух! 🗣️');
+  var grid=h('div',{cls:'words'});
+  WORDS.forEach(function(w){var b=h('button',{type:'button',cls:'wc'},pic(w.img,w.ru)+two(w.en,w.ru));
+    b.onclick=function(){[].forEach.call(grid.children,function(x){x.classList.remove('now');});b.classList.add('now');say('w_'+w.id);};grid.appendChild(b);});
+  c.appendChild(grid);
+  var r=h('div',{cls:'row'}),go=h('button',{type:'button',cls:'btn'},'🎯 Игра «Покажи!» / Show me! ▶');go.onclick=function(){showMe(m);};r.appendChild(go);c.appendChild(r);
+}
+function showMe(m){
+  var c=screen('Show me! / Покажи!','Послушай слово и нажми на нужную картинку.');
+  var set=shuffle(WORDS).slice(0,10),i=0,right=0,bar=progress(c),box=h('div');c.appendChild(box);
+  function next(){
+    bar(i,set.length);if(i>=set.length)return finish(c,m,right,set.length);
+    var w=set[i],miss=false,opts=shuffle([w].concat(shuffle(WORDS.filter(function(x){return x!==w;})).slice(0,3)));
+    box.innerHTML='';
+    var e=h('div',{cls:'big-ear'}),eb=h('button',{type:'button'},'🔊 Послушать ещё раз');eb.onclick=function(){say('w_'+w.id);};e.appendChild(eb);box.appendChild(e);
+    var g=h('div',{cls:'opts'});
+    opts.forEach(function(o){var b=h('button',{type:'button',cls:'op'},pic(o.img,o.ru));
+      b.onclick=function(){
+        if(o===w){b.classList.add('good');b.insertAdjacentHTML('beforeend',two(w.en,w.ru));good();if(!miss)right++;i++;
+          [].forEach.call(g.children,function(x){x.disabled=true;});say(['w_'+w.id,praise()],null,function(){setTimeout(next,300);});}
+        else{miss=true;bad();b.classList.add('bad','shake');say('try');setTimeout(function(){b.classList.remove('bad','shake');},700);}
+      };g.appendChild(b);});
+    box.appendChild(g);say('w_'+w.id);
+  }
+  next();
+}
+
+/* ---------- 2. What is it? (a photo zoomed right in) ---------- */
+function mWhat(m){
+  var c=screen('What is it? / Что это?','Фото очень близко! Угадай, что это. Чем раньше угадаешь, тем лучше.');
+  var keys=shuffle(['bottle','bag','newspaper','box','jar','can','banana','apple','eggshell','battery']).slice(0,8),i=0,right=0,bar=progress(c),box=h('div');c.appendChild(box);
+  function next(){
+    bar(i,keys.length);if(i>=keys.length)return finish(c,m,right,keys.length);
+    var k=keys[i],t=THINGS[k],miss=false;box.innerHTML='';
+    var z=h('div',{cls:'zoom'},pic(k,'?')+'<span class="mag">🔍</span>'),img=z.firstChild;
+    img.style.transformOrigin=(25+Math.random()*50)+'% '+(25+Math.random()*50)+'%';
+    box.appendChild(z);
+    var others=shuffle(Object.keys(THINGS).filter(function(x){return x!==k&&THINGS[x].en!==t.en;})).slice(0,2);
+    var r=h('div',{cls:'row'});
+    shuffle([k].concat(others)).forEach(function(o){var b=h('button',{type:'button',cls:'tx'},two(THINGS[o].en,THINGS[o].ru));
+      b.onclick=function(){
+        if(o===k){b.classList.add('good');z.classList.add('show');z.lastChild.textContent='✅';good();if(!miss)right++;i++;
+          [].forEach.call(r.children,function(x){x.disabled=true;});say('it_'+(t.snd||k),null,function(){setTimeout(next,900);});}
+        else{miss=true;bad();b.classList.add('bad','shake');b.disabled=true;say('try');}
+      };r.appendChild(b);});
+    box.appendChild(r);
+    say('q_what');requestAnimationFrame(function(){requestAnimationFrame(function(){z.classList.add('out');});});
+  }
+  next();
+}
+
+/* ---------- 3. Sort it! (drag or tap) ---------- */
+function mSort(m){
+  var c=screen('Sort it! / Разложи мусор','Перетащи предмет в нужный контейнер (или нажми на контейнер).');
+  var keys=shuffle(Object.keys(THINGS)),i=0,right=0,bar=progress(c),busy=false,cnt={};
+  var box=h('div',{cls:'sortbox'}),line=h('div',{cls:'say-line'}),fact=h('div');
+  c.appendChild(box);c.appendChild(line);
+  var bins=h('div',{cls:'bins'});
+  BINS.forEach(function(b){var el=h('button',{type:'button',cls:'bn b-'+b.id},'<span class="cnt" hidden>0</span><span class="ic">'+b.ic+'</span>'+two(b.en,b.ru));el.dataset.bin=b.id;
+    el.onclick=function(){if(!busy)drop(b.id);};bins.appendChild(el);});
+  c.appendChild(bins);c.appendChild(fact);
+  var thing,miss;
+  function next(){
+    bar(i,keys.length);busy=false;line.textContent='';
+    if(i>=keys.length)return finish(c,m,right,keys.length);
+    var k=keys[i],t=THINGS[k];miss=false;fact.innerHTML='';
+    box.innerHTML='';thing=h('div',{cls:'thing'},pic(k,t.ru)+two(t.en,t.ru));box.appendChild(thing);
+    drag(thing);say(snd(k));
+  }
+  function drop(bin){
+    var k=keys[i],t=THINGS[k],el=bins.querySelector('[data-bin="'+bin+'"]');
+    if(bin===t.bin){
+      busy=true;good();if(!miss)right++;i++;
+      cnt[bin]=(cnt[bin]||0)+1;var ct=el.querySelector('.cnt');ct.hidden=false;ct.textContent=cnt[bin];
+      thing.style.transition='transform .35s, opacity .35s';var r1=thing.getBoundingClientRect(),r2=el.getBoundingClientRect();
+      thing.style.transform='translate('+(r2.left+r2.width/2-r1.left-r1.width/2)+'px,'+(r2.top-r1.top)+'px) scale(.2)';thing.style.opacity='0';
+      if(bin==='special'){line.textContent='🔋 Battery! Не в обычный мусор!';
+        fact.innerHTML='<div class="fact">⚠️ <b>Батарейки нельзя выбрасывать в обычный мусор</b> — в них есть вредные вещества. Их сдают в специальные коробки (часто они стоят в магазинах).</div>';
+        say('s_battery',null,function(){setTimeout(next,1800);});}
+      else{line.textContent="It's "+bin+'! — Это '+BINS.filter(function(b){return b.id===bin;})[0].ru.replace(' → компост','')+'!';
+        say('s_'+bin,null,function(){setTimeout(next,350);});}
+    }else{
+      miss=true;bad();say('try');el.classList.add('bad');setTimeout(function(){el.classList.remove('bad');},400);
+      thing.classList.add('shake');setTimeout(function(){thing.classList.remove('shake');},400);
+      if(k==='battery')line.textContent='Подсказка: батарейку сдают отдельно 🔋';
+      else if(k==='box')line.textContent='Подсказка: коробка сделана из картона — это бумага 📦';
+      else if(k==='eggshell'||k==='banana'||k==='apple')line.textContent='Подсказка: это остатки еды 🍌';
+    }
+  }
+  function drag(el){
+    var sx,sy,on=false,moved=false,hot=null;
+    el.addEventListener('pointerdown',function(e){if(busy)return;on=true;moved=false;sx=e.clientX;sy=e.clientY;el.classList.add('drag');try{el.setPointerCapture(e.pointerId);}catch(_){}});
+    el.addEventListener('pointermove',function(e){if(!on)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+(dx/30)+'deg)';
+      el.style.visibility='hidden';var u=document.elementFromPoint(e.clientX,e.clientY);el.style.visibility='';
+      var b=u&&u.closest?u.closest('[data-bin]'):null;if(hot!==b){if(hot)hot.classList.remove('hot');hot=b;if(b)b.classList.add('hot');}});
+    function up(){if(!on)return;on=false;el.classList.remove('drag');if(hot){hot.classList.remove('hot');var b=hot.dataset.bin;hot=null;
+        if(b===THINGS[keys[i]].bin){drop(b);return;}drop(b);}
+      el.classList.add('home');el.style.transform='';setTimeout(function(){el.classList.remove('home');},260);
+      if(!moved)line.textContent='Тащи предмет в контейнер 👇';}
+    el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  }
+  next();
+}
+
+/* ---------- 4. Where does it go? ---------- */
+var JOURNEY=[
+  {id:'bin',en:'bin',ru:'1. Контейнер у дома'},
+  {id:'truck',en:'garbage truck',ru:'2. Мусоровоз забирает'},
+  {id:'sorting',en:'sorting',ru:'3. На заводе сортируют'},
+  {id:'recycle',en:'recycle',ru:'4. Делают новые вещи'}];
+function mJourney(m){
+  var c=screen('Where does the trash go? / Куда едет мусор?','Нажимай на картинки по порядку: что происходит сначала, что потом?');
+  var slots=h('div',{cls:'slots'}),pool=h('div',{cls:'pool'}),n=0,right=0,miss=0;
+  JOURNEY.forEach(function(_,k){slots.appendChild(h('div',{cls:'slot'},'<span class="n">'+(k+1)+'</span>'));});
+  c.appendChild(slots);c.appendChild(pool);
+  shuffle(JOURNEY).forEach(function(j){var b=h('button',{type:'button',cls:'op'},pic(j.id,j.ru)+two(j.en,j.ru.replace(/^\d\. /,'')));
+    b.onclick=function(){
+      if(j===JOURNEY[n]){good();b.disabled=true;var s=slots.children[n];s.classList.add('full');s.innerHTML=pic(j.id,j.ru)+two(j.en,j.ru);n++;right++;
+        say('w_'+j.id);if(n===JOURNEY.length)setTimeout(part2,900);}
+      else{bad();miss++;right--;b.classList.add('bad','shake');say('try');setTimeout(function(){b.classList.remove('bad','shake');},700);}
+    };pool.appendChild(b);});
+  say('j_q');
+  function part2(){
+    pool.remove();
+    say('j_done');
+    var f=h('div',{cls:'fact'},'✅ <b>Отлично!</b> Если мусор рассортировать, из старых бутылок, банок и бумаги на заводе делают <b>новые вещи</b> — это и есть <span class="en">recycle</span>. Например, эта лейка сделана из 12 старых пластиковых бутылок! 🪴');
+    c.appendChild(f);
+    var t=h('p',{cls:'q',style:'margin-top:14px'},'А если НЕ сортировать? 🤔');c.appendChild(t);
+    var tw=h('div',{cls:'two'},
+      '<figure>'+pic('landfill','Свалка')+'<figcaption>'+two('landfill','Всё едет на <b>свалку</b>. Там мусор лежит сотни лет.')+'</figcaption></figure>'+
+      '<figure>'+pic('pollution','Мусор на берегу моря')+'<figcaption>'+two('pollution','Ветер и реки уносят пакеты и бутылки в море. Это <b>загрязнение</b>. От пластика страдают рыбы, черепахи и птицы.')+'</figcaption></figure>');
+    c.appendChild(tw);
+    [].forEach.call(tw.querySelectorAll('figure'),function(fg,k){fg.style.cursor='pointer';fg.onclick=function(){say(k?'w_pollution':'w_landfill');};});
+    var r=h('div',{cls:'row'}),b=h('button',{type:'button',cls:'btn'},'Готово ▶');b.onclick=function(){finish(c,m,Math.max(0,right),JOURNEY.length);};r.appendChild(b);c.appendChild(r);
+  }
+}
+
+/* ---------- 5. How long? (rough decomposition times, as usually quoted for schools) ---------- */
+var TIMES=[{id:'weeks',en:'weeks',ru:'несколько недель',s:'t_weeks'},{id:'200',en:'200 years',ru:'200 лет',s:'t_200'},
+           {id:'450',en:'450 years',ru:'450 лет',s:'t_450'},{id:'1m',en:'1 000 000 years',ru:'миллион лет!',s:'t_1m'}];
+var LONG=[
+  {k:'banana',t:'weeks',f:'Банановая кожура исчезает за <b>несколько недель</b>. Её можно положить в компост — получится удобрение для растений 🌱'},
+  {k:'newspaper',t:'weeks',f:'Газета разлагается примерно за <b>6 недель</b>. А ещё её можно переработать в новую бумагу!'},
+  {k:'can',t:'200',f:'Алюминиевая банка лежит в земле около <b>200 лет</b>. Зато её можно переплавить в новую банку много-много раз ♻️'},
+  {k:'bottle',t:'450',f:'Пластиковая бутылка разлагается около <b>450 лет</b>! Это как жизнь 6 поколений людей 😮'},
+  {k:'glassbottle',t:'1m',f:'Стеклянная бутылка почти не разлагается — <b>около миллиона лет</b>. Но стекло можно переплавлять снова и снова!'}];
+function mLong(m){
+  var c=screen('How long? / Сколько лет?','Сколько лет этот мусор будет лежать в земле? Угадай! (Это примерные цифры учёных.)');
+  var order=shuffle(LONG),i=0,right=0,bar=progress(c),box=h('div'),tl=h('div',{cls:'line-wrap'}),cols={};
+  c.appendChild(box);
+  var tline=h('div',{cls:'tline'});TIMES.forEach(function(t){var col=h('div',{cls:'tcol'},'<b>'+t.en+'</b><span class="ru" style="font-size:13px">'+t.ru+'</span><div></div>');cols[t.id]=col.lastChild;tline.appendChild(col);});
+  tl.appendChild(tline);c.appendChild(tl);
+  function next(){
+    bar(i,order.length);if(i>=order.length){var r=h('div',{cls:'row'}),b=h('button',{type:'button',cls:'btn'},'Готово ▶');b.onclick=function(){finish(c,m,right,order.length);};r.appendChild(b);c.appendChild(r);return;}
+    var L=order[i],th=THINGS[L.k],miss=0;box.innerHTML='';
+    var top=h('div',{cls:'hl'},pic(L.k,th.ru)+'<div style="text-align:center">'+two(th.en,th.ru).replace('class="en"','class="en" style="font-size:30px;display:block"')+'<p class="q" style="margin-top:8px">How long? ⏳</p></div>');
+    top.firstChild.style.cursor='pointer';top.firstChild.onclick=function(){say(snd(L.k));};
+    box.appendChild(top);
+    var g=h('div',{cls:'times'});
+    TIMES.forEach(function(t){var b=h('button',{type:'button',cls:'tx'},two(t.en,t.ru));
+      b.onclick=function(){
+        if(t.id===L.t){b.classList.add('good');good();if(!miss)right++;[].forEach.call(g.children,function(x){x.disabled=true;});
+          box.appendChild(h('div',{cls:'fact'},'💡 '+L.f));
+          cols[t.id].insertAdjacentHTML('beforeend',pic(L.k,th.ru));
+          say(t.s);
+          var r=h('div',{cls:'row'}),nb=h('button',{type:'button',cls:'btn'},i+1<order.length?'Дальше ▶':'Посмотреть итог ▶');nb.onclick=function(){i++;next();};r.appendChild(nb);box.appendChild(r);}
+        else{miss++;bad();b.classList.add('bad','shake');b.disabled=true;say('try');}
+      };g.appendChild(b);});
+    box.appendChild(g);say([snd(L.k),'d_q']);
+  }
+  next();
+}
+
+/* ---------- 6. Yes or No? ---------- */
+var YN=[['banana','plastic'],['bottle','plastic'],['newspaper','paper'],['jar','glass'],['can','paper'],
+        ['apple','food'],['box','glass'],['tin','metal'],['bag','plastic'],['eggshell','metal']];
+var RUQ={plastic:'Это пластик?',paper:'Это бумага?',glass:'Это стекло?',metal:'Это металл?',food:'Это еда?'};
+function mYesNo(m){
+  var c=screen('Yes or No? / Да или нет?','Посмотри на фото, послушай вопрос и ответь: Yes или No!');
+  var qs=shuffle(YN),i=0,right=0,bar=progress(c),box=h('div');c.appendChild(box);
+  function next(){
+    bar(i,qs.length);if(i>=qs.length)return finish(c,m,right,qs.length);
+    var k=qs[i][0],q=qs[i][1],th=THINGS[k],ans=th.bin===q,miss=false;box.innerHTML='';
+    var im=h('div',null,pic(k,th.ru));im.firstChild.className='yn-pic';box.appendChild(im);
+    var qq=h('p',{cls:'q'},'<span class="en" style="font-size:1.2em">Is it '+q+'?</span> <button type="button" class="ear" aria-label="Послушать">🔊</button><br><span class="ru" style="font-size:18px">'+RUQ[q]+' ('+th.ru+')</span>');
+    qq.querySelector('.ear').onclick=function(){say('q_'+q);};box.appendChild(qq);
+    var yn=h('div',{cls:'yn'}),y=h('button',{type:'button',cls:'y'},'Yes!<small>Да</small>'),n=h('button',{type:'button',cls:'n'},'No!<small>Нет</small>');
+    function pick(v,b){
+      if(v===ans){good();if(!miss)right++;i++;y.disabled=n.disabled=true;
+        var said=ans?"Yes! It's "+q+'.':"No! It's "+th.bin+'.';
+        box.appendChild(h('p',{cls:'say-line'},said+' ✅'));
+        say([v?'yes':'no','s_'+(th.bin==='special'?'metal':th.bin)],null,function(){setTimeout(next,600);});}
+      else{miss=true;bad();say('try');b.classList.add('shake');setTimeout(function(){b.classList.remove('shake');},400);}
+    }
+    y.onclick=function(){pick(true,y);};n.onclick=function(){pick(false,n);};
+    yn.appendChild(y);yn.appendChild(n);box.appendChild(yn);say('q_'+q);
+  }
+  next();
+}
+
+/* ---------- 7. My Eco Vlog ---------- */
+var VLOG=[
+  {s:'v1',em:'👋',en:"Hi! I'm Leo.",ru:'Привет! Я Лео.'},
+  {s:'v2',em:'🕵️',en:"I'm a Trash Detective!",ru:'Я мусорный детектив!'},
+  {s:'v3',img:'bottle',en:'This is plastic.',ru:'Это пластик. (покажи бутылку)'},
+  {s:'v4',img:'newspaper',en:'This is paper.',ru:'Это бумага. (покажи газету или коробку)'},
+  {s:'v5',img:'recycle',en:'Recycle, please!',ru:'Пожалуйста, сдавайте в переработку!'},
+  {s:'v6',img:'earth',en:'Save the Earth!',ru:'Берегите Землю!'},
+  {s:'v7',em:'👋',en:'Bye!',ru:'Пока!'}];
+function mVlog(m){
+  var c=screen('My Eco Vlog / Моё эко-видео 🎬','Послушай фразы и повтори. Потом включи суфлёр и сними видео для блога!');
+  var vl=h('div',{cls:'vl'}),els=[];
+  VLOG.forEach(function(v,k){var b=h('button',{type:'button',cls:'vline'},(v.img?'<img class="pic" src="img/'+v.img+'.webp" alt="">':'<span class="pic">'+v.em+'</span>')+'<span>'+two(v.en,v.ru)+'</span>');
+    b.onclick=function(){say(v.s,function(){mark(k);},function(){mark(-1);});};vl.appendChild(b);els.push(b);});
+  function mark(k){els.forEach(function(b,j){b.classList.toggle('now',j===k);});}
+  c.appendChild(vl);
+  var r=h('div',{cls:'row'}),all=h('button',{type:'button',cls:'btn ghost'},'▶ Послушать всё'),pr=h('button',{type:'button',cls:'btn'},'🎬 Суфлёр для съёмки');
+  all.onclick=function(){say(VLOG.map(function(v){return v.s;}),function(id){mark(+id.slice(1)-1);},function(){mark(-1);});};
+  pr.onclick=prompter;r.appendChild(all);r.appendChild(pr);c.appendChild(r);
+  c.appendChild(h('div',{cls:'fact'},'<b>Идеи для видео:</b><ul class="tips"><li>Покажи в камеру настоящую бутылку, газету и банку.</li><li>Разложи мусор по пакетам: plastic, paper, metal.</li><li>Бонус: сделай из бутылки горшок для цветка и скажи: <span class="en">Look! A pot!</span> — Смотрите! Горшок!</li></ul>'));
+  var d=h('div',{cls:'row'}),ok=h('button',{type:'button',cls:'btn'},'✅ Я снял(а) видео!');ok.onclick=function(){finish(c,m,1,1);};d.appendChild(ok);c.appendChild(d);
+}
+function prompter(){
+  var k=0,p=h('div',{cls:'prompter',role:'dialog','aria-label':'Суфлёр'});document.body.appendChild(p);say(null);
+  function draw(){var v=VLOG[k];
+    p.innerHTML='<span class="rec">🎬</span><div class="pn">'+(k+1)+' / '+VLOG.length+'</div><div class="en">'+v.en+'</div><div class="ru">'+v.ru+'</div>';
+    var r=h('div',{cls:'row'}),bk=h('button',{type:'button',cls:'btn ghost'},'◀'),ls=h('button',{type:'button',cls:'btn ghost'},'🔊'),nx=h('button',{type:'button',cls:'btn'},k<VLOG.length-1?'Дальше ▶':'Готово ✓'),x=h('button',{type:'button',cls:'btn ghost'},'✕');
+    bk.disabled=k===0;bk.onclick=function(){k--;draw();};ls.onclick=function(){say(v.s);};
+    nx.onclick=function(){if(k<VLOG.length-1){k++;draw();}else close();};x.onclick=close;
+    [bk,ls,nx,x].forEach(function(b){r.appendChild(b);});p.appendChild(r);nx.focus({preventScroll:true});}
+  function close(){say(null);p.remove();document.removeEventListener('keydown',key);}
+  function key(e){if(e.key==='Escape')close();else if(e.key==='ArrowRight'&&k<VLOG.length-1){k++;draw();}else if(e.key==='ArrowLeft'&&k>0){k--;draw();}}
+  document.addEventListener('keydown',key);draw();
+}
+
+$('#snd').onclick=function(){setSound(!soundOn);};setSound(soundOn);
+home();
+})();
+</script>
+
+</body>
+</html>
