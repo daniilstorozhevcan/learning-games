@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Times Table Racer · Learning Games</title>
+<title>Times Table Racer 3D · Learning Games</title>
+<script>try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))location.replace("classic.html");}catch(e){location.replace("classic.html");}</script>
+
 <meta name="description" content="Racing game for times tables x2 to x12: steer the car into the right answer, beat your best time and practise the facts you missed.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
 <style>
@@ -89,8 +91,8 @@ h1 span { display: inline-block; }
   background: var(--yellow-bg); border: 3px solid var(--yellow); min-height: 1.6em; transition: background .2s ease, border-color .2s ease; }
 .qbar .n1 { color: var(--pink); } .qbar .n2 { color: var(--cyan); } .qbar .op { color: var(--orange); } .qbar .ans { color: var(--purple); }
 .qbar.ok { background: var(--good-bg); border-color: var(--good); } .qbar.no { background: var(--bad-bg); border-color: var(--bad); }
-.track { position: relative; height: clamp(380px, min(68vh, 100svh - 300px), 680px); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 13% 1fr 13%;
-  background: #47c45a; touch-action: none; user-select: none; -webkit-user-select: none; }
+.track { position: relative; height: clamp(380px, min(68vh, 100svh - 300px), 680px); border-radius: 20px; overflow: hidden; display: block; cursor: pointer;
+  background: #8fc4e0; touch-action: none; user-select: none; -webkit-user-select: none; }
 .grass { position: relative; overflow: hidden; background: repeating-linear-gradient(0deg, #4fcf62 0 40px, #45bd57 40px 80px); }
 .grass span { position: absolute; left: 50%; font-size: clamp(1.2rem, 4.5vw, 1.9rem); transform: translateX(-50%); will-change: transform; }
 .road { position: relative; overflow: hidden; background: #4b4f6b; cursor: pointer; }
@@ -143,6 +145,15 @@ h1 span { display: inline-block; }
 @keyframes puff { 0% { transform: scale(.3); opacity: 0; } 25% { opacity: .9; } 100% { transform: translate(var(--dx), var(--dy)) scale(2.2); opacity: 0; } }
 .spark { position: absolute; width: 10px; height: 10px; border-radius: 3px; pointer-events: none; z-index: 4; animation: spark .8s ease-out forwards; }
 
+.r3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.carpick3d { padding: 4px; min-width: 0; border-radius: 14px; }
+.carpick3d img { width: 104px; height: 66px; display: block; object-fit: contain; }
+.carpick3d span { display: block; font-size: .85rem; font-family: var(--f-body); font-weight: 700; }
+.p-car .chips + .chips { margin-top: 4px; }
+.swatch { width: 44px; height: 44px; min-width: 0; padding: 0; border-radius: 50%; border: 4px solid var(--sheet); box-shadow: 0 0 0 2px var(--line); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--purple); }
+.p-car .carpick3d[aria-pressed="true"] { background: var(--purple); color: #fff; }
+.loading3d { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-family: var(--f-display); font-size: 1.4rem; }
 /* end */
 .end { display: grid; gap: 12px; justify-items: center; text-align: center; }
 .end .trophy { font-size: 4.2rem; line-height: 1; }
@@ -168,7 +179,7 @@ h1 span { display: inline-block; }
 <main class="sheet">
   <header>
     <div>
-      <h1 id="title" aria-label="Times Table Racer">Times Table Racer</h1>
+      <h1 id="title" aria-label="Times Table Racer 3D">Times Table Racer 3D</h1>
       <p class="sub">Steer into the right answer. Grades 2–5.</p>
     </div>
     <div class="tools"><a class="back-all" href="../">&larr; All games</a>
@@ -178,6 +189,11 @@ h1 span { display: inline-block; }
   <section id="view" aria-live="polite"></section>
 </main>
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as M from './racer3d.js';
+window.R3D = M; window.dispatchEvent(new Event('r3d-ready'));
+</script>
 <script>
 const TOTAL = 15;
 /* v = share of the track height covered per second. Kept low so each answer gate takes a long road to reach the car
@@ -189,7 +205,7 @@ const GATE_COLOURS = ["#ff2d87", "#ff8a00", "#00b8ff", "#8a4dff", "#14b8a6", "#f
 const SCENERY = ["🌳", "🌷", "🌻", "🏠", "🌲", "🎈", "🍄", "🌼", "🏁", "🐄", "🌈"];
 const CFG_KEY = "times-racer-setup", BEST_KEY = "times-racer-best-v2"; /* v2: longer track, so old best times don't carry over */
 const view = document.getElementById("view");
-let soundOn = true, cfg = { tables: [2, 3, 4, 5], level: "easy", car: 0 }, R = null, raf = 0;
+let soundOn = true, cfg = { tables: [2, 3, 4, 5], level: "easy", car: 0, model: 1 }, R = null, raf = 0;
 try { Object.assign(cfg, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) {}
 
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -250,6 +266,13 @@ document.getElementById("soundBtn").addEventListener("click", e => {
 const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {} };
 const loadBest = () => { try { return JSON.parse(localStorage.getItem(BEST_KEY) || "{}"); } catch (e) { return {}; } };
 
+/* ---------- 3D: the module sets window.R3D when three.js has loaded ---------- */
+const MODELS = ["Sports coupe", "City car", "Pickup", "Van"];
+const DPER = 110;   /* metres of road per track-height of the old 2D game, so the timing is the same */
+const RES = .92;    /* the gate reaches the car at this share of the way */
+const whenR3D = fn => window.R3D ? fn() : window.addEventListener("r3d-ready", fn, { once: true });
+function drawThumbs() { whenR3D(() => view.querySelectorAll("#models img").forEach(im => { try { im.src = window.R3D.carThumb(+im.dataset.m, CAR_COLOURS[cfg.car]); } catch (e) {} })); }
+
 /* ---------- start screen ---------- */
 function renderStart() {
   stopRace();
@@ -261,7 +284,8 @@ function renderStart() {
     <div class="panel p-level"><h2>2. How fast?</h2>
       <div class="chips">${Object.entries(LEVELS).map(([k, l]) => `<button class="chip lvl" data-l="${k}" aria-pressed="${cfg.level === k}">${l.ico} ${l.name}</button>`).join("")}</div></div>
     <div class="panel p-car"><h2>3. Pick your car</h2>
-      <div class="chips">${CAR_COLOURS.map((c, i) => `<button class="chip carpick" data-c="${i}" aria-pressed="${cfg.car === i}" aria-label="Car ${i + 1}">${carSvg(c)}</button>`).join("")}</div></div>
+      <div class="chips" id="models">${MODELS.map((m, i) => `<button class="chip carpick3d" data-m="${i}" aria-pressed="${cfg.model === i}"><img alt="" data-m="${i}"><span>${m}</span></button>`).join("")}</div>
+      <div class="chips">${CAR_COLOURS.map((c, i) => `<button class="chip swatch" data-c="${i}" aria-pressed="${cfg.car === i}" aria-label="Colour ${i + 1}" style="background:${c}"></button>`).join("")}</div></div>
     <p class="err" id="err"></p>
     <button class="go" id="goBtn">🏁 Start the race!</button>
     <p class="best">${best ? `Best time on ${LEVELS[cfg.level].name}: ${best.toFixed(1)} s` : `${TOTAL} questions. Right answers make your car faster!`}</p>`;
@@ -274,7 +298,9 @@ function renderStart() {
   }));
   document.getElementById("allBtn").addEventListener("click", () => { cfg.tables = cfg.tables.length === 11 ? [] : Array.from({ length: 11 }, (_, k) => k + 2); refresh(); saveCfg(); });
   view.querySelectorAll(".lvl").forEach(b => b.addEventListener("click", () => { cfg.level = b.dataset.l; saveCfg(); renderStart(); }));
-  view.querySelectorAll(".carpick").forEach(b => b.addEventListener("click", () => { cfg.car = +b.dataset.c; saveCfg(); view.querySelectorAll(".carpick").forEach(x => x.setAttribute("aria-pressed", x === b)); }));
+  view.querySelectorAll(".swatch").forEach(b => b.addEventListener("click", () => { cfg.car = +b.dataset.c; saveCfg(); view.querySelectorAll(".swatch").forEach(x => x.setAttribute("aria-pressed", x === b)); drawThumbs(); }));
+  view.querySelectorAll(".carpick3d").forEach(b => b.addEventListener("click", () => { cfg.model = +b.dataset.m; saveCfg(); view.querySelectorAll(".carpick3d").forEach(x => x.setAttribute("aria-pressed", x === b)); }));
+  drawThumbs();
   document.getElementById("goBtn").addEventListener("click", () => {
     if (!cfg.tables.length) { document.getElementById("err").textContent = "Pick at least one times table first."; return; }
     startRace();
@@ -307,34 +333,28 @@ function startRace() {
       <span class="pill score" id="stars">⭐ 0</span></div>
     <div class="qbar" id="qbar">Get ready!</div>
     <div class="track" id="track">
-      <div class="grass" id="gl"></div>
-      <div class="road" id="road">
-        <div class="kerb l"></div><div class="kerb r"></div>
-        <div class="lane-line" style="left:33.333%"></div><div class="lane-line" style="left:66.666%"></div>
-        <div class="car" id="car">${carSvg(CAR_COLOURS[cfg.car])}</div>
-      </div>
-      <div class="grass" id="gr"></div>
       <div class="overlay" id="ov"><div><div class="lights"><i></i><i></i><i></i></div><p class="big" id="ovText">3</p></div></div>
     </div>
     <div class="pads"><button class="pad l" id="leftBtn" aria-label="Move left">◀</button><button class="pad p" id="pauseBtn">⏸ Pause</button><button class="pad r" id="rightBtn" aria-label="Move right">▶</button></div>
     <p class="tip">Use ◀ ▶, the arrow keys, or tap a lane on the road.</p>`;
-  const track = document.getElementById("track"), road = document.getElementById("road");
+  const track = document.getElementById("track");
+  if (!window.R3D) { track.insertAdjacentHTML("beforeend", `<div class="loading3d">Loading the road…</div>`); window.addEventListener("r3d-ready", () => { if (view.contains(track)) startRace(); }, { once: true }); return; }
   R = { qs: makeQuestions(), i: 0, lane: 1, base: LEVELS[cfg.level].v, speed: LEVELS[cfg.level].v, dist: 0, t: 0, gate: null, spawnIn: .4,
-        correct: 0, missed: [], running: false, paused: false, done: false, last: 0, scenery: [], track, road, car: document.getElementById("car") };
-  ["gl", "gr"].forEach(id => { const g = document.getElementById(id); for (let k = 0; k < 4; k++) { const s = document.createElement("span"); s.textContent = pick(SCENERY); g.appendChild(s); R.scenery.push({ el: s, y0: Math.random() * 1000 + k * 140 }); } });
-  setLane(1);
+        correct: 0, missed: [], running: false, paused: false, done: false, last: 0, track };
+  R.W = window.R3D.createRace3D(track, { model: cfg.model, colour: CAR_COLOURS[cfg.car] });
+  setLane(1); R.W.setLane(1, true);
   document.getElementById("leftBtn").addEventListener("click", () => setLane(R.lane - 1));
   document.getElementById("rightBtn").addEventListener("click", () => setLane(R.lane + 1));
   document.getElementById("pauseBtn").addEventListener("click", togglePause);
-  road.addEventListener("pointerdown", e => { const r = road.getBoundingClientRect(); setLane(Math.floor((e.clientX - r.left) / r.width * 3)); });
+  track.addEventListener("pointerdown", e => { const l = R && R.W.laneAt(e.clientX, e.clientY); if (l !== null && l !== undefined) setLane(l); });
   let sx = null;
   track.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
   track.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) setLane(R.lane + (dx > 0 ? 1 : -1)); sx = null; }, { passive: true });
   countdown();
   R.last = performance.now(); raf = requestAnimationFrame(loop);
 }
-function stopRace() { cancelAnimationFrame(raf); raf = 0; if (R) R.running = false; R = null; }
-function setLane(l) { if (!R || R.done || R.crashed) return; R.lane = Math.max(0, Math.min(2, l)); R.car.style.left = (R.lane * 33.333 + 16.666) + "%"; }
+function stopRace() { cancelAnimationFrame(raf); raf = 0; if (R) { R.running = false; if (R.W) R.W.dispose(); } R = null; }
+function setLane(l) { if (!R || R.done || R.crashed) return; R.lane = Math.max(0, Math.min(2, l)); if (R.W) R.W.setLane(R.lane); }
 document.addEventListener("keydown", e => {
   if (!R) return;
   if (["ArrowLeft", "a", "A"].includes(e.key)) { setLane(R.lane - 1); e.preventDefault(); }
@@ -361,35 +381,29 @@ function countdown() {
 }
 
 function spawn() {
-  const H = R.track.clientHeight, gh = Math.round(H * .13), el = document.createElement("div");
   if (R.i >= TOTAL) {
-    el.className = "gate finish"; el.style.height = gh + "px"; el.innerHTML = `<div><b>FINISH</b></div>`;
-    R.gate = { el, y: -gh, h: gh, finish: true };
+    R.gate = { s: 0, finish: true }; R.W.showGate({ finish: true });
   } else {
     const q = R.qs[R.i], cols = shuffle(GATE_COLOURS);
-    el.className = "gate"; el.style.height = gh + "px";
-    el.innerHTML = q.opts.map((o, k) => `<div class="gbox" style="background:${cols[k]}">${o}</div>`).join("");
-    R.gate = { el, y: -gh, h: gh, q };
+    R.gate = { s: 0, q }; R.W.showGate({ opts: q.opts, cols });
     const qb = document.getElementById("qbar"); qb.className = "qbar";
     qb.innerHTML = `<span class="n1">${q.a}</span> <span class="op">×</span> <span class="n2">${q.b}</span> <span class="op">=</span> <span class="ans">?</span>`;
   }
-  R.gate.el.style.transform = `translateY(${R.gate.y}px)`;
-  R.road.insertBefore(el, R.car);
+  R.W.placeGate(-RES * DPER);
 }
 
 function resolve() {
   const g = R.gate; g.resolved = true;
   if (g.finish) { finish(); return; }
-  const q = g.q, ok = q.opts[R.lane] === q.ans, boxes = g.el.querySelectorAll(".gbox"), qb = document.getElementById("qbar");
+  const q = g.q, ok = q.opts[R.lane] === q.ans, qb = document.getElementById("qbar");
   qb.innerHTML = `<span class="n1">${q.a}</span> <span class="op">×</span> <span class="n2">${q.b}</span> <span class="op">=</span> <span class="ans">${q.ans}</span> ${ok ? "✅" : ""}`;
   qb.classList.add(ok ? "ok" : "no");
   if (ok) {
     R.correct++; R.speed = Math.min(R.base * BOOST_MAX, R.speed * 1.12 + R.base * .05);
-    boxes[R.lane].classList.add("hit-ok"); beep([784, 988, 1319]); sparks();
-    R.car.classList.add("boost"); clearTimeout(R.boostT); R.boostT = setTimeout(() => R && R.car.classList.remove("boost"), 1100);
+    R.W.hit(R.lane, true); beep([784, 988, 1319]); R.W.boost();
   } else {
     R.speed = R.base * .45; R.missed.push([q.a, q.b]);
-    boxes[R.lane].classList.add("hit-no"); boxes[q.opts.indexOf(q.ans)].classList.add("was-right");
+    R.W.hit(R.lane, false, q.opts.indexOf(q.ans));
     explode();
   }
   say(factClip(q.a, q.b));
@@ -417,58 +431,28 @@ function boomSound() {
   } catch (e) {}
 }
 function explode() {
-  /* drawn on the whole track (not just the road) so the blast can spill over the grass in the outside lanes */
-  const c = R.car, x = R.road.offsetLeft + c.offsetLeft, y = c.offsetTop + c.offsetHeight * .35, carCol = CAR_COLOURS[cfg.car];
-  R.crashed = true;
-  boomSound();
-  clearTimeout(R.boostT); c.classList.remove("boost", "respawn", "boom"); void c.offsetWidth; c.classList.add("boom");
-  const b = document.createElement("div"); b.className = "blast"; b.style.left = x + "px"; b.style.top = y + "px";
-  let html = `<div class="flash"></div><div class="ring"></div>`;
-  const bitCols = [carCol, carCol, "#1d1b33", "#ffd400", "#ff8a00", "#ff2d55", "#bfe8ff"];
-  for (let k = 0; k < 18; k++) {
-    const a = Math.PI * 2 * k / 18 + Math.random() * .3, r = 70 + Math.random() * 70;
-    html += `<span class="bit" style="background:${pick(bitCols)};--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r - 40).toFixed(0)}px;--rot:${Math.round(Math.random() * 720 - 360)}deg"></span>`;
-  }
-  for (let k = 0; k < 6; k++) html += `<span class="puff" style="--dx:${Math.round(Math.random() * 80 - 40)}px;--dy:${Math.round(-30 - Math.random() * 70)}px;animation-delay:${(k * .06).toFixed(2)}s"></span>`;
-  html += `<span class="kaboom">KABOOM!</span>`;
-  b.innerHTML = html; R.track.appendChild(b);
-  if (!reduced()) { R.track.classList.remove("shake"); void R.track.offsetWidth; R.track.classList.add("shake"); }
-  setTimeout(() => b.remove(), 1400);
-  setTimeout(() => { if (!R || R.car !== c) return; c.classList.remove("boom"); c.classList.add("respawn"); R.crashed = false; }, 950);
-  setTimeout(() => { if (R && R.car === c) c.classList.remove("respawn"); }, 1900);
-}
-
-function sparks() {
-  if (reduced()) return;
-  const cols = ["#ff2d87", "#ffd400", "#00b8ff", "#2fd24a", "#ff8a00", "#8a4dff"], c = R.car;
-  for (let k = 0; k < 14; k++) {
-    const s = document.createElement("span"); s.className = "spark"; s.style.background = pick(cols);
-    s.style.left = c.offsetLeft + "px"; s.style.top = c.offsetTop + "px";
-    const a = Math.PI * 2 * k / 14; s.style.setProperty("--dx", Math.cos(a) * 70 + "px"); s.style.setProperty("--dy", Math.sin(a) * 70 - 30 + "px");
-    R.road.appendChild(s); setTimeout(() => s.remove(), 800);
-  }
+  R.crashed = true; boomSound();
+  R.W.explode(CAR_COLOURS[cfg.car]);
+  const W = R.W;
+  setTimeout(() => { if (!R || R.W !== W) return; W.respawn(); R.crashed = false; }, 950);
 }
 
 function loop(ts) {
   if (!R) return;
   const dt = Math.min(.05, (ts - R.last) / 1000); R.last = ts;
   if (R.running && !R.paused && !R.done) {
-    const H = R.track.clientHeight;
     R.t += dt;
     R.speed += (R.base - R.speed) * dt * .35;
-    const px = R.speed * H * dt; R.dist += px;
-    R.road.querySelectorAll(".lane-line, .kerb").forEach(el => el.style.backgroundPositionY = (R.dist % 88) + "px");
-    R.track.querySelectorAll(".grass").forEach(el => el.style.backgroundPositionY = (R.dist % 80) + "px");
-    R.scenery.forEach(s => { const span = H + 120; const y = ((s.y0 + R.dist) % span) - 60; s.el.style.transform = `translate(-50%, ${y}px)`; });
+    const px = R.speed * dt; R.dist += px;
+    R.W.setSpeed(R.speed * DPER);
     document.getElementById("time").textContent = R.t.toFixed(1) + " s";
     if (!R.gate) { R.spawnIn -= dt; if (R.spawnIn <= 0) spawn(); }
     else {
-      const g = R.gate; g.y += px; g.el.style.transform = `translateY(${g.y}px)`;
-      const carTop = H - 16 - R.car.offsetHeight;
-      if (!g.resolved && g.y + g.h >= carTop + 10) resolve();
-      if (R && !R.done && g.y > H) { g.el.remove(); R.gate = null; R.spawnIn = R.nextGap || .4; }
+      const g = R.gate; g.s += px; R.W.placeGate(-(RES - g.s) * DPER);
+      if (!g.resolved && g.s >= RES) resolve();
+      if (R && !R.done && g.s > RES + .2) { R.W.clearGate(); R.gate = null; R.spawnIn = R.nextGap || .4; }
     }
-  }
+  } else if (R.W) R.W.setSpeed(R.done ? R.speed * DPER * .5 : 0);
   raf = requestAnimationFrame(loop);
 }
 
