@@ -334,27 +334,44 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 
 /* ---------- sound: recorded Kokoro clips (af_bella) only, never a robot voice ---------- */
 var soundOn=true;try{soundOn=localStorage.getItem(KEY+'-sound')!=='off';}catch(e){}
-var AC=null,voice=null,tok=0;
-function tone(f,d,type,v){if(!soundOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type||'triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.07,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);}catch(e){}}
+var AC=null,player=null,tok=0;
+/* One shared <audio> element. Phones (iPhone/iPad Safari above all) only let a page play sound that
+   starts from a tap; an element that has played once from a tap may then play again later, e.g. the
+   next clip in a list or a word when Leo picks something up. The first tap anywhere unlocks it,
+   and the sound-effect engine too. */
+function getPlayer(){if(!player){player=new Audio();player.preload='auto';}return player;}
+function getAC(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}return AC;}
+function unlock(){
+  document.removeEventListener('pointerdown',unlock,true);document.removeEventListener('keydown',unlock,true);document.removeEventListener('touchend',unlock,true);
+  getAC();
+  var p=getPlayer(),t0=tok;
+  if(p.src)return;
+  try{p.muted=true;p.src='audio/ok1.mp3';var r=p.play();
+    var done=function(){if(tok===t0){try{p.pause();}catch(e){}}p.muted=false;};
+    if(r&&r.then)r.then(done,function(){p.muted=false;});else done();}catch(e){p.muted=false;}
+}
+document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);document.addEventListener('touchend',unlock,true);
+function tone(f,d,type,v){if(!soundOn)return;try{var ac=getAC();if(!ac)return;var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type||'triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.07,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);}catch(e){}}
 function good(){tone(660,.12);setTimeout(function(){tone(990,.2);},100);}
 function bad(){tone(220,.22,'sawtooth',.04);}
 function alarm(){[880,660,880,660].forEach(function(f,k){setTimeout(function(){tone(f,.16,'square',.05);},k*170);});}
 function fanfare(){[523,659,784,1047].forEach(function(f,k){setTimeout(function(){tone(f,.22);},k*130);});}
 function say(id,onClip,onEnd){
-  var my=++tok;
-  if(voice){try{voice.pause();}catch(e){}voice=null;}
+  var my=++tok,p=getPlayer();
+  try{p.pause();}catch(e){}
   if(!soundOn||!id){if(onEnd)onEnd();return;}
   var list=[].concat(id);
   (function next(){
     if(my!==tok)return;
     if(!list.length){if(onEnd)onEnd();return;}
     var cur=list.shift();if(onClip)onClip(cur);
-    /* adv() moves on once per clip: when it ends, fails, or a watchdog fires */
-    try{var a=new Audio('audio/'+cur+'.mp3'),moved=false,wd;voice=a;
-      var adv=function(){if(moved)return;moved=true;clearTimeout(wd);if(voice===a)setTimeout(next,250);};
-      wd=setTimeout(adv,7000);
-      a.onloadedmetadata=function(){if(isFinite(a.duration)){clearTimeout(wd);wd=setTimeout(adv,a.duration*1000+1500);}};
-      a.onended=a.onerror=adv;var p=a.play();if(p&&p.catch)p.catch(adv);}catch(e){setTimeout(next,250);}
+    /* adv() moves on once per clip: when it ends, fails, or a watchdog fires; a newer say() cancels it */
+    var moved=false,wd;
+    var adv=function(){if(moved||my!==tok)return;moved=true;clearTimeout(wd);setTimeout(next,250);};
+    wd=setTimeout(adv,7000);
+    p.onloadedmetadata=function(){if(my===tok&&isFinite(p.duration)){clearTimeout(wd);wd=setTimeout(adv,p.duration*1000+1500);}};
+    p.onended=p.onerror=adv;
+    try{p.muted=false;p.src='audio/'+cur+'.mp3';var r=p.play();if(r&&r.catch)r.catch(function(e){if(!(e&&e.name==='AbortError'))adv();});}catch(e){adv();}
   })();
 }
 function praise(){return 'ok'+(1+Math.floor(Math.random()*3));}
@@ -603,6 +620,7 @@ function collectQuiz(run,it,done){
   var head='<div class="bigpic">'+icon(it.id)+'</div>'+(Q.type==='what'?'':'<div class="name">'+two(cap(it.en),it.ru)+' '+ear('n_'+it.id)+'</div>');
   s.innerHTML=head+'<p class="q">'+tx('q_'+Q.type)[0]+' '+ear('q_'+Q.type)+'</p><p class="sub" style="margin:0">'+tx('q_'+Q.type)[1]+'</p>';
   var g=h('div',{cls:'opts'});s.appendChild(g);
+  say(Q.type==='what'?'q_what':['n_'+it.id,'q_'+Q.type]);
   Q.opts.forEach(function(o){var b=h('button',{type:'button',cls:'op','data-ok':o.ok?1:0},o.html);
     b.onclick=function(){
       if(o.ok){b.classList.add('good');[].forEach.call(g.children,function(x){x.disabled=true;});good();
