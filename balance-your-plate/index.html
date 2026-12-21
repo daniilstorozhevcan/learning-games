@@ -42,6 +42,7 @@ button:focus-visible{outline:3px solid #ffbf3c;outline-offset:2px}
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .chips button{border:0;border-radius:14px;padding:8px 16px;min-height:48px;font-size:18px;font-weight:800;background:#fde3ec;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #efbdce}
 .chips button.no{background:#e9e6ee;box-shadow:none;color:#77768f}
+@media (min-width:500px){.tabs{top:78px}}
 @media (max-width:759px){.dock .btn{padding:7px 13px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -113,10 +114,11 @@ const table = new THREE.Group(); scene.add(table); let cloth;
 { const [c, g] = cnv(256, 256); g.fillStyle = '#fff8ee'; g.fillRect(0, 0, 256, 256); g.fillStyle = 'rgba(224,49,98,.32)'; g.fillRect(0, 0, 128, 256); g.fillRect(0, 0, 256, 128);
   for (let i = 0; i < 256; i += 4) { g.fillStyle = 'rgba(120,60,60,.04)'; g.fillRect(i, 0, 1, 256); g.fillRect(0, i, 256, 1); }
   cloth = new THREE.MeshPhysicalMaterial({ map: tex(c, 1), roughness: .95, sheen: .4 }); }
-let tableTop = null;
-function setTable(w, d) { if (tableTop) { table.clear(); tableTop.geometry.dispose(); }
+let snap = true, tableTop = null, rim = []; // rim: points around the edge of the table top, used to keep the whole table on screen
+function setTable(w, d) { snap = true; if (tableTop) { table.clear(); tableTop.geometry.dispose(); }
   const s = new THREE.Shape(), r = 1, a = w / 2, b = d / 2; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.absarc(a - r, -b + r, r, -Math.PI / 2, 0); s.lineTo(a, b - r); s.absarc(a - r, b - r, r, 0, Math.PI / 2); s.lineTo(-a + r, b); s.absarc(-a + r, b - r, r, Math.PI / 2, Math.PI); s.lineTo(-a, -b + r); s.absarc(-a + r, -b + r, r, Math.PI, Math.PI * 1.5);
   const geo = new THREE.ExtrudeGeometry(s, { depth: .3, bevelEnabled: true, bevelSize: .12, bevelThickness: .12, bevelSegments: 4, curveSegments: 14 }); const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * .42, uv.getY(i) * .42);
+  rim = []; [.12, -.56].forEach(y => [-1, 1].forEach(x => [-1, 1].forEach(z => rim.push(V3(x * (a + .12), y, z * (b - r)), V3(x * (a - r), y, z * (b + .12))))));
   tableTop = M(geo, cloth, table, [0, -.42, 0], [-Math.PI / 2, 0, 0]);
   [-1, 1].forEach(x => [-1, 1].forEach(z => M(CYL(.22, .16, 3.6, 12), std('#a9764a', .6), table, [x * (a - 1.2), -2.3, z * (b - 1.2)]))); }
 
@@ -171,12 +173,12 @@ function label(txt, obj, dy, cls = '', dz = 0) { const el = document.createEleme
 function setView(c, w, d, h, pitch) { view = { c: V3(...c), w, d, h, pitch }; fit(); }
 const later = (ms, fn) => { const r = run; setTimeout(() => { if (r === run) fn(); }, ms); };
 
-/* camera: closest distance where the whole view box is inside the free part of the screen */
-const tc = new THREE.PerspectiveCamera(36, 1, .1, 400), goal = { pos: V3(0, 14, 14), look: V3(0, 0, 0), off: 0 }, now = { look: V3(0, 0, 0), off: 0 }; let snap = true;
-function fit() { if (!view) return; const W = innerWidth, H = innerHeight, top = 122, bot = ($('dock').hidden ? 0 : $('dock').offsetHeight) + 26, safeH = Math.max(140, H - top - bot), { c, w, d, h, pitch } = view, dir = V3(0, Math.sin(pitch), Math.cos(pitch)), v = V3(0, 0, 0);
+/* camera: closest distance where the whole view box and the whole table are inside the free part of the screen */
+const tc = new THREE.PerspectiveCamera(36, 1, .1, 400), goal = { pos: V3(0, 14, 14), look: V3(0, 0, 0), off: 0 }, now = { look: V3(0, 0, 0), off: 0 };
+function fit() { if (!view) return; const W = innerWidth, H = innerHeight, top = $('tabs').getBoundingClientRect().bottom + 8, bot = ($('dock').hidden ? 0 : $('dock').offsetHeight) + 26, safeH = Math.max(140, H - top - bot), { c, w, d, h, pitch } = view, dir = V3(0, Math.sin(pitch), Math.cos(pitch)), v = V3(0, 0, 0), pts = table.visible ? rim.slice() : []; for (let i = 0; i < 8; i++) pts.push(V3(c.x + (i & 1 ? w : -w) / 2, c.y + (i & 2 ? h : 0), c.z + (i & 4 ? d : -d) / 2));
   tc.aspect = W / H; tc.updateProjectionMatrix();
-  for (let k = 3; k < 90; k += .4) { tc.position.copy(c).addScaledVector(dir, k); tc.lookAt(c); tc.updateMatrixWorld(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, bad = false; for (let i = 0; i < 8; i++) { v.set(c.x + (i & 1 ? w : -w) / 2, c.y + (i & 2 ? h : 0), c.z + (i & 4 ? d : -d) / 2).project(tc); if (v.z > 1) bad = true; const X = (v.x * .5 + .5) * W, Y = (-v.y * .5 + .5) * H; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
-    if (!bad && x1 - x0 <= W - 24 && y1 - y0 <= safeH) { goal.pos.copy(tc.position); goal.look.copy(c); goal.off = (y0 + y1) / 2 - (top + safeH / 2); return; } } }
+  for (let k = 3; k < 90; k += .2) { tc.position.copy(c).addScaledVector(dir, k); tc.lookAt(c); tc.updateMatrixWorld(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, bad = false; for (const q of pts) { v.copy(q).project(tc); if (v.z > 1) bad = true; const X = (v.x * .5 + .5) * W, Y = (-v.y * .5 + .5) * H; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+    if (!bad && x0 >= 12 && x1 <= W - 12 && y1 - y0 <= safeH) { goal.pos.copy(tc.position); goal.look.copy(c); goal.off = (y0 + y1) / 2 - (top + safeH / 2); return; } } }
 
 /* ---------- UI ---------- */
 function dock(msg, sub = '', btns = [], extra = '') { $('dock').hidden = false; $('msg').innerHTML = msg; $('sub').textContent = sub; $('extra').innerHTML = extra; const r = $('row'); r.innerHTML = ''; btns.forEach(b => { const e = document.createElement('button'); e.className = 'btn ' + (b.cls || ''); e.textContent = b.label; e.disabled = !!b.off; e.onclick = b.on; r.appendChild(e); }); fit(); }
@@ -186,10 +188,10 @@ $('tabs').innerHTML = MODES.map(([k, l]) => `<button data-m="${k}" aria-pressed=
 $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.m));
 $('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = soundOn ? '🔊' : '🔇'; if (!soundOn && cur) cur.pause(); };
 const START = { meet, plates: () => { P = { i: 0, stars: 0, miss: 0 }; play('m_plate'); plates(); }, build: () => { B = { i: 0 }; build(true); }, sort: startSort, water: startWater, words: startWords };
-function setMode(m, quiet) { mode = m; $('tabs').querySelectorAll('button').forEach(b => { const on = b.dataset.m === m; b.setAttribute('aria-pressed', on); if (on) $('tabs').scrollTo({ left: b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); $('panel').hidden = true; clearStage(); START[m](quiet); }
+function setMode(m, quiet) { mode = m; $('tabs').querySelectorAll('button').forEach(b => { const on = b.dataset.m === m; b.setAttribute('aria-pressed', on); if (on) $('tabs').scrollTo({ left: b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); $('panel').hidden = true; clearStage(); START[m](quiet); snap = true; } // snap: jump straight to the new view, so the table never slides across the buttons
 
 /* --- 1. foods --- */
-function meet(quiet) { const cols = portrait() ? 4 : 8, rows = Math.ceil(NAMES.length / cols), gx = 1.75, gz = 1.85; setTable(cols * gx + 1.2, rows * gz + 1);
+function meet(quiet) { const cols = portrait() ? 4 : 8, rows = Math.ceil(NAMES.length / cols), gx = 1.75, gz = 1.85; setTable(cols * gx + .5, rows * gz + .5);
   NAMES.forEach((n, i) => { const r = i / cols | 0, c = i % cols, cnt = r === rows - 1 ? NAMES.length - r * cols : cols, x = (c - (cnt - 1) / 2) * gx, z = (r - (rows - 1) / 2) * gz; M(CYL(.76, .76, .03, 40), std(GR[F[n][1]].c, .7), stage, [x, .015, z]); M(CYL(.68, .68, .035, 40), std('#fffdf7', .7), stage, [x, .02, z]); put(n, x, .04, z, .98, 0); });
   setView([0, 0, 0], cols * gx, rows * gz, 1, portrait() ? 1.05 : .95); dock('Tap a food!', 'Нажми на еду — узнаешь, чем она полезна'); if (!quiet) play('m_meet'); }
 let pop = null;
@@ -203,7 +205,7 @@ const ROUNDS = [
   [['egg', 'bread', 'tomato', 'cheese', 'p_good'], ['bread', 'rice', 'sweetpotato', 'pasta', 'p_energy', 'Only energy foods', 'Здесь только углеводы.'], ['chicken', 'beans', 'egg', 'fish', 'p_grow', 'Only protein foods', 'Здесь только белки.']],
 ];
 let P = null;
-function plates() { clearStage(); P.busy = false; P.miss = 0; const port = portrait(), pos = port ? [[-2.15, -2.1], [2.15, -2.1], [0, 1.9]] : [[-4.4, 0], [0, 0], [4.4, 0]]; port ? setTable(9.4, 9.2) : setTable(14.6, 6);
+function plates() { clearStage(); P.busy = false; P.miss = 0; const port = portrait(), pos = port ? [[-2.15, -2.1], [2.15, -2.1], [0, 1.9]] : [[-4.4, 0], [0, 0], [4.4, 0]]; port ? setTable(8.8, 8.6) : setTable(13.6, 4.8);
   P.pl = ROUNDS[P.i].map((r, k) => { const g = plate(1.02, ['#e64980', '#1c7ed6', '#f08c00'][k]); g.position.set(pos[k][0], 0, pos[k][1]); stage.add(g); r.slice(0, 4).forEach((n, j) => { const a = j * Math.PI / 2 + Math.PI / 4; put(n, Math.cos(a) * .83, .1, Math.sin(a) * .83, .88, 0, g).userData.k = k; }); g.userData = { shake: 0, hop: 0 }; label('ABC'[k], g, .2, 'big', -1.75); return g; });
   port ? setView([0, 0, -.1], 8.4, 8, 1, 1.08) : setView([0, 0, 0], 13.2, 4.2, 1.2, .85); askPlate(); }
 const askPlate = () => dock('Which plate is the most balanced?', `${P.i + 1} / ${ROUNDS.length} · Какая тарелка самая сбалансированная?`, ['A', 'B', 'C'].map((l, k) => ({ label: 'Plate ' + l, on: () => pickPlate(k) })));
@@ -217,10 +219,10 @@ const MEALS = [['breakfast', 'завтрак'], ['lunch', 'обед'], ['dinner'
 const SAY = { egg: 'eggs', apple: 'an apple', banana: 'bananas', tomato: 'tomatoes', carrot: 'carrots', burger: 'a burger', doughnut: 'a doughnut', cupcake: 'a cupcake', sweetpotato: 'sweet potatoes' };
 let B = null; const SLOT = i => { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; return i < 5 ? [Math.cos(a) * 1.02, .1, Math.sin(a) * 1.02] : [0, .1, 0]; };
 function build(first) { clearStage(); B.on = []; B.done = false; const port = portrait(), cols = port ? 5 : 6, gx = port ? 1.6 : 1.5, gz = 1.5, rows = Math.ceil(NAMES.length / cols);
-  B.c = port ? V3(-.6, 0, -4.1) : V3(-5.2, 0, 0); const px = port ? 0 : 2.6, pz = port ? 2.1 : 0; port ? setTable(9.4, 14) : setTable(16.4, 7.6);
+  B.c = port ? V3(-.6, 0, -4.1) : V3(-5.2, 0, 0); const px = port ? 0 : 2.6, pz = port ? 2.1 : 0; port ? setTable(8.5, 13.2) : setTable(16, 6.8);
   B.s = port ? 1.2 : 1.35; const g = plate(B.s, '#2b8a3e'); g.position.copy(B.c); stage.add(g); g.userData = { hop: 0, shake: 0 }; B.g = g;
   NAMES.forEach((n, i) => { const r = i / cols | 0, c = i % cols, cnt = r === rows - 1 ? NAMES.length - r * cols : cols, x = px + (c - (cnt - 1) / 2) * gx, z = pz + (r - (rows - 1) / 2) * gz; const o = put(n, x, 0, z, port ? .95 : .82, 0); o.userData.home = o.position.clone(); o.userData.hs = o.scale.x; });
-  port ? setView([0, 0, -.3], 8, 12, .6, 1.12) : setView([-.3, 0, 0], 15.2, 6, 1, .98); if (first) play('m_build', 'b_' + MEALS[0][0]); else play('b_' + MEALS[B.i][0]); mealDock(); }
+  port ? setView([0, 0, -.3], 8, 12, .6, 1.12) : setView([0, 0, 0], 15.6, 6, 1, .98); if (first) play('m_build', 'b_' + MEALS[0][0]); else play('b_' + MEALS[B.i][0]); mealDock(); }
 function mealDock(note) { const has = new Set(B.on.map(o => F[o.userData.n][1])), some = B.on.filter(o => F[o.userData.n][1] === 'some').length, all = WANT.every(g => has.has(g)); dock(note || `Make a balanced ${MEALS[B.i][0]}`, some > 1 ? 'Слишком много сладкого и жирного — убери что-нибудь.' : all ? 'Готово! Нажми «Ready».' : `Собери ${MEALS[B.i][1]}: выбери еду из каждой группы. Нажми ещё раз, чтобы убрать.`, all ? [{ label: 'Ready! ✓', cls: 'g', off: some > 1, on: mealDone }] : [], `<div class="need">${WANT.map(g => `<span class="${has.has(g) ? 'on' : ''}">${has.has(g) ? '✓' : GR[g].e} ${GR[g].n}</span>`).join('')}</div>`); }
 function arrange() { let a = 0, b = 0; B.on.forEach(o => { const dr = DRINK.has(o.userData.n); let p; if (dr) { const k = b++; p = B.c.clone().add(portrait() ? V3(3.05, 0, -.9 + k * 1.25) : V3(k ? 2.35 : -2.35, 0, -2.2)); } else p = B.c.clone().add(V3(...SLOT(a++)).multiplyScalar(B.s)); go(o, p, dr ? .9 : 1); }); }
 function go(o, to, s) { const u = o.userData; if (u.to && u.to.distanceTo(to) < .01) return; u.to = to.clone(); u.move = { from: o.position.clone(), to, t: 0, s0: o.scale.x, s1: s }; }
@@ -233,7 +235,7 @@ function mealDone() { B.done = true; B.g.userData.hop = 1; confetti(B.c); play('
 /* --- 4. every day or sometimes? --- */
 let S = null;
 function basket(x, c, c2) { const g = new THREE.Group(); g.position.set(x, 0, 0); stage.add(g); const m = new THREE.MeshPhysicalMaterial({ color: c, roughness: .8, side: THREE.DoubleSide }); M(CYL(1.35, 1.05, .85, 40, true), m, g, [0, .43, 0]); M(CYL(1.05, 1.05, .05, 40), m, g, [0, .04, 0]); [.2, .45, .7].forEach(y => M(new THREE.TorusGeometry(1.09 + y * .33, .05, 8, 48), std(c2, .7), g, [0, y, 0], [Math.PI / 2, 0, 0])); M(new THREE.TorusGeometry(1.36, .08, 10, 48), std(c2, .6), g, [0, .87, 0], [Math.PI / 2, 0, 0]); return g; }
-function startSort() { const some = NAMES.filter(n => F[n][1] === 'some'), ev = NAMES.filter(n => F[n][1] !== 'some').sort(() => Math.random() - .5).slice(0, 6); S = { order: [...some, ...ev].sort(() => Math.random() - .5), i: 0, stars: 0, miss: 0, cnt: [0, 0], busy: false }; const x = portrait() ? 1.75 : 3.4; S.x = x; S.port = portrait(); S.port ? setTable(7.4, 8) : setTable(11, 5.6);
+function startSort() { const some = NAMES.filter(n => F[n][1] === 'some'), ev = NAMES.filter(n => F[n][1] !== 'some').sort(() => Math.random() - .5).slice(0, 6); S = { order: [...some, ...ev].sort(() => Math.random() - .5), i: 0, stars: 0, miss: 0, cnt: [0, 0], busy: false }; const x = portrait() ? 1.75 : 3.4; S.x = x; S.port = portrait(); S.port ? setTable(6.9, 7) : setTable(10.4, 4.2);
   S.b = [basket(-x, '#69b578', '#2b8a3e'), basket(x, '#f5a26f', '#d9480f')]; if (S.port) S.b.forEach(b => { b.position.z = 1.4; }); label('Every day', S.b[0], S.port ? .1 : 1.6, '', S.port ? 1.75 : 0); label('Sometimes', S.b[1], S.port ? .1 : 1.6, '', S.port ? 1.75 : 0); S.port ? setView([0, 0, 0], 6.4, 6, 2, .85) : setView([0, 0, 0], 9.8, 3, 2.1, .6); play('m_sort'); nextSort(true); }
 function nextSort(first) { S.busy = false; S.miss = 0; if (S.i >= S.order.length) { S.busy = true; play('s_done'); dock(`⭐ ${S.stars} / ${S.order.length}`, 'Молодец! Сладкое и жирное — иногда, полезная еда — каждый день.', [{ label: 'Play again', cls: 'l', on: () => setMode('sort') }, { label: 'Water in the body →', on: () => setMode('water') }]); confetti(V3(0, 0, 0)); return; }
   const n = S.order[S.i]; S.o = put(n, 0, .05, S.port ? -1.7 : 0, 1.7); S.o.userData.spin = 1; S.o.userData.hop = 1; if (!first) play('n_' + n); askSort(); }
@@ -272,7 +274,7 @@ function quizW(bad = []) { const q = W.quiz, k = q.o[q.i]; if (!k) { job(''); pl
 /* --- 6. key words --- */
 const KW = [['diet', 'balanced diet', 'When we eat the right mixture of foods, we have a _.', 'Сбалансированное питание — это правильное сочетание продуктов.'], ['exercise', 'exercise', 'Running, swimming and dancing are kinds of _.', 'Бег, плавание и танцы — это физические упражнения.'], ['water', 'water', 'We lose _ when we sweat, so we need to drink.', 'Когда мы потеем, мы теряем воду, поэтому нужно пить.'], ['overweight', 'overweight', 'Too much food and too little exercise can make people _.', 'Если много есть и мало двигаться, можно набрать лишний вес.'], ['problems', 'health problems', 'Eating too much or too little can cause _.', 'Если есть слишком много или слишком мало, могут быть проблемы со здоровьем.']];
 let K = null;
-function startWords() { meet(true); K = { i: 0, s: 0, miss: 0 }; play('m_words'); drawK(); }
+function startWords() { table.visible = false; setView([0, 0, 0], 8, 5, 1, 1.25); K = { i: 0, s: 0, miss: 0 }; play('m_words'); drawK(); }
 function drawK(ok) { const p = $('panel'); p.hidden = false; $('dock').hidden = true; if (K.i >= KW.length) { p.innerHTML = `<div class="msg">⭐ ${K.s} / ${KW.length}</div><div class="sent">Eat a mixture of foods, drink water and exercise!</div><div class="sub">Ешь разные продукты, пей воду и занимайся спортом!</div><div class="row"><button class="btn l" id="ag">Play again</button><button class="btn" id="nx">Build a meal →</button></div>`; $('ag').onclick = () => setMode('words'); $('nx').onclick = () => setMode('build'); play('k_done'); return; }
   const q = KW[K.i], [a, b] = q[2].split('_'); p.innerHTML = `<div class="sub">${K.i + 1} / ${KW.length} · Finish the sentence · Закончи предложение</div><div class="sent">${a}<span class="blank">${ok ? q[1] : '&nbsp;'}</span>${b}</div>` + (ok ? `<div class="sub">${q[3]}</div><div class="row"><button class="btn g" id="nx">Next →</button></div>` : `<div class="chips">${KW.map(k => k).sort((x, y) => x[1].localeCompare(y[1])).map(k => `<button data-k="${k[0]}">${k[1]}</button>`).join('')}</div><div class="sub" id="hint" style="min-height:1.4em;margin-top:8px"></div>`);
   if (ok) { $('nx').onclick = () => { K.i++; K.miss = 0; drawK(); }; return; }

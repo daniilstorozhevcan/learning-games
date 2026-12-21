@@ -35,10 +35,11 @@ button{font-family:"Baloo 2",sans-serif}
 .tag{display:inline-block;border-radius:99px;padding:2px 12px;color:#fff;font:800 15px "Baloo 2",sans-serif}
 .label3d{position:fixed;z-index:3;transform:translate(-50%,-100%);font:800 16px "Baloo 2",sans-serif;background:#fff;color:var(--ink);padding:2px 10px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap}
 .zone{position:fixed;z-index:3;transform:translate(-50%,-50%);font:800 clamp(18px,4.5vw,26px) "Baloo 2",sans-serif;color:#fff;padding:4px 16px;border-radius:14px;pointer-events:none;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);z-index:6;background:var(--cream);border-radius:24px;padding:16px;width:min(520px,calc(100% - 20px));max-height:calc(100% - 130px);overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.3);text-align:center}
+.panel{position:fixed;left:50%;top:calc(var(--ptop,130px) + var(--ph,400px)/2);transform:translate(-50%,-50%);z-index:6;background:var(--cream);border-radius:24px;padding:16px;width:min(520px,calc(100% - 20px));max-height:var(--ph,400px);overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.3);text-align:center}
 .panel[hidden]{display:none}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px auto;max-width:clamp(230px,calc(100vh - 430px),360px)}
-.grid button{aspect-ratio:1;border:0;border-radius:12px;background:#e8f1ff;color:var(--ink);font-size:clamp(20px,6vw,28px);font-weight:800;cursor:pointer;box-shadow:0 3px 0 #c5d6ee}
+.wg{--cell:clamp(32px,min(calc((var(--ph) - 270px)/6),calc((100vw - 82px)/6)),58px)}
+.grid{display:grid;grid-template-columns:repeat(6,var(--cell));gap:6px;margin:10px auto;justify-content:center}
+.grid button{width:var(--cell);height:var(--cell);padding:0;line-height:1;border:0;border-radius:12px;background:#e8f1ff;color:var(--ink);font-size:calc(var(--cell)*.56);font-weight:800;cursor:pointer;box-shadow:0 3px 0 #c5d6ee}
 .grid button.sel{background:#ffd43b}
 .grid button.found{background:var(--dom);color:#fff;box-shadow:0 3px 0 #1f7444}
 .found-list{margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
@@ -52,6 +53,8 @@ button{font-family:"Baloo 2",sans-serif}
 .care button{border:0;border-radius:16px;padding:6px 4px;min-height:64px;background:#fff;color:var(--ink);font-size:14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.12);cursor:pointer;line-height:1.1}
 .care button b{display:block;font-size:26px}
 .care button.done{background:#d3f9d8}
+@media (min-width:500px){.tabs{top:78px}}
+@media (min-width:760px){.panel.wg{--cell:clamp(32px,calc((var(--ph) - 66px)/6),58px);width:max-content;max-width:calc(100% - 20px);display:grid;grid-template-columns:270px auto;column-gap:24px;align-items:center}.panel.wg[hidden]{display:none}.wg .grid{margin:0 0 3px}.wg .found-list{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}}
 .row:empty{display:none}
 @media (min-width:760px){.dock{width:max-content;max-width:min(900px,calc(100% - 20px));display:grid;grid-template-columns:auto auto;column-gap:22px;align-items:center;padding:8px 18px 10px;border-radius:20px}.dock .msg{font-size:24px;grid-column:1}.dock .sub{grid-column:1;margin-top:0}.dock .row{grid-column:2;grid-row:1/3;margin:0;flex-wrap:nowrap}.dock .btn{white-space:nowrap}}
 @media (max-width:759px){.dock{padding:8px 10px 12px}.dock .row{margin-top:6px;gap:6px}.dock .btn{padding:8px 14px;font-size:17px}}
@@ -79,8 +82,17 @@ const NAMES = Object.keys(A);
 /* ---------- sound: recorded Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py, lines.json) ---------- */
 let soundOn = true, cur = null, queue = []; const cache = {};
 const clip = id => cache[id] || (cache[id] = Object.assign(new Audio('audio/' + id + '.mp3'), { preload: 'auto' }));
-function play(...ids) { queue = ids.flat(); if (cur) try { cur.pause(); } catch (e) {} nextClip(); }
-function nextClip() { if (!soundOn || !queue.length) { cur = null; return; } const a = clip(queue.shift()); cur = a; try { a.currentTime = 0; a.onended = () => setTimeout(nextClip, 120); const p = a.play(); if (p) p.catch(() => nextClip()); } catch (e) { nextClip(); } }
+// one voice at a time: every play() gets a new number, and anything left over from an older play() is ignored
+let playId = 0;
+function hush() { playId++; queue = []; if (cur) { cur.onended = null; cur.pause(); cur = null; } }
+function play(...ids) { hush(); queue = ids.flat(); nextClip(playId); }
+function nextClip(id) {
+  if (id !== playId) return; if (!soundOn || !queue.length) { cur = null; return; }
+  const a = clip(queue.shift()), go = () => { if (id === playId) setTimeout(nextClip, 120, id); }; cur = a; a.currentTime = 0; a.onended = go;
+  const p = a.play(); if (p) p.catch(e => { if (id !== playId) return; if (e.name === 'NotAllowedError') hush(); else go(); });
+}
+// run fn when the voice has finished (at least min ms, at most 9 s from now)
+function afterVoice(min, fn) { const t0 = Date.now(), t = setInterval(() => { const d = Date.now() - t0; if (d >= min && (!cur || d > 9000)) { clearInterval(t); fn(); } }, 100); }
 const yes = () => 'yes' + (1 + (Math.random() * 3 | 0));
 
 /* ---------- renderer and world ---------- */
@@ -121,10 +133,11 @@ M(new THREE.TorusGeometry(1, .12, 8, 48), std('#d9c48e', .9), null, [10, .04, -1
   M(new THREE.CylinderGeometry(.06, .08, .95, 8), std('#8a6a4a', .8), null, [-4.68, .47, -5.8]); M(new THREE.CylinderGeometry(.03, .03, .6, 6), std('#8a6a4a', .8), null, [-4.68, .95, -5.8], [0, 0, Math.PI / 2]);
   [[-6.5, -9], [-5.2, -9.6]].forEach(p => M(new THREE.CylinderGeometry(.6, .6, 1, 20), std('#e3c15a', 1), null, [p[0], .6, p[1]], [Math.PI / 2, 0, 0])); }
 // wild: acacia and jungle trees, rocks, grass tufts
+let hawkRock;
 { const trunk = std('#6b4a32', .9);
-  [[4, -8], [13.5, -3.5], [7, -14.5], [15, -9]].forEach(([x, z]) => { const t = new THREE.Group(); t.position.set(x, 0, z); scene.add(t); M(new THREE.CylinderGeometry(.14, .22, 2.6, 8), trunk, t, [0, 1.3, 0]); M(SPH, std('#6f8f2e', .8), t, [0, 2.8, 0], null, [1.8, .45, 1.5]); M(SPH, std('#7da138', .8), t, [.6, 2.6, .3], null, [1, .3, .9]); });
-  [[2.6, -12], [16, -13], [5.5, -4]].forEach(([x, z]) => { const t = new THREE.Group(); t.position.set(x, 0, z); scene.add(t); M(new THREE.CylinderGeometry(.18, .26, 3, 8), trunk, t, [0, 1.5, 0]); for (let k = 0; k < 4; k++) M(new THREE.IcosahedronGeometry(1, 1), std(['#2f7d32', '#3d8b37', '#2c6e3f'][k % 3], .8), t, [(rnd() - .5) * 1.4, 3 + rnd(), (rnd() - .5) * 1.4], null, [1, .8, 1]); });
-  [[9.75, 1.2, 1.15], [3, -2, .5], [13.5, -1, 1.1]].forEach(([x, z, r]) => M(new THREE.IcosahedronGeometry(r, 1), std('#8d8579', .9), null, [x, r * .4, z], [rnd(), rnd(), rnd()], [1, .6, 1]));
+  [[3, -8], [16.5, -3.5], [7, -14.5], [15.5, -9]].forEach(([x, z]) => { const t = new THREE.Group(); t.position.set(x, 0, z); scene.add(t); M(new THREE.CylinderGeometry(.14, .22, 2.6, 8), trunk, t, [0, 1.3, 0]); M(SPH, std('#6f8f2e', .8), t, [0, 2.8, 0], null, [1.8, .45, 1.5]); M(SPH, std('#7da138', .8), t, [.6, 2.6, .3], null, [1, .3, .9]); });
+  [[2.6, -12], [16, -13], [18.5, -7]].forEach(([x, z]) => { const t = new THREE.Group(); t.position.set(x, 0, z); scene.add(t); M(new THREE.CylinderGeometry(.18, .26, 3, 8), trunk, t, [0, 1.5, 0]); for (let k = 0; k < 4; k++) M(new THREE.IcosahedronGeometry(1, 1), std(['#2f7d32', '#3d8b37', '#2c6e3f'][k % 3], .8), t, [(rnd() - .5) * 1.4, 3 + rnd(), (rnd() - .5) * 1.4], null, [1, .8, 1]); });
+  [[9.75, 1.2, 1.15], [3, -2, .5], [13.5, -1, 1.1]].forEach(([x, z, r], i) => { const m = M(new THREE.IcosahedronGeometry(r, 1), std('#8d8579', .9), null, [x, r * .4, z], [rnd(), rnd(), rnd()], [1, .6, 1]); if (!i) hawkRock = m; });
   for (let i = 0; i < 40; i++) { const x = 2 + rnd() * 16, z = -15 + rnd() * 18; if (x > 3.5 && x < 16.5 && z < -7.5 && z > -14.5) continue; M(new THREE.ConeGeometry(.12, .5, 5), std('#b5a344', .9), null, [x, .25, z]); } }
 // clouds
 { const [c, g] = cnv(128, 128), gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.5, 'rgba(255,255,255,.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
@@ -238,29 +251,43 @@ function build(n) {
     case 'turtle': return turtle();
   }
 }
-/* where each animal lives (x, z); sea animals in the water */
-const HOME = { leopard: [7, -5.5], hawk: [12.5, 1.2, 1.2], dolphin: [8, -11], gazelle: [10.5, -4.5], monkey: [5.5, -3.2], turtle: [13, -9.2], flamingo: [15.2, -7], tiger: [3.6, -.8], shark: [12, -12.3],
-  dog: [-4, 1], cat: [-3, -2.5], chicken: [-6.2, -.5], cow: [-9, -4], horse: [-11.5, 0], bird: [-6, -5.8, .95], goat: [-4.2, -5.5], sheep: [-7.6, 2.4] };
-const SEA = new Set(['dolphin', 'shark']);
-Object.values(HOME).forEach(h => { h[0] *= .78; });
+/* where each animal lives (x, z, height), spaced out so nobody stands behind a tree or another animal; sea animals swim at the top of the water */
+const HOME = { tiger: [4.4, 1.4], leopard: [7.4, -2.4], monkey: [4.2, -3.6], gazelle: [6.9, 2.6], hawk: [10.2, 1, 1.2], flamingo: [11.6, -4.6], turtle: [9.6, -9], dolphin: [8, -12.6, .4], shark: [12.2, -12.2, .4],
+  dog: [-3.8, 2], cat: [-3.2, -2], chicken: [-6.4, -1], cow: [-10.2, -4], horse: [-10.9, .8], bird: [-4.68, -5.8, .95], goat: [-7.2, -4.6], sheep: [-7.4, 2.4] };
+// a phone held upright is narrow but tall: the same animals in two columns on each side
+const HOME_TALL = { tiger: [3.9, 3.4], leopard: [5.6, -2.4], monkey: [3.8, -4.8], gazelle: [5.4, 6], hawk: [6.1, 1, 1.2], flamingo: [6.9, -5.4], turtle: [6.4, -8.8], dolphin: [7.4, -13.4, .4], shark: [7.8, -11, .4],
+  dog: [-2.5, 3.2], cat: [-2.6, -2.2], chicken: [-2.5, .4], cow: [-4.7, -2.6], horse: [-4.4, 1.6], bird: [-4.68, -5.8, .95], goat: [-2.8, -5.6], sheep: [-3.9, 5.7] };
+const SEA = new Set(['dolphin', 'shark']), tall = () => innerWidth < innerHeight, homeOf = n => (tall() ? HOME_TALL : HOME)[n];
 const SIZE = { leopard: 1.6, tiger: 1.6, gazelle: 1.6, monkey: 1.7, dog: 1.6, cat: 1.7, cow: 1.5, horse: 1.45, goat: 1.6, sheep: 1.6, hawk: 1.9, flamingo: 1.6, chicken: 1.9, bird: 2.4, dolphin: 1.3, shark: 1.3, turtle: 1.7 };
 const animals = {};
-NAMES.forEach(n => { const a = build(n); a.scale.setScalar(SIZE[n]); a.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); a.userData.name = n; a.userData.t = rnd() * 9; scene.add(a); animals[n] = a; place(n); });
-function place(n) { const a = animals[n], h = HOME[n]; a.position.set(h[0], (h[2] || 0) + (SEA.has(n) ? .1 : 0), h[1]); a.rotation.y = n === 'dolphin' ? 1.2 : n === 'shark' ? -1.9 : (A[n].w ? -.6 : .6) + (rnd() - .5) * .8; a.userData.home = a.position.clone(); a.userData.walk = null; a.visible = true; }
+NAMES.forEach(n => { const a = build(n); a.scale.setScalar(SIZE[n] * 1.12); a.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); a.userData.name = n; a.userData.t = rnd() * 9; scene.add(a); animals[n] = a; place(n); });
+function place(n) { const a = animals[n], h = homeOf(n); a.position.set(h[0], h[2] || 0, h[1]); a.rotation.y = n === 'dolphin' ? 1.2 : n === 'shark' ? -1.9 : (A[n].w ? -.6 : .6) + (rnd() - .5) * .4; if (n === 'hawk') { hawkRock.position.x = h[0]; hawkRock.position.z = h[1]; } a.userData.home = a.position.clone(); a.userData.walk = null; a.visible = true; }
 
 /* ---------- UI ---------- */
 const $ = id => document.getElementById(id);
-function dock(msg, sub = '', btns = []) { $('msg').innerHTML = msg; $('sub').textContent = sub; const r = $('row'); r.innerHTML = ''; btns.forEach(b => { const e = document.createElement('button'); e.className = 'btn ' + (b.cls || ''); e.textContent = b.label; e.onclick = b.on; r.appendChild(e); }); }
+function dock(msg, sub = '', btns = []) { $('msg').innerHTML = msg; $('sub').textContent = sub; const r = $('row'); r.innerHTML = ''; btns.forEach(b => { const e = document.createElement('button'); e.className = 'btn ' + (b.cls || ''); e.textContent = b.label; e.onclick = b.on; r.appendChild(e); }); layout(); }
+/* the free part of the screen, between the tabs and the bottom bar: cards and the camera stay inside it */
+const free = { top: 122, bot: 500 };
+function layout() { free.top = $('tabs').getBoundingClientRect().bottom + 8; free.bot = Math.max(free.top + 140, $('dock').getBoundingClientRect().top - 10); const st = document.documentElement.style; st.setProperty('--ptop', free.top + 'px'); st.setProperty('--pbot', innerHeight - free.bot + 'px'); st.setProperty('--ph', free.bot - free.top + 'px'); if (mode !== 'care') camOverview(); }
 const tag = n => A[n].w ? '<span class="tag" style="background:var(--wild)">wild</span>' : '<span class="tag" style="background:var(--dom)">domestic</span>';
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const MODES = [['meet', '👀 Meet'], ['sort', '🔀 Wild or domestic?'], ['grid', '🔤 Word grid'], ['need', '💧 What they need'], ['care', '🐱 Care for a cat']];
 $('tabs').innerHTML = MODES.map(([k, l]) => `<button data-m="${k}" aria-pressed="false">${l}</button>`).join('');
 $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.m));
-$('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = soundOn ? '🔊' : '🔇'; if (!soundOn && cur) try { cur.pause(); } catch (e) {} };
-let mode = '', camGoal = { pos: new THREE.Vector3(0, 13, 15), look: new THREE.Vector3(0, 0, -4) };
-function camOverview() { const p = innerWidth / innerHeight < 1; camGoal.pos.set(p ? 1 : 0, p ? 22 : 13, p ? 17 : 15); camGoal.look.set(p ? 1 : 0, 0, p ? -4.5 : -4); }
+$('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = soundOn ? '🔊' : '🔇'; if (!soundOn) hush(); };
+let mode = '', camGoal = { pos: new THREE.Vector3(0, 13, 15), look: new THREE.Vector3(0, 0, -4), off: 0 };
+// barn roof, tree tops, side animals and the front row: the camera backs away until all of these fit in the free part of the screen
+const VIEW = [[-12.8, 3.2, -12.2], [-10, 5.1, -12.2], [-10, 5.1, -7.8], [2.6, 5, -12], [7, 3.4, -14.5], [16, 5, -13], [-10.5, 0, 0], [12.5, 0, 1.2], [-8, 0, 5.6], [9, 0, 5.6]].map(p => new THREE.Vector3(...p)), VIEW_TALL = [...VIEW, new THREE.Vector3(0, 0, 8.6)], tc = new THREE.PerspectiveCamera(42, 1, .1, 400), tv = new THREE.Vector3();
+function camOverview() {
+  const W = innerWidth, H = innerHeight, p = W / H < 1, dir = new THREE.Vector3(0, p ? 22 : 13, p ? 21.5 : 19).normalize(); camGoal.look.set(p ? 1 : 0, 0, p ? -4.5 : -4);
+  tc.fov = p ? 58 : 42; tc.aspect = W / H; tc.updateProjectionMatrix();
+  for (let k = p ? 30.7 : 23; k < 70; k += .25) {
+    tc.position.copy(camGoal.look).addScaledVector(dir, k); tc.lookAt(camGoal.look); tc.updateMatrixWorld(); let y0 = 1e9, y1 = -1e9, wide = false;
+    (p ? VIEW_TALL : VIEW).forEach(q => { tv.copy(q).project(tc); const y = (-tv.y * .5 + .5) * H; y0 = Math.min(y0, y); y1 = Math.max(y1, y); if (Math.abs(tv.x) > .98) wide = true; });
+    camGoal.pos.copy(tc.position); camGoal.off = (y0 + y1) / 2 - (free.top + free.bot) / 2; if (y1 - y0 <= free.bot - free.top && (p || !wide)) return; }
+}
 function setMode(m) {
-  mode = m; $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); $('panel').hidden = true; $('panel').style.cssText = ''; $('lab').hidden = true; S = null; careCat.visible = false; props.clear();
+  mode = m; $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); $('panel').hidden = true; $('panel').style.cssText = ''; $('lab').hidden = true; $('panel').className = 'panel'; S = null; careCat.visible = false; careMat.visible = m === 'care'; props.clear();
   if (m !== 'sort') NAMES.forEach(n => { if (!animals[n].userData.walk) place(n); });
   camOverview();
   if (m === 'meet') { dock('Tap an animal!', 'Нажми на животное — услышишь его название'); play('m_meet'); }
@@ -279,22 +306,22 @@ function meet(n) { const a = animals[n]; a.userData.hop = 1; showLabel(n); dock(
 let S = null;
 function startSort() {
   const order = NAMES.slice().sort(() => Math.random() - .5).slice(0, 12);
-  S = { order, i: 0, stars: 0, busy: false };
+  S = { order, i: 0, stars: 0, busy: false, why: new Set() }; const s = S;
   NAMES.forEach(n => { animals[n].visible = false; animals[n].userData.walk = null; });
-  play('m_sort'); setTimeout(nextSort, 300);
+  hush(); setTimeout(() => { if (S === s) nextSort(true); }, 300);
 }
-function nextSort() {
+function nextSort(first) {
   if (!S) return; if (S.i >= S.order.length) { dock(`⭐ ${S.stars} / ${S.order.length}`, 'Well done! Молодец! Все животные дома.', [{ label: 'Play again', on: startSort }, { label: 'Word grid →', cls: 'l', on: () => setMode('grid') }]); play('done_sort'); NAMES.forEach(n => { if (!animals[n].visible) place(n); }); return; }
-  const n = S.order[S.i], a = animals[n]; a.visible = true; a.position.set(.2, SEA.has(n) ? .5 : 0, 0); a.rotation.y = 0; a.userData.hop = 1; S.busy = false;
+  const n = S.order[S.i], a = animals[n]; a.visible = true; a.position.set(.2, SEA.has(n) ? .75 : 0, 0); a.rotation.y = SEA.has(n) ? 1 : 0; a.userData.home = a.position.clone(); a.userData.hop = 1; S.busy = false;
   dock(`${cap(n)}: wild or domestic?`, `${A[n].ru} — дикое или домашнее?`, [{ label: '🌿 Wild', cls: 'w', on: () => answerSort(1) }, { label: '🏠 Domestic', cls: 'd', on: () => answerSort(0) }, { label: '🔊', cls: 'l', on: () => play('n_' + n) }]);
-  play('n_' + n, 'q_sort');
+  first === true ? play('m_sort', 'n_' + n) : play('n_' + n, 'q_sort');
 }
 function answerSort(w) {
   if (!S || S.busy) return; const n = S.order[S.i], ok = (A[n].w === 1) === (w === 1);
-  if (ok) { S.busy = true; S.stars++; const a = animals[n]; const h = HOME[n]; a.userData.walk = { to: new THREE.Vector3(h[0], h[2] || 0, h[1]), from: a.position.clone(), t: 0 }; confetti(a.position);
-    dock(`${cap(n)} ${tag(n)} ⭐`, A[n].w ? 'Дикие животные живут без помощи людей.' : 'Люди кормят домашних животных и заботятся о них.'); play(yes(), 'i_' + n, A[n].w ? 'why_w' : 'why_d');
-    setTimeout(() => { S && (S.i++, nextSort()); }, 3600); }
-  else { animals[n].userData.shake = 1; dock(`Not quite! ${cap(n)} is ${tag(n)}`, 'Попробуй ещё раз', $('row').innerHTML ? [] : []); play('oops', 'i_' + n); setTimeout(() => { if (S && !S.busy) dock(`${cap(n)}: wild or domestic?`, `${A[n].ru} — дикое или домашнее?`, [{ label: '🌿 Wild', cls: 'w', on: () => answerSort(1) }, { label: '🏠 Domestic', cls: 'd', on: () => answerSort(0) }]); }, 1800); }
+  if (ok) { S.busy = true; S.stars++; const a = animals[n]; const h = homeOf(n); a.userData.walk = { to: new THREE.Vector3(h[0], h[2] || 0, h[1]), from: a.position.clone(), t: 0 }; confetti(a.position);
+    dock(`${cap(n)} ${tag(n)} ⭐`, A[n].w ? 'Дикие животные живут без помощи людей.' : 'Люди кормят домашних животных и заботятся о них.'); const s = S, why = A[n].w ? 'why_w' : 'why_d'; play(yes(), 'i_' + n, ...(s.why.has(why) ? [] : [why])); s.why.add(why);
+    afterVoice(2600, () => { if (S === s) { s.i++; nextSort(); } }); }
+  else { animals[n].userData.shake = 1; dock(`Not quite! ${cap(n)} is ${tag(n)}`, 'Попробуй ещё раз', $('row').innerHTML ? [] : []); play('oops', 'i_' + n); const s = S; setTimeout(() => { if (S === s && !s.busy && s.order[s.i] === n) dock(`${cap(n)}: wild or domestic?`, `${A[n].ru} — дикое или домашнее?`, [{ label: '🌿 Wild', cls: 'w', on: () => answerSort(1) }, { label: '🏠 Domestic', cls: 'd', on: () => answerSort(0) }]); }, 1800); }
 }
 
 /* --- word grid: six domestic animals (our own grid) --- */
@@ -304,12 +331,12 @@ const CLUE = { CAT: '🐱', DOG: '🐶', HORSE: '🐴', COW: '🐮', GOAT: '🐐
 let G = null;
 function startGrid() {
   G = { sel: [], found: new Set(), cells: new Set() };
-  const p = $('panel'); p.hidden = false;
-  p.innerHTML = `<div class="msg">Find 6 domestic animals</div><div class="sub">Найди 6 домашних животных. В каждой строке — одно слово.</div><div class="found-list" id="fl"></div><div class="grid" id="grid"></div><div class="row"><button class="btn l" id="clr">Clear</button></div>`;
+  const p = $('panel'); p.hidden = false; p.className = 'panel wg';
+  p.innerHTML = `<div><div class="msg">Find 6 domestic animals</div><div class="sub">Найди 6 домашних животных. В каждой строке — одно слово.</div><div class="found-list" id="fl"></div></div><div class="grid" id="grid"></div>`;
   $('grid').innerHTML = GRID.map((r, y) => [...r].map((ch, x) => `<button data-x="${x}" data-y="${y}" aria-label="${ch}">${ch}</button>`).join('')).join('');
   $('fl').innerHTML = TARGETS.map(t => `<span id="f_${t}">${CLUE[t]} ${t[0].toLowerCase()}${' _'.repeat(t.length - 1)}</span>`).join('');
   $('grid').querySelectorAll('button').forEach(b => b.onclick = () => tapCell(+b.dataset.x, +b.dataset.y, b));
-  $('clr').onclick = clearSel; dock('Tap the letters in order', 'Нажимай на буквы слева направо'); play('m_grid');
+  dock('Tap the letters in order', 'Нажимай на буквы слева направо', [{ label: 'Clear', cls: 'l', on: clearSel }]); play('m_grid');
 }
 function clearSel() { G.sel = []; $('grid').querySelectorAll('.sel').forEach(b => b.classList.remove('sel')); }
 function tapCell(x, y, b) {
@@ -321,7 +348,7 @@ function tapCell(x, y, b) {
   const hit = TARGETS.find(t => t === word && !G.found.has(t));
   if (hit) { G.found.add(hit); G.sel.forEach(c => { c.b.classList.remove('sel'); c.b.classList.add('found'); G.cells.add(c.x + ',' + c.y); }); G.sel = []; const f = $('f_' + hit); f.textContent = CLUE[hit] + ' ' + hit.toLowerCase(); f.classList.add('ok'); animals[hit.toLowerCase()].userData.hop = 1;
     play('n_' + hit.toLowerCase(), yes());
-    if (G.found.size === 6) { $('clr').parentNode.remove(); play('n_' + hit.toLowerCase(), 'done_grid'); dock('⭐ You found all 6!', 'cat, dog, horse, cow, goat, sheep — все нашёл!', [{ label: 'What animals need →', on: () => setMode('need') }]); } }
+    if (G.found.size === 6) { play('n_' + hit.toLowerCase(), 'done_grid'); dock('⭐ You found all 6!', 'cat, dog, horse, cow, goat, sheep — все нашёл!', [{ label: 'What animals need →', on: () => setMode('need') }]); } }
   else if (!TARGETS.some(t => t.startsWith(word))) { setTimeout(clearSel, 350); }
 }
 
@@ -335,9 +362,9 @@ function drawNeed(filled) {
   const q = NEED[N.i];
   p.innerHTML = `<div class="sub">${N.i + 1} / 4 · Use the words to finish the sentence</div><div class="sent">${q[0]} <span class="blank">${filled || '&nbsp;'}</span>.</div><div class="chips">${CHIPS.map(([w, id]) => `<button data-w="${w}" data-id="${id}">${w}</button>`).join('')}</div><div class="sub" id="nru"></div>`;
   p.querySelectorAll('.chips button').forEach(b => b.onclick = () => {
-    play(b.dataset.id);
-    if (b.dataset.w === q[1]) { if (!N.tries) N.stars++; drawNeed(q[1]); $('nru').textContent = q[4]; play(q[2]); dock('Yes! ⭐', q[4]); N.tries = 0; setTimeout(() => { N.i++; drawNeed(); }, 2600); }
-    else { N.tries++; b.style.background = '#ffd6d6'; dock('Try another word', 'Попробуй другое слово'); }
+    if (filled) return;
+    if (b.dataset.w === q[1]) { if (!N.tries) N.stars++; drawNeed(q[1]); $('nru').textContent = q[4]; play(q[2]); dock('Yes! ⭐', q[4]); N.tries = 0; const now = N; afterVoice(2600, () => { if (N === now && mode === 'need') { now.i++; drawNeed(); } }); }
+    else { play(b.dataset.id); N.tries++; b.style.background = '#ffd6d6'; dock('Try another word', 'Попробуй другое слово'); }
   });
   dock(q[0] + ' …?', 'Выбери слово'); }
 
@@ -345,14 +372,14 @@ function drawNeed(filled) {
 const careSpot = new THREE.Vector3(-4, 0, 9.5);
 const careCat = build('cat'); careCat.scale.setScalar(2.6); careCat.position.copy(careSpot); careCat.traverse(o => { if (o.isMesh) { o.castShadow = true; } }); scene.add(careCat); careCat.visible = false; careCat.userData.t = 0;
 const props = new THREE.Group(); scene.add(props);
-M(new THREE.CircleGeometry(2.4, 40), plush('#ffe8cc'), null, [careSpot.x, .015, careSpot.z], [-Math.PI / 2, 0, 0]).castShadow = false;
+const careMat = M(new THREE.CircleGeometry(2.4, 40), plush('#ffe8cc'), null, [careSpot.x, .015, careSpot.z], [-Math.PI / 2, 0, 0]); careMat.castShadow = false;
 const CARE = [['food', '🍲', 'Food', 'care_food', 'Мы должны давать им еду.'], ['water', '💧', 'Water', 'care_water', 'Мы должны давать им воду.'], ['clean', '🪥', 'Clean', 'care_clean', 'Мы должны держать их в чистоте.'], ['shelter', '🏠', 'Shelter', 'care_shelter', 'Мы должны дать им укрытие и место для детёнышей.'], ['play', '🧶', 'Play', 'care_play', 'Мы должны играть с ними.'], ['vet', '🩺', 'Vet', 'care_vet', 'Мы должны лечить их, когда они болеют.']];
 let C = null;
 function startCare() {
   C = { done: new Set(), act: null, t: 0 }; careCat.visible = true; careCat.position.copy(careSpot); careCat.rotation.set(0, .3, 0);
   careCam();
   props.clear();
-  const p = $('panel'); p.hidden = false; if (innerWidth >= 900) p.style.cssText = 'left:auto;right:20px;top:50%;transform:translateY(-50%);width:340px'; else { p.style.top = 'auto'; p.style.bottom = '150px'; p.style.transform = 'translate(-50%,0)'; }
+  const p = $('panel'); p.hidden = false; if (innerWidth >= 900) p.style.cssText = 'left:auto;right:20px;transform:translateY(-50%);width:340px'; else { p.style.top = 'auto'; p.style.bottom = 'var(--pbot)'; p.style.transform = 'translate(-50%,0)'; }
   p.innerHTML = `<div class="sub">Tap to look after the cat · Позаботься о кошке</div><div class="care">${CARE.map(c => `<button data-k="${c[0]}"><b>${c[1]}</b>${c[2]}</button>`).join('')}</div>`;
   p.querySelectorAll('button').forEach(b => b.onclick = () => careDo(b.dataset.k, b));
   dock('Look after the cat', 'What must we do? Что мы должны делать?'); play('m_care');
@@ -413,7 +440,7 @@ function careProp(k) {
 function careDo(k, b) {
   const c = CARE.find(x => x[0] === k); C.act = k; C.t = 0; careProp(k); hearts(careSpot.clone().add(new THREE.Vector3(0, 1.4, 0)));
   C.done.add(k); b.classList.add('done'); const EN = { food: 'We must give them food.', water: 'We must give them water.', clean: 'We must keep them clean.', shelter: 'We must give them shelter and a place to have young.', play: 'We must play with them.', vet: 'We must treat them when they are sick.' }; dock(`${c[1]} ${EN[k]}`, c[4]); play(c[3]);
-  if (C.done.size === 6) setTimeout(() => { if (mode === 'care') { dock('😺 Your cat is happy and healthy!', 'Твоя кошка счастлива и здорова!', [{ label: 'Play again', on: () => setMode('care') }, { label: 'Meet the animals', cls: 'l', on: () => setMode('meet') }]); play('care_done'); confetti(careSpot); } }, 3200);
+  if (C.done.size === 6 && !C.fin) { const c0 = C; c0.fin = true; afterVoice(3200, () => { if (mode === 'care' && C === c0) { dock('😺 Your cat is happy and healthy!', 'Твоя кошка счастлива и здорова!', [{ label: 'Play again', on: () => setMode('care') }, { label: 'Meet the animals', cls: 'l', on: () => setMode('meet') }]); play('care_done'); confetti(careSpot); } }); }
 }
 
 /* ---------- particles ---------- */
@@ -433,8 +460,9 @@ renderer.domElement.addEventListener('pointerdown', e => {
 });
 
 /* ---------- loop ---------- */
-function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 58 : 42; camera.updateProjectionMatrix(); if (mode !== 'care') camOverview(); }
-addEventListener('resize', resize); resize();
+let wasTall = tall();
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 58 : 42; camera.updateProjectionMatrix(); layout(); if (wasTall !== tall()) { wasTall = tall(); if (mode && mode !== 'sort') NAMES.forEach(place); } }
+addEventListener('resize', resize); resize(); document.fonts?.ready.then(layout);
 let lift = 0;
 const clock = new THREE.Clock(), tmp = new THREE.Vector3(), look = new THREE.Vector3(0, 0, -4);
 camera.position.set(0, 16, 20);
@@ -465,10 +493,10 @@ function loop() {
   for (let i = parts.length - 1; i >= 0; i--) { const m = parts[i], u = m.userData; u.life -= dt; u.v.y -= u.g * dt; m.position.addScaledVector(u.v, dt); if (u.w) { m.rotation.x += u.w.x * dt; m.rotation.y += u.w.y * dt; } if (u.sprite) m.material.opacity = Math.min(1, u.life); if (u.life <= 0) { scene.remove(m); parts.splice(i, 1); } }
   camera.position.lerp(camGoal.pos, Math.min(1, dt * 2.2)); look.lerp(camGoal.look, Math.min(1, dt * 2.5)); camera.lookAt(look);
   // lift the picture so the bottom bar never covers the animals
-  { const goal = mode === 'care' ? 0 : $('dock').offsetHeight * .4; lift += (goal - lift) * Math.min(1, dt * 3); camera.setViewOffset(innerWidth, innerHeight, 0, lift, innerWidth, innerHeight); camera.updateMatrixWorld(); }
+  { const goal = mode === 'care' ? 0 : camGoal.off; lift += (goal - lift) * Math.min(1, dt * 3); camera.setViewOffset(innerWidth, innerHeight, 0, lift, innerWidth, innerHeight); camera.updateMatrixWorld(); }
   // floating labels
   const zw = $('zW'), zd = $('zD'), show = mode === 'sort' || mode === 'meet';
-  [[zw, 9, 3.6], [zd, -8, 3.6]].forEach(([el, x, z]) => { tmp.set(x, 0, mode === 'sort' ? 1 : z).project(camera); const hw = el.offsetWidth / 2 + 10; el.style.left = Math.max(hw, Math.min(innerWidth - hw, (tmp.x * .5 + .5) * innerWidth)) + 'px'; el.style.top = (-tmp.y * .5 + .5) * innerHeight + 'px'; el.hidden = !show || !$('panel').hidden; });
+  [[zw, 9, tall() ? 7.6 : 4.7], [zd, -8, tall() ? 7.6 : 4.7]].forEach(([el, x, z]) => { tmp.set(x, 0, z).project(camera); const hw = el.offsetWidth / 2 + 10; el.style.left = Math.max(hw, Math.min(innerWidth - hw, (tmp.x * .5 + .5) * innerWidth)) + 'px'; el.style.top = (-tmp.y * .5 + .5) * innerHeight + 'px'; el.hidden = !show || !$('panel').hidden; });
   if (labelFor && labelT > 0) { labelT -= dt; const a = animals[labelFor]; tmp.copy(a.position); tmp.y += a.userData.top * a.scale.x + .2; tmp.project(camera); const l = $('lab'); l.style.left = (tmp.x * .5 + .5) * innerWidth + 'px'; l.style.top = (-tmp.y * .5 + .5) * innerHeight + 'px'; if (labelT <= 0 || mode !== 'meet') l.hidden = true; }
   renderer.render(scene, camera);
 }
