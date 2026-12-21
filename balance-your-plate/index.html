@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance Your Plate · Learning Games</title>
+<meta name="claude:search" content="A 3D science game for kids about a balanced diet. Meet 22 foods and their food groups, choose the most balanced plate, build three healthy meals, sort everyday and sometimes foods, see what water does in the body, and finish sentences with key words. Spoken English with Russian help.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{--ink:#2b2a4c;--cream:#fffaf0;--main:#c2255c;--mainD:#8f1a43;--ok:#2b8a3e;--some:#d9480f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe3f7;color:var(--ink);font-family:Nunito,system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font-family:"Baloo 2",sans-serif}
+button:focus-visible{outline:3px solid #ffbf3c;outline-offset:2px}
+.top{position:fixed;left:10px;right:10px;top:10px;z-index:5;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.title{pointer-events:auto;text-decoration:none;background:var(--main);color:#fff;font:800 clamp(18px,4.6vw,26px)/1 "Baloo 2",sans-serif;padding:8px 14px 6px;border-radius:16px;box-shadow:0 4px 0 var(--mainD)}
+.title small{display:block;font:800 11px Nunito,sans-serif}
+.snd{pointer-events:auto;border:0;background:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.tabs{position:fixed;top:64px;left:0;right:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:0 10px 6px;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:99px;padding:8px 14px;min-height:44px;font-weight:800;font-size:15px;background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(720px,calc(100% - 20px));background:var(--cream);border-radius:22px;padding:10px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:5;text-align:center}
+.msg{font:800 clamp(19px,4.8vw,26px)/1.15 "Baloo 2",sans-serif}
+.sub{font-size:15px;font-weight:700;color:#5b5a7a;margin-top:2px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.row:empty{display:none}
+.btn{border:0;border-radius:99px;padding:8px 18px;min-height:46px;font-weight:800;font-size:17px;background:#1c6fd1;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);cursor:pointer}
+.btn.g{background:var(--ok)}.btn.o{background:var(--some)}.btn.l{background:#fff;color:var(--ink)}
+.btn:disabled{background:#d9d9e3;color:#63637c;box-shadow:none;cursor:default}
+.tag{display:inline-block;border-radius:99px;padding:2px 12px;color:#fff;font:800 15px "Baloo 2",sans-serif;vertical-align:middle}
+.need{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:7px}
+.need span{border-radius:99px;padding:3px 10px;font-weight:800;font-size:14px;background:#e9e6ee;color:#5b5a7a}
+.need span.on{background:var(--ok);color:#fff}
+.lab{position:fixed;left:0;top:0;z-index:3;font:800 16px "Baloo 2",sans-serif;background:#fff;color:var(--ink);padding:2px 12px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap}
+.lab.big{font-size:24px;background:var(--ink);color:#fff}
+.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);z-index:6;background:var(--cream);border-radius:24px;padding:16px;width:min(540px,calc(100% - 20px));max-height:calc(100% - 130px);overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.3);text-align:center}
+.panel[hidden],.lab[hidden],.dock[hidden]{display:none}
+.sent{font:800 clamp(19px,4.8vw,25px)/1.35 "Baloo 2",sans-serif;margin:10px 0 14px}
+.blank{display:inline-block;min-width:120px;border-bottom:3px solid var(--ink);color:var(--ok)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chips button{border:0;border-radius:14px;padding:8px 16px;min-height:48px;font-size:18px;font-weight:800;background:#fde3ec;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #efbdce}
+.chips button.no{background:#e9e6ee;box-shadow:none;color:#77768f}
+@media (max-width:759px){.dock .btn{padding:7px 13px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="title" href="../">Balance Your Plate<small>← All games · Сбалансированное питание</small></a><button class="snd" id="snd" aria-label="Sound on or off">🔊</button></div>
+<nav class="tabs" id="tabs" aria-label="Activities"></nav>
+<div id="labs"></div>
+<section class="panel" id="panel" hidden></section>
+<div class="dock" id="dock"><div class="msg" id="msg">Setting the table…</div><div class="sub" id="sub"></div><div id="extra"></div><div class="row" id="row"></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ---------- foods and groups ---------- */
+const GR = {
+  energy: { t: 'energy food', ru: 'даёт энергию (углеводы)', c: '#b7791f', e: '⚡', n: 'Energy' },
+  grow: { t: 'protein food', ru: 'помогает расти (белки)', c: '#c92a2a', e: '💪', n: 'Protein' },
+  veg: { t: 'fruit and vegetables', ru: 'витамины', c: '#2b8a3e', e: '🥦', n: 'Fruit & veg' },
+  dairy: { t: 'milk and cheese', ru: 'крепкие кости и зубы', c: '#1c6fd1', e: '🥛', n: 'Dairy' },
+  water: { t: 'drink every day', ru: 'вода нужна каждый день', c: '#0b7285', e: '💧', n: 'Water' },
+  some: { t: 'sometimes food', ru: 'можно иногда, но не много', c: '#d9480f', e: '🍩', n: 'Sometimes' },
+};
+const F = {
+  bread: ['bread', 'energy', 'хлеб'], pasta: ['pasta', 'energy', 'макароны'], rice: ['rice', 'energy', 'рис'], sweetpotato: ['sweet potato', 'energy', 'сладкий картофель'],
+  fish: ['fish', 'grow', 'рыба'], egg: ['egg', 'grow', 'яйцо'], chicken: ['chicken', 'grow', 'курица'], beans: ['beans', 'grow', 'фасоль'],
+  apple: ['apple', 'veg', 'яблоко'], banana: ['banana', 'veg', 'банан'], tomato: ['tomato', 'veg', 'помидор'], carrot: ['carrot', 'veg', 'морковь'], broccoli: ['broccoli', 'veg', 'брокколи'], lettuce: ['lettuce', 'veg', 'салат'], juice: ['orange juice', 'veg', 'апельсиновый сок'],
+  milk: ['milk', 'dairy', 'молоко'], cheese: ['cheese', 'dairy', 'сыр'], water: ['water', 'water', 'вода'],
+  burger: ['burger', 'some', 'бургер'], fries: ['French fries', 'some', 'картофель фри'], doughnut: ['doughnut', 'some', 'пончик'], cupcake: ['cupcake', 'some', 'кекс'],
+};
+const NAMES = Object.keys(F), DRINK = new Set(['water', 'milk', 'juice']);
+const $ = id => document.getElementById(id), cap = s => s[0].toUpperCase() + s.slice(1);
+
+/* ---------- sound: recorded Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py, lines.json) ---------- */
+let soundOn = true, cur = null, queue = [], playId = 0; const cache = {};
+const clip = id => cache[id] || (cache[id] = Object.assign(new Audio('audio/' + id + '.mp3'), { preload: 'auto' }));
+function play(...ids) { playId++; queue = ids.flat(); if (cur) try { cur.pause(); } catch (e) {} nextClip(playId); }
+function nextClip(id) { if (id !== playId) return; if (!soundOn || !queue.length) { cur = null; return; } const a = clip(queue.shift()); cur = a; a.currentTime = 0; a.onended = () => setTimeout(() => nextClip(id), 120); const p = a.play(); if (p) p.catch(() => {}); }
+const yes = () => 'yes' + (1 + (Math.random() * 3 | 0));
+
+/* ---------- renderer and world ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .86; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(36, 1, .1, 400);
+scene.background = new THREE.Color('#bfe3f7'); scene.fog = new THREE.Fog('#bfe3f7', 60, 150);
+{ const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .42; }
+const sun = new THREE.DirectionalLight('#fff1d6', 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 60 }); sun.shadow.bias = -.0005; sun.shadow.normalBias = .03;
+sun.position.set(-8, 18, 9); scene.add(sun, sun.target, new THREE.HemisphereLight('#eaf6ff', '#9fbf72', .8));
+
+let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + rnd() * (b - a);
+const cnv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+const tex = (c, rx, ry) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rx) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry || rx); } return t; };
+const mats = {}; const std = (c, r = .7, o) => { const k = c + r + JSON.stringify(o || 0); return mats[k] || (mats[k] = new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: r }, o || {}))); };
+const glassM = new THREE.MeshPhysicalMaterial({ color: '#e8f6ff', roughness: .05, transparent: true, opacity: .28, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
+function M(geo, mat, parent, p, r, s) { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; if (p) m.position.set(...p); if (r) m.rotation.set(...r); if (s) typeof s === 'number' ? m.scale.setScalar(s) : m.scale.set(...s); (parent || scene).add(m); return m; }
+const SPH = new THREE.SphereGeometry(1, 28, 20), ICO = new THREE.IcosahedronGeometry(1, 2), V2 = (x, y) => new THREE.Vector2(x, y), V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const lathe = (pts, n = 36) => new THREE.LatheGeometry(pts.map(p => V2(...p)), n), CAP = (r, l) => new THREE.CapsuleGeometry(r, l, 6, 12), CYL = (a, b, h, n = 32, o = false) => new THREE.CylinderGeometry(a, b, h, n, 1, o);
+const tube = (pts, r, n = 24) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V3(...p))), n, r, 10);
+function scatter(geo, mat, parent, n, fn) { const im = new THREE.InstancedMesh(geo, mat, n), o = new THREE.Object3D(); for (let i = 0; i < n; i++) { o.scale.setScalar(1); fn(o, i); o.updateMatrix(); im.setMatrixAt(i, o.matrix); } im.castShadow = im.receiveShadow = true; im.computeBoundingSphere(); parent.add(im); return im; }
+
+/* meadow and picnic table */
+{ const [c, g] = cnv(256, 256); g.fillStyle = '#86bf5c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 5000; i++) { g.fillStyle = `hsl(${rr(85, 105)},${rr(38, 52)}%,${rr(44, 60)}%)`; g.fillRect(rnd() * 256, rnd() * 256, 1.5, rr(2, 6)); }
+  M(new THREE.CircleGeometry(160, 48), std('#ffffff', 1, {}).clone(), null, [0, -4, 0], [-Math.PI / 2, 0, 0]).material.map = tex(c, 60);
+  for (let i = 0; i < 26; i++) { const a = rr(-1.3, 1.3), d = rr(26, 50), x = Math.sin(a) * d, z = -Math.cos(a) * d, t = new THREE.Group(); t.position.set(x, -4, z); scene.add(t); M(CYL(.3, .45, 3, 8), std('#7a5638', .9), t, [0, 1.5, 0]); const col = ['#4f9a45', '#5fab4c', '#438a48'][i % 3]; for (let k = 0; k < 4; k++) M(ICO, std(col, .9), t, [rr(-1, 1), rr(3.6, 5.4), rr(-1, 1)], null, rr(1.4, 2)); } }
+const table = new THREE.Group(); scene.add(table); let cloth;
+{ const [c, g] = cnv(256, 256); g.fillStyle = '#fff8ee'; g.fillRect(0, 0, 256, 256); g.fillStyle = 'rgba(224,49,98,.32)'; g.fillRect(0, 0, 128, 256); g.fillRect(0, 0, 256, 128);
+  for (let i = 0; i < 256; i += 4) { g.fillStyle = 'rgba(120,60,60,.04)'; g.fillRect(i, 0, 1, 256); g.fillRect(0, i, 256, 1); }
+  cloth = new THREE.MeshPhysicalMaterial({ map: tex(c, 1), roughness: .95, sheen: .4 }); }
+let tableTop = null;
+function setTable(w, d) { if (tableTop) { table.clear(); tableTop.geometry.dispose(); }
+  const s = new THREE.Shape(), r = 1, a = w / 2, b = d / 2; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.absarc(a - r, -b + r, r, -Math.PI / 2, 0); s.lineTo(a, b - r); s.absarc(a - r, b - r, r, 0, Math.PI / 2); s.lineTo(-a + r, b); s.absarc(-a + r, b - r, r, Math.PI / 2, Math.PI); s.lineTo(-a, -b + r); s.absarc(-a + r, -b + r, r, Math.PI, Math.PI * 1.5);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: .3, bevelEnabled: true, bevelSize: .12, bevelThickness: .12, bevelSegments: 4, curveSegments: 14 }); const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * .42, uv.getY(i) * .42);
+  tableTop = M(geo, cloth, table, [0, -.42, 0], [-Math.PI / 2, 0, 0]);
+  [-1, 1].forEach(x => [-1, 1].forEach(z => M(CYL(.22, .16, 3.6, 12), std('#a9764a', .6), table, [x * (a - 1.2), -2.3, z * (b - 1.2)]))); }
+
+/* ---------- food builders: each about 1.2 wide, standing on y = 0 ---------- */
+const bowl = (g, c) => { M(lathe([[.0, .03], [.3, .03], [.32, 0], [.36, .04], [.6, .3], [.66, .44], [.62, .44], [.55, .3], [.3, .09], [0, .08]]), std(c, .3), g); };
+const glass = (g, c, o = {}) => { M(CYL(.3, .25, .9, 32, true), glassM, g, [0, .47, 0]).castShadow = false; M(CYL(.25, .25, .05), glassM, g, [0, .03, 0]); M(CYL(.275, .235, .68), std(c, .15, Object.assign({ clearcoat: 1 }, o)), g, [0, .4, 0]); M(new THREE.TorusGeometry(.3, .012, 8, 32), glassM, g, [0, .92, 0], [Math.PI / 2, 0, 0]); };
+const MAKE = {
+  bread(g) { const s = new THREE.Shape(); s.moveTo(-.4, -.42); s.lineTo(.4, -.42); s.quadraticCurveTo(.46, -.42, .46, -.34); s.lineTo(.44, .1); s.bezierCurveTo(.66, .2, .56, .5, .28, .5); s.lineTo(-.28, .5); s.bezierCurveTo(-.56, .5, -.66, .2, -.44, .1); s.lineTo(-.46, -.34); s.quadraticCurveTo(-.46, -.42, -.4, -.42);
+    const [c, x] = cnv(128, 128); x.fillStyle = '#f6dfb4'; x.fillRect(0, 0, 128, 128); for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(${rnd() < .5 ? '200,150,90' : '255,244,220'},.5)`; x.beginPath(); x.arc(rnd() * 128, rnd() * 128, rr(.6, 2.4), 0, 7); x.fill(); }
+    const mt = tex(c, 1); const face = new THREE.MeshStandardMaterial({ map: mt, roughness: .95 }), crust = std('#b06a2c', .8), geo = new THREE.ExtrudeGeometry(s, { depth: .12, bevelEnabled: true, bevelSize: .035, bevelThickness: .03, bevelSegments: 3, curveSegments: 16 });
+    M(geo, [face, crust], g, [-.08, .06, .05], [-Math.PI / 2, 0, .25]); M(geo, [face, crust], g, [.1, .25, -.05], [-Math.PI / 2 + .1, 0, -.2]); },
+  pasta(g) { bowl(g, '#4dabf7'); scatter(CYL(.055, .055, .26, 12, true), new THREE.MeshStandardMaterial({ color: '#f3c64f', roughness: .55, side: THREE.DoubleSide }), g, 46, o => { const a = rnd() * 6.3, r = Math.sqrt(rnd()) * .47; o.position.set(Math.cos(a) * r, .4 + (.5 - r) * rr(.1, .55), Math.sin(a) * r); o.rotation.set(rr(1, 2.1), rnd() * 6, rnd() * 6); }); [[.1, .1], [-.15, -.05], [.02, -.2]].forEach(([x, z]) => M(SPH, std('#2f9e44', .7), g, [x, .66, z], [0, x * 9, .2], [.09, .015, .05])); },
+  rice(g) { bowl(g, '#e64980'); M(SPH, std('#f4f1e8', .9), g, [0, .38, 0], null, [.55, .3, .55]); scatter(CAP(.018, .055), std('#ffffff', .6), g, 420, o => { const a = rnd() * 6.3, v = Math.acos(rr(.12, 1)); o.position.set(Math.sin(v) * Math.cos(a) * .555, .38 + Math.cos(v) * .305, Math.sin(v) * Math.sin(a) * .555); o.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); }); },
+  sweetpotato(g) { const geo = new THREE.SphereGeometry(1, 32, 20), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), k = 1 + .12 * Math.sin(x * 5) + .06 * Math.sin(x * 11 + p.getY(i) * 6); p.setY(i, p.getY(i) * k); p.setZ(i, p.getZ(i) * k + .12 * x * x); } geo.computeVertexNormals(); M(geo, std('#a8492f', .85), g, [-.05, .26, -.2], [0, .25, .05], [.62, .25, .26]);
+    [[-.32, .1, .3, .2], [.02, .12, .38, -.1], [.34, .1, .28, .3]].forEach(([x, y, z, r]) => { const d = new THREE.Group(); d.position.set(x, y, z); d.rotation.set(.35, r, .1); g.add(d); M(CYL(.21, .21, .09), std('#a8492f', .85), d); M(CYL(.195, .195, .1), std('#f58a2c', .6), d); }); },
+  fish(g) { M(lathe([[0, .02], [.5, .02], [.68, .09], [.66, .11], [.48, .05], [0, .05]]), std('#ffffff', .3), g, null, null, [1.12, 1, .85]);
+    const [c, x] = cnv(256, 128), gr = x.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#2f6690'); gr.addColorStop(.42, '#6fa3bf'); gr.addColorStop(.6, '#dfe9ec'); gr.addColorStop(1, '#ffffff'); x.fillStyle = gr; x.fillRect(0, 0, 256, 128); x.strokeStyle = 'rgba(30,70,100,.35)'; for (let y = 24; y < 90; y += 9) for (let i = (y / 9 % 2) * 6; i < 256; i += 12) { x.beginPath(); x.arc(i, y, 6, .2, 2.9); x.stroke(); }
+    const f = new THREE.Group(); f.position.set(0, .2, 0); f.rotation.set(-.9, .15, 0); g.add(f); const geo = new THREE.SphereGeometry(1, 32, 24), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), k = X > 0 ? 1 - .75 * X * X : 1 - .15 * X * X; p.setY(i, p.getY(i) * k); p.setZ(i, p.getZ(i) * k); } geo.computeVertexNormals(); M(geo, new THREE.MeshPhysicalMaterial({ map: tex(c), roughness: .3, clearcoat: .7 }), f, null, null, [.52, .2, .11]);
+    const fm = std('#4d86a8', .4); const t = new THREE.Shape(); t.moveTo(0, 0); t.quadraticCurveTo(.14, .06, .26, .2); t.quadraticCurveTo(.18, 0, .26, -.2); t.quadraticCurveTo(.14, -.06, 0, 0); M(new THREE.ExtrudeGeometry(t, { depth: .03, bevelEnabled: false }), fm, f, [.42, 0, -.015]); M(SPH, fm, f, [-.02, .19, 0], [0, 0, -.15], [.2, .06, .015]); M(SPH, fm, f, [-.12, -.03, .11], [0, 0, .5], [.1, .045, .015]);
+    M(SPH, std('#ffffff', .3), f, [-.38, .05, .085], null, .035); M(SPH, std('#111111', .2), f, [-.385, .05, .108], null, .02);
+    [[-.2, .42], [.12, .45]].forEach(([a, z]) => { const l = new THREE.Group(); l.position.set(a, .12, z); l.rotation.x = .45; g.add(l); M(CYL(.12, .12, .03), std('#ffd43b', .5), l); M(CYL(.1, .1, .034), std('#fff3a3', .4), l); }); },
+  egg(g) { M(SPH, std('#e9b98c', .55), g, [-.3, .26, -.14], [0, 0, 1.2], [.26, .34, .26]); [[.24, -.12, .2], [.02, .32, -.5]].forEach(([x, z, r]) => { const h = new THREE.Group(); h.position.set(x, .2, z); h.rotation.set(.25, r, 0); g.add(h); M(new THREE.SphereGeometry(1, 28, 14, 0, 6.3, Math.PI / 2, Math.PI / 2), std('#ffffff', .4), h, null, null, [.24, .2, .32]); M(new THREE.CircleGeometry(1, 32), std('#ffffff', .4), h, [0, 0, 0], [-Math.PI / 2, 0, 0], [.24, .32, 1]); M(SPH, std('#ffa91f', .5), h, [0, 0, .04], null, [.13, .045, .13]); }); },
+  chicken(g) { [[-.14, .1, .3], [.18, -.16, -.7]].forEach(([x, z, r], i) => { const d = new THREE.Group(); d.position.set(x, .24 + i * .04, z); d.rotation.set(0, r, Math.PI / 2 - .12); g.add(d); M(lathe([[0, -.42], [.16, -.38], [.25, -.22], [.25, -.05], [.17, .14], [.09, .28], [.075, .36], [0, .37]]), std('#b5651d', .42, { clearcoat: .5 }), d); M(CYL(.04, .04, .24, 12), std('#fbf3e2', .5), d, [0, .46, 0]); [-1, 1].forEach(k => M(SPH, std('#fbf3e2', .5), d, [k * .04, .59, 0], null, .055)); }); [[.42, .3], [-.4, -.34], [.05, .45]].forEach(([x, z]) => M(SPH, std('#40a94f', .7), g, [x, .05, z], [0, x * 5, 0], [.15, .04, .09])); },
+  beans(g) { bowl(g, '#ffd43b'); M(SPH, std('#7c2f1c', .7), g, [0, .33, 0], null, [.53, .18, .53]); scatter(CAP(.05, .07), std('#a43c25', .3, { clearcoat: .8 }), g, 90, o => { const a = rnd() * 6.3, r = Math.sqrt(rnd()) * .48; o.position.set(Math.cos(a) * r, .5 - r * r * .35, Math.sin(a) * r); o.rotation.set(rr(1.1, 2), rnd() * 6, rnd() * 6); }); },
+  apple(g) { M(lathe([[0, .1], [.1, .04], [.22, .03], [.36, .14], [.45, .36], [.43, .56], [.32, .7], [.18, .74], [.06, .68], [0, .62]]), std('#e03131', .25, { clearcoat: .9 }), g); M(tube([[0, .62, 0], [.01, .76, 0], [.06, .9, 0]], .022), std('#6b4423', .8), g); M(SPH, std('#51a83a', .5), g, [.2, .86, 0], [.2, 0, .35], [.16, .02, .08]); },
+  banana(g) { const mk = (a, y) => { const pts = []; for (let i = 0; i <= 8; i++) { const t = -1.15 + i / 8 * 2.3; pts.push([Math.sin(t) * .56, .1 + y, .5 - Math.cos(t) * .56]); } const n = 40, cv = new THREE.CatmullRomCurve3(pts.map(p => V3(...p))), geo = new THREE.TubeGeometry(cv, n, .13, 12), p = geo.attributes.position; for (let i = 0; i <= n; i++) { const c = cv.getPointAt(i / n), e = i / n, k = e < .12 ? .3 + e / .12 * .55 : e > .93 ? .35 + (1 - e) / .07 * .5 : .85 + .15 * Math.sin((e - .12) / .81 * Math.PI); for (let j = 0; j <= 12; j++) { const id = i * 13 + j; p.setXYZ(id, c.x + (p.getX(id) - c.x) * k, c.y + (p.getY(id) - c.y) * k, c.z + (p.getZ(id) - c.z) * k); } } geo.computeVertexNormals(); const b = new THREE.Group(); b.rotation.set(-.12, a, 0); g.add(b); M(geo, std('#ffd834', .5), b); const s = pts[0], e = pts[8]; M(SPH, std('#6e5a1c', .8), b, s, null, .05); M(SPH, std('#4d3b16', .8), b, e, null, .045); }; mk(0, .04); mk(.32, .17); g.children.forEach(b => { b.position.z = -.22; }); },
+  tomato(g) { const geo = new THREE.SphereGeometry(1, 40, 24), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), k = 1 + .035 * Math.cos(a * 6), d = Math.exp(-(x * x + z * z) * 14) * .25; p.setXYZ(i, x * k, y - Math.sign(y) * d, z * k); } geo.computeVertexNormals(); const red = std('#e8352b', .22, { clearcoat: 1 }); [[-.12, -.1, .44], [.34, .3, .28]].forEach(([x, z, s]) => { const t = new THREE.Group(); t.position.set(x, s * .8, z); t.scale.setScalar(s); g.add(t); M(geo, red, t, null, null, [1, .82, 1]); for (let i = 0; i < 5; i++) M(SPH, std('#3f8f36', .6), t, [Math.cos(i * 1.257) * .22, .7, Math.sin(i * 1.257) * .22], [0, -i * 1.257, -.15], [.26, .03, .08]); M(CYL(.05, .06, .2, 8), std('#3f8f36', .6), t, [0, .76, 0]); }); },
+  carrot(g) { [[-.12, -.12, .25], [.05, .22, -.15]].forEach(([x, z, r]) => { const c = new THREE.Group(); c.position.set(x, .15, z); c.rotation.set(0, r, 0); g.add(c); const b = new THREE.Group(); b.rotation.z = Math.PI / 2; c.add(b); M(lathe([[0, -.62], [.03, -.58], [.07, -.35], [.085, -.33], [.1, -.1], [.115, -.08], [.13, .14], [.15, .16], [.155, .3], [.1, .38], [0, .39]], 20), std('#f3791b', .6), b); for (let i = 0; i < 7; i++) M(SPH, std(i % 2 ? '#4caf3a' : '#3b9431', .7), c, [-.5, .02 + rr(-.03, .1), rr(-.12, .12)], [0, rr(-.6, .6), rr(-.3, .2)], [.17, .025, .035]); }); },
+  broccoli(g) { const st = std('#a5cf72', .7), hd = std('#3c8c37', .95), h2 = std('#2f7a30', .95); M(CYL(.13, .17, .36, 12), st, g, [0, .18, 0]); const heads = [[0, .66, 0, .27], [.27, .52, .06, .21], [-.27, .53, .02, .22], [.05, .52, .27, .21], [-.04, .54, -.26, .2], [.2, .56, -.2, .18], [-.2, .5, .22, .18]]; heads.forEach(([x, y, z, r], i) => { M(tube([[0, .26, 0], [x * .5, .36, z * .5], [x, y, z]], .06, 8), st, g); M(ICO, i % 2 ? hd : h2, g, [x, y, z], null, r * .9); scatter(new THREE.IcosahedronGeometry(1, 1), i % 2 ? hd : h2, g, 34, o => { const a = rnd() * 6.3, v = Math.acos(rr(-.35, 1)); o.position.set(x + Math.sin(v) * Math.cos(a) * r * .92, y + Math.cos(v) * r * .92, z + Math.sin(v) * Math.sin(a) * r * .92); o.scale.setScalar(rr(.045, .07)); }); }); },
+  lettuce(g) { const geo = new THREE.CircleGeometry(1, 40, 0, 6.2832), pg = new THREE.RingGeometry(.01, 1, 48, 8), p = pg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), r = Math.hypot(x, y), a = Math.atan2(y, x); p.setZ(i, r * r * .55 + Math.sin(a * 11) * .13 * r ** 4 + Math.sin(a * 17 + 1) * .07 * r ** 4); } pg.computeVertexNormals(); geo.dispose(); const cols = ['#5aa637', '#74bd48', '#8fd05d', '#b5e07f']; for (let i = 0; i < 13; i++) { const k = i / 12, a = i * 2.4, tilt = .25 + k * .95, r = .3 * (1 - k * .8); M(pg, new THREE.MeshStandardMaterial({ color: cols[Math.min(3, i / 3.4 | 0)], roughness: .7, side: THREE.DoubleSide }), g, [Math.cos(a) * r, .1 + k * .28, Math.sin(a) * r], [-Math.PI / 2 + Math.sin(a) * -tilt * .7, Math.cos(a) * tilt * .7, a], .42 - k * .14); } },
+  juice(g) { glass(g, '#ff9f1c'); const s = new THREE.Group(); s.position.set(.27, .93, .05); s.rotation.set(0, .5, 0); g.add(s); const q = (r, c, d) => M(CYL(r, r, d), std(c, .5), s, null, [Math.PI / 2, 0, 0]); q(.18, '#f76707', .04); q(.155, '#ffe8a8', .045); q(.14, '#ffa94d', .05); M(CYL(.018, .018, 1, 10), std('#e64980', .4), g, [-.08, .72, 0], [0, 0, .2]); },
+  milk(g) { glass(g, '#ffffff', { emissive: '#ffffff', emissiveIntensity: .12 }); const b = new THREE.Group(); b.position.set(-.42, 0, -.28); g.add(b); g.children.forEach(c => { if (c !== b) c.position.x += .16; }); M(lathe([[0, 0], [.2, 0], [.23, .04], [.23, .62], [.19, .76], [.11, .88], [.1, 1.02], [0, 1.02]]), std('#fdfdff', .15, { clearcoat: 1 }), b); M(CYL(.125, .125, .1), std('#1c7ed6', .4), b, [0, 1.05, 0]); M(CYL(.234, .234, .24, 32, true), std('#74c0fc', .5), b, [0, .34, 0]); },
+  cheese(g) { const s = new THREE.Shape(); s.moveTo(-.55, -.3); s.lineTo(.55, 0); s.lineTo(-.55, .36); s.quadraticCurveTo(-.66, .03, -.55, -.3); M(new THREE.ExtrudeGeometry(s, { depth: .42, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 3 }), std('#ffc83d', .5), g, [0, .03, 0], [-Math.PI / 2, 0, .1]); const h = std('#d99a16', .7); [[-.3, .3, .3, .07], [0, .17, .19, .06], [-.42, .14, .33, .05], [.2, .32, .14, .045]].forEach(([x, y, z, r]) => M(SPH, h, g, [x, y, z + .03], [0, .27, 0], [r, r, .025])); [[-.35, .05, .09], [-.05, -.02, .07], [-.3, -.18, .05]].forEach(([x, z, r]) => M(SPH, h, g, [x, .475, z], null, [r, .02, r])); },
+  water(g) { glass(g, '#7cc8f5', { transparent: true, opacity: .75 }); [[.05, .62, .1], [-.1, .66, -.04]].forEach(p => M(new THREE.BoxGeometry(.16, .16, .16), std('#ffffff', .1, { transparent: true, opacity: .55 }), g, p, [p[0] * 9, .5, .3])); },
+  burger(g) { const bun = std('#d18a3c', .5, { clearcoat: .3 }); M(lathe([[0, .02], [.42, .02], [.5, .08], [.5, .15], [.44, .19], [0, .19]]), bun, g); M(lathe([[0, .22], [.47, .22], [.54, .28], [.54, .34], [.47, .39], [0, .39]]), std('#5b3018', .9), g); M(new THREE.BoxGeometry(.8, .03, .8), std('#ffc32b', .5), g, [0, .41, 0], [0, .5, 0]); const pg = new THREE.RingGeometry(.1, .6, 60, 5), p = pg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), r = Math.hypot(x, y); p.setZ(i, Math.sin(Math.atan2(y, x) * 13) * .06 * (r / .6) ** 3); } pg.computeVertexNormals(); M(pg, new THREE.MeshStandardMaterial({ color: '#6fbf44', side: THREE.DoubleSide, roughness: .7 }), g, [0, .47, 0], [-Math.PI / 2, 0, 0]); M(CYL(.44, .44, .06), std('#e8352b', .4), g, [0, .5, 0]); M(lathe([[0, .53], [.48, .53], [.53, .6], [.48, .76], [.34, .9], [.16, .97], [0, .98]]), bun, g); scatter(SPH, std('#fff0cf', .6), g, 26, o => { const a = rnd() * 6.3, r = rr(.03, .34); o.position.set(Math.cos(a) * r, .985 - r * r * .95, Math.sin(a) * r); o.rotation.set(0, a, 0); o.scale.set(.032, .014, .02); }); },
+  fries(g) { const s = new THREE.Shape(); s.moveTo(-.3, 0); s.lineTo(.3, 0); s.lineTo(.4, .56); s.quadraticCurveTo(0, .4, -.4, .56); s.closePath(); const red = std('#e03131', .5); M(new THREE.ExtrudeGeometry(s, { depth: .04, bevelEnabled: false }), red, g, [0, 0, .16], [-.08, 0, 0]); const t = new THREE.Shape(); t.moveTo(-.3, 0); t.lineTo(.3, 0); t.lineTo(.4, .66); t.quadraticCurveTo(0, .78, -.4, .66); t.closePath(); M(new THREE.ExtrudeGeometry(t, { depth: .04, bevelEnabled: false }), red, g, [0, 0, -.2], [.05, 0, 0]); [-1, 1].forEach(k => M(new THREE.BoxGeometry(.04, .58, .34), red, g, [k * .34, .29, 0], [0, 0, -k * .17])); M(SPH, std('#ffd43b', .5), g, [0, .24, .21], [-.08, 0, 0], [.13, .13, .02]); scatter(new THREE.BoxGeometry(.075, .8, .075), std('#f6c445', .6), g, 26, (o, i) => { const x = (i % 9 - 4) * .075; o.position.set(x + rr(-.02, .02), rr(.42, .62), (i / 9 | 0) * .1 - .1); o.rotation.set(rr(-.08, .08), rnd(), -x * .5 + rr(-.06, .06)); }); },
+  doughnut(g) { M(new THREE.TorusGeometry(.36, .2, 20, 44), std('#cf8a3f', .7), g, [0, .2, 0], [Math.PI / 2, 0, 0]); const geo = new THREE.TorusGeometry(.36, .212, 20, 60), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getY(i), p.getX(i)), cut = -.01 + Math.sin(a * 7) * .035 + Math.sin(a * 4 + 1) * .025; if (p.getZ(i) < cut) p.setZ(i, cut); const r = Math.hypot(p.getX(i), p.getY(i)); if (p.getZ(i) <= cut + 1e-6) { const k = (r > .36 ? r - .025 : r + .025) / r; p.setX(i, p.getX(i) * k); p.setY(i, p.getY(i) * k); } } geo.computeVertexNormals(); M(geo, std('#f783ac', .25, { clearcoat: 1 }), g, [0, .2, 0], [-Math.PI / 2, 0, 0]); ['#ffffff', '#4dabf7', '#ffd43b', '#69db7c'].forEach(c => scatter(CAP(.014, .05), std(c, .4), g, 14, o => { const a = rnd() * 6.3, b = rr(.6, 2.5); o.position.set(Math.cos(a) * (.36 + Math.cos(b) * .213), .2 + Math.sin(b) * .217, Math.sin(a) * (.36 + Math.cos(b) * .213)); o.rotation.set(Math.PI / 2, 0, rnd() * 6); })); },
+  cupcake(g) { const geo = new THREE.CylinderGeometry(.42, .3, .42, 64, 1), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), k = 1 + .035 * Math.cos(Math.atan2(z, x) * 20); p.setX(i, x * k); p.setZ(i, z * k); } geo.computeVertexNormals(); M(geo, std('#9775fa', .6), g, [0, .21, 0]); M(SPH, std('#c9853e', .8), g, [0, .42, 0], null, [.42, .14, .42]); const ic = std('#ffe3ee', .45); for (let i = 0; i < 4; i++) M(new THREE.TorusGeometry(.28 - i * .082, .13 - i * .012, 14, 36), ic, g, [0, .52 + i * .13, 0], [Math.PI / 2 + .06, 0, i]); M(SPH, ic, g, [0, .74, 0], null, [.14, .2, .14]); M(SPH, std('#e03131', .15, { clearcoat: 1 }), g, [0, 1.06, 0], null, .11); M(tube([[0, 1.14, 0], [.03, 1.25, 0], [.1, 1.33, 0]], .012, 8), std('#5c7a2c', .7), g); },
+};
+const proto = {}; NAMES.forEach(n => { const g = new THREE.Group(); MAKE[n](g); proto[n] = g; });
+const hitGeo = new THREE.CylinderGeometry(.68, .68, 1.1, 10), hitMat = new THREE.MeshBasicMaterial({ visible: false });
+function food(n, s = 1) { const o = new THREE.Group(), body = proto[n].clone(); o.add(body); const h = new THREE.Mesh(hitGeo, hitMat); h.position.y = .5; o.add(h); o.scale.setScalar(s); o.userData = { n, body, hop: 0, shake: 0, move: null }; return o; }
+const plateGeo = lathe([[0, .04], [1.25, .04], [1.4, .1], [1.85, .2], [1.9, .235], [1.86, .25], [1.4, .16], [1.24, .1], [0, .1]], 64);
+function plate(s = 1, rim = '#e64980') { const g = new THREE.Group(); M(plateGeo, std('#ffffff', .3), g); M(new THREE.TorusGeometry(1.8, .028, 8, 72), std(rim, .3), g, [0, .242, 0], [Math.PI / 2, 0, 0]); g.scale.setScalar(s); return g; }
+
+/* ---------- stage: everything in one activity lives in `stage` ---------- */
+const stage = new THREE.Group(); scene.add(stage); let items = [], labels = [], view = null, mode = '', run = 0;
+const portrait = () => innerWidth / innerHeight < 1;
+function clearStage() { run++; stage.clear(); items = []; labels.forEach(l => l.el.remove()); labels = []; table.visible = true; girl.visible = false; }
+function put(n, x, y, z, s = 1, ry = 0, parent = stage) { const o = food(n, s); o.position.set(x, y, z); o.rotation.y = ry; parent.add(o); items.push(o); return o; }
+function label(txt, obj, dy, cls = '', dz = 0) { const el = document.createElement('div'); el.className = 'lab ' + cls; el.textContent = txt; $('labs').appendChild(el); const l = { el, obj, dy, dz }; labels.push(l); return l; }
+function setView(c, w, d, h, pitch) { view = { c: V3(...c), w, d, h, pitch }; fit(); }
+const later = (ms, fn) => { const r = run; setTimeout(() => { if (r === run) fn(); }, ms); };
+
+/* camera: closest distance where the whole view box is inside the free part of the screen */
+const tc = new THREE.PerspectiveCamera(36, 1, .1, 400), goal = { pos: V3(0, 14, 14), look: V3(0, 0, 0), off: 0 }, now = { look: V3(0, 0, 0), off: 0 }; let snap = true;
+function fit() { if (!view) return; const W = innerWidth, H = innerHeight, top = 122, bot = ($('dock').hidden ? 0 : $('dock').offsetHeight) + 26, safeH = Math.max(140, H - top - bot), { c, w, d, h, pitch } = view, dir = V3(0, Math.sin(pitch), Math.cos(pitch)), v = V3(0, 0, 0);
+  tc.aspect = W / H; tc.updateProjectionMatrix();
+  for (let k = 3; k < 90; k += .4) { tc.position.copy(c).addScaledVector(dir, k); tc.lookAt(c); tc.updateMatrixWorld(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, bad = false; for (let i = 0; i < 8; i++) { v.set(c.x + (i & 1 ? w : -w) / 2, c.y + (i & 2 ? h : 0), c.z + (i & 4 ? d : -d) / 2).project(tc); if (v.z > 1) bad = true; const X = (v.x * .5 + .5) * W, Y = (-v.y * .5 + .5) * H; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+    if (!bad && x1 - x0 <= W - 24 && y1 - y0 <= safeH) { goal.pos.copy(tc.position); goal.look.copy(c); goal.off = (y0 + y1) / 2 - (top + safeH / 2); return; } } }
+
+/* ---------- UI ---------- */
+function dock(msg, sub = '', btns = [], extra = '') { $('dock').hidden = false; $('msg').innerHTML = msg; $('sub').textContent = sub; $('extra').innerHTML = extra; const r = $('row'); r.innerHTML = ''; btns.forEach(b => { const e = document.createElement('button'); e.className = 'btn ' + (b.cls || ''); e.textContent = b.label; e.disabled = !!b.off; e.onclick = b.on; r.appendChild(e); }); fit(); }
+const tag = g => `<span class="tag" style="background:${GR[g].c}">${GR[g].e} ${GR[g].t}</span>`;
+const MODES = [['meet', '🍎 Foods'], ['plates', '🍽️ Which plate?'], ['build', '🥗 Build a meal'], ['sort', '🔀 Every day or sometimes?'], ['water', '💧 Water in the body'], ['words', '🔑 Key words']];
+$('tabs').innerHTML = MODES.map(([k, l]) => `<button data-m="${k}" aria-pressed="false">${l}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+$('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = soundOn ? '🔊' : '🔇'; if (!soundOn && cur) cur.pause(); };
+const START = { meet, plates: () => { P = { i: 0, stars: 0, miss: 0 }; play('m_plate'); plates(); }, build: () => { B = { i: 0 }; build(true); }, sort: startSort, water: startWater, words: startWords };
+function setMode(m, quiet) { mode = m; $('tabs').querySelectorAll('button').forEach(b => { const on = b.dataset.m === m; b.setAttribute('aria-pressed', on); if (on) $('tabs').scrollTo({ left: b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }); $('panel').hidden = true; clearStage(); START[m](quiet); }
+
+/* --- 1. foods --- */
+function meet(quiet) { const cols = portrait() ? 4 : 8, rows = Math.ceil(NAMES.length / cols), gx = 1.75, gz = 1.85; setTable(cols * gx + 1.2, rows * gz + 1);
+  NAMES.forEach((n, i) => { const r = i / cols | 0, c = i % cols, cnt = r === rows - 1 ? NAMES.length - r * cols : cols, x = (c - (cnt - 1) / 2) * gx, z = (r - (rows - 1) / 2) * gz; M(CYL(.76, .76, .03, 40), std(GR[F[n][1]].c, .7), stage, [x, .015, z]); M(CYL(.68, .68, .035, 40), std('#fffdf7', .7), stage, [x, .02, z]); put(n, x, .04, z, .98, 0); });
+  setView([0, 0, 0], cols * gx, rows * gz, 1, portrait() ? 1.05 : .95); dock('Tap a food!', 'Нажми на еду — узнаешь, чем она полезна'); if (!quiet) play('m_meet'); }
+let pop = null;
+function tapMeet(o) { const n = o.userData.n, [en, g, ru] = F[n]; o.userData.hop = 1; labels.forEach(l => l.el.remove()); labels = []; pop = label(en, o, 1.35); dock(`${cap(en)} ${tag(g)}`, `${ru} — ${GR[g].ru}`); play('n_' + n, 'g_' + g); }
+
+/* --- 2. which plate is balanced? --- */
+const ROUNDS = [
+  [['bread', 'pasta', 'rice', 'sweetpotato', 'p_energy', 'Only energy foods', 'Здесь только углеводы.'], ['fish', 'rice', 'broccoli', 'carrot', 'p_good'], ['apple', 'banana', 'tomato', 'lettuce', 'p_fruit', 'Only fruit and vegetables', 'Здесь только фрукты и овощи.']],
+  [['chicken', 'pasta', 'tomato', 'cheese', 'p_good'], ['burger', 'fries', 'doughnut', 'cupcake', 'p_some', 'Too many sometimes foods', 'Слишком много жирной и сладкой еды.'], ['egg', 'fish', 'chicken', 'beans', 'p_grow', 'Only protein foods', 'Здесь только белки.']],
+  [['fries', 'doughnut', 'apple', 'cupcake', 'p_some', 'Too many sometimes foods', 'Слишком много жирной и сладкой еды.'], ['carrot', 'lettuce', 'broccoli', 'banana', 'p_fruit', 'Only fruit and vegetables', 'Здесь только фрукты и овощи.'], ['beans', 'sweetpotato', 'lettuce', 'cheese', 'p_good']],
+  [['egg', 'bread', 'tomato', 'cheese', 'p_good'], ['bread', 'rice', 'sweetpotato', 'pasta', 'p_energy', 'Only energy foods', 'Здесь только углеводы.'], ['chicken', 'beans', 'egg', 'fish', 'p_grow', 'Only protein foods', 'Здесь только белки.']],
+];
+let P = null;
+function plates() { clearStage(); P.busy = false; P.miss = 0; const port = portrait(), pos = port ? [[-2.15, -2.1], [2.15, -2.1], [0, 1.9]] : [[-4.4, 0], [0, 0], [4.4, 0]]; port ? setTable(9.4, 9.2) : setTable(14.6, 6);
+  P.pl = ROUNDS[P.i].map((r, k) => { const g = plate(1.02, ['#e64980', '#1c7ed6', '#f08c00'][k]); g.position.set(pos[k][0], 0, pos[k][1]); stage.add(g); r.slice(0, 4).forEach((n, j) => { const a = j * Math.PI / 2 + Math.PI / 4; put(n, Math.cos(a) * .83, .1, Math.sin(a) * .83, .88, 0, g).userData.k = k; }); g.userData = { shake: 0, hop: 0 }; label('ABC'[k], g, .2, 'big', -1.75); return g; });
+  port ? setView([0, 0, -.1], 8.4, 8, 1, 1.08) : setView([0, 0, 0], 13.2, 4.2, 1.2, .85); askPlate(); }
+const askPlate = () => dock('Which plate is the most balanced?', `${P.i + 1} / ${ROUNDS.length} · Какая тарелка самая сбалансированная?`, ['A', 'B', 'C'].map((l, k) => ({ label: 'Plate ' + l, on: () => pickPlate(k) })));
+function pickPlate(k) { if (P.busy) return; const r = ROUNDS[P.i][k];
+  if (r[4] === 'p_good') { P.busy = true; if (!P.miss) P.stars++; P.pl[k].userData.hop = 1; confetti(P.pl[k].position); play('p_good'); const gs = [...new Set(r.slice(0, 4).map(n => F[n][1]))]; const last = P.i === ROUNDS.length - 1; dock(`Yes! Plate ${'ABC'[k]} is balanced ⭐`, 'В ней есть разные группы продуктов.', [{ label: last ? 'Finish' : 'Next plates →', cls: 'g', on: () => { P.i++; last ? platesEnd() : (play('m_plate'), plates()); } }], `<div class="need">${gs.map(g => `<span class="on">${GR[g].e} ${GR[g].n}</span>`).join('')}</div>`); }
+  else { P.miss++; P.pl[k].userData.shake = 1; play(r[4]); dock(`Plate ${'ABC'[k]}: ${r[5].toLowerCase()}`, r[6] + ' Попробуй ещё раз.', ['A', 'B', 'C'].map((l, j) => ({ label: 'Plate ' + l, off: j === k, on: () => pickPlate(j) }))); } }
+function platesEnd() { play('p_done'); confetti(V3(0, 0, 0)); dock(`⭐ ${P.stars} / ${ROUNDS.length}`, 'A good diet has a mixture of different foods. В хорошем рационе есть разные продукты.', [{ label: 'Play again', cls: 'l', on: () => setMode('plates') }, { label: 'Build a meal →', on: () => setMode('build') }]); P.busy = true; }
+
+/* --- 3. build three meals --- */
+const MEALS = [['breakfast', 'завтрак'], ['lunch', 'обед'], ['dinner', 'ужин']], WANT = ['energy', 'grow', 'veg', 'dairy', 'water'];
+const SAY = { egg: 'eggs', apple: 'an apple', banana: 'bananas', tomato: 'tomatoes', carrot: 'carrots', burger: 'a burger', doughnut: 'a doughnut', cupcake: 'a cupcake', sweetpotato: 'sweet potatoes' };
+let B = null; const SLOT = i => { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; return i < 5 ? [Math.cos(a) * 1.02, .1, Math.sin(a) * 1.02] : [0, .1, 0]; };
+function build(first) { clearStage(); B.on = []; B.done = false; const port = portrait(), cols = port ? 5 : 6, gx = port ? 1.6 : 1.5, gz = 1.5, rows = Math.ceil(NAMES.length / cols);
+  B.c = port ? V3(-.6, 0, -4.1) : V3(-5.2, 0, 0); const px = port ? 0 : 2.6, pz = port ? 2.1 : 0; port ? setTable(9.4, 14) : setTable(16.4, 7.6);
+  B.s = port ? 1.2 : 1.35; const g = plate(B.s, '#2b8a3e'); g.position.copy(B.c); stage.add(g); g.userData = { hop: 0, shake: 0 }; B.g = g;
+  NAMES.forEach((n, i) => { const r = i / cols | 0, c = i % cols, cnt = r === rows - 1 ? NAMES.length - r * cols : cols, x = px + (c - (cnt - 1) / 2) * gx, z = pz + (r - (rows - 1) / 2) * gz; const o = put(n, x, 0, z, port ? .95 : .82, 0); o.userData.home = o.position.clone(); o.userData.hs = o.scale.x; });
+  port ? setView([0, 0, -.3], 8, 12, .6, 1.12) : setView([-.3, 0, 0], 15.2, 6, 1, .98); if (first) play('m_build', 'b_' + MEALS[0][0]); else play('b_' + MEALS[B.i][0]); mealDock(); }
+function mealDock(note) { const has = new Set(B.on.map(o => F[o.userData.n][1])), some = B.on.filter(o => F[o.userData.n][1] === 'some').length, all = WANT.every(g => has.has(g)); dock(note || `Make a balanced ${MEALS[B.i][0]}`, some > 1 ? 'Слишком много сладкого и жирного — убери что-нибудь.' : all ? 'Готово! Нажми «Ready».' : `Собери ${MEALS[B.i][1]}: выбери еду из каждой группы. Нажми ещё раз, чтобы убрать.`, all ? [{ label: 'Ready! ✓', cls: 'g', off: some > 1, on: mealDone }] : [], `<div class="need">${WANT.map(g => `<span class="${has.has(g) ? 'on' : ''}">${has.has(g) ? '✓' : GR[g].e} ${GR[g].n}</span>`).join('')}</div>`); }
+function arrange() { let a = 0, b = 0; B.on.forEach(o => { const dr = DRINK.has(o.userData.n); let p; if (dr) { const k = b++; p = B.c.clone().add(portrait() ? V3(3.05, 0, -.9 + k * 1.25) : V3(k ? 2.35 : -2.35, 0, -2.2)); } else p = B.c.clone().add(V3(...SLOT(a++)).multiplyScalar(B.s)); go(o, p, dr ? .9 : 1); }); }
+function go(o, to, s) { const u = o.userData; if (u.to && u.to.distanceTo(to) < .01) return; u.to = to.clone(); u.move = { from: o.position.clone(), to, t: 0, s0: o.scale.x, s1: s }; }
+function tapBuild(o) { if (B.done) return; const n = o.userData.n, i = B.on.indexOf(o), g = F[n][1];
+  if (i >= 0) { B.on.splice(i, 1); go(o, o.userData.home, o.userData.hs); arrange(); play('n_' + n); mealDock(); return; }
+  const dr = DRINK.has(n), same = B.on.filter(x => DRINK.has(x.userData.n) === dr).length; if (same >= (dr ? (portrait() ? 2 : 2) : 6)) { o.userData.shake = 1; play('b_full'); mealDock(dr ? 'Two drinks are enough!' : 'The plate is full. Take one food off.'); return; }
+  B.on.push(o); arrange(); const some = B.on.filter(x => F[x.userData.n][1] === 'some').length; if (some > 1) { play('n_' + n, 'b_much'); mealDock('Too many sometimes foods!'); } else { play('n_' + n, 'g_' + g); mealDock(`${cap(F[n][0])} ${tag(g)}`); } }
+function mealDone() { B.done = true; B.g.userData.hop = 1; confetti(B.c); play('b_good'); const l = B.on.map(o => SAY[o.userData.n] || F[o.userData.n][0]), s = l.slice(0, -1).join(', ') + ' and ' + l.at(-1), last = B.i === 2, m = MEALS[B.i]; dock(`⭐ For ${m[0]} I have ${s}.`, `Прочитай вслух! Это твой ${m[1]}.`, [{ label: last ? 'Finish' : `Make ${MEALS[B.i + 1][0]} →`, cls: 'g', on: () => { if (last) { play('b_done'); dock('⭐⭐⭐ You planned three healthy meals!', 'Ты составил завтрак, обед и ужин!', [{ label: 'Play again', cls: 'l', on: () => setMode('build') }, { label: 'Every day or sometimes? →', on: () => setMode('sort') }]); } else { B.i++; build(); } } }]); }
+
+/* --- 4. every day or sometimes? --- */
+let S = null;
+function basket(x, c, c2) { const g = new THREE.Group(); g.position.set(x, 0, 0); stage.add(g); const m = new THREE.MeshPhysicalMaterial({ color: c, roughness: .8, side: THREE.DoubleSide }); M(CYL(1.35, 1.05, .85, 40, true), m, g, [0, .43, 0]); M(CYL(1.05, 1.05, .05, 40), m, g, [0, .04, 0]); [.2, .45, .7].forEach(y => M(new THREE.TorusGeometry(1.09 + y * .33, .05, 8, 48), std(c2, .7), g, [0, y, 0], [Math.PI / 2, 0, 0])); M(new THREE.TorusGeometry(1.36, .08, 10, 48), std(c2, .6), g, [0, .87, 0], [Math.PI / 2, 0, 0]); return g; }
+function startSort() { const some = NAMES.filter(n => F[n][1] === 'some'), ev = NAMES.filter(n => F[n][1] !== 'some').sort(() => Math.random() - .5).slice(0, 6); S = { order: [...some, ...ev].sort(() => Math.random() - .5), i: 0, stars: 0, miss: 0, cnt: [0, 0], busy: false }; const x = portrait() ? 1.75 : 3.4; S.x = x; S.port = portrait(); S.port ? setTable(7.4, 8) : setTable(11, 5.6);
+  S.b = [basket(-x, '#69b578', '#2b8a3e'), basket(x, '#f5a26f', '#d9480f')]; if (S.port) S.b.forEach(b => { b.position.z = 1.4; }); label('Every day', S.b[0], S.port ? .1 : 1.6, '', S.port ? 1.75 : 0); label('Sometimes', S.b[1], S.port ? .1 : 1.6, '', S.port ? 1.75 : 0); S.port ? setView([0, 0, 0], 6.4, 6, 2, .85) : setView([0, 0, 0], 9.8, 3, 2.1, .6); play('m_sort'); nextSort(true); }
+function nextSort(first) { S.busy = false; S.miss = 0; if (S.i >= S.order.length) { S.busy = true; play('s_done'); dock(`⭐ ${S.stars} / ${S.order.length}`, 'Молодец! Сладкое и жирное — иногда, полезная еда — каждый день.', [{ label: 'Play again', cls: 'l', on: () => setMode('sort') }, { label: 'Water in the body →', on: () => setMode('water') }]); confetti(V3(0, 0, 0)); return; }
+  const n = S.order[S.i]; S.o = put(n, 0, .05, S.port ? -1.7 : 0, 1.7); S.o.userData.spin = 1; S.o.userData.hop = 1; if (!first) play('n_' + n); askSort(); }
+const askSort = () => { const [en, , ru] = F[S.order[S.i]]; dock(`${cap(en)}: every day or sometimes?`, `${S.i + 1} / ${S.order.length} · ${ru} — каждый день или иногда?`, [{ label: '✓ Every day', cls: 'g', on: () => ansSort(0) }, { label: '🕒 Sometimes', cls: 'o', on: () => ansSort(1) }]); };
+function ansSort(k) { if (!S || S.busy) return; const n = S.order[S.i], g = F[n][1], ok = (g === 'some' ? 1 : 0) === k; if (!ok) { S.miss++; S.o.userData.shake = 1; play('oops', 'g_' + g); dock(`Not quite! ${cap(F[n][0])}: ${tag(g)}`, 'Попробуй ещё раз: ' + GR[g].ru + '.', [{ label: '✓ Every day', cls: 'g', on: () => ansSort(0) }, { label: '🕒 Sometimes', cls: 'o', on: () => ansSort(1) }]); return; }
+  S.busy = true; if (!S.miss) S.stars++; const c = S.cnt[k]++, a = c * 2.4, b = S.b[k].position; S.o.userData.spin = 0; go(S.o, V3(b.x + Math.cos(a) * .55, .1 + (c / 4 | 0) * .4, b.z + Math.sin(a) * .5), .8); play(yes(), k ? 's_some' : 's_every'); dock(`Yes! ${cap(F[n][0])} ${tag(g)}`, cap(GR[g].ru) + '.'); later(2300, () => { S.i++; nextSort(); }); }
+
+/* --- 5. water in the body --- */
+const girl = new THREE.Group(); scene.add(girl); girl.visible = false; const W3 = { sweat: [], blood: [], arrows: [] };
+{ const skin = std('#c98f63', .7), hair = std('#2b1a14', .85), tee = std('#ffb02e', .85), sh = std('#3b5bdb', .85), white = std('#ffffff', .5), g = girl; g.position.set(0, .02, 0);
+  M(CYL(2.6, 2.7, .12, 64), std('#d3f0ff', .6), g, [0, .0, 0]);
+  [-1, 1].forEach(k => { M(CAP(.2, 1.0), skin, g, [k * .32, .92, 0]); M(SPH, white, g, [k * .32, .2, .1], null, [.24, .17, .38]); M(CYL(.215, .215, .16, 20), white, g, [k * .32, .4, 0]); M(CYL(.33, .3, .62, 28), sh, g, [k * .3, 1.72, 0]); });
+  M(SPH, sh, g, [0, 2.02, 0], null, [.63, .3, .42]); M(lathe([[0, 1.98], [.6, 1.98], [.62, 2.1], [.56, 2.6], [.55, 3.1], [.46, 3.42], [.2, 3.56], [0, 3.58]]), tee, g, null, null, [1, 1, .72]);
+  M(CAP(.15, .2), skin, g, [0, 3.62, 0]);
+  const arm = (k, rz, rf) => { const a = new THREE.Group(); a.position.set(k * .5, 3.28, 0); a.rotation.z = k * rz; g.add(a); M(CAP(.19, .3), tee, a, [0, -.2, 0]); M(CAP(.135, .55), skin, a, [0, -.62, 0]); const e = new THREE.Group(); e.position.set(0, -.98, 0); e.rotation.set(rf, 0, k * .35); a.add(e); M(CAP(.125, .5), skin, e, [0, -.32, 0]); M(SPH, skin, e, [0, -.74, 0], null, [.16, .19, .15]); return e; };
+  const gl = arm(-1, .75, -.2); arm(1, .75, -.25); const cup = proto.water.clone(); cup.scale.setScalar(.85); cup.position.set(-1.62, 1.95, .42); g.add(cup); void gl;
+  const h = new THREE.Group(); h.position.set(0, 4.32, 0); g.add(h); girl.userData.h = h; M(SPH, skin, h, null, null, [.66, .68, .62]); M(new THREE.SphereGeometry(1, 32, 20, 0, 6.3, 0, 1.75), hair, h, [0, .06, -.07], [-.42, 0, 0], [.72, .72, .7]); [-1, 1].forEach(k => { M(SPH, skin, h, [k * .66, -.05, 0], null, [.1, .16, .1]); M(SPH, hair, h, [k * .82, .38, -.15], null, .33); M(new THREE.TorusGeometry(.17, .055, 8, 20), std('#e64980', .5), h, [k * .62, .3, -.12], [0, Math.PI / 2, 0]); const e = M(SPH, std('#1c1210', .15), h, [k * .24, .02, .55], null, [.075, .1, .05]); M(SPH, white, e, [.35, .4, .7], null, .3); M(SPH, std('#e88a78', .9), h, [k * .38, -.18, .47], null, [.1, .065, .04]); M(CAP(.02, .12), hair, h, [k * .24, .2, .57], [0, 0, Math.PI / 2 - k * .18]); });
+  M(SPH, skin, h, [0, -.1, .61], null, [.075, .06, .07]); M(new THREE.TorusGeometry(.15, .025, 8, 24, Math.PI), std('#8f2f2a', .6), h, [0, -.2, .575], [.15, 0, Math.PI]);
+  // sweat drops
+  const drop = lathe([[0, -.1], [.07, -.08], [.1, 0], [.07, .09], [.02, .2], [0, .24]], 16), blue = std('#38a9f0', .1, { clearcoat: 1 }); for (let i = 0; i < 9; i++) { const d = M(drop, blue, g, [0, 0, 0]); d.visible = false; W3.sweat.push(d); }
+  const heart = new THREE.Shape(); heart.moveTo(0, -.2); heart.bezierCurveTo(-.36, .06, -.2, .3, 0, .13); heart.bezierCurveTo(.2, .3, .36, .06, 0, -.2); W3.heart = M(new THREE.ExtrudeGeometry(heart, { depth: .06, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 4 }), std('#e03131', .3, { clearcoat: 1 }), g, [.12, 3.0, .43]); W3.heart.visible = false;
+  W3.path = [new THREE.CatmullRomCurve3([[.12, 3, .5], [0, 3.3, .45], [-.45, 3.2, .25], [-.45, 2.6, .42], [-.35, 1.9, .42], [-.32, 1, .26], [-.32, .5, .26], [-.18, 1, .26], [-.12, 1.95, .46], [0, 2.6, .5]].map(p => V3(...p)), true), new THREE.CatmullRomCurve3([[.12, 3, .5], [.35, 3.3, .35], [.48, 2.8, .36], [.42, 2, .4], [.38, 1, .26], [.34, .5, .26], [.2, 1, .26], [.16, 1.95, .46], [.1, 2.6, .5]].map(p => V3(...p)), true)];
+  for (let i = 0; i < 36; i++) { const b = M(SPH, std('#f03e3e', .3, { clearcoat: 1 }), g, [0, 0, 0], null, .06); b.visible = false; W3.blood.push(b); }
+  W3.tum = new THREE.Group(); W3.tum.position.set(0, 2.38, .42); g.add(W3.tum); M(new THREE.TorusGeometry(.34, .035, 10, 40), white, W3.tum); M(new THREE.CircleGeometry(.33, 40), std('#fff4e6', .8), W3.tum, [0, 0, -.005]); const half = new THREE.CircleGeometry(.32, 40, Math.PI, Math.PI); W3.lvl = M(half, std('#38a9f0', .2, { clearcoat: 1 }), W3.tum, [0, 0, .01]); W3.bits = [0, 1, 2, 3, 4].map(i => M(ICO, std(['#f08c00', '#2f9e44', '#e8352b'][i % 3], .6), W3.tum, [0, 0, .05], null, .05)); W3.tum.visible = false;
+  const ar = new THREE.Shape(); ar.moveTo(-.09, .3); ar.lineTo(.09, .3); ar.lineTo(.09, 0); ar.lineTo(.22, 0); ar.lineTo(0, -.3); ar.lineTo(-.22, 0); ar.lineTo(-.09, 0); ar.closePath(); const ag = new THREE.ExtrudeGeometry(ar, { depth: .08, bevelEnabled: false }); for (let i = 0; i < 4; i++) { const a = M(ag, std('#f59f00', .4), g, [0, 0, .5]); a.visible = false; W3.arrows.push(a); }
+  // toilet
+  const t = new THREE.Group(); t.position.set(1.75, .06, -.35); t.rotation.y = -.35; g.add(t); W3.wc = t; const cer = std('#ffffff', .15, { clearcoat: 1 }); M(lathe([[0, 0], [.34, 0], [.3, .2], [.3, .4], [.5, .74], [.52, .84], [0, .84]]), cer, t, null, null, [1, 1, 1.15]); M(new THREE.TorusGeometry(.38, .09, 12, 36), std('#74c0fc', .4), t, [0, .88, .02], [Math.PI / 2, 0, 0], [1, 1.18, 1]); M(CYL(.32, .32, .02), std('#a5d8ff', .1), t, [0, .85, .02]); M(new THREE.BoxGeometry(.95, .8, .34), cer, t, [0, 1.2, -.58]); M(new THREE.BoxGeometry(1.03, .09, .42), cer, t, [0, 1.63, -.58]); M(CYL(.07, .07, .05), std('#adb5bd', .3), t, [0, 1.69, -.58]); t.visible = false; }
+const JOBS = { cooling: ['💦 Cooling', 'We sweat. Water cools us down.', 'Охлаждение: мы потеем, и вода охлаждает тело.', 'I am hot and I sweat.', 'Мне жарко, и я потею.'], circulation: ['❤️ Circulation', 'Water keeps our blood liquid, so it can flow.', 'Кровообращение: благодаря воде кровь жидкая и течёт по телу.', 'Blood flows around my body.', 'Кровь течёт по моему телу.'], digestion: ['🥣 Digestion', 'Water helps us to digest our food.', 'Пищеварение: вода помогает переваривать пищу.', 'My body breaks down my lunch.', 'Тело переваривает мой обед.'], excretion: ['🚽 Excretion', 'Water carries waste out of our body.', 'Выделение: вода выводит из тела ненужное.', 'My body gets rid of waste.', 'Тело избавляется от ненужного.'] };
+let W = null;
+function startWater() { table.visible = false; girl.visible = true; W = { act: '', seen: new Set(), t: 0, quiz: null }; job(''); setView([0, .1, 0], 5, 1.6, 5.1, .12); play('m_water'); waterDock('What does water do in our body?', 'Нажимай на кнопки и смотри, что делает вода'); }
+function job(k) { W.act = k; W.t = 0; W3.sweat.forEach(o => o.visible = false); W3.blood.forEach(o => o.visible = k === 'circulation'); W3.heart.visible = k === 'circulation'; W3.tum.visible = k === 'digestion'; W3.arrows.forEach(o => o.visible = k === 'excretion'); W3.wc.visible = k === 'excretion'; }
+function waterDock(m, s) { dock(m, s, [...Object.keys(JOBS).map(k => ({ label: JOBS[k][0] + (W.seen.has(k) ? ' ✓' : ''), cls: W.act === k ? '' : 'l', on: () => { W.seen.add(k); job(k); play('w_' + k); waterDock(JOBS[k][1], JOBS[k][2]); } })), ...(W.seen.size === 4 ? [{ label: 'Quiz →', cls: 'g', on: () => { W.quiz = { o: Object.keys(JOBS).sort(() => Math.random() - .5), i: 0, s: 0, miss: 0 }; quizW(); } }] : [])]); }
+function quizW(bad = []) { const q = W.quiz, k = q.o[q.i]; if (!k) { job(''); play('w_done'); confetti(V3(0, 1.5, 0)); dock(`⭐ ${q.s} / 4 · Drink water every day!`, 'Пей воду каждый день!', [{ label: 'Play again', cls: 'l', on: () => setMode('water') }, { label: 'Key words →', on: () => setMode('words') }]); return; }
+  if (!bad.length) { job(''); play('q_' + k); } dock(`“${JOBS[k][3]}” Which job is it?`, `${q.i + 1} / 4 · ${JOBS[k][4]}${bad.length ? ' Попробуй ещё раз!' : ''}`, Object.keys(JOBS).map(j => ({ label: JOBS[j][0], cls: 'l', off: bad.includes(j), on: () => { if (j === k) { if (!q.miss) q.s++; q.miss = 0; job(k); play(yes(), 'w_' + k); dock(`Yes! ${JOBS[k][0]} ⭐`, JOBS[k][2], [{ label: 'Next →', cls: 'g', on: () => { q.i++; quizW(); } }]); } else { q.miss++; play('oops'); quizW([...bad, j]); } } }))); }
+
+/* --- 6. key words --- */
+const KW = [['diet', 'balanced diet', 'When we eat the right mixture of foods, we have a _.', 'Сбалансированное питание — это правильное сочетание продуктов.'], ['exercise', 'exercise', 'Running, swimming and dancing are kinds of _.', 'Бег, плавание и танцы — это физические упражнения.'], ['water', 'water', 'We lose _ when we sweat, so we need to drink.', 'Когда мы потеем, мы теряем воду, поэтому нужно пить.'], ['overweight', 'overweight', 'Too much food and too little exercise can make people _.', 'Если много есть и мало двигаться, можно набрать лишний вес.'], ['problems', 'health problems', 'Eating too much or too little can cause _.', 'Если есть слишком много или слишком мало, могут быть проблемы со здоровьем.']];
+let K = null;
+function startWords() { meet(true); K = { i: 0, s: 0, miss: 0 }; play('m_words'); drawK(); }
+function drawK(ok) { const p = $('panel'); p.hidden = false; $('dock').hidden = true; if (K.i >= KW.length) { p.innerHTML = `<div class="msg">⭐ ${K.s} / ${KW.length}</div><div class="sent">Eat a mixture of foods, drink water and exercise!</div><div class="sub">Ешь разные продукты, пей воду и занимайся спортом!</div><div class="row"><button class="btn l" id="ag">Play again</button><button class="btn" id="nx">Build a meal →</button></div>`; $('ag').onclick = () => setMode('words'); $('nx').onclick = () => setMode('build'); play('k_done'); return; }
+  const q = KW[K.i], [a, b] = q[2].split('_'); p.innerHTML = `<div class="sub">${K.i + 1} / ${KW.length} · Finish the sentence · Закончи предложение</div><div class="sent">${a}<span class="blank">${ok ? q[1] : '&nbsp;'}</span>${b}</div>` + (ok ? `<div class="sub">${q[3]}</div><div class="row"><button class="btn g" id="nx">Next →</button></div>` : `<div class="chips">${KW.map(k => k).sort((x, y) => x[1].localeCompare(y[1])).map(k => `<button data-k="${k[0]}">${k[1]}</button>`).join('')}</div><div class="sub" id="hint" style="min-height:1.4em;margin-top:8px"></div>`);
+  if (ok) { $('nx').onclick = () => { K.i++; K.miss = 0; drawK(); }; return; }
+  p.querySelectorAll('.chips button').forEach(e => e.onclick = () => { if (e.dataset.k === q[0]) { if (!K.miss) K.s++; play(yes(), 'ks_' + q[0]); drawK(true); } else { K.miss++; e.classList.add('no'); $('hint').textContent = 'Try another word. Попробуй другое слово.'; play('k_' + e.dataset.k); } }); }
+
+/* ---------- confetti ---------- */
+const parts = [], cg = new THREE.PlaneGeometry(.13, .2), cm = ['#e5484d', '#f6c026', '#22b04b', '#3b82f6', '#7c3aed', '#f97316'].map(c => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
+function confetti(at) { for (let i = 0; i < 46; i++) { const m = new THREE.Mesh(cg, cm[i % 6]); m.position.copy(at).add(V3(0, 1, 0)); m.userData = { v: V3((Math.random() - .5) * 6, 4 + Math.random() * 4, (Math.random() - .5) * 6), w: V3(Math.random() * 9, Math.random() * 9, 0), life: 1.8 }; scene.add(m); parts.push(m); } }
+
+/* ---------- tapping ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown', e => { if (!['meet', 'plates', 'build'].includes(mode)) return; ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  if (mode === 'plates') { if (P.busy) return; const h = ray.intersectObjects(P.pl, true)[0]; if (h) { let o = h.object; while (o && !P.pl.includes(o)) o = o.parent; pickPlate(P.pl.indexOf(o)); } return; }
+  const h = ray.intersectObjects(items, true)[0]; if (!h) return; let o = h.object; while (o && !o.userData.n) o = o.parent; if (o) mode === 'meet' ? tapMeet(o) : tapBuild(o); });
+
+/* ---------- loop ---------- */
+let wide = null, rt = 0;
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); const p = portrait(); if (wide !== null && wide !== p && mode) { clearTimeout(rt); rt = setTimeout(() => setMode(mode, true), 150); } wide = p; fit(); }
+addEventListener('resize', resize); resize();
+const clock = new THREE.Clock(), v = V3(0, 0, 0), UP = V3(0, 1, 0);
+function wob(o, dt) { const u = o.userData, b = u.body || o; if (u.hop > 0) { u.hop = Math.max(0, u.hop - dt * 1.3); b.position.y = Math.abs(Math.sin((1 - u.hop) * Math.PI * 2)) * .5 * u.hop; if (u.body) b.rotation.y = (1 - u.hop) * Math.PI * 2; } if (u.shake > 0) { u.shake = Math.max(0, u.shake - dt * 1.6); b.rotation.z = Math.sin(u.shake * 28) * .12 * u.shake; } }
+function step(dt, t) {
+  items.forEach(o => { const u = o.userData; wob(o, dt); if (u.spin && !u.hop) u.body.rotation.y += dt * .7; if (u.move) { const m = u.move; m.t = Math.min(1, m.t + dt * 2); const k = m.t * m.t * (3 - 2 * m.t); o.position.lerpVectors(m.from, m.to, k); o.position.y += Math.sin(k * Math.PI) * 1.3; o.scale.setScalar(m.s0 + (m.s1 - m.s0) * k); if (m.t >= 1) u.move = null; } });
+  if (mode === 'plates' && P) P.pl.forEach(o => wob(o, dt)); if (mode === 'build' && B) wob(B.g, dt);
+  if (mode === 'water' && W) { W.t += dt; const h = girl.userData.h; h.rotation.y = Math.sin(t * .7) * .12; h.rotation.z = Math.sin(t * .9) * .03;
+    if (W.act === 'cooling') W3.sweat.forEach((d, i) => { const k = (W.t * .45 + i / 9) % 1, a = -1.15 + (i * 4 % 9) / 8 * 2.3; d.visible = true; d.position.set(Math.sin(a) * (.7 + k * .28), 4.75 - k * 1.5, Math.cos(a) * (.62 + k * .25)); d.scale.setScalar(Math.sin(Math.min(1, k * 4) * Math.PI / 2) * (1 - Math.max(0, k - .8) * 5) * .95 + .001); });
+    if (W.act === 'circulation') { W3.blood.forEach((b, i) => { W3.path[i % 2].getPointAt((W.t * .13 + (i >> 1) / 18) % 1, b.position); }); W3.heart.scale.setScalar(1.1 + Math.max(0, Math.sin(W.t * 6)) * .2); }
+    if (W.act === 'digestion') { W3.lvl.position.y = Math.sin(W.t * 2) * .012; W3.lvl.rotation.z = Math.sin(W.t * 2.4) * .12; W3.bits.forEach((b, i) => { const a = W.t * 1.2 + i * 1.257, k = (W.t * .22 + i * .2) % 1; b.position.set(Math.cos(a) * .17, -.12 + Math.sin(a) * .09, .06); b.scale.setScalar(.075 * (1 - k) + .012); }); W3.tum.scale.setScalar(1.15 + Math.sin(W.t * 2) * .02); }
+    if (W.act === 'excretion') W3.arrows.forEach((a, i) => { const k = (W.t * .5 + (i >> 1) * .5) % 1; a.position.set(i % 2 ? .3 : -.3, 2.2 - k * 1.5, .55); a.scale.setScalar(Math.sin(k * Math.PI) * .9 + .05); }); }
+  for (let i = parts.length - 1; i >= 0; i--) { const m = parts[i], u = m.userData; u.life -= dt; u.v.y -= 8 * dt; m.position.addScaledVector(u.v, dt); m.rotation.x += u.w.x * dt; m.rotation.y += u.w.y * dt; if (u.life <= 0) { scene.remove(m); parts.splice(i, 1); } }
+  const e = snap ? 1 : Math.min(1, dt * 3.2); snap = false; camera.position.lerp(goal.pos, e); now.look.lerp(goal.look, e); now.off += (goal.off - now.off) * e; camera.lookAt(now.look); camera.setViewOffset(innerWidth, innerHeight, 0, now.off, innerWidth, innerHeight); camera.updateMatrixWorld();
+  labels.forEach(l => { l.obj.getWorldPosition(v); v.addScaledVector(UP, l.dy); v.z += l.dz; v.project(camera); const hw = l.el.offsetWidth / 2, x = Math.max(hw + 6, Math.min(innerWidth - hw - 6, (v.x * .5 + .5) * innerWidth)); l.el.style.transform = `translate(${x - hw}px,${(-v.y * .5 + .5) * innerHeight - 30}px)`; });
+  renderer.render(scene, camera);
+}
+function loop() { requestAnimationFrame(loop); step(Math.min(.05, clock.getDelta()), clock.elapsedTime); }
+document.fonts?.ready.then(fit);
+setMode('meet', true); loop(); play('intro', 'm_meet');
+window.__bd = { setMode, step, get items() { return items; }, get S() { return S; }, get B() { return B; }, get P() { return P; }, ROUNDS, F, camera, renderer };
+</script>
+</body>
+</html>
