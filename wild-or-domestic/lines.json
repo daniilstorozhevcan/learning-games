@@ -1,0 +1,367 @@
+[
+ {
+  "id": "n_leopard",
+  "text": "Leopard.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_leopard",
+  "text": "A leopard is a wild animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_hawk",
+  "text": "Hawk.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_hawk",
+  "text": "A hawk is a wild animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_dolphin",
+  "text": "Dolphin.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_dolphin",
+  "text": "A dolphin is a wild animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_gazelle",
+  "text": "Gazelle.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_gazelle",
+  "text": "A gazelle is a wild animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_monkey",
+  "text": "Monkey.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_monkey",
+  "text": "A monkey is a wild animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_turtle",
+  "text": "Turtle.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_turtle",
+  "text": "A turtle is a wild animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_flamingo",
+  "text": "Flamingo.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_flamingo",
+  "text": "A flamingo is a wild animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_tiger",
+  "text": "Tiger.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_tiger",
+  "text": "A tiger is a wild animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_shark",
+  "text": "Shark.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_shark",
+  "text": "A shark is a wild animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_dog",
+  "text": "Dog.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_dog",
+  "text": "A dog is a domestic animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_cat",
+  "text": "Cat.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_cat",
+  "text": "A cat is a domestic animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_chicken",
+  "text": "Chicken.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_chicken",
+  "text": "A chicken is a domestic animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_cow",
+  "text": "Cow.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_cow",
+  "text": "A cow is a domestic animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_horse",
+  "text": "Horse.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_horse",
+  "text": "A horse is a domestic animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_bird",
+  "text": "Bird.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_bird",
+  "text": "A bird is a domestic animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_goat",
+  "text": "Goat.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_goat",
+  "text": "A goat is a domestic animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "n_sheep",
+  "text": "Sheep.",
+  "speed": 0.8
+ },
+ {
+  "id": "i_sheep",
+  "text": "A sheep is a domestic animal.",
+  "speed": 0.88
+ },
+ {
+  "id": "why_w",
+  "text": "Wild animals live without people's help.",
+  "speed": 0.9
+ },
+ {
+  "id": "why_d",
+  "text": "People feed and care for domestic animals.",
+  "speed": 0.9
+ },
+ {
+  "id": "q_sort",
+  "text": "Is it wild, or domestic?",
+  "speed": 0.9
+ },
+ {
+  "id": "w_wild",
+  "text": "Wild!",
+  "speed": 0.9
+ },
+ {
+  "id": "w_dom",
+  "text": "Domestic!",
+  "speed": 0.9
+ },
+ {
+  "id": "yes1",
+  "text": "Yes! Well done!",
+  "speed": 0.9
+ },
+ {
+  "id": "yes2",
+  "text": "Great job!",
+  "speed": 0.9
+ },
+ {
+  "id": "yes3",
+  "text": "Super! That is right!",
+  "speed": 0.9
+ },
+ {
+  "id": "oops",
+  "text": "Not quite.",
+  "speed": 0.9
+ },
+ {
+  "id": "intro",
+  "text": "Welcome to Wild or Domestic! Let's learn about animals.",
+  "speed": 0.9
+ },
+ {
+  "id": "m_meet",
+  "text": "Tap an animal to hear its name.",
+  "speed": 0.9
+ },
+ {
+  "id": "m_sort",
+  "text": "Is the animal wild or domestic? Choose the right home.",
+  "speed": 0.9
+ },
+ {
+  "id": "m_grid",
+  "text": "Find six domestic animals in the grid.",
+  "speed": 0.9
+ },
+ {
+  "id": "m_need",
+  "text": "What do animals need? Finish the sentences.",
+  "speed": 0.9
+ },
+ {
+  "id": "m_care",
+  "text": "Look after the cat. What must we do?",
+  "speed": 0.9
+ },
+ {
+  "id": "need_water",
+  "text": "Animals need water to drink.",
+  "speed": 0.9
+ },
+ {
+  "id": "need_air",
+  "text": "Animals need air to breathe.",
+  "speed": 0.9
+ },
+ {
+  "id": "need_shelter",
+  "text": "Animals need shelter to keep safe.",
+  "speed": 0.9
+ },
+ {
+  "id": "need_food",
+  "text": "Animals need food to eat.",
+  "speed": 0.9
+ },
+ {
+  "id": "care_food",
+  "text": "We must give them food.",
+  "speed": 0.9
+ },
+ {
+  "id": "care_water",
+  "text": "We must give them water.",
+  "speed": 0.9
+ },
+ {
+  "id": "care_clean",
+  "text": "We must keep them clean.",
+  "speed": 0.9
+ },
+ {
+  "id": "care_shelter",
+  "text": "We must give them shelter and a place to have young.",
+  "speed": 0.9
+ },
+ {
+  "id": "care_play",
+  "text": "We must play with them.",
+  "speed": 0.9
+ },
+ {
+  "id": "care_vet",
+  "text": "We must treat them when they are sick.",
+  "speed": 0.9
+ },
+ {
+  "id": "care_done",
+  "text": "Your cat is happy and healthy! Well done!",
+  "speed": 0.9
+ },
+ {
+  "id": "done_sort",
+  "text": "Well done! You sorted all the animals!",
+  "speed": 0.9
+ },
+ {
+  "id": "done_grid",
+  "text": "You found all six animals!",
+  "speed": 0.9
+ },
+ {
+  "id": "done_need",
+  "text": "Great! Animals need food, water, air and shelter.",
+  "speed": 0.9
+ },
+ {
+  "id": "g_hen",
+  "text": "Hen.",
+  "speed": 0.9
+ },
+ {
+  "id": "g_goat",
+  "text": "Goat.",
+  "speed": 0.9
+ },
+ {
+  "id": "g_horse",
+  "text": "Horse.",
+  "speed": 0.9
+ },
+ {
+  "id": "g_cow",
+  "text": "Cow.",
+  "speed": 0.9
+ },
+ {
+  "id": "g_dog",
+  "text": "Dog.",
+  "speed": 0.9
+ },
+ {
+  "id": "g_cat",
+  "text": "Cat.",
+  "speed": 0.9
+ },
+ {
+  "id": "w_breathe",
+  "text": "Breathe.",
+  "speed": 0.9
+ },
+ {
+  "id": "w_drink",
+  "text": "Drink.",
+  "speed": 0.9
+ },
+ {
+  "id": "w_eat",
+  "text": "Eat.",
+  "speed": 0.9
+ },
+ {
+  "id": "w_safe",
+  "text": "Keep safe.",
+  "speed": 0.9
+ }
+]

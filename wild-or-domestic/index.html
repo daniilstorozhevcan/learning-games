@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild or Domestic? · Learning Games</title>
+<meta name="claude:search" content="A 3D science game for kids about wild and domestic animals. Meet 17 toy-like animals on a farm and in the wild, sort each one as wild or domestic, find domestic animals in a word grid, finish sentences about what animals need, and look after a pet cat. Spoken English with Russian help.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{--ink:#24324a;--cream:#fffaf0;--wild:#e07a1f;--dom:#2f9e5b;--sky:#3b82f6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#a9d8ff;color:var(--ink);font-family:Nunito,system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font-family:"Baloo 2",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:fixed;left:10px;right:10px;top:10px;z-index:5;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.title{pointer-events:auto;text-decoration:none;background:#2f9e5b;color:#fff;font:800 clamp(18px,4.6vw,26px)/1 "Baloo 2",sans-serif;padding:8px 14px 6px;border-radius:16px;box-shadow:0 4px 0 #1f7444}
+.title small{display:block;font:800 11px Nunito,sans-serif;opacity:.9}
+.snd{pointer-events:auto;border:0;background:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.tabs{position:fixed;top:64px;left:10px;right:10px;z-index:5;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:99px;padding:8px 14px;min-height:44px;font-weight:800;font-size:15px;background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #ffbf3c;outline-offset:2px}
+.dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(600px,calc(100% - 20px));background:var(--cream);border-radius:22px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:5;text-align:center}
+.msg{font:800 clamp(20px,5vw,28px)/1.15 "Baloo 2",sans-serif}
+.sub{font-size:15px;font-weight:700;color:#5a6a86;margin-top:2px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:99px;padding:10px 20px;min-height:48px;font-weight:800;font-size:18px;background:var(--sky);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);cursor:pointer}
+.btn.w{background:var(--wild)}.btn.d{background:var(--dom)}.btn.l{background:#fff;color:var(--ink)}
+.tag{display:inline-block;border-radius:99px;padding:2px 12px;color:#fff;font:800 15px "Baloo 2",sans-serif}
+.label3d{position:fixed;z-index:3;transform:translate(-50%,-100%);font:800 16px "Baloo 2",sans-serif;background:#fff;color:var(--ink);padding:2px 10px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap}
+.zone{position:fixed;z-index:3;transform:translate(-50%,-50%);font:800 clamp(18px,4.5vw,26px) "Baloo 2",sans-serif;color:#fff;padding:4px 16px;border-radius:14px;pointer-events:none;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);z-index:6;background:var(--cream);border-radius:24px;padding:16px;width:min(520px,calc(100% - 20px));max-height:calc(100% - 130px);overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.3);text-align:center}
+.panel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px auto;max-width:360px}
+.grid button{aspect-ratio:1;border:0;border-radius:12px;background:#e8f1ff;color:var(--ink);font-size:clamp(20px,6vw,28px);font-weight:800;cursor:pointer;box-shadow:0 3px 0 #c5d6ee}
+.grid button.sel{background:#ffd43b}
+.grid button.found{background:var(--dom);color:#fff;box-shadow:0 3px 0 #1f7444}
+.found-list{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.found-list span{border-radius:99px;padding:4px 10px;background:#eee;font-weight:800;color:#999}
+.found-list span.ok{background:var(--dom);color:#fff}
+.sent{font:800 clamp(19px,4.8vw,24px)/1.3 "Baloo 2",sans-serif;margin:8px 0}
+.blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--ink);color:var(--dom)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chips button{border:0;border-radius:14px;padding:8px 16px;min-height:48px;font-size:18px;font-weight:800;background:#e8f1ff;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #c5d6ee}
+.care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.care button{border:0;border-radius:16px;padding:6px 4px;min-height:64px;background:#fff;color:var(--ink);font-size:14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.12);cursor:pointer;line-height:1.1}
+.care button b{display:block;font-size:26px}
+.care button.done{background:#d3f9d8}
+</style>
+<div class="top"><a class="title" href="../">Wild or Domestic?<small>← All games · Дикие и домашние животные</small></a><button class="snd" id="snd" aria-label="Sound on or off">🔊</button></div>
+<nav class="tabs" id="tabs" aria-label="Activities"></nav>
+<div class="zone" id="zW" style="background:var(--wild)">Wild</div><div class="zone" id="zD" style="background:var(--dom)">Domestic</div>
+<div class="label3d" id="lab" hidden></div>
+<section class="panel" id="panel" hidden></section>
+<div class="dock" id="dock"><div class="msg" id="msg">Loading the animals…</div><div class="sub" id="sub"></div><div class="row" id="row"></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { Sky } from 'three/addons/objects/Sky.js';
+{
+/* ---------- the animals from the lesson ---------- */
+const A = {
+  leopard: { w: 1, ru: 'леопард' }, hawk: { w: 1, ru: 'ястреб' }, dolphin: { w: 1, ru: 'дельфин' }, gazelle: { w: 1, ru: 'газель' }, monkey: { w: 1, ru: 'обезьяна' },
+  turtle: { w: 1, ru: 'черепаха' }, flamingo: { w: 1, ru: 'фламинго' }, tiger: { w: 1, ru: 'тигр' }, shark: { w: 1, ru: 'акула' },
+  dog: { w: 0, ru: 'собака' }, cat: { w: 0, ru: 'кошка' }, chicken: { w: 0, ru: 'курица' }, cow: { w: 0, ru: 'корова' }, horse: { w: 0, ru: 'лошадь' }, bird: { w: 0, ru: 'птица (попугай)' }, goat: { w: 0, ru: 'коза' }, sheep: { w: 0, ru: 'овца' },
+};
+const NAMES = Object.keys(A);
+
+/* ---------- sound: recorded Kokoro af_bella clips in audio/<id>.mp3 (make_audio.py, lines.json) ---------- */
+let soundOn = true, cur = null, queue = []; const cache = {};
+const clip = id => cache[id] || (cache[id] = Object.assign(new Audio('audio/' + id + '.mp3'), { preload: 'auto' }));
+function play(...ids) { queue = ids.flat(); if (cur) try { cur.pause(); } catch (e) {} nextClip(); }
+function nextClip() { if (!soundOn || !queue.length) { cur = null; return; } const a = clip(queue.shift()); cur = a; try { a.currentTime = 0; a.onended = () => setTimeout(nextClip, 120); const p = a.play(); if (p) p.catch(() => nextClip()); } catch (e) { nextClip(); } }
+const yes = () => 'yes' + (1 + (Math.random() * 3 | 0));
+
+/* ---------- renderer and world ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .62; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, .1, 3000);
+const sunDir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(50), THREE.MathUtils.degToRad(25));
+const sky = new Sky(); sky.scale.setScalar(2000); const su = sky.material.uniforms; su.turbidity.value = 2; su.rayleigh.value = 1.8; su.sunPosition.value.copy(sunDir); scene.add(sky);
+{ const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene(), s2 = new Sky(); s2.scale.setScalar(2000); s2.material.uniforms.sunPosition.value.copy(sunDir); es.add(s2); scene.environment = pm.fromScene(es).texture; scene.environmentIntensity = .45; }
+scene.fog = new THREE.Fog('#cfe6f5', 40, 140);
+const sun = new THREE.DirectionalLight('#fff3df', 3.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 80 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+sun.position.copy(sunDir).multiplyScalar(40); scene.add(sun, new THREE.HemisphereLight('#dff0ff', '#86a35c', .7));
+
+function hash(x, y) { const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); }
+let sd = 4; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+function cnv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
+function tex(c, rep) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); } return t; }
+const std = (c, r = .8, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r }, o));
+const plush = (c, map) => new THREE.MeshPhysicalMaterial({ color: map ? '#ffffff' : c, map: map || null, roughness: .9, sheen: 1, sheenColor: new THREE.Color(c).lerp(new THREE.Color('#fff'), .5), sheenRoughness: .5 });
+function M(geo, mat, parent, p, r, s) { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; if (p) m.position.set(...p); if (r) m.rotation.set(...r); if (s) m.scale.set(...s); (parent || scene).add(m); return m; }
+const SPH = new THREE.SphereGeometry(1, 28, 20), CAP = (r, l) => new THREE.CapsuleGeometry(r, l, 6, 12);
+
+// ground: farm grass on the left, wild savanna on the right, a sandy path between, sea at the back right
+{ const [c, g] = cnv(1024, 512);
+  for (let x = 0; x < 1024; x++) for (let y = 0; y < 512; y += 2) { const n = hash(x * .3, y * .7); const wild = x > 540, path = x > 470 && x < 560; g.fillStyle = path ? `rgb(${214 + n * 20},${190 + n * 18},${140 + n * 14})` : wild ? `rgb(${170 + n * 30},${168 + n * 26},${88 + n * 16})` : `rgb(${92 + n * 30},${160 + n * 34},${70 + n * 18})`; g.fillRect(x, y, 1, 2); }
+  const ground = M(new THREE.PlaneGeometry(60, 30), std('#ffffff', .95, { map: tex(c) }), null, [0, 0, -3], [-Math.PI / 2, 0, 0]); ground.castShadow = false;
+  M(new THREE.CircleGeometry(200, 48), std('#9bbf6a', 1), null, [0, -.02, 0], [-Math.PI / 2, 0, 0]).castShadow = false; }
+const water = M(new THREE.PlaneGeometry(13, 7, 40, 20), new THREE.MeshPhysicalMaterial({ color: '#2a8bc7', roughness: .12, metalness: 0, clearcoat: 1, transparent: true, opacity: .9 }), null, [10, .05, -11], [-Math.PI / 2, 0, 0]); water.castShadow = false;
+M(new THREE.TorusGeometry(1, .12, 8, 48), std('#d9c48e', .9), null, [10, .04, -11], [Math.PI / 2, 0, 0], [6.6, 3.6, 1]).castShadow = false;
+// farm: barn, house, fence, hay
+{ const barn = new THREE.Group(); barn.position.set(-10, 0, -10); scene.add(barn);
+  M(new THREE.BoxGeometry(5, 3.2, 4), std('#c0392b', .7), barn, [0, 1.6, 0]); const r = new THREE.Shape(); r.moveTo(-2.8, 0); r.lineTo(2.8, 0); r.lineTo(0, 1.9); r.closePath();
+  const rg = new THREE.ExtrudeGeometry(r, { depth: 4.4, bevelEnabled: false }); rg.translate(0, 0, -2.2); M(rg, std('#5b4636', .7), barn, [0, 3.2, 0]);
+  M(new THREE.BoxGeometry(1.8, 2.2, .1), std('#f2efe6', .7), barn, [0, 1.1, 2.02]); M(new THREE.BoxGeometry(1.8, .12, .12), std('#c0392b', .7), barn, [0, 1.1, 2.08], [0, 0, .9]); M(new THREE.BoxGeometry(1.8, .12, .12), std('#c0392b', .7), barn, [0, 1.1, 2.08], [0, 0, -.9]);
+  const fw = std('#f4efe3', .8); for (let z = -7; z <= 3; z += 1.25) { M(new THREE.BoxGeometry(.12, .9, .12), fw, null, [-1.6, .45, z]); } [.35, .7].forEach(y => M(new THREE.BoxGeometry(.06, .08, 10.2), fw, null, [-1.6, y, -2]));
+  for (let x = -13; x <= -2; x += 1.25) M(new THREE.BoxGeometry(.12, .9, .12), fw, null, [x, .45, -7.4]); [.35, .7].forEach(y => M(new THREE.BoxGeometry(11.2, .08, .06), fw, null, [-7.5, y, -7.4]));
+  M(new THREE.CylinderGeometry(.06, .08, .95, 8), std('#8a6a4a', .8), null, [-4.68, .47, -5.8]); M(new THREE.CylinderGeometry(.03, .03, .6, 6), std('#8a6a4a', .8), null, [-4.68, .95, -5.8], [0, 0, Math.PI / 2]);
+  [[-6.5, -9], [-5.2, -9.6]].forEach(p => M(new THREE.CylinderGeometry(.6, .6, 1, 20), std('#e3c15a', 1), null, [p[0], .6, p[1]], [Math.PI / 2, 0, 0])); }
+// wild: acacia and jungle trees, rocks, grass tufts
+{ const trunk = std('#6b4a32', .9);
+  [[4, -8], [13.5, -3.5], [7, -14.5], [15, -9]].forEach(([x, z]) => { const t = new THREE.Group(); t.position.set(x, 0, z); scene.add(t); M(new THREE.CylinderGeometry(.14, .22, 2.6, 8), trunk, t, [0, 1.3, 0]); M(SPH, std('#6f8f2e', .8), t, [0, 2.8, 0], null, [1.8, .45, 1.5]); M(SPH, std('#7da138', .8), t, [.6, 2.6, .3], null, [1, .3, .9]); });
+  [[2.6, -12], [16, -13], [5.5, -4]].forEach(([x, z]) => { const t = new THREE.Group(); t.position.set(x, 0, z); scene.add(t); M(new THREE.CylinderGeometry(.18, .26, 3, 8), trunk, t, [0, 1.5, 0]); for (let k = 0; k < 4; k++) M(new THREE.IcosahedronGeometry(1, 1), std(['#2f7d32', '#3d8b37', '#2c6e3f'][k % 3], .8), t, [(rnd() - .5) * 1.4, 3 + rnd(), (rnd() - .5) * 1.4], null, [1, .8, 1]); });
+  [[9.75, 1.2, 1.15], [3, -2, .5], [13.5, -1, 1.1]].forEach(([x, z, r]) => M(new THREE.IcosahedronGeometry(r, 1), std('#8d8579', .9), null, [x, r * .4, z], [rnd(), rnd(), rnd()], [1, .6, 1]));
+  for (let i = 0; i < 40; i++) { const x = 2 + rnd() * 16, z = -15 + rnd() * 18; if (x > 3.5 && x < 16.5 && z < -7.5 && z > -14.5) continue; M(new THREE.ConeGeometry(.12, .5, 5), std('#b5a344', .9), null, [x, .25, z]); } }
+// clouds
+{ const [c, g] = cnv(128, 128), gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.5, 'rgba(255,255,255,.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const cm = new THREE.SpriteMaterial({ map: tex(c), transparent: true, depthWrite: false, fog: false }); for (let i = 0; i < 8; i++) { const cl = new THREE.Group(); cl.position.set(-60 + i * 17, 22 + rnd() * 8, -70 - rnd() * 20); for (let k = 0; k < 5; k++) { const s = new THREE.Sprite(cm); s.position.set((k - 2) * 4, Math.sin(k / 4 * Math.PI) * 2, 0); const z = 8 + Math.sin(k / 4 * Math.PI) * 5; s.scale.set(z, z * .7, 1); cl.add(s); } scene.add(cl); } }
+
+/* ---------- coat patterns ---------- */
+function coat(kind, base, dark, belly) {
+  const [c, g] = cnv(512, 256); g.fillStyle = base; g.fillRect(0, 0, 512, 256);
+  if (belly) { const gr = g.createLinearGradient(0, 150, 0, 256); gr.addColorStop(0, base); gr.addColorStop(.4, belly); g.fillStyle = gr; g.fillRect(0, 150, 512, 106); }
+  if (kind === 'spots') for (let i = 0; i < 70; i++) { const x = hash(i, 1) * 512, y = 20 + hash(i, 2) * 150; g.strokeStyle = dark; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 9 + hash(i, 3) * 5, .4, 5.6); g.stroke(); g.fillStyle = '#b8731c'; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); }
+  if (kind === 'stripes') { g.strokeStyle = dark; g.lineCap = 'round'; for (let x = 10; x < 512; x += 26) { g.lineWidth = 9; g.beginPath(); g.moveTo(x, 10); g.quadraticCurveTo(x + 14, 70, x - 4, 140); g.stroke(); } }
+  if (kind === 'patches') { g.fillStyle = dark; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(hash(i, 5) * 512, 30 + hash(i, 6) * 130, 30 + hash(i, 7) * 30, 20 + hash(i, 8) * 25, hash(i, 9) * 3, 0, 7); g.fill(); } }
+  if (kind === 'side') { g.fillStyle = dark; g.fillRect(0, 128, 512, 14); }
+  if (kind === 'feathers') { g.strokeStyle = dark; g.lineWidth = 3; for (let y = 10; y < 256; y += 14) for (let x = (y / 14 % 2) * 10; x < 512; x += 20) { g.beginPath(); g.arc(x, y, 8, .2, Math.PI - .2); g.stroke(); } }
+  return tex(c);
+}
+
+/* ---------- animal builders (original toy-like models) ---------- */
+function eyes(head, r, x, y, z, s = 1) { [-1, 1].forEach(k => { const e = M(SPH, std('#141010', .15, { metalness: .1 }), head, [k * x, y, z], null, [r * s, r * s * 1.1, r * s * .7]); M(SPH, std('#ffffff', .2, { emissive: '#ffffff', emissiveIntensity: .4 }), e, [.35, .4, .6], null, [.28, .28, .28]); }); }
+function quad(o) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const L = o.legH, bodyY = L + o.bh * .8;
+  const skin = plush(o.col, o.coat ? coat(o.coat, o.col, o.dark, o.belly) : null), dark = plush(o.dark || o.col), muzzle = plush(o.muzzle || o.col);
+  M(SPH, skin, body, [0, bodyY, 0], null, [o.bw, o.bh, o.bl]);
+  const legs = []; [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([x, z]) => { const lg = new THREE.Group(); lg.position.set(x * o.bw * .6, bodyY - o.bh * .3, z * o.bl * .62); body.add(lg); const LH = bodyY - o.bh * .3; M(CAP(o.legR, Math.max(.02, LH - o.legR * 2)), o.sock ? plush(o.sock) : skin, lg, [0, -LH / 2 + o.legR * .4, 0]); M(SPH, o.hoof ? std(o.hoof, .5) : dark, lg, [0, -(bodyY - o.bh * .3) + o.legR * .8, .02], null, [o.legR * 1.15, o.legR * .8, o.legR * 1.3]); legs.push(lg); });
+  // neck and head
+  const head = new THREE.Group(); head.position.set(0, bodyY + o.neckH, o.bl * .9 + o.neckF); body.add(head);
+  if (o.neckH > .15) { const n = M(CAP(o.bw * .45, o.neckH), skin, body, [0, bodyY + o.neckH * .55, o.bl * .8 + o.neckF * .5]); n.rotation.x = o.neckTilt ?? .5; }
+  M(SPH, skin, head, null, null, [o.hr, o.hr * .95, o.hr * (o.hl || 1)]);
+  M(SPH, muzzle, head, [0, -o.hr * .3, o.hr * (o.snout || .8)], null, [o.hr * .6, o.hr * .48, o.hr * .55]);
+  M(SPH, std('#2a1d18', .3), head, [0, -o.hr * .12, o.hr * ((o.snout || .8) + .5)], null, [o.hr * .16, o.hr * .11, o.hr * .1]);
+  eyes(head, o.hr * .13, o.hr * .42, o.hr * .2, o.hr * .8);
+  const ear = o.ears;
+  if (ear === 'pointy') [-1, 1].forEach(k => M(new THREE.ConeGeometry(o.hr * .38, o.hr * .8, 12), skin, head, [k * o.hr * .55, o.hr * .85, -o.hr * .1], [0, 0, -k * .25]));
+  if (ear === 'round') [-1, 1].forEach(k => M(SPH, skin, head, [k * o.hr * .75, o.hr * .7, -o.hr * .1], null, [o.hr * .32, o.hr * .32, o.hr * .12]));
+  if (ear === 'flop') [-1, 1].forEach(k => M(SPH, dark, head, [k * o.hr * .95, o.hr * .15, -o.hr * .1], [0, 0, k * .3], [o.hr * .2, o.hr * .55, o.hr * .3]));
+  if (ear === 'side') [-1, 1].forEach(k => M(SPH, skin, head, [k * o.hr * 1.05, o.hr * .45, -o.hr * .2], [0, 0, k * 1.1], [o.hr * .18, o.hr * .45, o.hr * .14]));
+  if (o.horns) [-1, 1].forEach(k => { const h = M(new THREE.ConeGeometry(o.hr * .12, o.hornL, 10), std(o.hornC || '#efe3c6', .5), head, [k * o.hr * .35, o.hr * .9 + o.hornL * .35, -o.hr * .2], [o.hornBack || -.5, 0, -k * (o.hornOut || .2)]); });
+  if (o.mane) for (let i = 0; i < 7; i++) M(SPH, dark, body, [0, bodyY + o.neckH * (1 - i / 7) + o.bh * .4, o.bl * .55 + o.neckF * (1 - i / 7) * .9 - .05], null, [.06, .14, .1]);
+  if (o.beard) M(new THREE.ConeGeometry(o.hr * .2, o.hr * .5, 10), dark, head, [0, -o.hr * .85, o.hr * .7], [Math.PI, 0, 0]);
+  if (o.udder) M(SPH, plush('#f3a6b6'), body, [0, bodyY - o.bh * .9, -o.bl * .35], null, [.16, .1, .16]);
+  if (o.wool) for (let i = 0; i < 40; i++) { const u = rnd() * Math.PI * 2, v = rnd() * Math.PI * .75; M(SPH, plush('#fbf7ef'), body, [Math.sin(v) * Math.cos(u) * o.bw, bodyY + Math.cos(v) * o.bh, Math.sin(v) * Math.sin(u) * o.bl], null, [.15, .15, .15]); }
+  // tail
+  const tp = o.tail === 'curl' ? [[0, 0, 0], [0, .2, -.2], [0, .55, -.25], [0, .7, 0], [0, .55, .1]] : o.tail === 'long' ? [[0, 0, 0], [0, -.1, -.3], [0, -.05, -.6], [0, .15, -.8]] : o.tail === 'tuft' ? [[0, 0, 0], [0, -.25, -.18], [0, -.5, -.2]] : [[0, 0, 0], [0, .04, -.12]];
+  const tail = new THREE.Group(); tail.position.set(0, bodyY + o.bh * .3, -o.bl * .95); body.add(tail);
+  const s = o.tailS || 1; M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tp.map(p => new THREE.Vector3(p[0] * s, p[1] * s, p[2] * s))), 20, o.tailR || .05, 8), o.tailDark ? dark : skin, tail);
+  if (o.tail === 'tuft' || o.tail === 'long' && o.tipDark) M(SPH, dark, tail, [0, tp.at(-1)[1] * s, tp.at(-1)[2] * s], null, [.08, .1, .08]);
+  g.userData = { body, legs, head, top: bodyY + o.neckH + o.hr * 1.6, kind: 'quad' };
+  return g;
+}
+function bird(o) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const mat = plush(o.col, o.coat ? coat(o.coat, o.col, o.dark, o.belly) : null), dark = plush(o.dark || o.col), legM = std(o.legC || '#e8a33b', .5);
+  const L = o.legH; M(SPH, mat, body, [0, L + o.r * .8, 0], [-.35, 0, 0], [o.r * .8, o.r * .75, o.r * 1.1]);
+  const legs = []; [-1, 1].forEach(k => { const lg = new THREE.Group(); lg.position.set(k * o.r * .3, L + o.r * .3, 0); body.add(lg); M(new THREE.CylinderGeometry(.018, .018, L + o.r * .3, 6), legM, lg, [0, -(L + o.r * .3) / 2, 0]); M(new THREE.BoxGeometry(.1, .02, .12), legM, lg, [0, -(L + o.r * .3), .03]); legs.push(lg); });
+  const head = new THREE.Group(); body.add(head);
+  if (o.neck) { const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, L + o.r, o.r * .7), new THREE.Vector3(0, L + o.r + .25, o.r * .9), new THREE.Vector3(0, L + o.r + .3, o.r * .4), new THREE.Vector3(0, L + o.r + .55, o.r * .5), new THREE.Vector3(0, L + o.r + .7, o.r * .9)]); M(new THREE.TubeGeometry(curve, 24, .045, 8), mat, body); head.position.set(0, L + o.r + .75, o.r * .95); }
+  else head.position.set(0, L + o.r * 1.45, o.r * .7);
+  M(SPH, o.headC ? plush(o.headC) : mat, head, null, null, [o.hr, o.hr, o.hr]);
+  const bk = M(new THREE.ConeGeometry(o.hr * .35, o.hr * (o.beakL || .9), 12), std(o.beak || '#f2b705', .4), head, [0, o.beakDown ? -o.hr * .3 : -o.hr * .05, o.hr * 1.1], [Math.PI / 2 + (o.beakDown || 0), 0, 0]);
+  eyes(head, o.hr * .16, o.hr * .48, o.hr * .2, o.hr * .78);
+  if (o.comb) { for (let i = 0; i < 3; i++) M(SPH, plush('#e03131'), head, [0, o.hr * .95, o.hr * (.3 - i * .3)], null, [.035, .07, .05]); M(SPH, plush('#e03131'), head, [0, -o.hr * .75, o.hr * .75], null, [.03, .06, .03]); }
+  const wings = [-1, 1].map(k => { const w = new THREE.Group(); w.position.set(k * o.r * .75, L + o.r * 1.0, 0); body.add(w); M(SPH, o.wingC ? plush(o.wingC) : dark, w, [k * .02, -o.r * .2, -o.r * .2], [-.3, 0, 0], [o.r * .2, o.r * .55, o.r * .95]); return w; });
+  M(SPH, o.wingC ? plush(o.wingC) : dark, body, [0, L + o.r * .9, -o.r * 1.15], [.6, 0, 0], [o.r * .35, o.r * .12, o.r * (o.tailL || .6)]);
+  g.userData = { body, legs, head, wings, top: (o.neck ? L + o.r + .75 : L + o.r * 1.45) + o.hr * 1.4, kind: 'bird' };
+  return g;
+}
+function fish(o) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const [c, gx] = cnv(256, 128), gr = gx.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, o.top); gr.addColorStop(.55, o.top); gr.addColorStop(.62, o.belly); gr.addColorStop(1, o.belly); gx.fillStyle = gr; gx.fillRect(0, 0, 256, 128);
+  const m = new THREE.MeshPhysicalMaterial({ map: tex(c), roughness: .35, clearcoat: .8 }), fm = std(o.top, .4);
+  const bg = new THREE.SphereGeometry(1, 32, 20); bg.rotateX(Math.PI / 2); M(bg, m, body, [0, 0, 0], null, [.32, .3, 1.05]);
+  M(new THREE.ConeGeometry(.16, o.snoutL || .3, 16), m, body, [0, -.05, 1.12], [Math.PI / 2, 0, 0], [1, 1, .8]);
+  const fin = new THREE.Shape(); fin.moveTo(0, 0); fin.lineTo(.35, 0); fin.quadraticCurveTo(.05, .2, -.08, o.finH || .42); fin.closePath();
+  M(new THREE.ExtrudeGeometry(fin, { depth: .04, bevelEnabled: false }), fm, body, [.02, .25, -.05], [0, Math.PI / 2, 0]);
+  [-1, 1].forEach(k => M(SPH, fm, body, [k * .32, -.12, .35], [0, 0, k * .9], [.06, .28, .14]));
+  const tail = new THREE.Group(); tail.position.set(0, 0, -1.05); body.add(tail);
+  if (o.shark) { M(SPH, fm, tail, [0, .25, -.15], [-.7, 0, 0], [.04, .45, .14]); M(SPH, fm, tail, [0, -.12, -.1], [.6, 0, 0], [.04, .25, .1]); [0, 1, 2, 3].forEach(i => M(new THREE.BoxGeometry(.01, .16, .015), std('#3d4a55', .6), body, [.3, .02, .55 - i * .06], [0, 0, .2])); }
+  else M(SPH, fm, tail, [0, 0, -.12], null, [.45, .05, .16]);
+  eyes(body, .05, .2, .06, .95);
+  if (!o.shark) M(new THREE.TorusGeometry(.06, .012, 6, 12, Math.PI), std('#2a2a2a', .5), body, [0, -.12, 1.1], [0, 0, Math.PI]);
+  g.userData = { body, tail, top: .8, kind: 'fish' };
+  return g;
+}
+function turtle() {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const [c, gx] = cnv(256, 256); gx.fillStyle = '#3f8f4f'; gx.fillRect(0, 0, 256, 256); gx.strokeStyle = '#285f34'; gx.lineWidth = 6; for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) { const cx = x * 60 + (y % 2) * 30, cy = y * 52; gx.fillStyle = (x + y) % 2 ? '#4b9e5c' : '#57ab68'; gx.beginPath(); for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28; gx[k ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * 28, cy + Math.sin(a) * 28); } gx.closePath(); gx.fill(); gx.stroke(); }
+  M(SPH, plush('#57ab68', tex(c)), body, [0, .2, 0], null, [.45, .26, .55]); const sk = plush('#8fcf7f');
+  const head = new THREE.Group(); head.position.set(0, .22, .6); body.add(head); M(SPH, sk, head, null, null, [.15, .13, .17]); eyes(head, .025, .07, .03, .12);
+  const legs = [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([x, z]) => { const lg = new THREE.Group(); lg.position.set(x * .38, .1, z * .32); body.add(lg); M(SPH, sk, lg, null, [0, 0, x * .4], [.2, .06, .12]); return lg; });
+  g.userData = { body, legs, head, top: .7, kind: 'turtle' }; return g;
+}
+function build(n) {
+  switch (n) {
+    case 'leopard': return quad({ col: '#e3b45c', dark: '#3a2a1a', belly: '#f7ead0', coat: 'spots', bw: .3, bh: .27, bl: .62, legH: .42, legR: .07, neckH: .12, neckF: .05, hr: .22, ears: 'round', tail: 'long', tailS: 1.1, tipDark: 1, muzzle: '#f7ead0' });
+    case 'tiger': return quad({ col: '#e8892e', dark: '#2a1a10', belly: '#fbf0e0', coat: 'stripes', bw: .36, bh: .32, bl: .72, legH: .46, legR: .09, neckH: .12, neckF: .05, hr: .27, ears: 'round', tail: 'long', tailS: 1.2, muzzle: '#fbf0e0' });
+    case 'gazelle': return quad({ col: '#c98a4b', dark: '#3c2a1c', belly: '#f6efe3', coat: 'side', bw: .2, bh: .2, bl: .45, legH: .68, legR: .035, neckH: .42, neckF: .15, neckTilt: .45, hr: .15, hl: 1.3, ears: 'side', horns: 1, hornL: .45, hornC: '#2a2420', hornBack: -.6, hornOut: .1, tail: 'stub', hoof: '#222', muzzle: '#f6efe3' });
+    case 'monkey': return quad({ col: '#6b4a32', dark: '#3d2a1c', bw: .22, bh: .26, bl: .32, legH: .4, legR: .055, neckH: .16, neckF: 0, neckTilt: 0, hr: .2, ears: 'round', tail: 'curl', tailS: 1.2, tailR: .035, muzzle: '#e8cfae', snout: .7 });
+    case 'dog': return quad({ col: '#c8955a', dark: '#5a3a22', belly: '#f2e2c8', bw: .26, bh: .24, bl: .48, legH: .38, legR: .065, neckH: .2, neckF: .08, hr: .2, hl: 1.1, ears: 'flop', tail: 'tuft', tailS: .8, tailR: .04, muzzle: '#f2e2c8', snout: .95 });
+    case 'cat': return quad({ col: '#2b2b2f', dark: '#1c1c1f', belly: '#f4f4f4', bw: .2, bh: .19, bl: .36, legH: .28, legR: .05, neckH: .12, neckF: .04, hr: .18, ears: 'pointy', tail: 'long', tailS: .9, tailR: .035, muzzle: '#f4f4f4', sock: '#f4f4f4', snout: .7 });
+    case 'cow': return quad({ col: '#f4efe6', dark: '#2a2420', coat: 'patches', bw: .42, bh: .38, bl: .8, legH: .55, legR: .09, neckH: .15, neckF: .1, neckTilt: .8, hr: .26, hl: 1.25, ears: 'side', horns: 1, hornL: .18, hornOut: .9, hornBack: 0, tail: 'tuft', tailS: 1.4, tailR: .03, udder: 1, hoof: '#2a2420', muzzle: '#f3b9c4', snout: 1 });
+    case 'horse': return quad({ col: '#8a5230', dark: '#2b1a12', bw: .34, bh: .34, bl: .78, legH: .78, legR: .07, neckH: .5, neckF: .2, neckTilt: .55, hr: .2, hl: 1.6, ears: 'pointy', mane: 1, tail: 'tuft', tailS: 1.5, tailR: .06, tailDark: 1, sock: '#f2eee6', hoof: '#2b1a12', muzzle: '#6e3f24', snout: 1.1 });
+    case 'goat': return quad({ col: '#f1ece2', dark: '#7a6a58', bw: .25, bh: .24, bl: .46, legH: .45, legR: .05, neckH: .22, neckF: .08, hr: .18, hl: 1.2, ears: 'side', horns: 1, hornL: .3, hornC: '#9c8a70', beard: 1, tail: 'stub', hoof: '#4a3b2e', muzzle: '#e6ddd0', snout: .9 });
+    case 'sheep': return quad({ col: '#2e2b2a', dark: '#2e2b2a', bw: .38, bh: .32, bl: .5, legH: .36, legR: .05, neckH: .1, neckF: .05, hr: .18, hl: 1.15, ears: 'side', wool: 1, tail: 'stub', muzzle: '#3c3836', snout: .85 });
+    case 'hawk': return bird({ col: '#a0622d', dark: '#5a3a22', belly: '#f2e4c8', coat: 'feathers', r: .26, legH: .12, hr: .15, headC: '#9fb2c6', beak: '#3a3a3a', beakL: .6, beakDown: .5, wingC: '#7a4a28', legC: '#e8b33b', tailL: .8 });
+    case 'flamingo': return bird({ col: '#f59bb0', dark: '#e0607e', r: .28, legH: .75, hr: .1, neck: 1, beak: '#2a2a2a', beakL: 1.2, beakDown: .9, legC: '#ef7f9a', wingC: '#f07f98', tailL: .5 });
+    case 'chicken': return bird({ col: '#8a5a32', dark: '#5f3c20', coat: 'feathers', r: .24, legH: .12, hr: .13, comb: 1, beak: '#f2b705', beakL: .6, legC: '#f2b705', wingC: '#6e4426', tailL: .7 });
+    case 'bird': return bird({ col: '#9ad94a', dark: '#4a7d1e', coat: 'feathers', r: .14, legH: .06, hr: .1, headC: '#f5e663', beak: '#f2d0a0', beakL: .5, beakDown: .4, legC: '#9aa0a8', wingC: '#6aa73a', tailL: 1 });
+    case 'dolphin': return fish({ top: '#5f7d95', belly: '#e9eef2', snoutL: .35 });
+    case 'shark': return fish({ top: '#7d8b96', belly: '#f2f2ee', shark: 1, snoutL: .15, finH: .55 });
+    case 'turtle': return turtle();
+  }
+}
+/* where each animal lives (x, z); sea animals in the water */
+const HOME = { leopard: [7, -5.5], hawk: [12.5, 1.2, 1.2], dolphin: [8, -11], gazelle: [10.5, -4.5], monkey: [5.5, -3.2], turtle: [13, -9.2], flamingo: [15.2, -7], tiger: [3.6, -.8], shark: [12, -12.3],
+  dog: [-4, 1], cat: [-3, -2.5], chicken: [-6.2, -.5], cow: [-9, -4], horse: [-11.5, 0], bird: [-6, -5.8, .95], goat: [-4.2, -5.5], sheep: [-7.6, 2.4] };
+const SEA = new Set(['dolphin', 'shark']);
+Object.values(HOME).forEach(h => { h[0] *= .78; });
+const SIZE = { leopard: 1.6, tiger: 1.6, gazelle: 1.6, monkey: 1.7, dog: 1.6, cat: 1.7, cow: 1.5, horse: 1.45, goat: 1.6, sheep: 1.6, hawk: 1.9, flamingo: 1.6, chicken: 1.9, bird: 2.4, dolphin: 1.3, shark: 1.3, turtle: 1.7 };
+const animals = {};
+NAMES.forEach(n => { const a = build(n); a.scale.setScalar(SIZE[n]); a.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); a.userData.name = n; a.userData.t = rnd() * 9; scene.add(a); animals[n] = a; place(n); });
+function place(n) { const a = animals[n], h = HOME[n]; a.position.set(h[0], (h[2] || 0) + (SEA.has(n) ? .1 : 0), h[1]); a.rotation.y = n === 'dolphin' ? 1.2 : n === 'shark' ? -1.9 : (A[n].w ? -.6 : .6) + (rnd() - .5) * .8; a.userData.home = a.position.clone(); a.userData.walk = null; a.visible = true; }
+
+/* ---------- UI ---------- */
+const $ = id => document.getElementById(id);
+function dock(msg, sub = '', btns = []) { $('msg').innerHTML = msg; $('sub').textContent = sub; const r = $('row'); r.innerHTML = ''; btns.forEach(b => { const e = document.createElement('button'); e.className = 'btn ' + (b.cls || ''); e.textContent = b.label; e.onclick = b.on; r.appendChild(e); }); }
+const tag = n => A[n].w ? '<span class="tag" style="background:var(--wild)">wild</span>' : '<span class="tag" style="background:var(--dom)">domestic</span>';
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const MODES = [['meet', '👀 Meet'], ['sort', '🔀 Wild or domestic?'], ['grid', '🔤 Word grid'], ['need', '💧 What they need'], ['care', '🐱 Care for a cat']];
+$('tabs').innerHTML = MODES.map(([k, l]) => `<button data-m="${k}" aria-pressed="false">${l}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+$('snd').onclick = () => { soundOn = !soundOn; $('snd').textContent = soundOn ? '🔊' : '🔇'; if (!soundOn && cur) try { cur.pause(); } catch (e) {} };
+let mode = '', camGoal = { pos: new THREE.Vector3(0, 13, 15), look: new THREE.Vector3(0, 0, -4) };
+function camOverview() { const p = innerWidth / innerHeight < 1; camGoal.pos.set(p ? 1 : 0, p ? 22 : 13, p ? 17 : 15); camGoal.look.set(p ? 1 : 0, 0, p ? -4.5 : -4); }
+function setMode(m) {
+  mode = m; $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); $('panel').hidden = true; $('panel').style.cssText = ''; $('lab').hidden = true; S = null; careCat.visible = false;
+  if (m !== 'sort') NAMES.forEach(n => { if (!animals[n].userData.walk) place(n); });
+  camOverview();
+  if (m === 'meet') { dock('Tap an animal!', 'Нажми на животное — услышишь его название'); play('m_meet'); }
+  if (m === 'sort') startSort();
+  if (m === 'grid') startGrid();
+  if (m === 'need') startNeed();
+  if (m === 'care') startCare();
+}
+
+/* --- meet: tap animals --- */
+let labelFor = null, labelT = 0;
+function showLabel(n) { labelFor = n; labelT = 3; const l = $('lab'); l.innerHTML = `${cap(n)} · ${A[n].w ? 'wild' : 'domestic'}`; l.hidden = false; }
+function meet(n) { const a = animals[n]; a.userData.hop = 1; showLabel(n); dock(`${cap(n)} ${tag(n)}`, `${A[n].ru} — ${A[n].w ? 'дикое животное' : 'домашнее животное'}`); play('n_' + n, 'i_' + n, A[n].w ? 'why_w' : 'why_d'); }
+
+/* --- sort: one animal at a time on the path --- */
+let S = null;
+function startSort() {
+  const order = NAMES.slice().sort(() => Math.random() - .5).slice(0, 12);
+  S = { order, i: 0, stars: 0, busy: false };
+  NAMES.forEach(n => { animals[n].visible = false; animals[n].userData.walk = null; });
+  play('m_sort'); setTimeout(nextSort, 300);
+}
+function nextSort() {
+  if (!S) return; if (S.i >= S.order.length) { dock(`⭐ ${S.stars} / ${S.order.length}`, 'Well done! Молодец! Все животные дома.', [{ label: 'Play again', on: startSort }, { label: 'Word grid →', cls: 'l', on: () => setMode('grid') }]); play('done_sort'); NAMES.forEach(n => { if (!animals[n].visible) place(n); }); return; }
+  const n = S.order[S.i], a = animals[n]; a.visible = true; a.position.set(.2, SEA.has(n) ? .5 : 0, 3.2); a.rotation.y = 0; a.userData.hop = 1; S.busy = false;
+  dock(`${cap(n)}: wild or domestic?`, `${A[n].ru} — дикое или домашнее?`, [{ label: '🌿 Wild', cls: 'w', on: () => answerSort(1) }, { label: '🏠 Domestic', cls: 'd', on: () => answerSort(0) }, { label: '🔊', cls: 'l', on: () => play('n_' + n) }]);
+  play('n_' + n, 'q_sort');
+}
+function answerSort(w) {
+  if (!S || S.busy) return; const n = S.order[S.i], ok = (A[n].w === 1) === (w === 1);
+  if (ok) { S.busy = true; S.stars++; const a = animals[n]; const h = HOME[n]; a.userData.walk = { to: new THREE.Vector3(h[0], h[2] || 0, h[1]), from: a.position.clone(), t: 0 }; confetti(a.position);
+    dock(`${cap(n)} ${tag(n)} ⭐`, A[n].w ? 'Дикие животные живут без помощи людей.' : 'Люди кормят домашних животных и заботятся о них.'); play(yes(), 'i_' + n, A[n].w ? 'why_w' : 'why_d');
+    setTimeout(() => { S && (S.i++, nextSort()); }, 3600); }
+  else { animals[n].userData.shake = 1; dock(`Not quite! ${cap(n)} is ${tag(n)}`, 'Попробуй ещё раз', $('row').innerHTML ? [] : []); play('oops', 'i_' + n); setTimeout(() => { if (S && !S.busy) dock(`${cap(n)}: wild or domestic?`, `${A[n].ru} — дикое или домашнее?`, [{ label: '🌿 Wild', cls: 'w', on: () => answerSort(1) }, { label: '🏠 Domestic', cls: 'd', on: () => answerSort(0) }]); }, 1800); }
+}
+
+/* --- word grid: six domestic animals (our own grid) --- */
+const GRID = ['HORSEP', 'EKCATL', 'NDOGBG', 'QWUFMO', 'ZCOWJA', 'RIXYVT'];
+const TARGETS = ['HORSE', 'HEN', 'CAT', 'DOG', 'COW', 'GOAT'];
+let G = null;
+function startGrid() {
+  G = { sel: [], found: new Set(), cells: new Set() };
+  const p = $('panel'); p.hidden = false;
+  p.innerHTML = `<div class="msg">Find 6 domestic animals</div><div class="sub">Найди 6 домашних животных. Нажимай на буквы по порядку.</div><div class="grid" id="grid"></div><div class="found-list" id="fl"></div><div class="row"><button class="btn l" id="clr">Clear</button></div>`;
+  $('grid').innerHTML = GRID.map((r, y) => [...r].map((ch, x) => `<button data-x="${x}" data-y="${y}" aria-label="${ch}">${ch}</button>`).join('')).join('');
+  $('fl').innerHTML = TARGETS.map(t => `<span id="f_${t}">${'?'.repeat(t.length)}</span>`).join('');
+  $('grid').querySelectorAll('button').forEach(b => b.onclick = () => tapCell(+b.dataset.x, +b.dataset.y, b));
+  $('clr').onclick = clearSel; dock('Tap the letters in order', 'Нажимай на буквы слева направо или сверху вниз'); play('m_grid');
+}
+function clearSel() { G.sel = []; $('grid').querySelectorAll('.sel').forEach(b => b.classList.remove('sel')); }
+function tapCell(x, y, b) {
+  if (G.cells.has(x + ',' + y) && !G.sel.length) return;
+  const s = G.sel;
+  if (s.length) { const l = s.at(-1); const dx = x - l.x, dy = y - l.y; const okStep = s.length === 1 ? ((dx === 1 && dy === 0) || (dx === 0 && dy === 1)) : (dx === s[1].x - s[0].x && dy === s[1].y - s[0].y); if (!okStep) { clearSel(); } }
+  G.sel.push({ x, y, b }); b.classList.add('sel');
+  const word = G.sel.map(c => GRID[c.y][c.x]).join('');
+  const hit = TARGETS.find(t => t === word && !G.found.has(t));
+  if (hit) { G.found.add(hit); G.sel.forEach(c => { c.b.classList.remove('sel'); c.b.classList.add('found'); G.cells.add(c.x + ',' + c.y); }); G.sel = []; const f = $('f_' + hit); f.textContent = hit.toLowerCase(); f.classList.add('ok'); const an = hit === 'HEN' ? 'chicken' : hit.toLowerCase(); animals[an].userData.hop = 1;
+    play('g_' + hit.toLowerCase(), yes());
+    if (G.found.size === 6) { play('g_' + hit.toLowerCase(), 'done_grid'); dock('⭐ You found all 6!', 'horse, hen, cat, dog, cow, goat — все нашёл!', [{ label: 'What animals need →', on: () => setMode('need') }]); } }
+  else if (!TARGETS.some(t => t.startsWith(word))) { setTimeout(clearSel, 350); }
+}
+
+/* --- what animals need: finish the sentences --- */
+const NEED = [['Animals need water to', 'drink', 'need_water', 'w_drink', 'Животным нужна вода, чтобы пить.'], ['Animals need air to', 'breathe', 'need_air', 'w_breathe', 'Животным нужен воздух, чтобы дышать.'], ['Animals need shelter to', 'keep safe', 'need_shelter', 'w_safe', 'Животным нужно укрытие, чтобы быть в безопасности.'], ['Animals need food to', 'eat', 'need_food', 'w_eat', 'Животным нужна еда, чтобы есть.']];
+const CHIPS = [['breathe', 'w_breathe'], ['drink', 'w_drink'], ['eat', 'w_eat'], ['keep safe', 'w_safe']];
+let N = null;
+function startNeed() { N = { i: 0, tries: 0, stars: 0 }; $('panel').hidden = false; play('m_need'); drawNeed(); }
+function drawNeed(filled) {
+  const p = $('panel'); if (N.i >= NEED.length) { p.innerHTML = `<div class="msg">⭐ ${N.stars} / 4</div><div class="sent">Animals need <b>food</b>, <b>water</b>, <b>air</b> and <b>shelter</b>.</div><div class="sub">Животным нужны еда, вода, воздух и укрытие.</div><div class="row"><button class="btn" id="nx">Care for a cat →</button></div>`; $('nx').onclick = () => setMode('care'); play('done_need'); dock('Great job!', 'Отлично!'); return; }
+  const q = NEED[N.i];
+  p.innerHTML = `<div class="sub">${N.i + 1} / 4 · Use the words to finish the sentence</div><div class="sent">${q[0]} <span class="blank">${filled || '&nbsp;'}</span>.</div><div class="chips">${CHIPS.map(([w, id]) => `<button data-w="${w}" data-id="${id}">${w}</button>`).join('')}</div><div class="sub" id="nru"></div>`;
+  p.querySelectorAll('.chips button').forEach(b => b.onclick = () => {
+    play(b.dataset.id);
+    if (b.dataset.w === q[1]) { if (!N.tries) N.stars++; drawNeed(q[1]); $('nru').textContent = q[4]; play(q[2]); dock('Yes! ⭐', q[4]); N.tries = 0; setTimeout(() => { N.i++; drawNeed(); }, 2600); }
+    else { N.tries++; b.style.background = '#ffd6d6'; dock('Try another word', 'Попробуй другое слово'); }
+  });
+  dock(q[0] + ' …?', 'Выбери слово'); }
+
+/* --- care for a cat --- */
+const careSpot = new THREE.Vector3(-4, 0, 9.5);
+const careCat = build('cat'); careCat.scale.setScalar(2.6); careCat.position.copy(careSpot); careCat.traverse(o => { if (o.isMesh) { o.castShadow = true; } }); scene.add(careCat); careCat.visible = false; careCat.userData.t = 0;
+const props = new THREE.Group(); scene.add(props);
+M(new THREE.CircleGeometry(2.4, 40), plush('#ffe8cc'), null, [careSpot.x, .015, careSpot.z], [-Math.PI / 2, 0, 0]).castShadow = false;
+const CARE = [['food', '🍲', 'Food', 'care_food', 'Мы должны давать им еду.'], ['water', '💧', 'Water', 'care_water', 'Мы должны давать им воду.'], ['clean', '🪥', 'Clean', 'care_clean', 'Мы должны держать их в чистоте.'], ['shelter', '🛏️', 'Shelter', 'care_shelter', 'Мы должны дать им укрытие и место для детёнышей.'], ['play', '🧶', 'Play', 'care_play', 'Мы должны играть с ними.'], ['vet', '🩺', 'Vet', 'care_vet', 'Мы должны лечить их, когда они болеют.']];
+let C = null;
+function startCare() {
+  C = { done: new Set(), act: null, t: 0 }; careCat.visible = true; careCat.position.copy(careSpot); careCat.rotation.set(0, .3, 0);
+  const pr = innerWidth / innerHeight < 1; camGoal.pos.set(careSpot.x + (pr ? 1 : 2.4), pr ? 4.6 : 3.4, careSpot.z + (pr ? 6.5 : 6.4)); camGoal.look.set(careSpot.x + (pr ? .3 : 1.9), pr ? -1.6 : .2, careSpot.z - .5);
+  props.clear();
+  const p = $('panel'); p.hidden = false; if (innerWidth >= 900) p.style.cssText = 'left:auto;right:20px;top:50%;transform:translateY(-50%);width:340px'; else { p.style.top = 'auto'; p.style.bottom = '150px'; p.style.transform = 'translate(-50%,0)'; }
+  p.innerHTML = `<div class="sub">Tap to look after the cat · Позаботься о кошке</div><div class="care">${CARE.map(c => `<button data-k="${c[0]}"><b>${c[1]}</b>${c[2]}</button>`).join('')}</div>`;
+  p.querySelectorAll('button').forEach(b => b.onclick = () => careDo(b.dataset.k, b));
+  dock('Look after the cat', 'What must we do? Что мы должны делать?'); play('m_care');
+}
+function careProp(k) {
+  props.clear(); const x = careSpot.x, z = careSpot.z;
+  if (k === 'food') { M(new THREE.CylinderGeometry(.35, .25, .14, 24), std('#d9480f', .5), props, [x + .2, .07, z + 1.1]); for (let i = 0; i < 10; i++) M(SPH, std('#8a5a2b', .7), props, [x + .2 + (rnd() - .5) * .4, .16, z + 1.1 + (rnd() - .5) * .4], null, [.05, .04, .05]); }
+  if (k === 'water') { M(new THREE.CylinderGeometry(.35, .25, .14, 24), std('#1c7ed6', .3), props, [x + .2, .07, z + 1.1]); M(new THREE.CircleGeometry(.3, 24), new THREE.MeshPhysicalMaterial({ color: '#a5d8ff', roughness: .05, clearcoat: 1 }), props, [x + .2, .145, z + 1.1], [-Math.PI / 2, 0, 0]); }
+  if (k === 'clean') { const b = new THREE.Group(); b.position.set(x + .1, 1.35, z + .1); props.add(b); M(new THREE.BoxGeometry(.5, .08, .16), std('#c92a2a', .5), b); for (let i = 0; i < 8; i++) M(new THREE.CylinderGeometry(.012, .012, .1, 4), std('#f6d365', .8), b, [-.2 + i * .057, -.08, 0]); C.brush = b; }
+  if (k === 'shelter') { const bed = new THREE.Group(); bed.position.set(x, 0, z); bed.scale.setScalar(1.35); props.add(bed); M(new THREE.TorusGeometry(1.05, .28, 16, 40), plush('#c084fc'), bed, [0, .25, 0], [Math.PI / 2, 0, 0]); M(new THREE.CylinderGeometry(1.05, 1.05, .15, 32), plush('#e9d5ff'), bed, [0, .08, 0]); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28; M(SPH, std('#f783ac', .6), bed, [Math.cos(a) * 1.05, .45, Math.sin(a) * 1.05], null, [.06, .06, .06]); } }
+  if (k === 'play') { const y = new THREE.Group(); props.add(y); M(SPH, plush('#e03131'), y, null, null, [.18, .18, .18]); C.yarn = y; }
+  if (k === 'vet') { const kit = new THREE.Group(); kit.position.set(x + 1.4, 0, z + .6); props.add(kit); M(new THREE.BoxGeometry(.6, .4, .35), std('#f8f9fa', .4), kit, [0, .2, 0]); M(new THREE.BoxGeometry(.3, .08, .37), std('#e03131', .4), kit, [0, .25, 0]); M(new THREE.BoxGeometry(.08, .3, .37), std('#e03131', .4), kit, [0, .25, 0]); }
+}
+function careDo(k, b) {
+  const c = CARE.find(x => x[0] === k); C.act = k; C.t = 0; careProp(k); hearts(careSpot.clone().add(new THREE.Vector3(0, 1.4, 0)));
+  C.done.add(k); b.classList.add('done'); const EN = { food: 'We must give them food.', water: 'We must give them water.', clean: 'We must keep them clean.', shelter: 'We must give them shelter and a place to have young.', play: 'We must play with them.', vet: 'We must treat them when they are sick.' }; dock(`${c[1]} ${EN[k]}`, c[4]); play(c[3]);
+  if (C.done.size === 6) setTimeout(() => { if (mode === 'care') { dock('😺 Your cat is happy and healthy!', 'Твоя кошка счастлива и здорова!', [{ label: 'Play again', on: () => setMode('care') }, { label: 'Meet the animals', cls: 'l', on: () => setMode('meet') }]); play('care_done'); confetti(careSpot); } }, 3200);
+}
+
+/* ---------- particles ---------- */
+const parts = [];
+function confetti(at) { const cols = ['#e5484d', '#f6c026', '#22b04b', '#3b82f6', '#7c3aed', '#f97316']; for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.12, .2), new THREE.MeshBasicMaterial({ color: cols[i % 6], side: THREE.DoubleSide })); m.position.copy(at).add(new THREE.Vector3(0, 1.4, 0)); m.userData = { v: new THREE.Vector3((Math.random() - .5) * 5, 3 + Math.random() * 3, (Math.random() - .5) * 5), w: new THREE.Vector3(Math.random() * 9, Math.random() * 9, 0), life: 1.8, g: 7 }; scene.add(m); parts.push(m); } }
+const heartTex = (() => { const [c, g] = cnv(64, 64); g.font = '52px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('💖', 32, 36); return tex(c); })();
+function hearts(at) { for (let i = 0; i < 6; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: heartTex, transparent: true, depthWrite: false })); s.scale.setScalar(.35); s.position.copy(at).add(new THREE.Vector3((Math.random() - .5) * .8, 0, (Math.random() - .5) * .4)); s.userData = { v: new THREE.Vector3(0, .8 + Math.random() * .6, 0), life: 1.6, g: 0, sprite: 1 }; scene.add(s); parts.push(s); } }
+
+/* ---------- tapping animals and zones ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+renderer.domElement.addEventListener('pointerdown', e => {
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const vis = NAMES.map(n => animals[n]).filter(a => a.visible), hit = ray.intersectObjects(vis, true)[0];
+  if (mode === 'meet' && hit) { let o = hit.object; while (o && !o.userData.name) o = o.parent; if (o) meet(o.userData.name); return; }
+  if (mode === 'sort' && S && !S.busy) { const p = new THREE.Vector3(); if (ray.ray.intersectPlane(ground, p) && Math.abs(p.x) > 1.4) answerSort(p.x > 0 ? 1 : 0); }
+  if (mode === 'care' && careCat.visible) { const h = ray.intersectObject(careCat, true)[0]; if (h) { careCat.userData.hop = 1; hearts(careSpot.clone().add(new THREE.Vector3(0, 1.4, 0))); } }
+});
+
+/* ---------- loop ---------- */
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 58 : 42; camera.updateProjectionMatrix(); if (mode !== 'care') camOverview(); }
+addEventListener('resize', resize); resize();
+const clock = new THREE.Clock(), tmp = new THREE.Vector3(), look = new THREE.Vector3(0, 0, -4);
+camera.position.set(0, 16, 20);
+function animate(a, dt, t) {
+  const u = a.userData, b = u.body; u.t += dt; let moving = false;
+  if (u.walk) { const w = u.walk; w.t += dt / 2.2; const k = Math.min(1, w.t); a.position.lerpVectors(w.from, w.to, k * k * (3 - 2 * k)); tmp.copy(w.to).sub(w.from); a.rotation.y = Math.atan2(tmp.x, tmp.z); moving = k < 1; if (SEA.has(u.name)) a.position.y += Math.sin(k * Math.PI) * 1.2; if (k >= 1) { u.walk = null; u.home = a.position.clone(); } }
+  const ph = u.t * (moving ? 11 : 0);
+  if (u.legs) u.legs.forEach((l, i) => l.rotation.x = moving ? Math.sin(ph + (i % 3 ? Math.PI : 0)) * .5 : 0);
+  if (u.kind === 'fish') { if (!u.walk) { a.position.y = (u.home ? u.home.y : .1) + Math.sin(u.t * 1.5) * .08; b.rotation.z = Math.sin(u.t * 1.2) * .08; } u.tail.rotation.y = Math.sin(u.t * 6) * .35; }
+  if (u.kind === 'bird' && u.wings) u.wings.forEach((w, i) => w.rotation.z = (i ? -1 : 1) * (u.hop > 0 ? Math.abs(Math.sin(u.t * 20)) * .8 : Math.sin(u.t * 2) * .05));
+  if (u.head && !moving) u.head.rotation.y = Math.sin(u.t * .6) * .3;
+  b.scale.y = 1 + Math.sin(u.t * 2.2) * .015;
+  if (u.hop > 0) { u.hop = Math.max(0, u.hop - dt * 1.4); b.position.y = Math.sin((1 - u.hop) * Math.PI * 2) ** 2 * .25 * u.hop; } else b.position.y = moving ? Math.abs(Math.sin(ph)) * .04 : 0;
+  if (u.shake > 0) { u.shake = Math.max(0, u.shake - dt * 1.5); b.rotation.z = Math.sin(u.shake * 30) * .15 * u.shake; } else if (u.kind !== 'fish') b.rotation.z = 0;
+}
+function loop() {
+  requestAnimationFrame(loop); const dt = Math.min(.05, clock.getDelta()), t = clock.elapsedTime;
+  NAMES.forEach(n => animals[n].visible && animate(animals[n], dt, t));
+  if (careCat.visible) { animate(careCat, dt, t); const u = careCat.userData, b = u.body; if (C && C.act) { C.t += dt; const k = C.t;
+      if (C.act === 'food' || C.act === 'water') { u.head.rotation.x = .5 + Math.sin(k * 8) * .12; careCat.rotation.y = .1; }
+      else u.head.rotation.x *= .9;
+      if (C.act === 'clean' && C.brush) { C.brush.position.x = careSpot.x + .1 + Math.sin(k * 5) * .5; C.brush.position.y = 1.3 + Math.abs(Math.cos(k * 5)) * .1; }
+      if (C.act === 'shelter') { b.position.y = -.08; b.scale.y = .9; }
+      if (C.act === 'play' && C.yarn) { C.yarn.position.set(careSpot.x + Math.sin(k * 2) * 1.2, .18 + Math.abs(Math.sin(k * 4)) * .3, careSpot.z + 1 + Math.cos(k * 2) * .3); careCat.rotation.y = Math.atan2(C.yarn.position.x - careSpot.x, 1); u.hop = u.hop || (Math.sin(k * 4) > .95 ? 1 : 0); }
+      if (C.act === 'vet') { u.head.rotation.z = Math.sin(k * 3) * .1; } } }
+  water.material.color.setHSL(.56, .62, .45 + Math.sin(t * .8) * .02);
+  for (let i = parts.length - 1; i >= 0; i--) { const m = parts[i], u = m.userData; u.life -= dt; u.v.y -= u.g * dt; m.position.addScaledVector(u.v, dt); if (u.w) { m.rotation.x += u.w.x * dt; m.rotation.y += u.w.y * dt; } if (u.sprite) m.material.opacity = Math.min(1, u.life); if (u.life <= 0) { scene.remove(m); parts.splice(i, 1); } }
+  camera.position.lerp(camGoal.pos, Math.min(1, dt * 2.2)); look.lerp(camGoal.look, Math.min(1, dt * 2.5)); camera.lookAt(look);
+  // floating labels
+  const zw = $('zW'), zd = $('zD'), show = mode === 'sort' || mode === 'meet';
+  [[zw, 9, 3.6], [zd, -8, 3.6]].forEach(([el, x, z]) => { tmp.set(x, 0, z).project(camera); el.style.left = (tmp.x * .5 + .5) * innerWidth + 'px'; el.style.top = (-tmp.y * .5 + .5) * innerHeight + 'px'; el.hidden = !show || !$('panel').hidden; });
+  if (labelFor && labelT > 0) { labelT -= dt; const a = animals[labelFor]; tmp.copy(a.position); tmp.y += a.userData.top * a.scale.x + .2; tmp.project(camera); const l = $('lab'); l.style.left = (tmp.x * .5 + .5) * innerWidth + 'px'; l.style.top = (-tmp.y * .5 + .5) * innerHeight + 'px'; if (labelT <= 0 || mode !== 'meet') l.hidden = true; }
+  renderer.render(scene, camera);
+}
+loop(); setMode('meet'); play('intro', 'm_meet');
+window.__wd = { animals, setMode, answerSort, get S() { return S; }, camera, careDo };
+}
+</script>
+</body>
+</html>
