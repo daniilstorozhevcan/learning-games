@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circulation Station · Learning Games</title>
+<meta name="description" content="Science game about circulation: label the heart, make it pump, travel round the body as a drop of blood, sort arteries and veins, and measure pulse rate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Circulation Station: the heart, blood vessels and pulse for Grade 5 Science
+   (Lesson 8, "Circulation"). Seven missions: Heart Map, Double Pump, Blood Drop
+   Journey, Arteries and Veins, Pulse Lab, What You Have Learnt and Check Your
+   Progress. All text is original apart from short exercise sentences. */
+:root{
+  --bg:#FFF6F5; --card:#FFFFFF; --ink:#2E1A1C; --muted:#6B4E52; --line:#F3D6D6;
+  --accent:#D9254A; --accent-d:#B0163A; --accent-t:#FFE3E8; --gold:#F59F00; --gold-t:#FFF3D6;
+  --ok:#2B8A3E; --ok-t:#E3F6E7; --bad:#C2255C; --bad-t:#FDE6EE; --stage:#FFFBFB;
+  --art:#E03131; --art-l:#FF8787; --art-t:#FFE3E3; --vein:#1C7ED6; --vein-l:#74C0FC; --vein-t:#E0F0FF;
+  --wall:#E8A08F; --wall-d:#B45F4E; --sil:#F6E4E1;
+  --display:"Baloo 2","Comic Sans MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C1214; --card:#2A1B1E; --ink:#FFEEF0; --muted:#D4B3B8; --line:#4A3035; --accent:#FF6B86; --accent-d:#FFA3B5; --accent-t:#47222B;
+  --gold:#FFC84A; --gold-t:#3D311A; --ok:#69DB7C; --ok-t:#173A22; --bad:#FF8FB3; --bad-t:#4A1E30; --stage:#23171A;
+  --art:#FF6B6B; --art-l:#E35D5D; --art-t:#4A2224; --vein:#4DABF7; --vein-l:#3D8BD1; --vein-t:#1A3047;
+  --wall:#B8786A; --wall-d:#E0A797; --sil:#33242A;
+  color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 48px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:clamp(32px,7vw,52px);font-weight:800;color:var(--accent)}
+.top p{margin:2px 0 0;color:var(--muted)}
+.total{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:22px}
+.snd{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-weight:800;font-size:15px;align-self:center}
+.snd[aria-pressed="false"]{opacity:.6}
+.listen{border:2px solid var(--line);background:var(--accent-t);border-radius:50%;width:38px;height:38px;font-size:17px;line-height:1;vertical-align:middle;margin-right:8px;flex:none}
+.listen:hover{border-color:var(--accent)}
+.q.has-listen{display:flex;align-items:flex-start;gap:2px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 18px;font-weight:800}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.mcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.mcard:hover{transform:translateY(-3px);border-color:var(--accent)}
+.mcard .ic{font-size:40px;line-height:1}
+.mcard h3{font-size:23px}
+.mcard p{margin:0;color:var(--muted);font-size:15px}
+.mcard .tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.mcard .stars{font-weight:800;color:var(--gold)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.learn{display:grid;gap:14px}
+.learn .card h2{font-size:26px;color:var(--accent);margin-bottom:6px}
+.learn p{margin:6px 0}
+.learn ul,.learn ol{margin:6px 0 0;padding-left:22px}
+.learn li{margin:6px 0}
+.eq{font-family:var(--display);font-weight:800;font-size:1.05em;background:var(--accent-t);color:var(--accent-d);border-radius:14px;padding:10px 14px;text-align:center;line-height:1.35}
+.eq small{display:block;font-family:var(--body);font-weight:700;font-size:.8em;color:var(--muted)}
+.kw{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px}
+.kw div{background:var(--stage);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px}
+.kw b{display:block;font-family:var(--display);font-size:18px;color:var(--accent-d)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.two-col{grid-template-columns:1fr}}
+.vcard{border-radius:18px;padding:12px 14px;border:3px solid}
+.vcard h3{font-size:22px}
+.vcard p{margin:4px 0;font-size:16px}
+.vcard.a{border-color:var(--art);background:var(--art-t)}
+.vcard.v{border-color:var(--vein);background:var(--vein-t)}
+
+/* play screen */
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar .back{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:800}
+.bar h2{font-size:clamp(24px,5vw,32px);color:var(--accent);flex:1}
+.dots{display:flex;gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.done{background:var(--gold)}
+.dots i.miss{background:var(--muted)}
+.dots i.now{outline:3px solid var(--accent);outline-offset:1px}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.q{font-family:var(--display);font-size:clamp(21px,4.2vw,26px);font-weight:700;margin:0 0 12px;line-height:1.25}
+.sub{color:var(--muted);margin:-6px 0 12px;font-size:16px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.opt{border:2px solid var(--line);background:var(--stage);border-radius:14px;padding:12px 14px;text-align:left;font-weight:700;display:flex;align-items:center;gap:10px}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-t)}
+.opt.right{border-color:var(--ok);background:var(--ok-t)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-t)}
+.opt .e{font-size:26px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--stage);border-radius:99px;padding:8px 14px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.used{opacity:.35}
+.chip:disabled{cursor:default}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-family:var(--display);font-weight:800;font-size:19px;background:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.blue{background:var(--vein)}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:700;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-t);color:var(--ok);border:2px solid var(--ok)}
+.fb.bad{background:var(--bad-t);color:var(--bad);border:2px solid var(--bad)}
+.fb.info{background:var(--gold-t);color:var(--ink);border:2px solid var(--gold)}
+.fb p{margin:4px 0 0;color:var(--ink);font-weight:600}
+
+/* order */
+.slots{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:6px 0 14px}
+.slot{min-height:50px;border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;gap:8px;padding:6px 12px;font-weight:800;background:var(--stage);text-align:left}
+.slot.filled{border-style:solid;border-color:var(--accent);background:var(--accent-t)}
+.slot.right{border-color:var(--ok);background:var(--ok-t)}
+.slot.wrong{border-color:var(--bad);background:var(--bad-t)}
+.slot .n{font-family:var(--display);color:var(--muted);min-width:22px}
+/* sort */
+.sortgrid{display:grid;gap:8px}
+.sortrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--stage);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.sortrow .name{flex:1;min-width:180px;font-weight:800}
+.sortrow.right{border-color:var(--ok)}
+.sortrow.wrong{border-color:var(--bad)}
+.seg{display:flex;border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 12px;font-weight:800;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button.sa[aria-pressed="true"]{background:var(--art)}
+.seg button.sv[aria-pressed="true"]{background:var(--vein)}
+/* gaps */
+.passage{font-size:19px;line-height:2.1}
+.gap{display:inline-flex;min-width:110px;justify-content:center;border:0;border-bottom:3px solid var(--accent);background:var(--accent-t);border-radius:8px 8px 0 0;padding:0 8px;margin:0 2px;font-weight:800;color:var(--accent-d);line-height:1.6}
+.gap.sel{outline:3px solid var(--gold)}
+.gap.right{background:var(--ok-t);border-color:var(--ok);color:var(--ok)}
+.gap.wrong{background:var(--bad-t);border-color:var(--bad);color:var(--bad)}
+.done-box{text-align:center;padding:18px 8px}
+.done-box .big{font-size:64px;line-height:1}
+.done-box h3{font-size:30px;color:var(--accent);margin:8px 0}
+@media (max-width:520px){body{font-size:17px}.stage{padding:14px}.gap{min-width:86px}}
+
+/* heart diagram */
+.hbox{position:relative;max-width:420px;margin:0 auto 12px;background:var(--stage);border:1px solid var(--line);border-radius:18px;padding:6px}
+.hbox svg{display:block;width:100%;height:auto}
+.hbox.ext{max-width:300px}
+.hs .ch{transform-box:fill-box;transform-origin:center;transition:transform .45s ease}
+.hs .valve{transform-box:fill-box;transform-origin:center top;transition:transform .3s}
+.hs .lbl,.vl{font:800 15px var(--body);fill:var(--muted)}
+.hs .flow{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;transition:opacity .3s}
+.hs.fill .ra,.hs.fill .la{transform:scale(1.1)}
+.hs.fill .rv,.hs.fill .lv{transform:scale(1.06)}
+.hs.fill .valve{transform:scaleY(1.4) scaleX(.35)}
+.hs.fill .fin{opacity:1}
+.hs.squeeze .rv,.hs.squeeze .lv{transform:scale(.84)}
+.hs.squeeze .fout{opacity:1}
+.hs.auto .flow{opacity:0}
+.blood{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.pic{position:relative}
+.flowbtn{position:absolute;right:6px;bottom:6px;z-index:2;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-width:36px;height:36px;padding:0 9px;font-weight:800;font-size:14px;line-height:1}
+.flowbtn:hover{border-color:var(--accent)}
+.map .flowbtn{bottom:auto;top:-14px;right:0}
+.map.show .place{pointer-events:none}
+.vpics{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.vpics .pic{background:var(--stage);border:1px solid var(--line);border-radius:14px}
+.vpics svg{display:block;width:100%;height:auto}
+@media (max-width:640px){.vpics{grid-template-columns:1fr}}
+.pin{position:absolute;transform:translate(-50%,-50%);min-width:34px;height:34px;border-radius:99px;border:3px solid var(--ink);background:var(--gold-t);font-weight:800;font-size:16px;padding:0 8px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.pin.done{border-color:var(--ok);background:var(--card);color:var(--ok);font-size:14px;height:auto;padding:3px 8px;cursor:default;white-space:nowrap}
+.pin.tag{border-color:var(--wall-d);background:var(--card);color:var(--ink);font-size:13px;height:auto;padding:2px 7px;cursor:default;white-space:nowrap}
+.pin.shake,.place.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translate(calc(-50% - 6px),-50%)}75%{transform:translate(calc(-50% + 6px),-50%)}}
+.cap{background:var(--stage);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700;min-height:56px;margin:0 0 10px}
+.beats{font-family:var(--display);font-weight:800;font-size:20px}
+
+/* journey map */
+.map{position:relative;max-width:380px;margin:0 auto 10px}
+.map svg{display:block;width:100%;height:auto}
+.map{margin-top:26px;margin-bottom:24px}
+.place{position:absolute;transform:translate(-50%,-50%);border:3px dashed transparent;border-radius:20px;background:transparent;padding:0}
+.place:hover,.place:focus-visible{border-color:var(--gold);outline:none}
+.place .pl{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:1px 9px;font-weight:800;font-size:14px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.place .pl.b{top:100%;margin-top:-4px}.place .pl.t{bottom:100%;margin-bottom:-4px}
+.place .pl.l{left:auto;right:100%;top:50%;transform:translateY(-50%);margin-right:-4px}.place .pl.r{left:100%;top:50%;transform:translateY(-50%);margin-left:-4px}
+.place.hr .pl{border-color:var(--vein);color:var(--vein)}
+.place.hl .pl{border-color:var(--art);color:var(--art)}
+.place.goal .pl{border-color:var(--gold);background:var(--gold-t)}
+.place.glow{animation:glow 1s infinite}
+@keyframes glow{50%{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-t)}}
+.drop{position:absolute;width:26px;height:32px;transform:translate(-50%,-115%);pointer-events:none;z-index:3;transition:filter .3s}
+.drop svg{width:100%;height:100%;display:block}
+.status{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:10px;font-weight:700;background:var(--stage)}
+.status .sw{width:22px;height:22px;border-radius:50%;flex:none}
+
+/* pulse lab */
+.beatbox{display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0 12px}
+.bigheart{position:relative;width:150px;line-height:0;transition:transform .12s;transform-origin:50% 60%}
+.bigheart svg{width:100%;height:auto}
+.bigheart.on{transform:scale(1.28)}
+.tbar{width:100%;max-width:420px;height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.tbar i{display:block;height:100%;width:0;background:var(--accent)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.act{border:2px solid var(--line);background:var(--stage);border-radius:14px;padding:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.act .e{font-size:34px;line-height:1.1}
+.act.got{border-color:var(--ok);background:var(--ok-t)}
+.meter{font-family:var(--display);font-weight:800;font-size:40px;text-align:center;color:var(--accent);margin:4px 0}
+.meter small{font-size:18px;color:var(--muted)}
+.tbl{border-collapse:collapse;width:100%;font-size:16px;margin-top:8px}
+.tbl th,.tbl td{border:2px solid var(--line);padding:6px 10px;text-align:left}
+.tbl th{background:var(--accent-t)}
+.tbl td:last-child{font-weight:800;text-align:center;width:38%}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🫀 Circulation Station</h1>
+      <p>The heart, blood and pulse · Science Grade 5</p>
+    </div>
+    <a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--accent)}</style>
+    <div class="total" id="total"></div>
+    <button type="button" class="snd" id="snd" aria-pressed="true">🔊 Sound on</button>
+  </div>
+
+  <section id="home">
+    <div class="tabs" role="group" aria-label="Choose a page">
+      <button type="button" data-tab="missions" aria-pressed="true">Missions</button>
+      <button type="button" data-tab="learn" aria-pressed="false">Learn</button>
+    </div>
+    <div id="missions" class="grid"></div>
+    <div id="learn" class="learn" hidden>
+      <div class="card">
+        <h2>The circulatory system</h2>
+        <p>Your <b>heart</b>, your <b>blood</b> and the tubes called <b>arteries</b> and <b>veins</b> work together. They make the <b>circulatory system</b>.</p>
+        <p>Its job is to carry <b>oxygen</b> and <b>nutrients</b> (digested food) to every part of the body, and to carry <b>waste</b> away so that the body can get rid of it.</p>
+      </div>
+      <div class="card">
+        <h2>The heart: a double pump</h2>
+        <div class="hbox ext" id="learnOut"></div>
+        <p>An adult's heart is about as big as a fist. Its walls are made of <b>muscle</b>. Inside are four rooms called <b>chambers</b>: two <b>atria</b> at the top and two <b>ventricles</b> at the bottom.</p>
+        <div id="learnHeart"></div>
+        <p class="sub" style="margin:0">The heart in the picture faces you, like a friend standing in front of you. So its <b>right</b> side is on <b>your left</b>. Blue shows used blood, red shows fresh blood full of oxygen.</p>
+        <ul>
+          <li>Blood comes <b>in</b> through the atria and goes <b>out</b> from the ventricles.</li>
+          <li>When the heart beats, the muscle squeezes the chambers and pushes the blood out.</li>
+          <li><b>Valves</b> work like one-way doors, so blood cannot flow the wrong way.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Two journeys</h2>
+        <p>The heart is a <b>double pump</b>, because it sends blood on two trips. Watch the blood move: it turns <b>red</b> in the lungs, where it picks up oxygen, and <b>blue</b> after it gives the oxygen to the body.</p>
+        <div class="map show" id="learnMap"></div>
+        <ol>
+          <li>The <b>right ventricle</b> pumps used blood to the <b>lungs</b>. There, oxygen goes into the blood, and carbon dioxide (a waste gas) leaves it. We breathe it out. The fresh blood goes back to the heart.</li>
+          <li>The <b>left ventricle</b> pumps the fresh blood around the <b>whole body</b>. It brings oxygen and food to every part and picks up waste. Then it returns to the right side of the heart.</li>
+        </ol>
+        <div class="eq">right side of heart → lungs → left side of heart → body → right side of heart<small>…and round again, all day and all night!</small></div>
+      </div>
+      <div class="card">
+        <h2>Arteries and veins</h2>
+        <div class="vpics" id="learnVes"></div>
+        <div class="two-col">
+          <div class="vcard a"><h3>🔴 Arteries</h3><p>Carry blood <b>away from</b> the heart to the body. They have thick, stretchy walls. You can feel the pulse in the artery in your wrist.</p></div>
+          <div class="vcard v"><h3>🔵 Veins</h3><p>Bring blood <b>back to</b> the heart. They have <b>valves</b> inside, so the blood cannot flow backwards.</p></div>
+        </div>
+        <p>Each time the heart beats, the blood vessels stretch (expand) and then relax again. This is your <b>pulse</b>.</p>
+      </div>
+      <div class="card">
+        <h2>Pulse rate and exercise</h2>
+        <p>Your <b>pulse rate</b> is the number of times your heart beats in one minute. When an adult is resting, it is about <b>70</b> beats a minute (children's hearts often beat a little faster).</p>
+        <p>When you <b>exercise</b>, your muscles use more energy, so they need more oxygen and food. Your heart beats faster to bring them. In a race it may beat more than <b>twice</b> as fast as when you rest. When you stop, it slowly goes back to its resting rate.</p>
+      </div>
+      <div class="card">
+        <h2>Try it yourself</h2>
+        <ul>
+          <li><b>Hear your heart:</b> push a plastic funnel into one end of a soft hose to make a stethoscope. Hold the funnel on your chest and listen at the other end.</li>
+          <li><b>Find your pulse:</b> put two fingers of one hand on the inside of the other wrist, just below the thumb. Press gently and move your fingers until you feel the beat.</li>
+          <li><b>Pulse rate:</b> count the beats for one minute. Jog on the spot for two minutes and count again. Write both numbers in a table. How long does it take to get back to normal?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Key words</h2>
+        <div class="kw">
+          <div><b>circulatory system</b>the heart, blood, arteries and veins</div>
+          <div><b>pump</b>pushes something along; the heart pumps blood</div>
+          <div><b>atrium (two atria)</b>a top chamber of the heart: blood comes in here</div>
+          <div><b>ventricle</b>a bottom chamber: it pumps blood out</div>
+          <div><b>valve</b>a one-way door that stops blood flowing back</div>
+          <div><b>artery</b>carries blood away from the heart</div>
+          <div><b>vein</b>brings blood back to the heart</div>
+          <div><b>oxygen</b>the gas our body needs, taken in by the lungs</div>
+          <div><b>carbon dioxide</b>a waste gas that we breathe out</div>
+          <div><b>waste</b>things the body must get rid of</div>
+          <div><b>pulse</b>the beat you feel as blood is pumped through an artery</div>
+          <div><b>exercise</b>moving your body: running, swimming, playing football</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="bar">
+      <button type="button" class="back" id="backBtn">← Missions</button>
+      <h2 id="mTitle"></h2>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='dch-circulation-station';
+var best={};
+try{best=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){best={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(best));}catch(e){}}
+
+/* ---------- sound: recorded Kokoro clips (af_bella) only, never a robot voice ----------
+   One shared <audio> element. Phones (iPhone and iPad Safari above all) only play sound that
+   starts from a tap; an element that has played once from a tap may play again later. The first
+   tap anywhere unlocks it, and the sound-effect engine too. */
+var soundOn=true;try{soundOn=localStorage.getItem(KEY+'-sound')!=='off';}catch(e){}
+var AC=null,player=null,tok=0;
+function getPlayer(){if(!player){player=new Audio();player.preload='auto';}return player;}
+function getAC(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}return AC;}
+function unlock(){
+  document.removeEventListener('pointerdown',unlock,true);document.removeEventListener('keydown',unlock,true);document.removeEventListener('touchend',unlock,true);
+  getAC();
+  var p=getPlayer(),t0=tok;
+  if(p.src)return;
+  try{p.muted=true;p.src='audio/ok1.mp3';var r=p.play();
+    var fin=function(){if(tok===t0){try{p.pause();}catch(e){}}p.muted=false;};
+    if(r&&r.then)r.then(fin,function(){p.muted=false;});else fin();}catch(e){p.muted=false;}
+}
+document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);document.addEventListener('touchend',unlock,true);
+function tone(f,d,type,v,slide){if(!soundOn)return;try{var ac=getAC();if(!ac)return;var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type||'triangle';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v||.07,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);}catch(e){}}
+var sfx={
+  tap:function(){tone(520,.06,'sine',.05);},
+  good:function(){tone(660,.12);setTimeout(function(){tone(990,.2);},100);},
+  bad:function(){tone(220,.22,'sawtooth',.04,150);},
+  thump:function(){tone(150,.12,'sine',.16,70);},
+  whoosh:function(){tone(300,.35,'sine',.04,700);},
+  fanfare:function(){[523,659,784,1047].forEach(function(f,k){setTimeout(function(){tone(f,.22,'triangle',.07);},k*130);});}
+};
+/* The heartbeat, made in code: a low, soft cartoon "bum-bum". Each "bum" is one round note that
+   starts gently and dips in pitch, like a big soft drum. gap: seconds between the two. */
+var HEART=null;
+function heartSound(ac,from,to,len,fade){
+  var n=Math.floor(ac.sampleRate*len),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0),turn=0,top=0,i;
+  for(i=0;i<n;i++){
+    var s=i/ac.sampleRate,rise=s<.022?.5-.5*Math.cos(Math.PI*s/.022):1,tail=Math.min(1,(len-s)/.06);
+    turn+=6.2832*(to+(from-to)*Math.exp(-s/.05))/ac.sampleRate;
+    d[i]=(Math.sin(turn)+.38*Math.sin(2*turn)+.13*Math.sin(3*turn))*rise*Math.exp(-s/fade)*tail;top=Math.max(top,Math.abs(d[i]));
+  }
+  for(i=0;i<n;i++)d[i]/=top;
+  return b;
+}
+function heartbeat(vol,gap){
+  if(!soundOn||!AC||AC.state!=='running')return false;
+  if(player&&!player.paused&&!player.ended&&!player.muted)vol*=.35; /* quieter while Bella speaks */
+  try{
+    HEART=HEART||[heartSound(AC,128,70,.34,.1),heartSound(AC,108,58,.38,.11)];
+    HEART.forEach(function(b,k){var s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=vol*(k?.8:1);s.connect(g);g.connect(AC.destination);s.start(AC.currentTime+k*gap);});
+  }catch(e){return false;}
+  return true;
+}
+function say(id){
+  var my=++tok,p=getPlayer();
+  try{p.pause();}catch(e){}
+  if(!soundOn||!id)return;
+  try{p.muted=false;p.src='audio/'+id+'.mp3';var r=p.play();if(r&&r.catch)r.catch(function(){});}catch(e){}
+  return my;
+}
+function setSound(on){soundOn=on;try{localStorage.setItem(KEY+'-sound',on?'on':'off');}catch(e){}
+  var b=document.getElementById('snd');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'🔊 Sound on':'🔇 Sound off';if(!on)say(null);}
+
+function $(s,r){return (r||document).querySelector(s);}
+function h(tag,attrs,html){var el=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='cls')el.className=attrs[k];else el.setAttribute(k,attrs[k]);}if(html!=null)el.innerHTML=html;return el;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+/* timers that belong to the current step; cleared when the step changes */
+var TIMERS=[];
+function later(fn,ms){var t=setTimeout(fn,ms);TIMERS.push(t);return t;}
+function clearTimers(){TIMERS.forEach(clearTimeout);TIMERS=[];if(rafId)cancelAnimationFrame(rafId);rafId=0;}
+var rafId=0;
+
+/* ------------------------------------------------------------------ */
+/* Mission runner: each mission is a list of steps. A step renders into
+   the stage and calls done(true) when solved before the answer is shown
+   (a star) or done(false) after the answer was revealed (no star).     */
+var MAXTRIES=3,cur=null;
+function startMission(m){
+  cur={m:m,i:0,results:[]};
+  $('#home').hidden=true;$('#play').hidden=false;
+  $('#mTitle').textContent=m.icon+' '+m.title;
+  nextStep();window.scrollTo(0,0);
+}
+function drawDots(){
+  var d=$('#dots');d.innerHTML='';
+  cur.m.steps.forEach(function(_,k){var i=h('i');if(k<cur.results.length)i.className=cur.results[k]?'done':'miss';else if(k===cur.i)i.className='now';d.appendChild(i);});
+}
+function nextStep(){
+  clearTimers();drawDots();
+  var st=$('#stage');st.innerHTML='';
+  if(cur.i>=cur.m.steps.length){finish();return;}
+  cur.m.steps[cur.i](st,function(ok){cur.results.push(ok);cur.i++;drawDots();});
+}
+function finish(){
+  var got=cur.results.filter(Boolean).length,max=cur.m.steps.length;
+  best[cur.m.id]=Math.max(best[cur.m.id]||0,got);save();renderTotal();
+  var st=$('#stage');
+  var msg=got===max?'Perfect! You are a heart expert!':got>=max/2?'Well done! Try again for every star.':'Good try! Read the Learn page and play again.';
+  sfx.fanfare();later(function(){say(got===max?'done_perfect':got>=max/2?'done_good':'done_try');},500);
+  st.innerHTML='<div class="done-box"><div class="big">'+(got===max?'🏆':'🫀')+'</div><h3>'+got+' of '+max+' ⭐</h3><p>'+msg+'</p></div>';
+  var a=h('div',{cls:'actions'});a.style.justifyContent='center';
+  var again=h('button',{type:'button',cls:'btn'},'Play again');again.onclick=function(){startMission(cur.m);};
+  var home=h('button',{type:'button',cls:'btn ghost'},'All missions');home.onclick=goHome;
+  a.appendChild(again);a.appendChild(home);st.appendChild(a);
+}
+function goHome(){clearTimers();say(null);$('#play').hidden=true;$('#home').hidden=false;renderMissions();window.scrollTo(0,0);}
+$('#backBtn').onclick=goHome;
+
+function feedback(st,kind,title,text,clip){
+  if(clip===false){if(kind==='bad')sfx.bad();}
+  else if(kind==='ok'){sfx.good();say(clip||['ok1','ok2','ok3'][Math.floor(Math.random()*3)]);}
+  else if(kind==='bad'){sfx.bad();say(clip||'try');}
+  else say(clip||'answer');
+  var fb=$('.fb',st);if(!fb){fb=h('div',{cls:'fb'});st.appendChild(fb);}
+  fb.className='fb show '+kind;fb.innerHTML=title+(text?'<p>'+text+'</p>':'');
+  return fb;
+}
+function nextButton(st,done,ok){
+  var a=h('div',{cls:'actions'});
+  var b=h('button',{type:'button',cls:'btn'},cur.i+1>=cur.m.steps.length?'See my stars ▶':'Next ▶');
+  b.onclick=function(){nextStep();};
+  a.appendChild(b);st.appendChild(a);done(ok);b.focus({preventScroll:true});
+}
+function qline(st,html,clip){
+  var p=h('p',{cls:'q'+(clip?' has-listen':'')});
+  if(clip){var b=h('button',{type:'button',cls:'listen','aria-label':'Listen to the question'},'🔊');b.onclick=function(){say(clip);};p.appendChild(b);}
+  p.appendChild(h('span',null,html));st.appendChild(p);say(clip);return p;
+}
+
+/* ------------------------------------------------------------------ */
+/* Generic step: multiple choice (one answer, or several with multi)   */
+function choice(o){
+  return function(st,done){
+    if(o.q)qline(st,o.q,o.say);
+    if(o.sub)st.appendChild(h('p',{cls:'sub'},o.sub));
+    var wrong=0,opts=o.keep?o.opts.map(function(x,k){return [x,k];}):shuffle(o.opts.map(function(x,k){return [x,k];}));
+    var box=h('div',{cls:'opts'+(o.two?' two':'')}),picked={},btns=[];
+    opts.forEach(function(p){
+      var b=h('button',{type:'button',cls:'opt','aria-pressed':'false'},(p[0].e?'<span class="e">'+p[0].e+'</span>':'')+'<span>'+p[0].t+'</span>');
+      b.dataset.k=p[1];btns.push(b);
+      b.onclick=function(){
+        if(box.dataset.locked)return;sfx.tap();
+        if(o.multi){picked[p[1]]=!picked[p[1]];b.setAttribute('aria-pressed',picked[p[1]]?'true':'false');check.disabled=!Object.keys(picked).some(function(k){return picked[k];});}
+        else grade([p[1]]);
+      };
+      box.appendChild(b);
+    });
+    st.appendChild(box);
+    var acts=h('div',{cls:'actions'}),check=h('button',{type:'button',cls:'btn',disabled:''},'Check');
+    if(o.multi){acts.appendChild(check);st.appendChild(acts);check.onclick=function(){grade(Object.keys(picked).filter(function(k){return picked[k];}).map(Number));};}
+    var right=o.multi?o.right:[o.right];
+    function grade(sel){
+      var ok=sel.length===right.length&&sel.every(function(k){return right.indexOf(k)>=0;});
+      btns.forEach(function(b){b.classList.remove('wrong');});
+      if(ok){
+        box.dataset.locked=1;
+        btns.forEach(function(b){if(right.indexOf(+b.dataset.k)>=0)b.classList.add('right');});
+        if(o.multi)acts.remove();
+        feedback(st,'ok','✓ Correct!',o.why);nextButton(st,done,true);return;
+      }
+      if(o.multi&&sel.length!==right.length){feedback(st,'bad','Choose '+right.length+' answers, then press Check.','','choose_more');return;}
+      wrong++;
+      sel.forEach(function(k){btns.forEach(function(b){if(+b.dataset.k===k&&right.indexOf(k)<0)b.classList.add('wrong');});});
+      if(wrong>=MAXTRIES){
+        box.dataset.locked=1;
+        btns.forEach(function(b){if(right.indexOf(+b.dataset.k)>=0)b.classList.add('right');});
+        if(o.multi)acts.remove();
+        feedback(st,'info','Here is the answer.',o.why);nextButton(st,done,false);return;
+      }
+      feedback(st,'bad','Not quite. Try again!',o.hint||'');
+    }
+  };
+}
+
+/* Generic step: put sentences in order by tapping them */
+function order(o){
+  return function(st,done){
+    qline(st,o.q,o.say);
+    if(o.sub)st.appendChild(h('p',{cls:'sub'},o.sub));
+    var n=o.items.length,placed=[],wrong=0;
+    var slots=h('div',{cls:'slots'}),pool=h('div',{cls:'chips'}),slotEls=[],chipEls=[];
+    for(var k=0;k<n;k++){
+      var s=h('button',{type:'button',cls:'slot','aria-label':'Place '+(k+1)});
+      (function(k){s.onclick=function(){if(slots.dataset.locked)return;if(placed[k]!=null){chipEls[placed[k]].classList.remove('used');chipEls[placed[k]].disabled=false;placed[k]=null;draw();}};})(k);
+      slotEls.push(s);slots.appendChild(s);
+    }
+    shuffle(o.items.map(function(x,k){return k;})).forEach(function(k){
+      var c=h('button',{type:'button',cls:'chip'},o.items[k]);
+      c.onclick=function(){if(slots.dataset.locked)return;sfx.tap();var free=-1;for(var j=0;j<n;j++){if(placed[j]==null){free=j;break;}}if(free<0)return;placed[free]=k;c.classList.add('used');c.disabled=true;draw();};
+      chipEls[k]=c;pool.appendChild(c);
+    });
+    st.appendChild(slots);st.appendChild(pool);
+    var acts=h('div',{cls:'actions'}),check=h('button',{type:'button',cls:'btn',disabled:''},'Check'),clear=h('button',{type:'button',cls:'btn ghost'},'Clear');
+    acts.appendChild(check);acts.appendChild(clear);st.appendChild(acts);
+    clear.onclick=function(){if(slots.dataset.locked)return;placed=[];chipEls.forEach(function(c){c.classList.remove('used');c.disabled=false;});draw();};
+    function draw(){
+      slotEls.forEach(function(s,k){s.classList.remove('right','wrong');var it=placed[k]!=null?o.items[placed[k]]:null;s.classList.toggle('filled',!!it);s.innerHTML='<span class="n">'+(k+1)+'</span>'+(it||'<span style="color:var(--muted);font-weight:600">tap a sentence below</span>');});
+      var full=true;for(var j=0;j<n;j++)if(placed[j]==null)full=false;check.disabled=!full;
+    }
+    check.onclick=function(){
+      var ok=true;slotEls.forEach(function(s,k){var good=placed[k]===k;s.classList.add(good?'right':'wrong');if(!good)ok=false;});
+      if(ok){slots.dataset.locked=1;acts.remove();pool.remove();feedback(st,'ok','✓ Correct!',o.why);nextButton(st,done,true);return;}
+      wrong++;
+      if(wrong>=MAXTRIES){
+        slots.dataset.locked=1;acts.remove();pool.remove();placed=o.items.map(function(_,k){return k;});draw();slotEls.forEach(function(s){s.classList.add('right');});
+        feedback(st,'info','Here is the right order.',o.why);nextButton(st,done,false);return;
+      }
+      feedback(st,'bad','Not quite. The red ones are in the wrong place.',o.hint||'Tap a red sentence to take it out, then try again.');
+    };
+    draw();
+  };
+}
+
+/* Generic step: sort each item into one of two groups */
+function sort(o){
+  return function(st,done){
+    qline(st,o.q,o.say);
+    if(o.pre)o.pre(st);
+    if(o.sub)st.appendChild(h('p',{cls:'sub'},o.sub));
+    var wrong=0,picked={},rows=[];
+    var g=h('div',{cls:'sortgrid'});
+    shuffle(o.items).forEach(function(it){
+      var row=h('div',{cls:'sortrow'});row.appendChild(h('div',{cls:'name'},it.t));
+      var seg=h('div',{cls:'seg',role:'group','aria-label':it.t});
+      o.groups.forEach(function(gr,gi){var b=h('button',{type:'button',cls:o.cls?o.cls[gi]:'','aria-pressed':'false'},gr);b.onclick=function(){if(g.dataset.locked)return;sfx.tap();picked[it.t]=gi;[].forEach.call(seg.children,function(x,xi){x.setAttribute('aria-pressed',xi===gi?'true':'false');});row.classList.remove('right','wrong');check.disabled=Object.keys(picked).length<o.items.length;};seg.appendChild(b);});
+      row.appendChild(seg);rows.push([row,it,seg]);g.appendChild(row);
+    });
+    st.appendChild(g);
+    var acts=h('div',{cls:'actions'}),check=h('button',{type:'button',cls:'btn',disabled:''},'Check');acts.appendChild(check);st.appendChild(acts);
+    check.onclick=function(){
+      var ok=true;rows.forEach(function(r){var good=picked[r[1].t]===r[1].g;r[0].classList.remove('right','wrong');r[0].classList.add(good?'right':'wrong');if(!good)ok=false;});
+      if(ok){g.dataset.locked=1;acts.remove();feedback(st,'ok','✓ All sorted!',o.why);nextButton(st,done,true);return;}
+      wrong++;
+      if(wrong>=MAXTRIES){g.dataset.locked=1;acts.remove();rows.forEach(function(r){[].forEach.call(r[2].children,function(x,xi){x.setAttribute('aria-pressed',xi===r[1].g?'true':'false');});r[0].classList.remove('wrong');r[0].classList.add('right');});feedback(st,'info','Here are the answers.',o.why);nextButton(st,done,false);return;}
+      feedback(st,'bad','Some are in the wrong group (red). Try again!',o.hint);
+    };
+  };
+}
+
+/* Generic step: fill the gaps from a word bank */
+function gaps(o){
+  return function(st,done){
+    qline(st,o.q,o.say);
+    st.appendChild(h('p',{cls:'sub'},'Tap a gap, then tap a word. Tap a filled gap to empty it.'));
+    var wrong=0,parts=o.text.split(/\[(.+?)\]/),answers=[],gapEls=[],fill=[],sel=0;
+    var p=h('p',{cls:'passage'});
+    parts.forEach(function(part,k){
+      if(k%2===0){p.appendChild(document.createTextNode(part));return;}
+      var gi=answers.length;answers.push(part);
+      var b=h('button',{type:'button',cls:'gap','aria-label':'Gap '+(gi+1)},'&nbsp;');
+      b.onclick=function(){if(p.dataset.locked)return;if(fill[gi]!=null){fill[gi]=null;}sel=gi;draw();};
+      gapEls.push(b);p.appendChild(b);
+    });
+    st.appendChild(p);
+    var bank=h('div',{cls:'chips'}),words=shuffle(answers.concat(o.extra||[]));
+    var wordEls=words.map(function(w,wi){var c=h('button',{type:'button',cls:'chip'},w);c.onclick=function(){if(p.dataset.locked||c.classList.contains('used'))return;sfx.tap();fill[sel]=w;var nx=-1;for(var j=1;j<=answers.length;j++){var q=(sel+j)%answers.length;if(fill[q]==null){nx=q;break;}}if(nx>=0)sel=nx;draw();};bank.appendChild(c);return c;});
+    st.appendChild(bank);
+    var acts=h('div',{cls:'actions'}),check=h('button',{type:'button',cls:'btn',disabled:''},'Check');acts.appendChild(check);st.appendChild(acts);
+    function draw(){
+      gapEls.forEach(function(g,k){g.innerHTML=fill[k]||'&nbsp;';g.classList.toggle('sel',k===sel&&!p.dataset.locked);g.classList.remove('right','wrong');});
+      var counts={};fill.forEach(function(w){if(w)counts[w]=(counts[w]||0)+1;});
+      var seen={};wordEls.forEach(function(c,k){var w=words[k];seen[w]=(seen[w]||0)+1;c.classList.toggle('used',seen[w]<=(counts[w]||0));});
+      var full=true;for(var j=0;j<answers.length;j++)if(!fill[j])full=false;check.disabled=!full;
+    }
+    check.onclick=function(){
+      var ok=true;gapEls.forEach(function(g,k){var good=fill[k]===answers[k];g.classList.add(good?'right':'wrong');if(!good)ok=false;});
+      if(ok){p.dataset.locked=1;acts.remove();bank.remove();draw();gapEls.forEach(function(g){g.classList.add('right');});feedback(st,'ok','✓ Correct!',o.why);nextButton(st,done,true);return;}
+      wrong++;
+      if(wrong>=MAXTRIES){p.dataset.locked=1;acts.remove();bank.remove();fill=answers.slice();draw();gapEls.forEach(function(g){g.classList.add('right');});feedback(st,'info','Here are the answers.',o.why);nextButton(st,done,false);return;}
+      feedback(st,'bad','Some words are in the wrong gap (red). Tap them to change them.',o.hint);
+    };
+    draw();
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* ---------- Book-style drawings, made in code: shaded like the textbook pictures ----------
+   Each drawing gets its own id prefix, so the same picture can be on the page twice. */
+var artN=0;
+function tube(d,w,base,dark,light,dx,dy){
+  return '<path d="'+d+'" fill="none" stroke="'+dark+'" stroke-width="'+(w+4)+'" stroke-linecap="round"/>'+
+    '<path d="'+d+'" fill="none" stroke="'+base+'" stroke-width="'+w+'" stroke-linecap="round"/>'+
+    '<path d="'+d+'" fill="none" stroke="'+light+'" stroke-width="'+(w*.28).toFixed(1)+'" stroke-linecap="round" opacity=".55" transform="translate('+dx+' '+dy+')"/>';
+}
+var BLUE=['#4A86D0','#1E4C8F','#A8D0F7'],RED=['#D8463B','#8A1C14','#FFB0A6'];
+function vt(d,w,c,dx,dy){return tube(d,w,c[0],c[1],c[2],dx==null?-w*.2:dx,dy||0);}
+function cap(x,y,rx,ry,c){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c[1]+'" stroke="'+c[0]+'" stroke-width="3"/>';}
+function grads(p){
+  return '<radialGradient id="'+p+'m" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#F49A80"/><stop offset=".45" stop-color="#D65A42"/><stop offset="1" stop-color="#84271B"/></radialGradient>'+
+    '<radialGradient id="'+p+'c" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FCEFCB"/><stop offset=".6" stop-color="#F2D59C"/><stop offset="1" stop-color="#D9AE6A"/></radialGradient>'+
+    '<radialGradient id="'+p+'b" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#B5DAF8"/><stop offset=".55" stop-color="#4F8FD5"/><stop offset="1" stop-color="#1D4A8C"/></radialGradient>'+
+    '<radialGradient id="'+p+'r" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFB8AE"/><stop offset=".55" stop-color="#DE4A3D"/><stop offset="1" stop-color="#8C1C15"/></radialGradient>'+
+    '<radialGradient id="'+p+'h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+    '<filter id="'+p+'s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".25"/></filter>';
+}
+
+/* The cut-open heart (like the book's labelled diagram). It faces you, so its right side is on
+   the left of the picture. Chamber classes (ra, la, rv, lv), valves and flow arrows are used by
+   the Double Pump animation. */
+function heartSVG(){
+  var p='hc'+(++artN)+'-';
+  var body='M110,150 C80,165 62,215 72,262 C84,318 170,368 255,392 C300,365 352,312 356,250 C360,200 345,160 310,148 C285,140 262,150 240,150 C215,150 200,145 175,145 C150,145 130,142 110,150 Z';
+  var s='<svg class="hs" viewBox="0 -30 400 460" role="img" aria-label="A heart cut open to show its four chambers"><defs>'+grads(p)+
+    '<marker id="'+p+'a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fff"/></marker></defs>';
+  /* vessels behind the heart */
+  s+=vt('M92,250 V392',30,BLUE)+cap(92,392,15,6,BLUE);
+  s+=vt('M70,118 H330',22,BLUE,0,-5)+cap(70,118,5,11,BLUE)+cap(330,118,5,11,BLUE);
+  s+=vt('M318,70 V175',28,RED);
+  s+=vt('M392,172 H322',18,RED,0,-4)+vt('M392,205 H322',18,RED,0,-4)+cap(392,172,4,9,RED)+cap(392,205,4,9,RED);
+  s+=vt('M200,215 C200,170 200,140 200,118',32,BLUE);
+  s+=vt('M252,44 V8',12,RED)+vt('M278,34 V2',12,RED)+vt('M302,42 V10',12,RED)+cap(252,8,6,3,RED)+cap(278,2,6,3,RED)+cap(302,10,6,3,RED);
+  s+=vt('M234,215 C234,150 228,90 240,62 C255,30 300,30 318,70',34,RED);
+  s+=vt('M122,160 V14',34,BLUE)+cap(122,14,17,6,BLUE);
+  /* heart muscle and the cut surface */
+  s+='<path d="'+body+'" fill="url(#'+p+'m)" stroke="#6E2016" stroke-width="2" filter="url(#'+p+'s)"/>';
+  s+='<path d="'+body+'" transform="translate(215 268) scale(.9) translate(-215 -268)" fill="url(#'+p+'c)" stroke="#C98F55" stroke-width="1.5"/>';
+  /* muscle fibres on the cut surface */
+  s+='<g fill="none" stroke="#D2A061" stroke-width="1.4" opacity=".55"><path d="M90,250 C110,300 170,345 240,372"/><path d="M226,250 C230,300 236,340 250,375"/><path d="M340,240 C336,300 300,340 262,368"/><path d="M212,250 C214,290 222,330 236,360"/><path d="M95,232 C90,215 92,195 100,180"/></g>';
+  /* passages up to the big vessels */
+  s+='<path d="M108,140 L136,140 L140,172 L106,172 Z" fill="url(#'+p+'b)"/>';
+  s+='<path d="M187,148 L211,148 L212,246 L186,246 Z" fill="url(#'+p+'b)"/>';
+  s+='<path d="M222,148 L246,148 L254,252 L238,252 Z" fill="url(#'+p+'r)"/>';
+  s+='<path d="M345,163 H322 V181 H350 Z" fill="url(#'+p+'r)"/><path d="M356,196 H312 V213 H357 Z" fill="url(#'+p+'r)"/>';
+  /* the four chambers */
+  s+='<path class="ch ra" d="M98,178 C104,156 150,152 168,168 C182,184 176,214 160,224 C134,234 104,226 98,205 Z" fill="url(#'+p+'b)" stroke="#1B3F7A" stroke-width="2"/>';
+  s+='<path class="ch la" d="M250,170 C262,154 316,152 330,170 C340,186 334,208 314,214 C290,220 258,212 250,196 Z" fill="url(#'+p+'r)" stroke="#6B1A12" stroke-width="2"/>';
+  s+='<path class="ch rv" d="M106,246 C130,236 180,236 200,246 C206,280 210,318 216,342 C176,326 128,298 110,272 Z" fill="url(#'+p+'b)" stroke="#1B3F7A" stroke-width="2"/>';
+  s+='<path class="ch lv" d="M246,252 C270,242 312,244 324,258 C326,292 296,326 258,346 C248,316 242,282 246,252 Z" fill="url(#'+p+'r)" stroke="#6B1A12" stroke-width="2"/>';
+  /* shine on the blood */
+  s+='<ellipse cx="124" cy="182" rx="18" ry="9" fill="url(#'+p+'h)"/><ellipse cx="280" cy="176" rx="18" ry="8" fill="url(#'+p+'h)"/><ellipse cx="146" cy="258" rx="20" ry="8" fill="url(#'+p+'h)"/><ellipse cx="272" cy="266" rx="16" ry="8" fill="url(#'+p+'h)"/>';
+  /* valves with their thin cords */
+  s+='<g stroke="#F7EBD0" stroke-width="1.5" opacity=".9"><path d="M132,250 L140,292"/><path d="M156,252 L162,300"/><path d="M276,244 L280,292"/><path d="M298,246 L300,288"/></g>';
+  s+='<path class="valve" d="M118,228 L132,252 L142,230 Z" fill="#FBF3E0" stroke="#B88A55" stroke-width="1.2"/><path class="valve" d="M146,230 L156,254 L170,228 Z" fill="#FBF3E0" stroke="#B88A55" stroke-width="1.2"/>';
+  s+='<path class="valve" d="M262,220 L276,246 L284,222 Z" fill="#FBF3E0" stroke="#B88A55" stroke-width="1.2"/><path class="valve" d="M288,222 L298,248 L310,220 Z" fill="#FBF3E0" stroke="#B88A55" stroke-width="1.2"/>';
+  /* flow arrows for the pump animation */
+  ['M122,40 V125','M385,190 H338'].forEach(function(d){s+='<path class="flow fin" marker-end="url(#'+p+'a)" d="'+d+'"/>';});
+  ['M199,215 V128','M235,215 V80'].forEach(function(d){s+='<path class="flow fout" marker-end="url(#'+p+'a)" d="'+d+'"/>';});
+  /* labels for the vessels */
+  s+='<text class="lbl" x="122" y="-14" text-anchor="middle">from body</text><text class="lbl" x="40" y="98" text-anchor="middle">to lungs</text>'+
+     '<text class="lbl" x="372" y="80" text-anchor="middle">to<tspan x="372" dy="15">lungs</tspan></text><text class="lbl" x="277" y="-16" text-anchor="middle">to body</text>'+
+     '<text class="lbl" x="370" y="138" text-anchor="middle">from<tspan x="370" dy="15">lungs</tspan></text><text class="lbl" x="92" y="416" text-anchor="middle">from body</text>';
+  return s+'</svg>';
+}
+
+/* The outside of the heart (like the book's first picture) */
+function heartOut(cls){
+  var p='ho'+(++artN)+'-';
+  var body='M80,130 C55,150 45,210 70,250 C100,300 160,325 200,335 C230,305 265,255 268,200 C272,150 245,118 210,118 C180,118 165,128 150,125 C125,120 100,118 80,130 Z';
+  var s='<svg class="'+(cls||'ho')+'" viewBox="20 0 270 345" role="img" aria-label="The outside of a human heart"><defs>'+grads(p)+'</defs>';
+  s+=vt('M96,130 V22',30,BLUE)+cap(96,22,15,5,BLUE);
+  s+=vt('M150,140 C150,80 150,50 176,34 C202,20 232,28 244,62 V128',30,RED);
+  s+=vt('M168,40 V8',10,RED)+vt('M190,30 V4',10,RED)+vt('M212,32 V8',10,RED)+cap(168,8,5,2.5,RED)+cap(190,4,5,2.5,RED)+cap(212,8,5,2.5,RED);
+  s+=vt('M182,150 C186,108 206,92 250,92',28,['#5E7FC8','#26407E','#B9CCF2'],0,-5)+cap(250,92,5,13,['#5E7FC8','#26407E']);
+  s+='<path d="'+body+'" fill="url(#'+p+'m)" stroke="#6E2016" stroke-width="2" filter="url(#'+p+'s)"/>';
+  s+='<ellipse cx="80" cy="155" rx="28" ry="32" fill="#C9503A" stroke="#7A2418" stroke-width="1.5"/>';
+  s+='<path d="M222,128 C246,122 262,136 252,150 C240,158 226,150 222,128 Z" fill="#B84634" stroke="#7A2418" stroke-width="1.5"/>';
+  /* fat and blood vessels on the surface */
+  s+='<g fill="none" stroke-linecap="round"><path d="M72,178 C120,190 200,186 262,168" stroke="#F2D37A" stroke-width="9" opacity=".85"/>'+
+     '<path d="M176,140 C180,200 186,270 205,330" stroke="#F2D37A" stroke-width="9" opacity=".85"/>'+
+     '<path d="M72,178 C120,190 200,186 262,168" stroke="#B3261E" stroke-width="3"/>'+
+     '<path d="M176,140 C180,200 186,270 205,330" stroke="#B3261E" stroke-width="3"/>'+
+     '<path d="M180,190 C200,205 222,220 236,250 M182,230 C160,250 130,262 112,268 M186,270 C206,282 220,290 228,300 M120,186 C112,215 104,240 96,250" stroke="#B3261E" stroke-width="2"/>'+
+     '<path d="M168,142 C170,200 176,270 194,326 M100,182 C120,200 130,230 132,262" stroke="#3F6FB5" stroke-width="2.4"/></g>';
+  s+='<ellipse cx="130" cy="200" rx="40" ry="26" fill="url(#'+p+'h)" transform="rotate(-25 130 200)"/>';
+  return s+'</svg>';
+}
+
+/* An artery and a vein cut open (like the book's tube pictures) */
+function vesselSVG(kind){
+  var p='vs'+(++artN)+'-',a=kind==='artery';
+  var wall=a?['#E8907A','#B5503F','#7E2A1E']:['#D99484','#A8604F','#6E3428'],thick=a?13:6;
+  var s='<svg viewBox="0 0 340 150" role="img" aria-label="'+(a?'An artery cut open: a thick, stretchy wall':'A vein cut open, with a valve inside')+'"><defs>'+
+    '<linearGradient id="'+p+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+wall[2]+'"/><stop offset=".25" stop-color="'+wall[0]+'"/><stop offset=".6" stop-color="'+wall[1]+'"/><stop offset="1" stop-color="'+wall[2]+'"/></linearGradient>'+
+    '<linearGradient id="'+p+'l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(a?'#6E1410':'#2A3F78')+'"/><stop offset="1" stop-color="'+(a?'#C0392B':'#5677B8')+'"/></linearGradient>'+
+    '<filter id="'+p+'s"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-opacity=".22"/></filter>'+
+    '<marker id="'+p+'ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fff"/></marker></defs>';
+  /* tube body */
+  s+='<g class="bulge">';
+  s+='<path d="M40,30 H300 A16,45 0 0 1 300,120 H40 Z" fill="url(#'+p+'w)" filter="url(#'+p+'s)"/>';
+  /* cut window along the top shows the inside */
+  s+='<path d="M95,34 C140,28 220,28 262,34 L262,'+(75)+' C220,70 140,70 95,75 Z" fill="url(#'+p+'l)"/>';
+  s+='<path d="M95,34 C140,28 220,28 262,34" fill="none" stroke="'+wall[0]+'" stroke-width="'+(thick*.6)+'"/>';
+  s+='<path d="M95,34 L95,75 M262,34 L262,75" stroke="'+(a?'#F6D6B8':wall[0])+'" stroke-width="'+(thick*.55)+'"/>';
+  /* open end: the wall ring and the hole */
+  s+='<ellipse cx="40" cy="75" rx="18" ry="45" fill="'+(a?'#F6D6B8':wall[0])+'" stroke="'+wall[2]+'" stroke-width="2"/>';
+  s+='<ellipse cx="42" cy="75" rx="'+(18-thick*.6)+'" ry="'+(45-thick)+'" fill="url(#'+p+'l)"/>';
+  if(!a){ /* valve flaps inside the vein, pointing the way the blood flows (towards the heart) */
+    s+='<path d="M146,35 C168,37 190,43 204,50 C188,55 164,51 146,45 Z" fill="#F1C9B8" stroke="#8C4A3A" stroke-width="1.3"/>'+
+       '<path d="M146,74 C168,72 190,66 204,59 C188,54 164,58 146,64 Z" fill="#E8B6A3" stroke="#8C4A3A" stroke-width="1.3"/>';
+  }
+  s+='<path d="M160,97 H196" stroke="#fff" stroke-width="3" opacity=".85" marker-end="url(#'+p+'ar)"/>';
+  s+='<path d="M60,45 H290" stroke="#fff" stroke-width="5" opacity=".18" stroke-linecap="round"/></g>';
+  s+='<text x="'+(a?178:178)+'" y="142" text-anchor="middle" class="vl">'+(a?'artery: thick, stretchy wall':'vein: thinner wall, with a valve')+'</text>';
+  return s+'</svg>';
+}
+
+/* The body map for the Blood Drop Journey (like the book's circulation diagram) */
+function mapArt(){
+  var p='bm'+(++artN)+'-';
+  var s='<defs>'+grads(p)+
+    '<radialGradient id="'+p+'lu" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#F9C6C2"/><stop offset=".6" stop-color="#E68C8A"/><stop offset="1" stop-color="#B25555"/></radialGradient>'+
+    '<radialGradient id="'+p+'br" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FBD3D6"/><stop offset=".7" stop-color="#EBA0A8"/><stop offset="1" stop-color="#C0707C"/></radialGradient>'+
+    '<radialGradient id="'+p+'lv" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#C9785A"/><stop offset="1" stop-color="#6E2E1E"/></radialGradient>'+
+    '<radialGradient id="'+p+'k" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#E38A74"/><stop offset="1" stop-color="#8A2E22"/></radialGradient>'+
+    '<radialGradient id="'+p+'sk" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FCEDE3"/><stop offset="1" stop-color="#EFD2C2"/></radialGradient>'+
+    '<pattern id="'+p+'dt" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#B25555" opacity=".45"/><circle cx="6" cy="6" r="1" fill="#fff" opacity=".35"/></pattern></defs>';
+  /* body outline */
+  s+='<g fill="url(#'+p+'sk)" stroke="#E2BBA6" stroke-width="2"><circle cx="180" cy="46" r="42"/><path d="M164,84 H196 V96 H164 Z"/>'+
+     '<path d="M112,96 C140,90 220,90 248,96 C266,104 270,130 268,170 L262,360 C262,372 250,376 240,376 H120 C110,376 98,372 98,360 L92,170 C90,130 94,104 112,96 Z"/>'+
+     '<path d="M118,360 H174 L170,456 H126 Z"/><path d="M186,360 H242 L234,456 H190 Z"/></g>';
+  /* brain */
+  s+='<ellipse cx="180" cy="42" rx="33" ry="27" fill="url(#'+p+'br)" stroke="#B0606C" stroke-width="1.5"/>'+
+     '<g fill="none" stroke="#B9707C" stroke-width="1.6" opacity=".8"><path d="M180,16 V68"/><path d="M156,30 C164,26 166,36 158,40 C152,44 160,52 166,48"/><path d="M204,30 C196,26 194,36 202,40 C208,44 200,52 194,48"/><path d="M160,58 C168,54 172,62 178,58"/><path d="M200,58 C192,54 188,62 182,58"/></g>';
+  /* lungs */
+  s+='<g stroke="#9C4848" stroke-width="1.5"><path d="M172,104 C150,100 128,120 124,150 C120,176 128,188 150,184 C166,182 174,170 174,150 Z" fill="url(#'+p+'lu)"/>'+
+     '<path d="M188,104 C210,100 232,120 236,150 C240,176 232,188 210,184 C194,182 186,170 186,150 Z" fill="url(#'+p+'lu)"/></g>'+
+     '<path d="M172,104 C150,100 128,120 124,150 C120,176 128,188 150,184 C166,182 174,170 174,150 Z M188,104 C210,100 232,120 236,150 C240,176 232,188 210,184 C194,182 186,170 186,150 Z" fill="url(#'+p+'dt)"/>'+
+     '<g fill="none" stroke="#E8D5C8" stroke-width="3" stroke-linecap="round"><path d="M180,92 V118 M180,118 C172,126 162,134 156,146 M180,118 C188,126 198,134 204,146"/></g>';
+  /* liver, gut */
+  s+='<path d="M104,258 C130,246 176,248 196,256 C188,276 150,292 110,290 C100,282 98,268 104,258 Z" fill="url(#'+p+'lv)" stroke="#5A2216" stroke-width="1.5"/>';
+  s+='<g fill="none" stroke-linecap="round"><path d="M150,300 C170,292 196,296 214,292 C230,300 222,312 204,312 C186,312 166,314 158,322 C152,332 170,338 190,334 C208,330 224,332 230,342" stroke="#A06A4C" stroke-width="13"/>'+
+     '<path d="M150,300 C170,292 196,296 214,292 C230,300 222,312 204,312 C186,312 166,314 158,322 C152,332 170,338 190,334 C208,330 224,332 230,342" stroke="#E7B58F" stroke-width="9"/></g>';
+  /* kidneys */
+  s+='<path d="M140,314 C128,316 122,334 128,346 C134,358 150,356 152,346 C146,340 146,328 152,322 C150,316 146,313 140,314 Z" fill="url(#'+p+'k)" stroke="#6E241A" stroke-width="1.5"/>'+
+     '<path d="M220,314 C232,316 238,334 232,346 C226,358 210,356 208,346 C214,340 214,328 208,322 C210,316 214,313 220,314 Z" fill="url(#'+p+'k)" stroke="#6E241A" stroke-width="1.5"/>';
+  /* leg muscles */
+  s+='<g fill="none" stroke="#E2BBA6" stroke-width="2" opacity=".9"><path d="M140,372 C134,400 138,420 146,446"/><path d="M220,372 C226,400 222,420 214,446"/></g>';
+  /* heart: blue right side, red left side, like the book */
+  s+='<g class="mh" filter="url(#'+p+'s)"><path d="M180,196 C170,190 150,192 148,210 C146,226 160,240 182,256 L180,196 Z" fill="url(#'+p+'b)" stroke="#1B3F7A" stroke-width="1.5"/>'+
+     '<path d="M180,196 C190,190 212,190 214,208 C216,226 202,242 182,256 Z" fill="url(#'+p+'r)" stroke="#6B1A12" stroke-width="1.5"/></g>';
+  return s;
+}
+
+/* ---------- Moving blood ----------
+   Blood cells and streaks of liquid run along every vessel, drawn on a see-through canvas on top of
+   the picture. Arteries surge with each heartbeat, veins flow steadily. A stream is a list of pieces
+   [path, redness at its start, redness at its end]: 1 is fresh red blood, 0 is used (blue) blood. */
+var VIEWS=[],flowOn=true,flowRaf=0,flowLast=0;
+try{flowOn=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+var probe=document.createElementNS('http://www.w3.org/2000/svg','path');
+var CELL=[];
+(function(){ /* cell colours, from used blood (0) to fresh blood (10) */
+  function mix(a,b,u){return 'rgb('+a.map(function(x,k){return Math.round(x+(b[k]-x)*u);}).join(',')+')';}
+  for(var k=0;k<=10;k++)CELL.push([mix([190,220,252],[255,176,160],k/10),mix([112,164,226],[232,92,76],k/10),mix([16,52,110],[112,16,12],k/10)]);
+})();
+function makeStream(o){
+  var pts=[],L=0,segs=[];
+  o.segs.forEach(function(g){
+    probe.setAttribute('d',g[0]);var len=probe.getTotalLength(),n=Math.max(2,Math.ceil(len/3)),line=new Path2D();
+    for(var k=0;k<=n;k++){var p=probe.getPointAtLength(len*k/n);if(k)line.lineTo(p.x,p.y);else line.moveTo(p.x,p.y);
+      pts.push([L+len*k/n,p.x,p.y,g[1]+(g[2]-g[1])*k/n]);}
+    segs.push({line:line,from:L,red:g[1],mixing:g[1]!==g[2]});L+=len;
+  });
+  var clip=null;
+  if(o.holes){clip=new Path2D();clip.rect(-100,-100,800,800);o.holes.forEach(function(d){clip.addPath(new Path2D(d));});}
+  return {o:o,pts:pts,L:L,segs:segs,clip:clip,win:o.win?new Path2D(o.win):null};
+}
+function at(s,x){ /* the point x units along a stream */
+  var p=s.pts,a=0,b=p.length-1;while(b-a>1){var m=(a+b)>>1;if(p[m][0]<=x)a=m;else b=m;}
+  var A=p[a],B=p[b],u=B[0]>A[0]?(x-A[0])/(B[0]-A[0]):0;
+  return [A[1]+(B[1]-A[1])*u,A[2]+(B[2]-A[2])*u,A[3]+(B[3]-A[3])*u,Math.atan2(B[2]-A[2],B[1]-A[1])];
+}
+/* o.box: x, y and width of the drawing (its viewBox); o.manual: the blood only moves when pushed */
+function addFlow(svg,o){
+  var c=h('canvas',{cls:'blood','aria-hidden':'true'});svg.parentNode.insertBefore(c,svg.nextSibling);
+  var v={svg:svg,c:c,o:o,streams:o.streams.map(makeStream),adv:{'in':0,out:0,art:0,vein:0},t:(o.beat||1.2)*.5,pushes:[],drawn:''};
+  v.push=function(kind,dist,ms){v.pushes.push({k:kind,d:dist,ms:ms,t:0});};
+  VIEWS.push(v);if(!flowRaf){flowLast=0;flowRaf=requestAnimationFrame(flowTick);}
+  return v;
+}
+function bell(u){return u<=0||u>=1?0:2*Math.pow(Math.sin(Math.PI*u),2);} /* one smooth push; its average is 1 */
+function flowTick(ts){
+  var dt=flowLast?Math.min(.05,(ts-flowLast)/1000):0;flowLast=ts;
+  VIEWS=VIEWS.filter(function(v){return v.svg.isConnected;});
+  var heard=null,near=1e9;
+  VIEWS.forEach(function(v){if(!v.o.sound||v.o.manual||!v.c.clientWidth)return;
+    var q=v.c.getBoundingClientRect(),mid=(q.top+q.bottom)/2;
+    if(q.bottom<40||q.top>window.innerHeight-40)return;
+    var far=Math.abs(mid-window.innerHeight/2);if(far<near){near=far;heard=v;}});
+  VIEWS.forEach(function(v){
+    if(!v.c.clientWidth)return;
+    var r=v.c.getBoundingClientRect();if(r.bottom<-60||r.top>window.innerHeight+60)return;
+    if(v.o.manual){
+      v.pushes=v.pushes.filter(function(p){var u0=p.t/p.ms;p.t+=dt*1000;var u=Math.min(1,p.t/p.ms);
+        v.adv[p.k]+=p.d*(u-u0)*bell((u+u0)/2);return u<1;});
+    }else if(flowOn)beat(v,dt,v===heard);
+    drawFlow(v);
+  });
+  flowRaf=VIEWS.length?requestAnimationFrame(flowTick):0;
+}
+function beat(v,dt,heard){
+  var T=v.o.beat||1.2,V=v.o.speed||42,S=.4,was=Math.floor(v.t/T);v.t+=dt;
+  if(heard&&Math.floor(v.t/T)>was)heartbeat(.24,.24);
+  var f=(v.t%T)/T,out=bell(f/S)/S,inn=bell((f-S)/(1-S))/(1-S);
+  v.adv.out+=V*out*dt;v.adv['in']+=V*inn*dt;v.adv.vein+=V*dt;v.adv.art+=V*(.15+.85*out)*dt;
+  if(v.o.onBeat)v.o.onBeat(f<S,bell(f/S)/2);
+}
+function drawFlow(v){
+  var c=v.c,w=c.clientWidth,H=c.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1),a=v.adv;
+  var key=[w,H,dpr,a['in'].toFixed(2),a.out.toFixed(2),a.vein.toFixed(2)].join();
+  if(key===v.drawn)return;v.drawn=key;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(H*dpr);}
+  var x=c.getContext('2d'),k=c.width/v.o.box[2];
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(k,0,0,k,-v.o.box[0]*k,-v.o.box[1]*k);
+  v.streams.forEach(function(s){
+    var o=s.o,mixed=o.kind==='mix',lag=mixed?a.art-a.vein:0,go=mixed?a.vein:a[o.kind];
+    x.save();if(s.clip)x.clip(s.clip,'evenodd');if(s.win)x.clip(s.win);
+    /* streaks of liquid */
+    x.lineCap='round';x.lineWidth=o.r*.8;x.strokeStyle='#fff';x.globalAlpha=.3;x.setLineDash([12,26]);
+    s.segs.forEach(function(g){if(g.mixing)return;x.lineDashOffset=g.from-go-lag*g.red;x.stroke(g.line);});
+    x.setLineDash([]);
+    /* blood cells */
+    for(var i=0;i<o.n;i++){
+      var d=((i+(o.shift||0))*s.L/o.n+go)%s.L;
+      if(lag)d=Math.max(0,Math.min(s.L,d+lag*at(s,d)[2]));
+      var p=at(s,d),col=CELL[Math.round(p[2]*10)];
+      x.globalAlpha=Math.max(0,Math.min(1,d/9,(s.L-d)/9));
+      x.save();x.translate(p[0],p[1]);x.rotate(p[3]);
+      x.beginPath();x.ellipse(0,0,o.r,o.r*.76,0,0,6.3);x.fillStyle=col[0];x.fill();x.lineWidth=o.r*.24;x.strokeStyle=col[2];x.stroke();
+      x.beginPath();x.ellipse(0,0,o.r*.46,o.r*.32,0,0,6.3);x.fillStyle=col[1];x.fill();
+      x.restore();
+    }
+    x.restore();
+  });
+}
+/* The button that stops and starts the blood in every picture */
+function flowButton(){
+  var b=h('button',{type:'button',cls:'flowbtn'});paintFlowButton(b);
+  b.onclick=function(){flowOn=!flowOn;[].forEach.call(document.querySelectorAll('.flowbtn'),paintFlowButton);};return b;
+}
+function paintFlowButton(b){b.textContent=flowOn?'⏸':'▶ Move the blood';b.setAttribute('aria-label',flowOn?'Stop the blood and the heartbeat':'Move the blood');}
+
+/* where the blood runs in the cut-open heart */
+var AORTA='M280,304 C266,318 252,306 247,266 C241,222 232,190 229,170 C227,130 223,92 235,60 ',
+    BRANCH='M290,292 C274,308 260,300 253,262 C250,220 243,190 240,168 C238,130 235,96 245,70 ';
+var HEART_IN=[
+  {kind:'in',n:9,r:6,segs:[['M122,12 V150 C122,180 126,190 136,200 C146,212 143,232 145,246 C148,270 150,288 156,306',0,0]]},
+  {kind:'in',n:9,r:6,shift:.5,segs:[['M92,394 V262 C92,240 106,226 122,214 C140,204 150,224 154,246 C158,268 168,290 176,308',0,0]],holes:['M55,200 H102 V212 L118,226 H125 V332 L109,318 L101,310 L88,295 L78,279 L55,250 Z']},
+  {kind:'in',n:6,r:5,segs:[['M394,172 H330 C312,172 300,178 288,188 C278,205 276,225 277,244 C279,262 284,280 286,300',1,1]]},
+  {kind:'in',n:6,r:5,shift:.5,segs:[['M394,205 H325 C314,205 306,200 300,206 C294,222 298,236 298,250 C298,270 288,290 276,312',1,1]]}];
+var HEART_OUT=[
+  {kind:'out',n:9,r:6,segs:[['M146,284 C160,308 188,300 193,262 V140 C193,126 188,118 176,118 H68',0,0]],holes:['M103,98 H141 V138 H103 Z']},
+  {kind:'out',n:9,r:6,shift:.5,segs:[['M164,300 C184,318 203,304 206,262 V140 C206,126 210,118 224,118 H332',0,0]],holes:['M213,98 H252 V134 H213 Z','M301,98 H336 V138 H301 Z']},
+  {kind:'out',n:13,r:6,segs:[[AORTA+'C252,26 304,26 319,70 V165',1,1]],holes:['M290,150 H350 V200 H290 Z']},
+  {kind:'out',n:4,r:4,shift:.25,segs:[[BRANCH+'C250,58 252,44 252,30 V6',1,1]]},
+  {kind:'out',n:4,r:4,shift:.5,segs:[[BRANCH+'C256,50 278,46 278,30 V1',1,1]]},
+  {kind:'out',n:4,r:4,shift:.75,segs:[[BRANCH+'C260,46 302,44 302,32 V8',1,1]]}];
+function heartFlow(svg,manual){
+  if(!manual)svg.classList.add('auto');
+  return addFlow(svg,{box:[0,-30,400],streams:HEART_IN.concat(HEART_OUT),manual:manual,sound:true,beat:1.7,speed:62,
+    onBeat:function(squeeze){svg.classList.toggle('squeeze',squeeze);svg.classList.toggle('fill',!squeeze);}});
+}
+/* the outside of the heart */
+function outFlow(svg,manual){
+  return addFlow(svg,{box:[20,0,270],manual:manual,sound:true,beat:1.2,speed:42,streams:[
+    {kind:'in',n:5,r:5.6,segs:[['M96,18 V126',0,0]]},
+    {kind:'out',n:9,r:5.6,segs:[['M150,126 C150,80 150,50 176,34 C202,20 232,28 244,62 V100',1,1]],holes:['M222,76 H268 V130 H222 Z']},
+    {kind:'out',n:3,r:3.4,segs:[['M150,126 C150,80 150,58 164,44 C168,40 168,34 168,28 V6',1,1]]},
+    {kind:'out',n:3,r:3.4,shift:.3,segs:[['M150,126 C150,80 150,50 176,34 C188,28 190,26 190,18 V2',1,1]]},
+    {kind:'out',n:3,r:3.4,shift:.6,segs:[['M150,126 C150,80 150,50 176,34 C196,24 212,34 212,22 V6',1,1]]},
+    {kind:'out',n:4,r:5.4,segs:[['M184,122 C191,104 210,92 252,92',0,0]]}]});
+}
+/* the cut-open artery and vein */
+function vesselFlow(svg,kind){
+  var a=kind==='artery',win='M97,38 C140,32 220,32 260,38 V74 C220,70 140,70 97,74 Z',bulge=$('.bulge',svg);
+  var lanes=a?['M66,44 H292','M66,54 H292','M66,64 H292']:
+    ['M66,45 H112 C130,45 136,51 150,52 C175,54 190,54.5 204,54.5 C222,54.5 228,46 246,45 H292','M66,54.5 H292','M66,64 H112 C130,64 136,58 150,57 C175,55 190,54.5 204,54.5 C222,54.5 228,63 246,64 H292'];
+  addFlow(svg,{box:[0,0,340],beat:1.2,speed:a?52:34,streams:lanes.map(function(d,k){return {kind:a?'art':'vein',n:7,r:a?6.4:5,shift:k/3,segs:[[d,a?1:0,a?1:0]],win:win};}),
+    onBeat:function(_,push){if(a)bulge.setAttribute('transform','translate(0 '+(-75*.07*push).toFixed(2)+') scale(1 '+(1+.07*push).toFixed(4)+')');}});
+}
+/* the whole body: heart to lungs and back, and heart to each organ and back */
+function mapFlow(svg){
+  var streams=[],mh=$('.mh',svg);
+  function lane(name,k){return CAPS[name][k];}
+  [0,1,2].forEach(function(k){
+    streams.push({kind:'mix',n:5,r:4.6,shift:k/3,segs:[['M162,226 L150,204',0,0],[PATHS['rh-lungs'][1],0,0],[lane('lungs',k),0,1],[PATHS['lungs-lh'][1],1,1],['M210,204 L198,226',1,1]]});
+    ['head','kid','legs'].forEach(function(o){
+      var out=PATHS['lh-'+o][1],back=PATHS[o+'-rh'][1];
+      streams.push({kind:'mix',n:{head:7,kid:5,legs:9}[o],r:4.6,shift:k/3,segs:[['M198,226 L'+out.slice(1).split(' ')[0],1,1],[out,1,1],[lane(o,k),1,0],[back,0,0],['M'+back.split(' ').pop()+' L162,226',0,0]]});
+    });
+  });
+  addFlow(svg,{box:[0,0,360],streams:streams,sound:true,beat:1.2,speed:50,
+    onBeat:function(_,push){var z=1-.09*push;mh.setAttribute('transform','translate(181 224) scale('+z.toFixed(4)+') translate(-181 -224)');}});
+}
+
+var HW=400,HH=460;
+/* label spots, in the picture's own units */
+var SPOTS=[
+  {k:'ra',t:'right atrium',x:136,y:194,hint:'The right atrium is a top chamber. The heart faces you, so its right side is on your left.'},
+  {k:'la',t:'left atrium',x:292,y:186,hint:'The left atrium is a top chamber, on the left side of the heart (your right).'},
+  {k:'rv',t:'right ventricle',x:152,y:292,hint:'Ventricles are the bottom chambers. The right one is on your left.'},
+  {k:'lv',t:'left ventricle',x:286,y:296,hint:'The left ventricle is the bottom chamber with the thickest wall.'},
+  {k:'valve',t:'heart valve',x:144,y:242,hint:'The little white flaps between the top and bottom chambers are valves.'}
+];
+function spotPos(el,s){el.style.left=(s.x/HW*100)+'%';el.style.top=((s.y+30)/HH*100)+'%';}
+function heartBox(manual){var b=h('div',{cls:'hbox'});var inner=h('div',{style:'position:relative'});inner.innerHTML=heartSVG();b.appendChild(inner);
+  return [b,inner,heartFlow($('svg',inner),manual),manual?null:b.appendChild(flowButton())];}
+
+/* Mission 1, step 1: label the heart */
+function labelStep(st,done){
+  qline(st,'Label the heart. Tap a word, then tap its place on the heart.','m1_1');
+  st.appendChild(h('p',{cls:'sub'},'Tip: the heart faces you, so its <b>right</b> side is on <b>your left</b>.'));
+  var hb=heartBox();st.appendChild(hb[0]);
+  var sel=-1,got=0,wrong=0,chipEls=[],pins=[];
+  SPOTS.forEach(function(s,k){
+    var p=h('button',{type:'button',cls:'pin','aria-label':'Place '+(k+1)},'?');spotPos(p,s);
+    p.onclick=function(){
+      if(p.dataset.done)return;
+      if(sel<0){feedback(st,'info','First tap a word below.','',false);return;}
+      if(sel===k){sfx.good();p.dataset.done=1;p.className='pin done';p.textContent=s.t;chipEls[k].classList.add('used');chipEls[k].disabled=true;chipEls[k].setAttribute('aria-pressed','false');sel=-1;got++;
+        var f=$('.fb',st);if(f)f.className='fb';
+        if(got===SPOTS.length){feedback(st,'ok','✓ You labelled the whole heart!','Two atria at the top, two ventricles at the bottom, and valves in between.');nextButton(st,done,wrong<MAXTRIES);}
+        return;}
+      wrong++;p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');
+      feedback(st,'bad','Not there. Try again!',SPOTS[sel].hint);
+    };
+    pins.push(p);hb[1].appendChild(p);
+  });
+  var bank=h('div',{cls:'chips'});
+  shuffle(SPOTS.map(function(_,k){return k;})).forEach(function(k){
+    var c=h('button',{type:'button',cls:'chip','aria-pressed':'false'},SPOTS[k].t);
+    c.onclick=function(){if(c.disabled)return;sfx.tap();sel=k;chipEls.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});};
+    chipEls[k]=c;bank.appendChild(c);
+  });
+  st.appendChild(bank);
+}
+var M_MAP={id:'map',icon:'🫀',title:'Heart Map',tag:'Mission 1',desc:'Label the four chambers and the valves of the heart.',steps:[
+  labelStep,
+  choice({say:'m1_2',q:'Blood comes <b>into</b> the heart through the…',keep:true,opts:[{t:'atria (the top chambers)'},{t:'ventricles (the bottom chambers)'},{t:'valves'}],right:0,
+    why:'Blood enters the heart through the atria.'}),
+  choice({say:'m1_3',q:'Blood <b>leaves</b> the heart from the…',keep:true,opts:[{t:'atria (the top chambers)'},{t:'ventricles (the bottom chambers)'},{t:'lungs'}],right:1,
+    why:'Blood leaves the heart from the ventricles.'}),
+  choice({say:'m1_4',q:'What are the walls of the heart made of?',opts:[{e:'💪',t:'muscle'},{e:'🦴',t:'bone'},{e:'🫧',t:'air'}],right:0,
+    why:'The heart is made of muscle. It squeezes to push the blood out.'}),
+  choice({say:'m1_5',q:'About how big is an adult\'s heart?',keep:true,opts:[{e:'🫘',t:'as big as a bean'},{e:'✊',t:'as big as a fist'},{e:'⚽',t:'as big as a football'}],right:1,
+    why:'An adult\'s heart is about the size of a fist.'})
+]};
+
+/* Mission 2, step 1: make the heart beat */
+function pumpStep(st,done){
+  qline(st,'Make the heart beat! Press <b>1 Fill</b>, then <b>2 Squeeze</b>. Do it 3 times.','m2_1');
+  var hb=heartBox(true),blood=hb[2];st.appendChild(hb[0]);var svg=$('svg',hb[1]);
+  var cap=h('p',{cls:'cap'},'The heart is resting. Press <b>1 Fill</b>.');st.appendChild(cap);
+  var acts=h('div',{cls:'actions'}),bf=h('button',{type:'button',cls:'btn blue'},'1 Fill'),bs=h('button',{type:'button',cls:'btn',disabled:''},'2 Squeeze'),cnt=h('span',{cls:'beats'},'Beats: 0 / 3');
+  acts.appendChild(bf);acts.appendChild(bs);acts.appendChild(cnt);st.appendChild(acts);
+  var beats=0;
+  bf.onclick=function(){svg.classList.remove('squeeze');svg.classList.add('fill');sfx.whoosh();blood.push('in',120,1500);
+    cap.innerHTML='🔵🔴 Blood flows <b>in</b> through the atria and down into the ventricles. The valves are open. The chambers fill up and get bigger.';
+    bf.disabled=true;bs.disabled=false;bs.focus({preventScroll:true});};
+  bs.onclick=function(){svg.classList.remove('fill');svg.classList.add('squeeze');heartbeat(.42,.24);blood.push('out',130,1050);beats++;cnt.textContent='Beats: '+beats+' / 3';
+    cap.innerHTML='💓 The muscle <b>squeezes</b>! The ventricles get smaller and push the blood <b>out</b>: the right side to the lungs, the left side to the body. The valves shut, so no blood goes back.';
+    bs.disabled=true;
+    later(function(){svg.classList.remove('squeeze');
+      if(beats>=3){acts.remove();feedback(st,'ok','✓ You made the heart pump!','Fill, squeeze, fill, squeeze… Your heart does this about 70 times a minute, all your life.');nextButton(st,done,true);}
+      else{bf.disabled=false;bf.focus({preventScroll:true});}},1100);};
+}
+var M_PUMP={id:'pump',icon:'💓',title:'Double Pump',tag:'Mission 2',desc:'Make the heart beat, then find out where each side pumps the blood.',steps:[
+  pumpStep,
+  order({say:'m2_2',q:'Put one heartbeat in order.',items:[
+    'Blood comes in through the entrance.',
+    'The chamber fills up and gets bigger.',
+    'The heart muscle squeezes the chamber smaller.',
+    'The blood is pushed out through the exit.'],
+    why:'In, fill, squeeze, out. Then it starts again!'}),
+  choice({say:'m2_3',q:'What do the <b>valves</b> do?',opts:[{e:'🚪',t:'They stop the blood flowing the wrong way.'},{e:'🎨',t:'They make the blood red.'},{e:'🫧',t:'They put oxygen into the blood.'}],right:0,
+    why:'Valves are like one-way doors at the entrance and exit of each chamber.'}),
+  choice({say:'m2_4',q:'The <b>right ventricle</b> pumps blood to the…',keep:true,opts:[{e:'🫁',t:'lungs'},{e:'🦵',t:'legs'},{e:'🧠',t:'brain'}],right:0,
+    why:'The right side sends used blood to the lungs to collect oxygen.'}),
+  choice({say:'m2_5',q:'The <b>left ventricle</b> pumps blood to the…',keep:true,opts:[{e:'🫁',t:'lungs only'},{e:'🧍',t:'whole body'},{e:'❤️',t:'right atrium'}],right:1,
+    why:'The left side pumps fresh blood all around the body. Two pumps in one: that is why the heart is a double pump.'})
+]};
+
+/* Mission 3: Blood Drop Journey (a map of the body) */
+var MW=360,MH=460;
+var PLACES={
+  head:{x:180,y:44,w:84,h:84,t:'🧠 brain',l:'t'},
+  lungs:{x:180,y:145,w:120,h:90,t:'🫁 lungs',l:'l'},
+  rh:{x:162,y:224,w:38,h:64,t:'right heart',l:'l',c:'hr'},
+  lh:{x:198,y:224,w:38,h:64,t:'left heart',l:'r',c:'hl'},
+  kid:{x:180,y:335,w:124,h:50,t:'kidneys',l:'b'},
+  legs:{x:180,y:410,w:124,h:92,t:'🦵 legs',l:'b'}
+};
+var PATHS={
+  'rh-lungs':['lb2','M150,204 C126,186 122,160 140,146'],
+  'lungs-lh':['la2','M220,146 C238,160 234,186 210,204'],
+  'lh-head':['la2','M214,218 C300,190 300,70 224,46'],
+  'lh-kid':['la2','M212,242 C262,270 254,318 226,334'],
+  'lh-legs':['la2','M216,248 C330,300 320,400 226,412'],
+  'head-rh':['lb2','M136,46 C60,70 60,190 146,216'],
+  'kid-rh':['lb2','M134,334 C108,318 100,272 148,242'],
+  'legs-rh':['lb2','M134,412 C40,400 30,300 146,248']
+};
+/* three tiny vessels through each organ, from where the blood comes in to where it leaves */
+var CAPS={
+  lungs:['M140,146 C158,122 202,122 220,146','M140,146 H220','M140,146 C158,170 202,170 220,146'],
+  head:['M224,46 C204,22 156,22 136,46','M224,46 H136','M224,46 C204,70 156,70 136,46'],
+  kid:['M226,334 C206,320 154,320 134,334','M226,334 H134','M226,334 C206,348 154,348 134,334'],
+  legs:['M226,412 C206,392 154,392 134,412','M226,412 H134','M226,412 C206,432 154,432 134,412']
+};
+var ORGAN={head:'brain',kid:'kidneys',legs:'legs'};
+function mapSVG(){
+  var q='mk'+(++artN)+'-';
+  var s='<svg viewBox="0 0 360 460" aria-hidden="true">'+mapArt()+'<defs>'+
+    '<marker id="'+q+'r" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A1C14"/></marker>'+
+    '<marker id="'+q+'b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E4C8F"/></marker>'+
+    '<linearGradient id="'+q+'o" gradientUnits="userSpaceOnUse" x1="136" y1="0" x2="224" y2="0"><stop offset=".15" stop-color="#3F7CC9"/><stop offset=".85" stop-color="#D8463B"/></linearGradient></defs>';
+  /* tiny vessels inside each organ, where the blood changes colour */
+  for(var c in CAPS)CAPS[c].forEach(function(d){s+='<path d="'+d+'" fill="none" stroke="#fff" stroke-width="7" opacity=".55"/><path d="'+d+'" fill="none" stroke="url(#'+q+'o)" stroke-width="4.5"/>';});
+  for(var k in PATHS){var red=PATHS[k][0]==='la2',d=PATHS[k][1];
+    s+=vt(d,11,red?RED:BLUE,-1.5,-1.5)+'<path class="p-'+k+'" d="'+d+'" fill="none" stroke="none" marker-end="url(#'+q+(red?'r':'b')+')"/>';}
+  return s+'</svg>';
+}
+function dropSVG(){return '<svg viewBox="0 0 26 32"><path d="M13,1 C13,1 2,14 2,20 A11,11 0 0 0 24,20 C24,14 13,1 13,1 Z" fill="currentColor" stroke="#fff" stroke-width="2"/><ellipse cx="9" cy="19" rx="3" ry="4" fill="#fff" opacity=".6"/></svg>';}
+function journeyStep(target,clip){
+  return function(st,done){
+    qline(st,'You are a drop of blood! Take oxygen to the <b>'+ORGAN[target]+'</b>. Tap the places in order.',clip);
+    var status=h('div',{cls:'status'},'');st.appendChild(status);
+    var map=h('div',{cls:'map'});map.innerHTML=mapSVG();st.appendChild(map);mapFlow($('svg',map));map.appendChild(flowButton());
+    var drop=h('div',{cls:'drop'},dropSVG());map.appendChild(drop);
+    var btns={};
+    Object.keys(PLACES).forEach(function(k){var P=PLACES[k];
+      var b=h('button',{type:'button',cls:'place '+(P.c||'')+(k===target?' goal':''),'aria-label':P.t.replace(/^[^a-z]+/,'')},'<span class="pl '+P.l+'">'+P.t+'</span>');
+      b.style.left=(P.x/MW*100)+'%';b.style.top=(P.y/MH*100)+'%';b.style.width=(P.w/MW*100)+'%';b.style.height=(P.h/MH*100)+'%';
+      b.onclick=function(){tap(k,b);};btns[k]=b;map.appendChild(b);});
+    var seq=['lungs','lh',target,'rh'],pos='rh',step=0,wrong=0,busy=false,fresh=false;
+    function colour(){drop.style.color=fresh?'var(--art)':'var(--vein)';}
+    function place(x,y){drop.style.left=(x/MW*100)+'%';drop.style.top=(y/MH*100)+'%';}
+    function setStatus(){status.innerHTML='<span class="sw" style="background:'+(fresh?'var(--art)':'var(--vein)')+'"></span><span>'+(fresh?'Fresh blood, full of oxygen':'Used blood, with little oxygen')+'</span>';}
+    place(PLACES.rh.x,PLACES.rh.y);colour();setStatus();
+    var MSG={
+      lungs:['🫁 Oxygen in, carbon dioxide out!','In the lungs you pick up oxygen. Carbon dioxide, a waste gas, leaves the blood and is breathed out.'],
+      lh:['❤️ Back to the heart!','The left side of the heart pumps you out to the body through an artery.'],
+      organ:['✓ Oxygen delivered!','You gave oxygen and food to the '+ORGAN[target]+' and picked up waste. Now you are used blood. Back to the heart through a vein!'],
+      rh:['✓ Journey complete!','You are back in the right side of the heart, ready to go to the lungs for more oxygen.']
+    };
+    function hintFor(k){
+      if(pos==='rh')return 'The right side of the heart pumps blood to the lungs first, to collect oxygen.';
+      if(pos==='lungs')return k==='rh'?'Fresh blood from the lungs goes to the LEFT side of the heart.':'From the lungs, blood goes back to the heart first.';
+      if(pos==='lh')return k==='lungs'?'You already have oxygen! Take it to the '+ORGAN[target]+'.':'Deliver your oxygen to the '+ORGAN[target]+'.';
+      return 'Used blood goes back to the right side of the heart.';
+    }
+    function tap(k,b){
+      if(busy||step>=seq.length)return;
+      if(k===pos){return;}
+      if(k!==seq[step]){
+        wrong++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+        feedback(st,'bad','Not that way!',hintFor(k));
+        if(wrong>=MAXTRIES)btns[seq[step]].classList.add('glow');
+        return;
+      }
+      busy=true;sfx.whoosh();Object.keys(btns).forEach(function(x){btns[x].classList.remove('glow');});
+      var f=$('.fb',st);if(f)f.className='fb';
+      var path=$('.p-'+pos+'-'+k,map),len=path.getTotalLength(),t0=null,D=1100;
+      function anim(ts){if(t0===null)t0=ts;var u=Math.min(1,(ts-t0)/D),pt=path.getPointAtLength(len*u);place(pt.x,pt.y);
+        if(u<1){rafId=requestAnimationFrame(anim);return;}
+        place(PLACES[k].x,PLACES[k].y);pos=k;step++;
+        if(k==='lungs')fresh=true;if(k===target)fresh=false;colour();setStatus();
+        var m=MSG[k===target?'organ':k];
+        if(step>=seq.length){feedback(st,'ok',m[0],m[1]);nextButton(st,done,wrong<MAXTRIES);}
+        else{sfx.good();var fb=feedback(st,'ok',m[0],m[1],false);fb.className='fb show ok';}
+        busy=false;}
+      rafId=requestAnimationFrame(anim);
+    }
+  };
+}
+var M_TRIP={id:'trip',icon:'🩸',title:'Blood Drop Journey',tag:'Mission 3',desc:'Be a drop of blood! Travel to the lungs, the heart and around the body.',steps:[
+  journeyStep('kid','m3_1'),
+  journeyStep('legs','m3_2'),
+  journeyStep('head','m3_3'),
+  choice({say:'m3_4',q:'In the lungs, which gas goes <b>into</b> the blood, and which gas <b>leaves</b> it?',
+    opts:[{t:'Oxygen goes in. Carbon dioxide leaves.'},{t:'Carbon dioxide goes in. Oxygen leaves.'},{t:'Food goes in. Water leaves.'}],right:0,
+    why:'The blood picks up oxygen in the lungs. Carbon dioxide, a waste gas, leaves the blood and we breathe it out.'})
+]};
+
+/* Mission 4: Arteries and Veins */
+function vesselBox(d){['artery','vein'].forEach(function(k){var b=h('div',{cls:'pic'},vesselSVG(k));d.appendChild(b);vesselFlow($('svg',b),k);});d.appendChild(flowButton());}
+function vesselPics(st){var d=h('div',{cls:'vpics'});st.appendChild(d);vesselBox(d);}
+var M_VES={id:'vessels',icon:'🔀',title:'Arteries and Veins',tag:'Mission 4',desc:'Which tube does which job? Then find out what your pulse is.',steps:[
+  sort({say:'m4_1',q:'<b>Arteries</b> or <b>veins</b>? Sort each sentence.',pre:vesselPics,groups:['artery','vein'],cls:['sa','sv'],
+    items:[
+      {t:'carries blood away from the heart to the body',g:0},
+      {t:'brings blood back to the heart',g:1},
+      {t:'has valves inside so blood cannot flow backwards',g:1},
+      {t:'has thick, stretchy walls that take the push of each heartbeat',g:0},
+      {t:'brings used blood from the legs up to the heart',g:1},
+      {t:'you can feel your pulse in one in your wrist',g:0}],
+    why:'Arteries carry blood away from the heart and stretch with each beat, so you can feel your pulse in them. Veins bring blood back to the heart and have valves.',
+    hint:'Arteries go away from the heart. Veins come back to it.'}),
+  choice({say:'m4_2',q:'Each time the heart beats, the blood vessels stretch, then relax again. What is this called?',opts:[{e:'💓',t:'your pulse'},{e:'🫁',t:'your breath'},{e:'🦴',t:'your skeleton'}],right:0,
+    why:'That beat, which you can feel in your wrist or neck, is your pulse.'}),
+  choice({say:'m4_3',q:'How can you <b>hear</b> a heart beating?',opts:[{e:'🩺',t:'Make a stethoscope from a hose and a funnel, and hold the funnel on your chest.'},{e:'🪞',t:'Look in a mirror and hold your breath.'},{e:'👟',t:'Put your ear on your shoe.'}],right:0,
+    why:'A funnel collects the sound and the hose carries it to your ear. Doctors use a stethoscope in the same way.'}),
+  choice({say:'m4_4',q:'Which make up the <b>circulatory system</b>?',sub:'Choose 4 answers.',multi:true,two:true,
+    opts:[{e:'🫀',t:'heart'},{e:'🩸',t:'blood'},{e:'🔴',t:'arteries'},{e:'🔵',t:'veins'},{e:'🦴',t:'bones'},{e:'🍽️',t:'stomach'}],right:[0,1,2,3],
+    why:'The heart, blood, arteries and veins together make the circulatory system.',hint:'Think of the pump, what it pumps, and the tubes.'})
+]};
+
+/* Mission 5: Pulse Lab */
+function countStep(st,done){
+  qline(st,'Count the heartbeats for <b>10 seconds</b>. Press Start and count every beat.','m5_1');
+  st.appendChild(h('p',{cls:'sub'},'Listen: each “bum-bum” is <b>one</b> beat.'));
+  var box=h('div',{cls:'beatbox'}),hrt=h('div',{cls:'bigheart','aria-hidden':'true'},heartOut()),bar=h('div',{cls:'tbar'},'<i></i>'),lab=h('div',{cls:'sub',style:'margin:0'},'Get ready…');
+  box.appendChild(hrt);var blood=outFlow($('svg',hrt),true);box.appendChild(bar);box.appendChild(lab);st.appendChild(box);
+  var acts=h('div',{cls:'actions'}),go=h('button',{type:'button',cls:'btn'},'▶ Start');acts.appendChild(go);st.appendChild(acts);
+  var asked=false,ans=h('div');st.appendChild(ans);
+  go.onclick=function(){
+    go.disabled=true;say(null);var fillEl=$('i',bar);fillEl.style.transition='none';fillEl.style.width='0';void fillEl.offsetWidth;
+    fillEl.style.transition='width 10s linear';fillEl.style.width='100%';lab.textContent='Counting… 10 seconds';
+    for(var k=0;k<12;k++)later(function(){hrt.classList.add('on');heartbeat(.42,.22);blood.push('out',34,420);blood.push('in',34,760);later(function(){hrt.classList.remove('on');},160);},400+k*800);
+    later(function(){lab.textContent='Time is up! How many beats?';go.disabled=false;go.textContent='↻ Watch again';
+      if(!asked){asked=true;choice({keep:true,opts:[{t:'10 beats'},{t:'11 beats'},{t:'12 beats'},{t:'14 beats'}],right:2,
+        why:'The heart beat 12 times in 10 seconds.',hint:'Press Watch again and count carefully.'})(ans,done);}},10200);
+  };
+}
+var ACTS=[{e:'🪑',t:'resting',v:72},{e:'🚶',t:'walking',v:96},{e:'🏃',t:'jogging on the spot for 2 minutes',v:138},{e:'🏁',t:'running a race',v:156}];
+function tableStep(st,done){
+  qline(st,'Measure the pulse rate after each activity. Tap all four.','m5_3');
+  st.appendChild(h('p',{cls:'sub'},'These are one student\'s results. Your own numbers will be different.'));
+  var grid=h('div',{cls:'acts'}),meter=h('div',{cls:'meter'},'– <small>beats a minute</small>'),tb=h('table',{cls:'tbl'});
+  tb.innerHTML='<thead><tr><th>Activity</th><th>Pulse rate</th></tr></thead>';var body=h('tbody');tb.appendChild(body);
+  var cells=[],got=0,busy=false,ans=h('div');
+  ACTS.forEach(function(a,k){
+    var tr=h('tr');tr.innerHTML='<td>'+a.e+' '+a.t+'</td><td></td>';body.appendChild(tr);cells.push(tr.lastChild);
+    var b=h('button',{type:'button',cls:'act'},'<span class="e">'+a.e+'</span>'+a.t);
+    b.onclick=function(){if(busy||b.classList.contains('got'))return;busy=true;sfx.tap();
+      var n=0,start=null;
+      function run(ts){if(start===null)start=ts;var u=Math.min(1,(ts-start)/1200);n=Math.round(a.v*u);meter.innerHTML=n+' <small>beats a minute</small>';
+        if(u<1){rafId=requestAnimationFrame(run);return;}
+        sfx.thump();cells[k].textContent=a.v;b.classList.add('got');got++;busy=false;
+        if(got===ACTS.length){choice({say:'m5_3b',q:'Which activity made the pulse rate go up the most?',keep:true,
+          opts:ACTS.map(function(x){return {e:x.e,t:x.t};}),right:3,
+          why:'Running a race: 156 beats a minute. That is more than twice the resting rate of 72!'})(ans,done);}}
+      rafId=requestAnimationFrame(run);};
+    grid.appendChild(b);
+  });
+  st.appendChild(grid);st.appendChild(meter);st.appendChild(tb);st.appendChild(ans);
+}
+var M_PULSE={id:'pulse',icon:'⏱️',title:'Pulse Lab',tag:'Mission 5',desc:'Count heartbeats, work out a pulse rate and see what exercise does to it.',steps:[
+  countStep,
+  choice({say:'m5_2',q:'12 beats in 10 seconds. A minute has <b>six</b> lots of 10 seconds. What is the pulse rate?',
+    opts:[{t:'72 beats a minute'},{t:'60 beats a minute'},{t:'22 beats a minute'},{t:'120 beats a minute'}],right:0,
+    why:'12 × 6 = 72 beats a minute. That is close to a normal resting pulse rate of about 70.',hint:'Work out 12 × 6.'}),
+  tableStep,
+  choice({say:'m5_4',q:'When you run a race, how fast can your heart beat?',keep:true,
+    opts:[{t:'more than twice as fast as when you rest'},{t:'the same as when you rest'},{t:'more slowly than when you rest'}],right:0,
+    why:'In a race or a football match, your heart may beat more than twice as fast as when you are resting.'}),
+  choice({say:'m5_5',q:'You stop exercising. What happens to your pulse rate?',
+    opts:[{t:'It slowly goes back down to its resting rate.'},{t:'It stops for a few minutes.'},{t:'It stays fast for the rest of the day.'}],right:0,
+    why:'The heart gradually slows down. The book says that after 20 to 30 minutes it is back to its normal resting rate.'})
+]};
+
+/* Mission 6: What You Have Learnt (the lesson summary) */
+var M_GAPS={id:'gaps',icon:'✏️',title:'What You Have Learnt',tag:'Mission 6',desc:'Finish the summary with the key words.',steps:[
+  gaps({say:'m6',q:'The circulatory system',text:'The job of the circulatory system is to carry [oxygen], nutrients and [waste] around the body. The heart is a [pump].',extra:['pulse','veins'],
+    why:'The heart pumps blood that carries oxygen and nutrients, and takes waste away.'}),
+  gaps({q:'The chambers',text:'The top chambers are the left [atrium] and the right [atrium]. The bottom chambers are the left and right [ventricles]. They contract (squeeze) to force blood through the blood vessels.',extra:['valves','lungs'],
+    why:'Two atria at the top, two ventricles at the bottom.'}),
+  gaps({q:'Blood vessels and pulse',text:'[Arteries] carry blood from the heart to the body. [Veins] return the blood to the heart. The number of times your heart beats each minute is your [pulse] rate. Pulse rate increases during [exercise].',extra:['sleep','Lungs'],
+    why:'Arteries go away from the heart, veins come back, and exercise makes your pulse rate go up.'})
+]};
+
+/* Mission 7: Check Your Progress */
+var M_CHECK={id:'check',icon:'🎓',title:'Check Your Progress',tag:'Mission 7',desc:'Five quick questions about circulation.',steps:[
+  choice({say:'m7_1',q:'What jobs does the circulatory system do?',sub:'Choose 2 answers.',multi:true,
+    opts:[{e:'🫁',t:'It carries oxygen and nutrients (digested food) around the body.'},{e:'🚮',t:'It carries away waste so the body can get rid of it.'},{e:'🍽️',t:'It breaks food down in the stomach.'},{e:'🦴',t:'It moves the bones of the skeleton.'}],right:[0,1],
+    why:'The circulatory system carries oxygen and nutrients to every part of the body and carries waste away.'}),
+  choice({say:'m7_2',q:'Why does your pulse rate go up when you exercise?',
+    opts:[{t:'Your muscles use more energy, so they need more oxygen and food. The heart beats faster to bring them.'},{t:'Your heart gets tired and stops resting.'},{t:'Your blood gets colder.'}],right:0,
+    why:'Working muscles need more oxygen and food, so the heart pumps faster to supply them.'}),
+  choice({say:'m7_3',q:'True or false? <b>Veins carry blood from the heart to the body.</b>',keep:true,opts:[{e:'👍',t:'True'},{e:'👎',t:'False'}],right:1,
+    why:'False! Arteries carry blood away from the heart. Veins bring it back.'}),
+  choice({say:'m7_4',q:'Which side of the heart receives <b>used</b> blood from the body?',keep:true,opts:[{e:'🔵',t:'the right side'},{e:'🔴',t:'the left side'}],right:0,
+    why:'The right side receives used blood and sends it to the lungs. The left side receives fresh blood from the lungs.'}),
+  choice({say:'m7_5',q:'What is <b>carbon dioxide</b>?',opts:[{t:'a waste gas that we breathe out'},{t:'the gas our muscles need'},{t:'a kind of food in the blood'}],right:0,
+    why:'Carbon dioxide is a waste gas. It leaves the blood in the lungs and we breathe it out.'})
+]};
+
+var MISSIONS=[M_MAP,M_PUMP,M_TRIP,M_VES,M_PULSE,M_GAPS,M_CHECK];
+/* ------------------------------------------------------------------ */
+function renderTotal(){
+  var got=0,max=0;MISSIONS.forEach(function(m){got+=best[m.id]||0;max+=m.steps.length;});
+  $('#total').innerHTML='⭐ '+got+' / '+max;
+}
+function renderMissions(){
+  var g=$('#missions');g.innerHTML='';
+  MISSIONS.forEach(function(m){
+    var n=m.steps.length,b=Math.min(best[m.id]||0,n);
+    var c=h('button',{type:'button',cls:'mcard'},'<span class="ic">'+m.icon+'</span><span class="tag">'+m.tag+'</span><h3>'+m.title+'</h3><p>'+m.desc+'</p><span class="stars">'+'★'.repeat(b)+'<span style="opacity:.3">'+'★'.repeat(n-b)+'</span> '+b+'/'+n+'</span>');
+    c.onclick=function(){startMission(m);};g.appendChild(c);
+  });
+  renderTotal();
+}
+(function(){var hb=heartBox();SPOTS.forEach(function(s){var t=h('span',{cls:'pin tag'},s.t);spotPos(t,s);hb[1].appendChild(t);});$('#learnHeart').appendChild(hb[0]);
+  var lo=$('#learnOut'),box=h('div',{cls:'pic'},heartOut());lo.appendChild(box);outFlow($('svg',box));lo.appendChild(flowButton());
+  vesselBox($('#learnVes'));
+  var lm=$('#learnMap');lm.innerHTML=mapSVG();mapFlow($('svg',lm));
+  Object.keys(PLACES).forEach(function(k){var P=PLACES[k],e=h('div',{cls:'place '+(P.c||'')},'<span class="pl '+P.l+'">'+P.t+'</span>');
+    e.style.left=(P.x/MW*100)+'%';e.style.top=(P.y/MH*100)+'%';e.style.width=(P.w/MW*100)+'%';e.style.height=(P.h/MH*100)+'%';lm.appendChild(e);});
+  lm.appendChild(flowButton());})();
+[].forEach.call(document.querySelectorAll('[data-tab]'),function(b){b.onclick=function(){
+  var t=b.getAttribute('data-tab');
+  [].forEach.call(document.querySelectorAll('[data-tab]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  $('#missions').hidden=t!=='missions';$('#learn').hidden=t!=='learn';
+};});
+$('#snd').onclick=function(){setSound(!soundOn);};setSound(soundOn);
+renderMissions();
+})();
+</script>
+
+</body>
+</html>
