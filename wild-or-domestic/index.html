@@ -37,12 +37,12 @@ button{font-family:"Baloo 2",sans-serif}
 .zone{position:fixed;z-index:3;transform:translate(-50%,-50%);font:800 clamp(18px,4.5vw,26px) "Baloo 2",sans-serif;color:#fff;padding:4px 16px;border-radius:14px;pointer-events:none;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);z-index:6;background:var(--cream);border-radius:24px;padding:16px;width:min(520px,calc(100% - 20px));max-height:calc(100% - 130px);overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.3);text-align:center}
 .panel[hidden]{display:none}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px auto;max-width:360px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px auto;max-width:clamp(230px,calc(100vh - 430px),360px)}
 .grid button{aspect-ratio:1;border:0;border-radius:12px;background:#e8f1ff;color:var(--ink);font-size:clamp(20px,6vw,28px);font-weight:800;cursor:pointer;box-shadow:0 3px 0 #c5d6ee}
 .grid button.sel{background:#ffd43b}
 .grid button.found{background:var(--dom);color:#fff;box-shadow:0 3px 0 #1f7444}
-.found-list{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.found-list span{border-radius:99px;padding:4px 10px;background:#eee;font-weight:800;color:#999}
+.found-list{margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.found-list span{border-radius:99px;padding:4px 10px;background:#eee;font-weight:800;color:#5a6a86}
 .found-list span.ok{background:var(--dom);color:#fff}
 .sent{font:800 clamp(19px,4.8vw,24px)/1.3 "Baloo 2",sans-serif;margin:8px 0}
 .blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--ink);color:var(--dom)}
@@ -298,17 +298,18 @@ function answerSort(w) {
 }
 
 /* --- word grid: six domestic animals (our own grid) --- */
-const GRID = ['HORSEP', 'EKCATL', 'NDOGBG', 'QWUFMO', 'ZCOWJA', 'RIXYVT'];
-const TARGETS = ['HORSE', 'HEN', 'CAT', 'DOG', 'COW', 'GOAT'];
+const GRID = ['CATLUM', 'NDOGVI', 'HORSEK', 'UMCOWF', 'GOATNI', 'RSHEEP']; // one word per row, left to right, no shared letters
+const TARGETS = ['CAT', 'DOG', 'HORSE', 'COW', 'GOAT', 'SHEEP'];
+const CLUE = { CAT: '🐱', DOG: '🐶', HORSE: '🐴', COW: '🐮', GOAT: '🐐', SHEEP: '🐑' };
 let G = null;
 function startGrid() {
   G = { sel: [], found: new Set(), cells: new Set() };
   const p = $('panel'); p.hidden = false;
-  p.innerHTML = `<div class="msg">Find 6 domestic animals</div><div class="sub">Найди 6 домашних животных. Нажимай на буквы по порядку.</div><div class="grid" id="grid"></div><div class="found-list" id="fl"></div><div class="row"><button class="btn l" id="clr">Clear</button></div>`;
+  p.innerHTML = `<div class="msg">Find 6 domestic animals</div><div class="sub">Найди 6 домашних животных. В каждой строке — одно слово.</div><div class="found-list" id="fl"></div><div class="grid" id="grid"></div><div class="row"><button class="btn l" id="clr">Clear</button></div>`;
   $('grid').innerHTML = GRID.map((r, y) => [...r].map((ch, x) => `<button data-x="${x}" data-y="${y}" aria-label="${ch}">${ch}</button>`).join('')).join('');
-  $('fl').innerHTML = TARGETS.map(t => `<span id="f_${t}">${'?'.repeat(t.length)}</span>`).join('');
+  $('fl').innerHTML = TARGETS.map(t => `<span id="f_${t}">${CLUE[t]} ${t[0].toLowerCase()}${' _'.repeat(t.length - 1)}</span>`).join('');
   $('grid').querySelectorAll('button').forEach(b => b.onclick = () => tapCell(+b.dataset.x, +b.dataset.y, b));
-  $('clr').onclick = clearSel; dock('Tap the letters in order', 'Нажимай на буквы слева направо или сверху вниз'); play('m_grid');
+  $('clr').onclick = clearSel; dock('Tap the letters in order', 'Нажимай на буквы слева направо'); play('m_grid');
 }
 function clearSel() { G.sel = []; $('grid').querySelectorAll('.sel').forEach(b => b.classList.remove('sel')); }
 function tapCell(x, y, b) {
@@ -318,9 +319,9 @@ function tapCell(x, y, b) {
   G.sel.push({ x, y, b }); b.classList.add('sel');
   const word = G.sel.map(c => GRID[c.y][c.x]).join('');
   const hit = TARGETS.find(t => t === word && !G.found.has(t));
-  if (hit) { G.found.add(hit); G.sel.forEach(c => { c.b.classList.remove('sel'); c.b.classList.add('found'); G.cells.add(c.x + ',' + c.y); }); G.sel = []; const f = $('f_' + hit); f.textContent = hit.toLowerCase(); f.classList.add('ok'); const an = hit === 'HEN' ? 'chicken' : hit.toLowerCase(); animals[an].userData.hop = 1;
-    play('g_' + hit.toLowerCase(), yes());
-    if (G.found.size === 6) { play('g_' + hit.toLowerCase(), 'done_grid'); dock('⭐ You found all 6!', 'horse, hen, cat, dog, cow, goat — все нашёл!', [{ label: 'What animals need →', on: () => setMode('need') }]); } }
+  if (hit) { G.found.add(hit); G.sel.forEach(c => { c.b.classList.remove('sel'); c.b.classList.add('found'); G.cells.add(c.x + ',' + c.y); }); G.sel = []; const f = $('f_' + hit); f.textContent = CLUE[hit] + ' ' + hit.toLowerCase(); f.classList.add('ok'); animals[hit.toLowerCase()].userData.hop = 1;
+    play('n_' + hit.toLowerCase(), yes());
+    if (G.found.size === 6) { $('clr').parentNode.remove(); play('n_' + hit.toLowerCase(), 'done_grid'); dock('⭐ You found all 6!', 'cat, dog, horse, cow, goat, sheep — все нашёл!', [{ label: 'What animals need →', on: () => setMode('need') }]); } }
   else if (!TARGETS.some(t => t.startsWith(word))) { setTimeout(clearSel, 350); }
 }
 
