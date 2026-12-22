@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Number Island · Learning Games</title>
+<meta name="description" content="Math game about divisibility, multiples and the LCM: sail round an island, test the rules for 2 to 10, find common multiples and the lowest common multiple, and sort numbers in Venn diagrams.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap">
+<style>
+/* Number Island: rules of divisibility, multiples and the LCM (Grade 5, ESL).
+   Always bright: the owner asked for light pages, so there is no dark theme. */
+:root{
+  color-scheme:light;
+  --sand:#FFF3D9; --sand2:#FBE3B4; --card:#FFFDF7; --ink:#17323B; --muted:#4F666D; --line:#E9CF9B;
+  --sea:#18AFC2; --sea-d:#0B6B80; --sea-t:#D9F4F6; --coral:#E4472F; --coral-t:#FFE4DC; --sun:#FFC233; --sun-t:#FFF0C2;
+  --leaf:#3FA34D; --ok:#22783A; --ok-t:#DFF5E1; --bad:#B8325A; --bad-t:#FCE3EA;
+  --display:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif; --body:"Andika","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.5 var(--body);overflow-x:clip}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* home: the map */
+.sea{background:linear-gradient(180deg,#8FE3E6 0,#35C1CF 45%,var(--sea) 100%);overflow:hidden}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:20px}
+.head h1{font-size:clamp(38px,7vw,60px)}
+.head p{font-weight:700}
+.head div:last-child{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:16px;padding:10px 22px;min-height:48px;font:400 20px/1.2 var(--display);background:var(--coral);color:#fff;box-shadow:0 4px 0 #A92C18}
+.btn:hover{background:#D53D26}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #A92C18}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 4px 0 #0B6B8055}
+.map{display:block;width:100%;max-width:1200px;height:auto;margin:0 auto}
+.map .spot{cursor:pointer}
+.map .spot:hover .pin{fill:var(--sun-t)}
+.map .pin{fill:#fff;stroke:var(--ink);stroke-width:3}
+.map .done .pin{fill:var(--sun)}
+.map text{font:400 21px var(--display);text-anchor:middle;fill:var(--ink)}
+.places{padding-block:28px 12px}
+.places h2,.book h2{font-size:30px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:12px;margin-bottom:30px}
+.place{display:grid;grid-template-columns:76px 1fr;gap:2px 12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px 10px 10px}
+.place:hover{border-color:var(--sea-d)}
+.place svg{grid-row:1/4;width:76px;height:76px;background:var(--sea-t);border-radius:12px}
+.place h3{font-size:21px}
+.place p{font-size:15px;line-height:1.35;color:var(--muted)}
+.stars{font-size:14px;font-weight:700}
+.stars i{display:inline-block;width:12px;height:12px;margin-right:2px;border-radius:50%;background:#E6D5AE}
+.stars i.on{background:#F0A400}
+
+/* play screen */
+.ask{background:linear-gradient(180deg,#8FE3E6,#35C1CF);padding-block:12px 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
+.bar h2{flex:1 1 200px;font-size:26px}
+.pill{border:0;background:var(--card);border-radius:99px;padding:6px 16px;min-height:44px;font-weight:700;font-size:16px}
+.pill:hover{background:var(--sun-t)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#ffffff88;border:2px solid #fff}
+.dots i.done{background:var(--sun)} .dots i.miss{background:#7FA7AE} .dots i.now{background:#fff;outline:3px solid var(--ink)}
+.talk{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:end}
+.talk>svg{width:92px;height:auto;display:block;margin-bottom:-18px}
+.bubble{position:relative;background:#fff;border-radius:22px;padding:14px 18px;font-size:clamp(18px,3.4vw,22px);line-height:1.4;font-weight:700;display:flex;gap:12px;align-items:center;align-self:center}
+.bubble::before{content:"";position:absolute;left:-12px;bottom:22px;border:8px solid transparent;border-right-color:#fff;border-left:0;border-width:9px 14px 9px 0}
+.ear{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--sea-d);display:grid;place-items:center}
+.ear:hover{background:#084F5F}
+.ear svg{width:24px;height:24px}
+.term{border:0;border-bottom:3px dotted var(--coral);background:none;padding:0;font-weight:inherit;line-height:inherit;color:var(--sea-d)}
+.work{padding-block:22px 40px;max-width:820px}
+.note{color:var(--muted);margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mid{justify-content:center}
+.key{min-width:58px;min-height:56px;padding:4px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--card);font:400 25px/1 var(--display);box-shadow:0 4px 0 var(--ink)}
+.key:hover{background:var(--sun-t)}
+.key[aria-pressed=true]{background:var(--sun);transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.key.right{background:#9BE0A5}.key.wrong{background:#F5A9BE}
+.line{font:400 clamp(24px,5vw,34px)/1.7 var(--display);margin-bottom:16px}
+.box{display:inline-grid;place-items:center;min-width:1.9em;height:1.5em;padding:0 .3em;border:3px dashed var(--sea-d);border-radius:10px;background:#fff;line-height:1;vertical-align:middle}
+.box.full{border-style:solid;background:var(--sea-t)}
+.big{font:400 clamp(54px,15vw,96px)/1 var(--display);display:flex;justify-content:center;align-items:center;gap:.04em;margin:4px 0 18px}
+.big button{border:0;background:none;padding:0 .06em;border-radius:14px;border-bottom:6px solid transparent}
+.big button:hover{background:var(--sun-t)}
+.big button[aria-pressed=true]{background:var(--sun);border-color:var(--ink)}
+.paint{position:relative;display:grid;place-items:center;width:1.15em;height:1.15em;color:#fff}
+.paint svg{position:absolute;inset:0;width:100%;height:100%}.paint b{position:relative;font-weight:400}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:3px solid var(--line);border-radius:16px;background:var(--card);padding:12px 16px;min-height:52px;font-weight:700}
+.opt:hover{border-color:var(--sea-d)}
+.opt.sel{border-color:var(--ink);background:var(--sun-t)}
+.opt.right{border-color:var(--ok);background:var(--ok-t)}.opt.wrong{border-color:var(--bad);background:var(--bad-t)}
+.pairs{display:grid;grid-template-columns:2fr 3fr;gap:10px}
+.pairs>div{display:grid;gap:10px;grid-auto-rows:1fr}
+.fb{margin-top:18px;border-radius:18px;padding:14px 18px;background:var(--sun-t)}
+.fb.ok{background:var(--ok-t)}.fb.bad{background:var(--bad-t)}
+.fb h3{font-size:23px;margin-bottom:4px}.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.sayit{display:flex;gap:12px;align-items:center;margin-top:12px;padding-top:12px;border-top:2px dashed #17323B33}
+.sayit b{display:block;font-size:15px;color:var(--muted)}
+.next{margin-top:18px}
+.venn{display:block;width:100%;max-width:560px;margin:0 auto 12px;cursor:pointer}
+.venn text{font:400 19px var(--display);text-anchor:middle;fill:var(--ink)}
+.token{font:400 40px/1 var(--display);background:var(--ink);color:#fff;border-radius:99px;padding:10px 24px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.hundred{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:560px;margin:12px auto}
+.hundred button{border:0;border-radius:8px;background:#fff;padding:0;aspect-ratio:1;max-height:48px;width:100%;font-weight:700;font-size:clamp(13px,3.6vw,18px)}
+.hundred button.lit{background:#A9E6EC}
+.hundred button:hover{box-shadow:inset 0 0 0 2px var(--sea-d)}
+.hundred button.sel{background:var(--sun);box-shadow:inset 0 0 0 3px var(--ink)}
+.hundred button.missed{box-shadow:inset 0 0 0 3px var(--bad);background:var(--bad-t)}
+.hundred button.lcm{background:var(--coral);color:#fff;border-radius:50%;box-shadow:0 0 0 3px var(--ink)}
+.hundred.two button:not(.sel){opacity:.35}
+.ans{min-width:130px;height:70px;border:4px solid var(--ink);border-radius:18px;background:#fff;font:400 40px/1 var(--display);display:inline-grid;place-items:center;padding:0 14px}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;max-width:460px;margin-top:14px}
+.pad .key{min-width:0;padding:4px}
+.pond{background:radial-gradient(ellipse at 50% 40%,#7FDCE0,#2FB4C2);border-radius:32px;padding:22px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;justify-items:center}
+.pad2{position:relative;border:0;background:none;width:100%;max-width:170px;aspect-ratio:1.45;font:400 clamp(20px,5vw,29px)/1 var(--display);display:grid;place-items:center;border-radius:50%}
+.pad2 svg{overflow:visible;position:absolute;inset:0;width:100%;height:100%}.pad2 span{position:relative}
+.pad2 .l{fill:#5DBB63}.pad2[aria-pressed=true] .l{fill:var(--sun)}.pad2.right .l{fill:#CFF3D3}.pad2.wrong .l{fill:#F5A9BE}
+.tri{display:block;width:100%;max-width:430px;margin:0 auto}
+.tri text{font:400 26px var(--display);text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.tri .c{cursor:pointer}.tri .c circle{fill:#fff;stroke:var(--ink);stroke-width:4}.tri .c.on circle{fill:var(--sun)}.tri .c:focus-visible{outline:none}.tri .c:focus-visible circle{stroke:var(--coral);stroke-width:7}
+.towers{display:flex;justify-content:center;align-items:flex-end;gap:18px;height:236px;margin-bottom:12px;border-bottom:6px solid var(--line)}
+.towers div{display:flex;flex-direction:column-reverse;gap:3px;text-align:center}
+.towers i{display:block;width:64px;height:26px;border-radius:6px;background:var(--sea)}
+.towers i.mv{background:var(--coral)}
+.tests{list-style:none;margin:14px 0;padding:0;display:grid;gap:6px}
+.tests li{background:var(--ok-t);border-radius:10px;padding:6px 14px;font-weight:700}
+.end{text-align:center;padding-block:20px}
+.end svg{width:150px;height:auto}.end h3{font-size:40px;margin:8px 0}.end .row{margin-top:18px}
+
+/* rule book + word helper */
+.book{padding-block:4px 40px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:0 28px}
+.rules>div{display:grid;grid-template-columns:62px 1fr 46px;gap:12px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}
+.rules b.n{font:400 36px/1 var(--display);color:var(--coral);text-align:center}
+.rules small{display:block;font-size:15px;color:var(--muted)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.words .pill{border:2px solid var(--line)}
+dialog{border:0;border-radius:24px;background:var(--sand);color:var(--ink);padding:20px;width:min(760px,calc(100vw - 24px));max-height:88vh}
+dialog::backdrop{background:#0B3B4899}
+dialog .row{justify-content:space-between;margin-bottom:10px}dialog h2{font-size:28px}
+#tip{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));background:var(--ink);color:#fff;border-radius:18px;padding:14px 18px;display:flex;gap:12px;align-items:center;z-index:9}
+#tip b{font:400 21px var(--display);color:var(--sun)}#tip div{flex:1}
+#tip button{border:0;background:#ffffff22;color:#fff;border-radius:12px;min-width:44px;min-height:44px;font-weight:700}
+.bob{animation:bob .5s}
+@keyframes bob{40%{transform:translateY(-12px) rotate(-4deg)}}
+@media(max-width:520px){.bar{gap:8px 6px}.bar .pill{padding:4px 11px;font-size:15px}.talk{grid-template-columns:58px 1fr;gap:12px}.talk>svg{width:58px}.bubble{padding:12px 14px}.pond{gap:12px 4px;padding:16px 6px}.towers i{width:52px}.bar h2{order:3;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="toucan" viewBox="0 0 120 150">
+    <path d="M52 118 40 148 58 146 66 120Z" fill="#0E2027"/>
+    <ellipse cx="54" cy="88" rx="33" ry="42" fill="#1D3A45"/><path d="M30 70q-8 40 22 52 12-24-2-54Z" fill="#0E2027"/>
+    <circle cx="56" cy="44" r="30" fill="#1D3A45"/><path d="M56 40q30 0 30 26 0 24-24 28-16-8-16-28 0-22 10-26Z" fill="#FFF6DC"/>
+    <path d="M76 28q40-12 42 26-20-6-40 6Z" fill="#FF9A1F"/><path d="M78 60q20-12 40-6-10 18-36 16Z" fill="#E4472F"/><path d="M104 28q14 6 14 26l-8-1q2-14-6-25Z" fill="#17323B"/>
+    <circle cx="68" cy="38" r="12" fill="#5CC7E8"/><circle cx="69" cy="38" r="7" fill="#0E2027"/><circle cx="72" cy="35" r="2.6" fill="#fff"/>
+    <path d="M46 128v12m-6 2h14M66 128v12m-6 2h14" stroke="#FF9A1F" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-words" viewBox="0 0 100 100"><path d="M48 12v54" stroke="#6B4423" stroke-width="5"/><path d="M52 14q34 20 32 46H52Z" fill="#fff"/><path d="M52 14q34 20 32 46H70Q74 36 52 14Z" fill="#E9DCC0"/><path d="M44 24Q22 40 20 60h24Z" fill="#E4472F"/><path d="M10 66h80q-6 22-20 22H30Q16 88 10 66Z" fill="#A8622E"/><path d="M12 72h76l-3 6H15Z" fill="#7C451C"/><path d="M2 92q12-8 24 0t24 0 24 0 24 0" stroke="#fff" stroke-width="4" fill="none"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 100 100"><path d="M60 24 98 10v30Z" fill="#FFE68A"/><path d="M36 36h28l8 54H28Z" fill="#fff"/><path d="M33 54h34l2 14H31Z" fill="#E4472F"/><path d="M30 78h41l1 12H28Z" fill="#E4472F"/><path d="M54 36h10l8 54H58Z" fill="#17323B" opacity=".14"/><path d="M34 32h32v6H34Z" fill="#17323B"/><path d="M40 16h20v16H40Z" fill="#FFC233"/><path d="M36 17 50 4l14 13Z" fill="#17323B"/><path d="M14 94q8-10 36-10t36 10Z" fill="#8B7B62"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 100 100"><path d="M20 46h60v44H20Z" fill="#D9A15A"/><path d="M58 46h22v44H58Z" fill="#B97E3A"/><path d="M50 8 94 50q-44-10-88 0Z" fill="#E8B93C"/><path d="M50 8 94 50q-20-5-32-6Z" fill="#C4932A"/><path d="M38 58h24v32H38Z" fill="#5B3517"/><circle cx="50" cy="68" r="6" fill="#FFC233"/><path d="M48 70h4v14h6v-4h-6" fill="#FFC233"/></symbol>
+  <symbol id="i-paint" viewBox="0 0 100 100"><path d="M4 92Q8 30 40 20q34-12 48 24 8 20 8 48Z" fill="#8E7F78"/><path d="M66 20q22 8 26 40l4 32H78Q84 46 66 20Z" fill="#6E615C"/><path d="M26 92q-2-40 24-42 26 2 24 42Z" fill="#2B2230"/><path d="M34 62q-4 14 6 12 2 10 10 4 10 8 12-4 10 0 4-12 4-12-8-10-8-10-14 0-14-2-10 10Z" fill="#F0569A"/><path d="M12 72q4-8 10-2 6 8-2 12-10 0-8-10Z" fill="#FFC233"/><path d="M80 66q8-4 8 6-2 8-8 4Z" fill="#35C1CF"/></symbol>
+  <symbol id="i-venn3" viewBox="0 0 100 100"><g fill-opacity=".75" stroke="#fff" stroke-width="3"><circle cx="50" cy="34" r="25" fill="#5DBB63"/><circle cx="34" cy="62" r="25" fill="#FF8A5C"/><circle cx="66" cy="62" r="25" fill="#FFD447"/></g></symbol>
+  <symbol id="i-three" viewBox="0 0 100 100"><g fill="#7F746C"><ellipse cx="22" cy="78" rx="19" ry="11"/><ellipse cx="52" cy="58" rx="18" ry="10"/><ellipse cx="80" cy="38" rx="16" ry="9"/></g><g fill="#C9BDB0"><ellipse cx="22" cy="74" rx="19" ry="11"/><ellipse cx="52" cy="54" rx="18" ry="10"/><ellipse cx="80" cy="34" rx="16" ry="9"/></g><g fill="#17323B" font-family="Lilita One,sans-serif" font-size="17" text-anchor="middle"><text x="22" y="80">5</text><text x="52" y="60">6</text><text x="80" y="40">7</text></g></symbol>
+  <symbol id="i-pairs" viewBox="0 0 100 100"><path d="M22 60 8 72M24 70 14 84M78 60l14 12M76 70l10 14" stroke="#B8301C" stroke-width="6" stroke-linecap="round"/><path d="M26 52Q8 44 10 26M74 52q18-8 16-26" stroke="#E4472F" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M2 24Q4 6 20 10l-8 10 12 0Q22 34 10 34 2 32 2 24ZM98 24Q96 6 80 10l8 10-12 0q2 14 14 14 8-2 8-10Z" fill="#E4472F"/><ellipse cx="50" cy="62" rx="31" ry="22" fill="#E4472F"/><path d="M20 66q30 16 60 0-6 18-30 18T20 66Z" fill="#B8301C"/><circle cx="40" cy="42" r="7" fill="#fff"/><circle cx="60" cy="42" r="7" fill="#fff"/><circle cx="41" cy="43" r="3.4" fill="#17323B"/><circle cx="59" cy="43" r="3.4" fill="#17323B"/><path d="M42 62q8 7 16 0" stroke="#17323B" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-trios" viewBox="0 0 100 100"><g fill="none" stroke="#8B5A2B" stroke-linecap="round"><path d="M26 92Q34 60 26 38" stroke-width="7"/><path d="M52 92Q48 50 56 24" stroke-width="8"/><path d="M76 92Q70 66 78 48" stroke-width="7"/></g><g fill="#2F8C46"><path d="M26 38Q8 24 2 44q14-10 24-6Zm0 0Q20 18 4 22q16 4 22 16Zm0 0q18-16 22 4-12-8-22-4Z"/><path d="M78 48Q62 36 56 54q12-10 22-6Zm0 0q0-20-16-18 12 6 16 18Zm0 0q16-14 20 6-10-10-20-6Z"/></g><g fill="#3FA34D"><path d="M56 24Q34 8 28 30q14-12 28-6Zm0 0Q52 0 34 4q16 6 22 20Zm0 0q4-22 24-16-16 4-24 16Zm0 0q24-12 28 8-14-12-28-8Z"/></g><circle cx="52" cy="28" r="5" fill="#6B4423"/><circle cx="61" cy="29" r="5" fill="#6B4423"/><path d="M4 94q46-10 92 0Z" fill="#E8C987"/></symbol>
+  <symbol id="i-lcm" viewBox="0 0 100 100"><circle cx="44" cy="14" r="9" fill="#fff" opacity=".9"/><circle cx="58" cy="9" r="8" fill="#fff" opacity=".8"/><circle cx="53" cy="20" r="7" fill="#fff"/><path d="M36 30h28q8 40 34 62H2Q28 70 36 30Z" fill="#8A5A44"/><path d="M52 30h12q8 40 34 62H66Q56 60 52 30Z" fill="#67402F"/><path d="M35 30h30l2 10q-5 14-9 4-4 24-9 6-5 10-7-4-6 8-9-6Z" fill="#FF7A2B"/><ellipse cx="50" cy="30" rx="15" ry="4" fill="#FFD447"/></symbol>
+  <symbol id="i-pond" viewBox="0 0 100 100"><path d="M18 66q-12 0-14 10 10 4 18-4M74 72q2 14 14 12 0-12-8-16M28 74q-4 12 6 16 10-4 8-14" fill="#6CBF5B"/><path d="M80 58q2-20 14-14 8 8-2 18-6 4-12 2Z" fill="#7FD06C"/><circle cx="91" cy="50" r="2.6" fill="#17323B"/><path d="M12 68q4-38 38-38t36 38q-36 14-74 0Z" fill="#2F8C46"/><path d="M62 32q22 8 24 36-10 4-20 6Q74 50 62 32Z" fill="#1F6B34"/><path d="M50 38l12 8-3 14H41l-3-14ZM30 46l6 4 2 12-16 2ZM70 46l-6 4-2 12 16 2Z" fill="#8BD47B"/></symbol>
+  <symbol id="i-venn2" viewBox="0 0 100 100"><g fill-opacity=".78" stroke="#fff" stroke-width="3"><circle cx="35" cy="50" r="29" fill="#FF8A5C"/><circle cx="65" cy="50" r="29" fill="#FFD447"/></g></symbol>
+  <symbol id="i-tri" viewBox="0 0 100 100"><path d="M50 8 96 90H4Z" fill="#EFC16A"/><path d="M50 8 96 90H62Z" fill="#CC9540"/><path d="M36 34h30M28 48h46M20 62h62M12 76h78" stroke="#A8742A" stroke-width="2.5"/><path d="M40 90V68q10-10 20 0v22Z" fill="#4A2F14"/><circle cx="50" cy="26" r="6" fill="#35C1CF" stroke="#fff" stroke-width="2"/></symbol>
+  <symbol id="i-because" viewBox="0 0 100 100"><path d="M50 8q26 26 22 46-2 22-22 22T28 54q0-14 10-20 0 10 6 12Q42 24 50 8Z" fill="#FF7A2B"/><path d="M50 36q14 14 12 26-2 12-12 12t-12-12q0-8 6-12 2 6 4 6 0-12 2-20Z" fill="#FFD447"/><path d="M16 78 84 90M84 78 16 90" stroke="#7C451C" stroke-width="10" stroke-linecap="round"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z" fill="#fff"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <path id="splat" d="M50 6q14-8 18 8 18-6 18 10 14 10 4 22 12 16-6 22-2 20-18 14-12 16-24 2-18 8-20-10-20-2-12-20-14-14 2-24-2-18 16-16 6-14 24-8Z"/>
+</defs></svg>
+
+<main id="home">
+  <div class="sea">
+    <div class="in head">
+      <div><h1>Number Island</h1><p>Divisibility, multiples and the LCM. Maths Grade 5, in English.</p></div>
+      <div><a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--sea-d);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--sea-d)}</style>
+    <button class="btn" id="go" type="button">Start</button><button class="btn alt snd" type="button" aria-pressed="true">Sound: on</button></div>
+    </div>
+    <svg class="map" id="map" viewBox="0 0 1200 560" aria-hidden="true"></svg>
+  </div>
+  <div class="in places" id="places"></div>
+  <div class="in book">
+    <h2>Word box</h2><div class="words" id="words"></div>
+    <h2>Rule book</h2><div class="rules" data-rules></div>
+  </div>
+</main>
+
+<main id="play" hidden>
+  <div class="ask"><div class="in">
+    <div class="bar"><button class="pill" id="back" type="button">Back to map</button><h2 id="title"></h2><button class="pill" id="openBook" type="button">Rule book</button><button class="pill snd" type="button" aria-pressed="true">Sound: on</button></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="talk"><svg id="bird" viewBox="0 0 120 150" aria-hidden="true"><use href="#toucan"/></svg><div class="bubble" id="bubble"></div></div>
+  </div></div>
+  <div class="in work" id="stage"></div>
+</main>
+
+<dialog id="book"><div class="row"><h2>Rule book</h2><button class="pill" id="closeBook" type="button">Close</button></div><div class="rules" data-rules></div></dialog>
+<div id="tip" role="status" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const h = (tag, a = {}, html) => { const e = document.createElement(tag); for (const k in a) k === 'cls' ? e.className = a[k] : k.startsWith('on') ? e[k] = a[k] : e.setAttribute(k, a[k]); if (tag === 'button') e.type = 'button'; if (html != null) e.innerHTML = html; return e; };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const list = a => a.length < 2 ? String(a[0] ?? '') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const KEY = 'dch-number-island';
+let best = {}, soundOn = true;
+try { best = JSON.parse(localStorage.getItem(KEY)) || {}; soundOn = localStorage.getItem(KEY + '-sound') !== 'off'; } catch (e) {}
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+/* Sound: recorded Kokoro clips (af_bella) and short soft tones. No robot voice:
+   a clip that cannot play stays silent. */
+let AC, voice;
+const tone = (f, d, at = 0, v = .06) => { if (!soundOn) return; try {
+  AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at; o.type = 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .05); } catch (e) {} };
+const sfx = { tap: () => tone(480, .1), good: () => [660, 880].forEach((f, i) => tone(f, .25, i * .1)), bad: () => tone(190, .3), win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, i * .13)) };
+const say = id => { if (voice) { voice.pause(); voice = null; } if (!soundOn || !id) return; voice = new Audio('audio/' + id + '.mp3'); voice.play().catch(() => {}); };
+const ear = (id, label = 'Listen') => h('button', { cls: 'ear', 'aria-label': label, onclick: () => say(id) }, '<svg aria-hidden="true"><use href="#i-ear"/></svg>');
+const showSound = () => $$('.snd').forEach(b => { b.setAttribute('aria-pressed', soundOn); b.textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); });
+$$('.snd').forEach(b => b.onclick = () => { soundOn = !soundOn; store(KEY + '-sound', soundOn ? 'on' : 'off'); if (!soundOn) say(); showSound(); });
+
+/* Words: any dotted word can be tapped for its meaning */
+const WORDS = {
+  digit: ['digit', 'one of the symbols 0 to 9', '352 has three digits.'],
+  sum: ['sum', 'the answer when you add', 'The sum of 3, 5 and 2 is 10.'],
+  even: ['even', 'ends in 0, 2, 4, 6 or 8', '54 is even. 55 is not even.'],
+  divisible: ['divisible by', 'can be divided with nothing left over', '12 is divisible by 4: 12 ÷ 4 = 3.'],
+  double: ['double', 'multiply by 2', 'Double 9 is 18.'],
+  multiple: ['multiple', 'a number in a times table', '8, 12 and 16 are multiples of 4.'],
+  common: ['common multiple', 'a number in two or more times tables', '24 is a common multiple of 4 and 6.'],
+  lcm: ['lowest common multiple (LCM)', 'the smallest number in all the times tables', 'The LCM of 4 and 6 is 12.'],
+  product: ['product', 'the answer when you multiply', 'The product of 5 and 8 is 40.'],
+  consecutive: ['consecutive', 'one after another', '5, 6 and 7 are consecutive numbers.']
+};
+const T = (id, text) => `<button type="button" class="term" data-w="${id}">${text || WORDS[id][0]}</button>`;
+const tip = $('#tip');
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-w]'); if (!t) return;
+  const [w, m, ex] = WORDS[t.dataset.w]; tip.innerHTML = `<div><b>${w}</b><br>${m}<br><i>${ex}</i></div>`;
+  tip.append(h('button', { onclick: () => { tip.hidden = true; say(); } }, 'Close')); tip.hidden = false;
+  const d = t.closest('dialog'); (d || document.body).append(tip); say('w_' + t.dataset.w);
+});
+$('#words').innerHTML = Object.keys(WORDS).map(k => `<button type="button" class="pill" data-w="${k}">${WORDS[k][0]}</button>`).join('');
+
+/* Rules */
+const RULES = {
+  2: [`The last ${T('digit')} is ${T('even')}.`, '54, 98, 176'],
+  3: [`The ${T('sum')} of the digits is divisible by 3.`, '291: 2 + 9 + 1 = 12'],
+  4: ['The last two digits make a number divisible by 4.', '308: 08 ÷ 4 = 2'],
+  5: ['The last digit is 0 or 5.', '590, 6815'],
+  6: [`It is ${T('even')}, and the sum of the digits is divisible by 3.`, '846: 8 + 4 + 6 = 18'],
+  7: [`${T('double', 'Double')} the last digit. Subtract it from the rest. The answer is 0 or divisible by 7.`, '679: 67 − 18 = 49'],
+  8: ['The last three digits make a number divisible by 8.', '9264: 264 ÷ 8 = 33'],
+  9: ['The sum of the digits is divisible by 9.', '495: 4 + 9 + 5 = 18'],
+  10: ['The last digit is 0.', '4780, 21 930']
+};
+$$('[data-rules]').forEach(box => { for (const d in RULES) { const r = h('div', {}, `<b class="n">${d}</b><span>${RULES[d][0]}<small>${RULES[d][1]}</small></span>`); r.append(ear('r_' + d, 'Listen to the rule for ' + d)); box.append(r); } });
+$('#openBook').onclick = () => $('#book').showModal(); $('#closeBook').onclick = () => $('#book').close();
+$('#book').onclose = () => { tip.hidden = true; document.body.append(tip); };
+
+/* The reason why n is, or is not, divisible by d, in the words of the rule */
+function why(n, d) {
+  const s = String(n), yes = n % d === 0, last = +s.at(-1), ds = [...s], sum = ds.reduce((a, b) => a + +b, 0), adds = `${ds.join(' + ')} = ${sum}`;
+  const div = (m, k, txt) => m % k === 0 ? `${txt} ${+m} ÷ ${k} = ${m / k}.` : `${txt} ${+m} is not divisible by ${k}.`;
+  const tail = k => s.length > k ? `The last ${k === 2 ? 'two' : 'three'} digits are ${s.slice(-k)}.` : '';
+  return `<b>${d} ${yes ? 'works' : 'does not work'}.</b> ` + {
+    2: () => `The last digit is ${last}. It is ${yes ? 'even' : 'odd'}.`,
+    3: () => `${adds}. ${sum} is ${yes ? '' : 'not '}divisible by 3.`,
+    4: () => div(+s.slice(-2), 4, tail(2)), 5: () => `The last digit is ${last}.`,
+    6: () => last % 2 ? `The last digit is ${last}. It is not even.` : `It is even, and ${adds}. ${sum} is ${sum % 3 ? 'not ' : ''}divisible by 3.`,
+    7: () => { const r = +s.slice(0, -1), x = r - 2 * last; return `Double ${last} is ${2 * last}. ${r} − ${2 * last} = ${String(x).replace('-', '−')}. ${x === 0 ? 'The answer is 0.' : `${String(x).replace('-', '−')} is ${x % 7 ? 'not ' : ''}divisible by 7.`}`; },
+    8: () => div(+s.slice(-3), 8, tail(3)), 9: () => `${adds}. ${sum} is ${yes ? '' : 'not '}divisible by 9.`, 10: () => `The last digit is ${last}.`
+  }[d]();
+}
+const table = (n, d) => n % d ? `${n} is not a multiple of ${d}.` : `${n} is a multiple of ${d}: ${d} × ${n / d} = ${n}.`;
+
+/* Mission data. t = which kind of step (see STEPS), clip = voice clip id */
+const rule = (d, n, look) => ({ t: 'rule', d, n, look, clip: 'r_' + d });
+const keys = n => ({ t: 'keys', n, clip: 'k_' + n });
+const grid = (...s) => ({ t: 'grid', s, clip: 'c_' + s.join('_') });
+const lcm = (...s) => ({ t: 'lcm', s, clip: 'l_' + s.join('_') });
+const pond = (...s) => ({ t: 'pond', s, clip: 'q_' + s.join('_') });
+const venn = (c, nums, extra) => ({ t: 'venn', c, nums, clip: 'v_' + c.join('_'), ...extra });
+const because = (i, q, o) => ({ t: 'choice', clip: 'b_' + i, q: `${q} because…`, o, sayit: [`${q} because ${o[0]}`, 'bs_' + i] });
+const MISSIONS = [
+  { id: 'words', name: 'Word Boat', d: 'Learn the maths words first.', at: [20, 370, 120], steps: [
+    { t: 'match', w: ['digit', 'sum', 'even', 'double', 'product'], clip: 'match' }, { t: 'match', w: ['divisible', 'multiple', 'common', 'lcm', 'consecutive'], clip: 'match' },
+    { t: 'choice', clip: 'same', q: `12 is a ${T('multiple')} of 4. Which sentence means the same?`, o: ['12 is divisible by 4.', '4 is divisible by 12.', '12 is a digit of 4.'], why: '12 ÷ 4 = 3, with nothing left over. So 12 is a multiple of 4, and 12 is divisible by 4.' }] },
+  { id: 'rules', name: 'Rule Lighthouse', d: 'Test numbers with the rules for 2 to 10.', at: [150, 190, 130], steps: [rule(2, 374, 1), rule(5, 2735, 1), rule(10, 3405, 1), rule(4, 1318, 2), rule(8, 5120, 3), rule(3, 582, 0), rule(9, 7254, 0), rule(6, 2314, 0), rule(7, 574, 1)] },
+  { id: 'keys', name: 'Key Hut', d: 'Find every number that divides exactly.', at: [270, 330, 115], book: 'Page 24, exercise 1', steps: [81, 96, 170, 156, 252, 1680, 945, 4050].map(keys) },
+  { id: 'paint', name: 'Paint Cave', d: 'Find the digit under the paint.', at: [290, 105, 120], book: 'Page 25, hidden digits', steps: [426, 158, 241, 834, 764, 698].map(n => ({ t: 'paint', n, clip: 'paint' })) },
+  { id: 'venn3', name: 'Three Lagoons', d: 'Sort numbers into three circles.', at: [425, 200, 125], book: 'Page 25, Venn diagram', steps: [
+    venn([5, 6, 9], [3845, 1004, 6237, 3618, 7158], { clip: 'venn3', id: 'a' }), venn([5, 6, 9], [2700, 8523, 5634, 7440, 3915], { clip: 'venn3', id: 'a', keep: [3845, 1004, 6237, 3618, 7158] })] },
+  { id: 'three', name: 'Stepping Stones', d: 'Add three numbers in a row.', at: [405, 385, 115], book: 'Page 25, Try this', steps: [
+    { t: 'tryit', clip: 't_try' }, { t: 'towers', clip: 't_why' },
+    { t: 'num', clip: 't_mid', q: '14 + 15 + 16 = 3 × ?', a: 15, hint: 'Look at the middle number.', why: '14 + 15 + 16 = 45, and 3 × 15 = 45.' },
+    { t: 'num', clip: 't_72', q: `Three ${T('consecutive')} numbers have a ${T('sum')} of 72. What is the middle number?`, a: 24, hint: 'The total is 3 × the middle number.', why: '72 ÷ 3 = 24. The numbers are 23, 24 and 25.' }] },
+  { id: 'pairs', name: 'Crab Beach', d: 'Common multiples of two numbers.', at: [545, 410, 110], book: 'Page 26, exercises 1 and 3', steps: [grid(3, 4), grid(6, 10), grid(3, 9), grid(2, 5), grid(7, 8), grid(3, 7), grid(4, 6), grid(6, 9)] },
+  { id: 'trios', name: 'Palm Trio', d: 'Common multiples of three numbers.', at: [570, 255, 130], book: 'Page 26, exercises 2 and 3', steps: [grid(2, 4, 8), grid(4, 6, 9), grid(6, 15, 18), grid(3, 5, 10), grid(8, 12, 18), grid(4, 10, 12), grid(6, 10, 15), grid(3, 6, 21)] },
+  { id: 'lcm', name: 'LCM Volcano', d: 'Find the lowest common multiple.', at: [560, 20, 210], book: 'Page 26, exercise 4', steps: [lcm(5, 8), lcm(9, 4), lcm(10, 25), lcm(6, 10), lcm(2, 3, 7), lcm(7, 9, 21), lcm(6, 12, 14), lcm(9, 4, 5)] },
+  { id: 'pond', name: 'Turtle Pond', d: 'Pick the right multiples from the pond.', at: [710, 345, 125], book: 'Page 26, exercise 5', steps: [pond(8), pond(7), pond(5), pond(6), pond(9), pond(4, 7), pond(3, 8), pond(2, 5, 9)] },
+  { id: 'venn2', name: 'Twin Lagoons', d: 'Sort multiples into two circles.', at: [790, 185, 125], book: 'Page 27, exercise 6', steps: [
+    venn([6, 8], [18, 24, 32, 20, 30, 48, 40]), venn([4, 6], [16, 18, 12, 22, 28, 36, 30]), venn([5, 7], [25, 21, 35, 36, 70, 49, 40]), venn([3, 5], [9, 20, 15, 22, 27, 45, 50])] },
+  { id: 'tri', name: 'Triangle Temple', d: 'Find the numbers in the circles.', at: [930, 205, 150], book: 'Page 27, Try this', steps: [{ t: 'tri', sq: [40, 32, 20], a: [8, 5, 4] }, { t: 'tri', sq: [63, 135, 105], a: [9, 7, 15] }, { t: 'tri', sq: [72, 84, 42], a: [12, 6, 7] }].map(x => ({ ...x, clip: 'tri' })) },
+  { id: 'because', name: 'Campfire Talk', d: 'Explain your answer in English.', at: [900, 380, 110], steps: [
+    because(1, '156 is divisible by 4', ['56 can be divided by 4.', 'it ends in 6.', 'it has three digits.']),
+    because(2, '945 is divisible by 5', ['the last digit is 5.', 'the sum of its digits is 18.', 'it is even.']),
+    because(3, '291 is not divisible by 9', ['the sum of its digits is 12.', 'the last digit is 1.', 'it is an odd number.']),
+    because(4, '3714 is divisible by 6', ['it is even and the sum of its digits is 15.', 'it ends in 4.', 'it has four digits.']),
+    because(5, '24 is a common multiple of 4 and 6', ['it is in both times tables.', '4 + 6 = 10.', 'it is an even number.']),
+    because(6, '12 is the LCM of 4 and 6', ['it is the smallest number in both times tables.', 'it is the biggest number in both times tables.', 'it is an even number.'])] }
+];
+
+/* Runner */
+let cur;
+const stage = $('#stage'), bird = $('#bird');
+const hop = () => { bird.classList.remove('bob'); void bird.getBoundingClientRect(); bird.classList.add('bob'); };
+function start(m) { cur = { m, i: 0, res: [] }; $('#home').hidden = true; $('#play').hidden = false; $('#title').textContent = m.name; step(); }
+function dots() { $('#dots').innerHTML = cur.m.steps.map((_, i) => `<i class="${i < cur.res.length ? cur.res[i] ? 'done' : 'miss' : i === cur.i ? 'now' : ''}"></i>`).join(''); }
+function ask(html, clip) { const b = $('#bubble'); b.innerHTML = ''; if (clip) b.append(ear(clip, 'Listen to the question')); b.append(h('div', {}, html)); say(clip); }
+function step() {
+  dots(); stage.innerHTML = ''; tip.hidden = true; window.scrollTo(0, 0);
+  const s = cur.m.steps[cur.i]; if (!s) return finish();
+  const work = h('div'); stage.append(work); STEPS[s.t](s, work);
+}
+function note(kind, title, text) {
+  let f = $('.fb', stage); if (!f) stage.append(f = h('div', { role: 'status' }));
+  f.className = 'fb ' + kind; f.innerHTML = `<h3>${title}</h3>${text || ''}`; f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return f;
+}
+/* ends a step: star if ok, explanation, a sentence to say aloud, Next */
+function end(work, ok, text, sayit, title) {
+  work.inert = true; $('.check', stage)?.remove();
+  const f = note(ok ? 'ok' : 'info', title || (ok ? 'Correct!' : 'Here is the answer'), text);
+  ok ? (sfx.good(), hop()) : 0; say(ok ? 'ok' + (1 + Math.floor(Math.random() * 3)) : 'answer');
+  if (sayit) { const s = h('div', { cls: 'sayit' }); if (sayit[1]) s.append(ear(sayit[1], 'Listen to the sentence')); s.append(h('div', {}, `<b>Say it aloud</b>${sayit[0]}`)); f.append(s); }
+  cur.res.push(ok); cur.i++; dots();
+  const n = h('button', { cls: 'btn next', onclick: step }, cur.i < cur.m.steps.length ? 'Next' : 'See my stars'); stage.append(n); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+/* Check button with three tries. test() gives true, 'more' (not finished) or a hint */
+function checker(work, test, reveal, text, sayit) {
+  let wrong = 0;
+  stage.append(h('button', { cls: 'btn check next', onclick: () => {
+    const r = test();
+    if (r === 'more') { say('more'); return note('info', 'Not finished yet', 'You need more numbers.'); }
+    if (r === true) return end(work, true, text, sayit);
+    if (++wrong >= 3) { reveal(); return end(work, false, text, sayit); }
+    sfx.bad(); say('try'); note('bad', 'Not quite. Try again!', r);
+  } }, 'Check'));
+}
+function finish() {
+  const got = cur.res.filter(Boolean).length, max = cur.res.length, all = got === max, good = got >= max / 2;
+  best[cur.m.id] = Math.max(best[cur.m.id] || 0, got); store(KEY, JSON.stringify(best)); sfx.win();
+  ask(all ? 'Perfect! You got every star!' : good ? 'Well done! Play again to get every star.' : 'Good try! Open the rule book, and play again.', all ? 'done_perfect' : good ? 'done_good' : 'done_try'); hop();
+  stage.innerHTML = `<div class="end"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-${cur.m.id}"/></svg><h3>${got} of ${max} stars</h3></div>`;
+  const next = MISSIONS[MISSIONS.indexOf(cur.m) + 1], m = cur.m, r = h('div', { cls: 'row mid' });
+  if (next) r.append(h('button', { cls: 'btn', onclick: () => start(next) }, 'Go to ' + next.name));
+  r.append(h('button', { cls: 'btn alt', onclick: () => start(m) }, 'Play again'), h('button', { cls: 'btn alt', onclick: home }, 'Back to map')); $('.end', stage).append(r);
+}
+const digitPad = (max, get, set) => { const p = h('div', { cls: 'pad' });
+  const press = k => { sfx.tap(); const v = get(); set(k === 'del' ? v.slice(0, -1) : v.length < max ? (v === '0' ? '' : v) + k : v); };
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(k => p.append(h('button', { cls: 'key', onclick: () => press(String(k)) }, k))); p.append(h('button', { cls: 'key', 'aria-label': 'Delete', style: 'grid-column:span 2', onclick: () => press('del') }, 'Delete'));
+  p.press = press; return p; };
+document.addEventListener('keydown', e => { const p = $('.pad', stage); if (!p || p.closest('[inert]') || $('#book').open) return; if (/^\d$/.test(e.key)) p.press(e.key); else if (e.key === 'Backspace') p.press('del'); else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') $('.check', stage)?.click(); });
+const mark = (els, right) => els.forEach(b => { const on = b.getAttribute('aria-pressed') === 'true', r = right(b); b.classList.toggle('right', r); b.classList.toggle('wrong', on && !r); });
+const toggle = b => { sfx.tap(); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); };
+const picked = r => $$('[aria-pressed=true]', r).map(b => +b.dataset.n);
+
+const STEPS = {
+  match(s, work) {
+    ask('Match each word to its meaning.', s.clip);
+    const g = h('div', { cls: 'pairs' }), L = h('div'), R = h('div'); let a, wrong = 0, left = s.w.length; g.append(L, R); work.append(g);
+    shuffle(s.w).forEach(w => L.append(h('button', { cls: 'opt', 'data-id': w, onclick: e => { a = e.currentTarget; $$('.sel', L).forEach(x => x.classList.remove('sel')); a.classList.add('sel'); say('w_' + w); } }, WORDS[w][0])));
+    shuffle(s.w).forEach(w => R.append(h('button', { cls: 'opt', 'data-id': w, onclick: e => { const b = e.currentTarget;
+      if (!a) return note('info', 'Tap a word first', 'Then tap its meaning.');
+      if (a.dataset.id !== w) { wrong++; sfx.bad(); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); return note('bad', 'Not quite. Try again!', `Look at this example: ${WORDS[a.dataset.id][2]}`); }
+      [a, b].forEach(x => { x.classList.remove('sel'); x.classList.add('right'); x.disabled = true; }); note('ok', WORDS[w][0], WORDS[w][2]); sfx.good(); a = null;
+      if (!--left) end(work, wrong <= 2, 'You matched every word.', null, 'All matched!'); } }, WORDS[w][1])));
+  },
+  choice(s, work) {
+    ask(s.q, s.clip); const box = h('div', { cls: 'opts' }); let wrong = 0; work.append(box);
+    shuffle(s.o).forEach(o => box.append(h('button', { cls: 'opt', 'data-ok': o === s.o[0] ? 1 : 0, onclick: e => { const b = e.currentTarget;
+      if (o === s.o[0]) { b.classList.add('right'); return end(work, wrong < 2, s.why || '', s.sayit, 'Correct!'); }
+      wrong++; b.classList.add('wrong'); b.disabled = true; sfx.bad(); say('try'); note('bad', 'Not quite. Try again!', s.sayit ? 'Is this the reason in the rule?' : ''); } }, o)));
+  },
+  rule(s, work) {
+    const { d, n } = s, str = String(n), need = s.look || str.length, yes = n % d === 0;
+    ask(`<b>Rule for ${d}:</b> ${RULES[d][0]}`, s.clip);
+    const lookTxt = d === 7 ? 'Tap the digit you must double.' : 'Which digits do you need to look at? Tap them.';
+    const p = h('p', { cls: 'note' }, lookTxt), big = h('div', { cls: 'big' }), row = h('div', { cls: 'row mid', hidden: '' }); let wrong = 0, open = false;
+    [...str].forEach((c, i) => big.append(h('button', { 'aria-pressed': false, 'data-i': i, onclick: e => { if (open) return; toggle(e.currentTarget);
+      const on = $$('[aria-pressed=true]', big).map(x => +x.dataset.i);
+      if (on.length === need) { if (on.every(k => k >= str.length - need)) { open = true; sfx.good(); $('.fb', stage)?.remove(); p.innerHTML = `Good. Now use the rule. Is ${n} ${T('divisible')} ${d}?`; row.hidden = false; }
+        else { wrong++; sfx.bad(); note('bad', 'Read the rule again', d === 7 ? 'You double the last digit.' : `Look at the last ${need === 1 ? 'digit' : need === 2 ? 'two digits' : 'three digits'}.`); $$('button', big).forEach(x => x.setAttribute('aria-pressed', false)); } } } }, c)));
+    ['Yes', 'No'].forEach(t => row.append(h('button', { cls: 'key', onclick: e => { const ok = (t === 'Yes') === yes; e.currentTarget.classList.add(ok ? 'right' : 'wrong'); end(work, ok && wrong < 2, why(n, d), [`${n} is ${yes ? '' : 'not '}divisible by ${d}.`]); } }, t)));
+    work.append(p, big, row);
+  },
+  keys(s, work) {
+    const { n } = s, ans = [2, 3, 4, 5, 6, 7, 8, 9, 10].filter(d => n % d === 0);
+    ask(`Which numbers is ${n} ${T('divisible')}? Choose ${ans.length}.`, s.clip);
+    const line = h('p', { cls: 'line' }), row = h('div', { cls: 'row' });
+    const draw = () => { const p = picked(row), b = ans.map((_, i) => `<span class="box ${p[i] ? 'full' : ''}">${p[i] || ''}</span>`); line.innerHTML = `${n} is divisible by ${b.slice(0, -1).join(' ')} and ${b.at(-1)}`; };
+    for (let d = 2; d <= 10; d++) row.append(h('button', { cls: 'key', 'data-n': d, 'aria-pressed': false, onclick: e => { const b = e.currentTarget; if (b.getAttribute('aria-pressed') !== 'true' && picked(row).length >= ans.length) return note('info', 'All the boxes are full', 'Tap a yellow number to take it out.'); toggle(b); draw(); } }, d));
+    work.append(line, row); draw();
+    checker(work, () => { const p = picked(row); return p.length < ans.length ? 'more' : same(p, ans) || why(n, p.find(d => n % d)); },
+      () => { $$('.key', row).forEach(b => b.setAttribute('aria-pressed', ans.includes(+b.dataset.n))); draw(); },
+      '<ul>' + ans.map(d => `<li>${why(n, d)}</li>`).join('') + '</ul>', [`${n} is divisible by ${list(ans)}.`, 's_' + n]);
+  },
+  paint(s, work) {
+    const col = ['#E59A1C', '#6B2E86', '#7E9A2E', '#C9A400', '#17806D', '#1F7FC4'][cur.i % 6], sum = [...String(s.n)].reduce((a, b) => a + +b, 0), ans = (9 - sum % 9) % 9; let v = null;
+    ask(`This number is ${T('divisible')} 9. Which ${T('digit')} is under the paint?`, s.clip);
+    const big = h('div', { cls: 'big' }), row = h('div', { cls: 'row mid' });
+    const draw = () => big.innerHTML = `<span>${s.n}</span><span class="paint"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#splat" fill="${col}"/></svg><b>${v ?? '?'}</b></span>`; draw();
+    const set = k => { v = k; $$('.key', row).forEach((b, i) => b.setAttribute('aria-pressed', i === k)); draw(); };
+    for (let k = 0; k < 10; k++) row.append(h('button', { cls: 'key', 'aria-pressed': false, onclick: () => { sfx.tap(); set(k); } }, k));
+    work.append(big, row); const adds = [...String(s.n)].join(' + ');
+    checker(work, () => v === null ? 'more' : v === ans || `${adds} + ${v} = ${sum + v}. ${sum + v} is not divisible by 9. The sum of the digits must be 9, 18 or 27.`, () => set(ans),
+      `${adds} + ${ans} = ${sum + ans}, and ${sum + ans} is divisible by 9. The number is <b>${s.n}${ans}</b>.`, [`The missing digit is ${ans}, because the sum of the digits is ${sum + ans}.`]);
+  },
+  venn(s, work) {
+    const big = s.c.length === 3, W = 480, H = big ? 372 : 290, R = big ? 100 : 108, word = big ? 'Divisible by' : 'Multiples of';
+    const C = big ? [[180, 238], [240, 132], [300, 238]] : [[180, 158], [300, 158]], fill = big ? ['#FF8A5C', '#5DBB63', '#FFD447'] : ['#FF8A5C', '#FFD447'];
+    const spots = big ? { '': [48, 60], 0: [122, 268], 1: [240, 72], 2: [358, 262], '0,1': [170, 180], '1,2': [310, 172], '0,2': [240, 288], '0,1,2': [240, 206] } : { '': [44, 60], 0: [124, 128], 1: [356, 128], '0,1': [240, 128] };
+    const lab = big ? [[62, 350], [240, 22], [418, 350]] : [[130, 32], [350, 32]];
+    ask(big ? `Is it ${T('divisible')} 5, 6 or 9? Tap the correct part. Some numbers go outside the circles.` : `Tap the correct part for each ${T('multiple')}. The middle is for multiples of <b>both</b> ${s.c[0]} and ${s.c[1]}.`, s.clip);
+    const zone = n => s.c.map((d, i) => n % d ? -1 : i).filter(i => i >= 0).join(), queue = [...s.nums], placed = [...(s.keep || [])]; let wrong = 0, tries = 0;
+    const svg = h('div'), row = h('div', { cls: 'row mid' }), now = h('span', { cls: 'token' }), tog = h('div', { cls: 'row mid' });
+    const draw = () => { const cnt = {}; svg.innerHTML = `<svg class="venn" viewBox="0 0 ${W} ${H}" aria-label="Venn diagram"><rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="20" fill="#D9F4F6"/><g fill-opacity=".7" stroke="#17323B" stroke-width="3">${C.map((c, i) => `<circle cx="${c[0]}" cy="${c[1]}" r="${R}" fill="${fill[i]}"/>`).join('')}</g>${lab.map((l, i) => `<text x="${l[0]}" y="${l[1]}">${word} ${s.c[i]}</text>`).join('')}${placed.map(n => { const z = zone(n), k = cnt[z] = (cnt[z] || 0) + 1; return `<text x="${spots[z][0]}" y="${spots[z][1] + (k - 1) * 24}">${n}</text>`; }).join('')}</svg>`; now.textContent = queue[0] ?? ''; };
+    const put = z => { const n = queue[0]; if (n == null) return;
+      if (z === zone(n)) { tries = 0; placed.push(queue.shift()); sfx.good(); note('ok', `Yes! ${n}`, s.c.map(d => big ? why(n, d) : table(n, d)).join('<br>')); }
+      else { wrong++; sfx.bad(); now.classList.remove('shake'); void now.offsetWidth; now.classList.add('shake'); const zs = z.split(',').filter(Boolean), i = s.c.findIndex((d, k) => zs.includes(String(k)) !== (n % d === 0));
+        if (++tries >= 3) { tries = 0; placed.push(queue.shift()); note('info', `Here is the answer for ${n}`, s.c.map(d => big ? why(n, d) : table(n, d)).join('<br>')); } else note('bad', `Look at ${n} again`, big ? why(n, s.c[i]) : table(n, s.c[i])); }
+      $$('button', tog).forEach(b => b.setAttribute('aria-pressed', false)); draw();
+      if (!queue.length) end(work, wrong <= 2, `You sorted ${s.nums.length} numbers.${wrong > 2 ? ' Play again to get the star.' : ''}`, big ? ['2700 is divisible by 5, 6 and 9.'] : [`${s.nums.find(n => zone(n) === '0,1')} is a common multiple of ${s.c[0]} and ${s.c[1]}.`], 'All sorted!'); };
+    svg.onclick = e => { const m = $('svg', svg); const r = m.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height; put(C.map((c, i) => Math.hypot(x - c[0], y - c[1]) < R ? i : -1).filter(i => i >= 0).join()); };
+    s.c.forEach((d, i) => tog.append(h('button', { cls: 'pill', 'data-z': i, 'aria-pressed': false, style: 'border:2px solid var(--ink)', onclick: e => { toggle(e.currentTarget); e.currentTarget.style.background = ''; } }, `${word} ${d}`)));
+    tog.append(h('button', { cls: 'pill', style: 'background:var(--ink);color:#fff', onclick: () => put($$('[aria-pressed=true]', tog).map(b => b.dataset.z).join()) }, 'Put it here'));
+    row.append(now); work.append(row, h('div', { style: 'height:12px' }), svg, h('p', { cls: 'note', style: 'text-align:center' }, 'Tap the diagram, or choose with these buttons:'), tog); draw();
+  },
+  tryit(s, work) {
+    ask(`Add three ${T('consecutive')} numbers. Test 3 different starts. Is the total <b>always</b>, <b>sometimes</b> or <b>never</b> ${T('divisible')} 3?`, s.clip);
+    let n = 5; const seen = new Set(), line = h('p', { cls: 'line', style: 'text-align:center' }), row = h('div', { cls: 'row mid' }), ul = h('ul', { cls: 'tests' }), opts = h('div', { cls: 'row mid', hidden: '' }); let wrong = 0;
+    const draw = () => line.textContent = `${n} + ${n + 1} + ${n + 2} = ${seen.has(n) ? 3 * n + 3 : '?'}`; draw();
+    const mv = k => { n = Math.max(1, Math.min(200, n + k)); sfx.tap(); draw(); };
+    [-10, -1, 1, 10].forEach(k => row.append(h('button', { cls: 'key', 'aria-label': (k < 0 ? 'Down ' : 'Up ') + Math.abs(k), onclick: () => mv(k) }, k < 0 ? '−' + -k : '+' + k)));
+    row.append(h('button', { cls: 'btn', id: 'test', onclick: () => { if (seen.has(n)) return note('info', 'You tested this one', 'Change the start number first.'); seen.add(n); sfx.good(); draw(); ul.prepend(h('li', {}, `${n} + ${n + 1} + ${n + 2} = ${3 * n + 3}, and ${3 * n + 3} ÷ 3 = ${n + 1}`)); if (seen.size >= 3) opts.hidden = false; $('.fb', stage)?.remove(); } }, 'Test it'));
+    ['Always', 'Sometimes', 'Never'].forEach(t => opts.append(h('button', { cls: 'key', onclick: e => { if (t === 'Always') return end(work, wrong < 1, 'The total is always divisible by 3.', ['When you add three consecutive numbers, the total is always divisible by 3.']); wrong++; e.currentTarget.disabled = true; e.currentTarget.classList.add('wrong'); sfx.bad(); say('try'); note('bad', 'Not quite. Try again!', 'Look at your tests. Did any test not work?'); } }, t)));
+    work.append(line, row, ul, opts);
+  },
+  towers(s, work) {
+    ask('Move one block and look at the towers. Why does it always work?', s.clip);
+    const t = h('div', { cls: 'towers' }), box = h('div'); const draw = (a, m) => t.innerHTML = a.map((c, i) => `<div>${Array.from({ length: c }, (_, k) => `<i class="${i === m && k === c - 1 ? 'mv' : ''}"></i>`).join('')}<b>${c}</b></div>`).join(''); draw([4, 5, 6], 2);
+    work.append(t, box); box.append(h('div', { cls: 'row mid' })); $('.row', box).append(h('button', { cls: 'btn', id: 'move', onclick: () => { sfx.good(); draw([5, 5, 5], 0); box.innerHTML = ''; const o = h('div', { cls: 'opts' }); let wrong = 0; box.append(o);
+      shuffle(['The three towers are equal, so the total is 3 × the middle number.', 'The three numbers are all odd.', 'The total is always 15.']).forEach(x => o.append(h('button', { cls: 'opt', 'data-ok': x.startsWith('The three towers') ? 1 : 0, onclick: e => { if (x.startsWith('The three towers')) { e.currentTarget.classList.add('right'); return end(work, wrong < 2, '4 + 5 + 6 = 5 + 5 + 5 = 3 × 5.', ['The total is three times the middle number.']); } wrong++; e.currentTarget.classList.add('wrong'); e.currentTarget.disabled = true; sfx.bad(); say('try'); note('bad', 'Not quite. Try again!', 'Count the blocks in each tower now.'); } }, x))); } }, 'Move the red block'));
+  },
+  num(s, work) {
+    ask(s.q, s.clip); let v = ''; const box = h('div', { cls: 'ans', 'aria-live': 'polite' }), set = x => { v = x; box.textContent = v || '?'; }; set('');
+    work.append(box, digitPad(4, () => v, set)); checker(work, () => !v ? 'more' : +v === s.a || s.hint, () => set(String(s.a)), s.why, s.sayit);
+  },
+  lcm(s, work) {
+    const top = Math.max(...s.s); let a = top; while (s.s.some(d => a % d)) a += top;
+    const run = Array.from({ length: Math.min(a / top, 5) }, (_, i) => top * (i + 1));
+    STEPS.num({ q: `What is the ${T('lcm')} of ${list(s.s)}?`, clip: s.clip, a, hint: `Count in ${top}s: ${top}, ${top * 2}, ${top * 3}… Stop at the first number that is also a multiple of ${list(s.s.filter(d => d !== top))}.`,
+      why: `Count in ${top}s: ${run.join(', ')}${a / top > 5 ? ' … ' + a : ''}. ${s.s.map(d => `${d} × ${a / d} = ${a}`).join(', ')}.`, sayit: [`The lowest common multiple of ${list(s.s)} is ${a}.`] }, work);
+  },
+  grid(s, work) {
+    const ans = []; for (let n = 1; n <= 100; n++) if (s.s.every(d => n % d === 0)) ans.push(n);
+    ask(`Find all the ${T('common', 'common multiples')} of ${list(s.s)} up to 100.`, s.clip);
+    const g = h('div', { cls: 'hundred' }), tools = h('div', { cls: 'row mid' }); let wrong = 0, clean = true, two = false, lit = 0; const sel = new Set(), cells = [];
+    const light = d => { lit = lit === d ? 0 : d; $$('button', tools).forEach(b => { b.setAttribute('aria-pressed', +b.dataset.d === lit); b.style.background = +b.dataset.d === lit ? '#A9E6EC' : ''; }); cells.forEach((c, i) => c.classList.toggle('lit', lit > 0 && (i + 1) % lit === 0)); };
+    s.s.forEach(d => tools.append(h('button', { cls: 'pill', 'data-d': d, 'aria-pressed': false, style: 'border:2px solid var(--line)', onclick: () => { sfx.tap(); light(d); } }, `Show ${d}s`)));
+    const redraw = () => cells.forEach((c, i) => { c.classList.toggle('sel', sel.has(i + 1)); c.setAttribute('aria-pressed', sel.has(i + 1)); });
+    for (let n = 1; n <= 100; n++) { const c = h('button', { 'aria-pressed': false, onclick: () => {
+      if (!two) { sfx.tap(); sel.has(n) ? sel.delete(n) : sel.add(n); c.classList.remove('missed'); return redraw(); }
+      if (!sel.has(n)) return; if (n === ans[0]) return done(clean);
+      wrong++; sfx.bad(); if (wrong >= 3) return done(false); say('try'); note('bad', 'Not quite. Try again!', 'Lowest means smallest.'); } }, n); cells.push(c); g.append(c); }
+    const done = ok => { cells[ans[0] - 1].classList.add('lcm'); end(work, ok, `Common multiples: ${ans.join(', ')}. The LCM is <b>${ans[0]}</b>.${ans.length > 1 ? ` They are all multiples of ${ans[0]}.` : ''}`, [`The lowest common multiple of ${list(s.s)} is ${ans[0]}.`]); };
+    const phase2 = () => { two = true; wrong = 0; light(0); $('.check', stage).remove(); g.classList.add('two'); tools.hidden = true; ask(`Great! Now tap the ${T('lcm')}.`, 'circle'); note('info', clean ? 'You found them all!' : 'Here are all the common multiples', 'Which one is the lowest?'); };
+    work.append(tools, g);
+    stage.append(h('button', { cls: 'btn check next', onclick: () => { const p = [...sel], bad = p.find(n => !ans.includes(n)); if (same(p, ans)) { sfx.good(); hop(); return phase2(); }
+      if (!p.length) { say('more'); return note('info', 'Not finished yet', 'Tap numbers on the grid. Use the “Show” buttons to help you.'); }
+      if (++wrong >= 3) { clean = false; sel.clear(); ans.forEach(n => sel.add(n)); redraw(); say('answer'); return phase2(); }
+      sfx.bad(); say(bad ? 'try' : 'more'); if (bad) cells[bad - 1].classList.add('missed');
+      note('bad', bad ? `Look at ${bad} again` : 'There are more', bad ? table(bad, s.s.find(d => bad % d)) : `You found ${p.length}. There are ${ans.length} altogether.`); } }, 'Check'));
+  },
+  pond(s, work) {
+    const N = [6880, 4728, 1530, 864, 1008, 3150], ans = N.filter(n => s.s.every(d => n % d === 0));
+    ask(`Which numbers are ${T('multiple', 'multiples')} of ${s.s.length > 1 ? list(s.s) : s.s[0]}? Find them all.`, s.clip);
+    const p = h('div', { cls: 'pond' }); N.forEach(n => p.append(h('button', { cls: 'pad2', 'data-n': n, 'aria-pressed': false, onclick: e => toggle(e.currentTarget) }, `<svg viewBox="0 0 145 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="74" cy="56" rx="68" ry="42" fill="#0B6B80" opacity=".35"/><path class="l" d="M72 48 128 18A68 42 0 1 0 138 40Z"/></svg><span>${n}</span>`)));
+    work.append(p); const expl = n => s.s.map(d => why(n, d)).join(' ');
+    checker(work, () => { const q = picked(p), bad = q.find(n => !ans.includes(n)); return !q.length ? 'more' : same(q, ans) || (bad ? `<b>${bad}:</b> ${why(bad, s.s.find(d => bad % d))}` : `You found ${q.length}. There are more.`); },
+      () => mark($$('.pad2', p), b => ans.includes(+b.dataset.n)), '<ul>' + ans.map(n => `<li><b>${n}:</b> ${expl(n)}</li>`).join('') + '</ul>', [ans.length > 1 ? `${list(ans)} are multiples of ${list(s.s)}.` : `${ans[0]} is a multiple of ${list(s.s)}.`]);
+  },
+  tri(s, work) {
+    ask(`Write a number in each circle. Each square is the ${T('product')} of the two circles beside it.`, s.clip);
+    const P = [[200, 48], [56, 288], [344, 288]], Q = [[128, 168], [272, 168], [200, 288]], v = ['', '', '']; let on = 0;
+    const box = h('div'); const draw = () => { box.innerHTML = `<svg class="tri" viewBox="0 0 400 340"><path d="M200 48 56 288H344Z" fill="#D9F4F6" stroke="#0B6B80" stroke-width="8" stroke-linejoin="round"/>${Q.map((q, i) => `<rect x="${q[0] - 36}" y="${q[1] - 23}" width="72" height="46" rx="8" fill="#0B6B80"/><text x="${q[0]}" y="${q[1]}" style="fill:#fff">${s.sq[i]}</text>`).join('')}${P.map((p, i) => `<g class="c ${i === on ? 'on' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${['Top', 'Left', 'Right'][i]} circle: ${v[i] || 'empty'}"><circle cx="${p[0]}" cy="${p[1]}" r="40"/><text x="${p[0]}" y="${p[1]}">${v[i] || (i === on ? '?' : '')}</text></g>`).join('')}</svg>`; };
+    const pick = e => { const c = e.target.closest('.c'); if (c) { on = +c.dataset.i; sfx.tap(); draw(); $(`.c[data-i="${on}"]`, box).focus(); } };
+    box.onclick = pick; box.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } }; draw();
+    work.append(box, h('p', { cls: 'note', style: 'text-align:center' }, 'Tap a circle, then tap the numbers.')); const pad = digitPad(2, () => v[on], x => { v[on] = x; draw(); }); pad.style.marginInline = 'auto'; work.append(pad);
+    const E = [[0, 1], [0, 2], [1, 2]];
+    checker(work, () => { if (v.includes('')) return 'more'; const i = E.findIndex(([a, b], k) => v[a] * v[b] !== s.sq[k]); return i < 0 || `${v[E[i][0]]} × ${v[E[i][1]]} = ${v[E[i][0]] * v[E[i][1]]}, not ${s.sq[i]}. Which number divides both ${s.sq[0]} and ${s.sq[1]}?`; },
+      () => { s.a.forEach((x, i) => v[i] = String(x)); draw(); }, E.map(([a, b], i) => `${s.a[a]} × ${s.a[b]} = ${s.sq[i]}`).join(', ') + '.', [`${s.sq[0]} is the product of ${s.a[0]} and ${s.a[1]}.`]);
+  }
+};
+
+/* Home: the island map and the list of places */
+const total = MISSIONS.reduce((a, m) => a + m.steps.length, 0);
+function home() {
+  say(); cur = null; $('#play').hidden = true; $('#home').hidden = false; tip.hidden = true; window.scrollTo(0, 0);
+  const got = MISSIONS.reduce((a, m) => a + (best[m.id] || 0), 0), next = MISSIONS.find(m => best[m.id] == null) || MISSIONS.find(m => best[m.id] < m.steps.length) || MISSIONS[0];
+  $('#go').textContent = (got ? 'Next: ' : 'Start: ') + next.name; $('#go').onclick = () => start(next);
+  const path = MISSIONS.map(m => [m.at[0] + m.at[2] / 2, m.at[1] + m.at[2] * .93]);
+  $('#map').innerHTML = `<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"><path d="M20 120q20-14 40 0t40 0M1060 90q20-14 40 0t40 0M1090 500q20-14 40 0t40 0M360 48q20-14 40 0t40 0"/></g>
+    <path d="M112 380Q60 250 190 170T470 130Q600 30 760 110T1040 190Q1180 280 1090 420T780 530Q640 570 480 535T200 510Q130 470 112 380Z" fill="#fff" opacity=".45"/>
+    <path d="M132 380Q90 260 210 190T480 150Q610 60 750 130T1020 205Q1150 285 1070 405T780 508Q640 545 480 512T215 490Q150 455 132 380Z" fill="#FFE3A6"/>
+    <path d="M205 350Q180 265 270 225T500 185Q620 110 740 165T990 235Q1080 300 1010 375T760 458Q640 485 490 455T260 435Q215 405 205 350Z" fill="#8FD07E"/>
+    <path d="M560 200q80-60 200-20t210 70q60 50 0 110-10-70-140-90t-270-70Z" fill="#74BE66"/>
+    <path d="M${path.map(p => p.join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="2 15" stroke-linecap="round" stroke-linejoin="round"/>
+    ${MISSIONS.map((m, i) => { const [x, y, w] = m.at, [px, py] = path[i]; return `<g class="spot ${best[m.id] >= m.steps.length ? 'done' : ''}" data-m="${i}"><title>${m.name}</title><use href="#i-${m.id}" x="${x}" y="${y}" width="${w}" height="${w}"/><circle class="pin" cx="${px}" cy="${py + 6}" r="17"/><text x="${px}" y="${py + 13}">${i + 1}</text></g>`; }).join('')}
+    <ellipse cx="1102" cy="236" rx="52" ry="15" fill="#6E615C"/><ellipse cx="1102" cy="230" rx="52" ry="15" fill="#B5A89B"/><use href="#toucan" x="1050" y="96" width="110" height="138"/>`;
+  $$('#map .spot').forEach(g => g.onclick = () => start(MISSIONS[g.dataset.m]));
+  const card = m => `<button type="button" class="place" data-m="${MISSIONS.indexOf(m)}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-${m.id}"/></svg><h3>${MISSIONS.indexOf(m) + 1}. ${m.name}</h3><p>${m.d}${m.book ? `<br>${m.book}` : ''}</p><span class="stars" aria-label="${best[m.id] || 0} of ${m.steps.length} stars">${m.steps.map((_, i) => `<i class="${i < (best[m.id] || 0) ? 'on' : ''}"></i>`).join('')}</span></button>`;
+  const pick = ids => ids.split(' ').map(id => card(MISSIONS.find(m => m.id === id))).join('');
+  $('#places').innerHTML = `<h2>Start here</h2><div class="grid">${pick('words rules')}</div><h2>Rules of divisibility</h2><div class="grid">${pick('keys paint venn3 three')}</div><h2>Multiples</h2><div class="grid">${pick('pairs trios lcm pond venn2 tri')}</div><h2>Speak</h2><div class="grid">${pick('because')}</div><p><b>${got} of ${total} stars</b></p>`;
+  $$('#places .place').forEach(b => b.onclick = () => start(MISSIONS[b.dataset.m]));
+}
+$('#back').onclick = home; showSound(); home();
+})();
+</script>
+
+</body>
+</html>
