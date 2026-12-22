@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Math Word Hop · Learning Games</title>
-<meta name="description" content="Math game for Grade 1: learn the words add, take away, together, more than, fewer, less, same, equal, difference and how many, then pop balloons and hop frogs.">
+<meta name="description" content="English math words with Russian help for Grades 1 and 2: how many, add, take away, more, fewer, less, equal, sum, difference, double, half, tens, ones, even and odd. Pop balloons and hop frogs. Математика на английском для 1–2 класса.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -18,7 +18,8 @@ img{max-width:100%}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Andika:wght@400;700&display=swap">
 <style>
-/* Grade 1 math words: how many, add, together, take away, more than, fewer, less, same, equal, difference.
+/* English math words with Russian help. Grade 1: how many ... difference, numbers to 10.
+   Grade 2: sum, double, half, tens, ones, even, odd, numbers to 20, tens and ones.
    Learn the words with pictures, then two action games: Balloon Pop (pop the missing word) and Frog Hop (hop to the answer).
    The counting pictures in img/ are the semi-realistic pictures from Who Eats What? and Bug Lab (prep_images.py). */
 :root {
@@ -29,11 +30,6 @@ img{max-width:100%}
   --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
   --f-body: "Andika", "Segoe UI", system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --page: #0f1820; --sheet: #17232e; --ink: #eaf3fa; --ink-soft: #a8b8c6; --line: #2c3d4c;
-  --pond: #6cc0f5; --pond-bg: #183247; --lily: #7fd58a; --lily-bg: #1d3420; --sun: #ffc04d; --berry: #ff7fab;
-  --good: #5fd08a; --good-bg: #1d3a28; --bad: #ff7d72; --bad-bg: #432421;
-  --on-accent: #0f1820; --shadow: rgba(0,0,0,.45); color-scheme: dark; } }
 html { background: var(--page); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { background: var(--page); color: var(--ink); font-family: var(--f-body); font-size: 1.08rem; margin: 0;
   padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); padding-block: 20px 32px; overflow-x: hidden; }
@@ -51,6 +47,17 @@ img { -webkit-user-drag: none; user-select: none; }
 header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 6px; }
 h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.1rem, 6.5vw, 2.8rem); line-height: 1; margin: 0; color: var(--pond); }
 h1 span { color: var(--lily); }
+.ru { color: #7a4a12; }
+body.noru .ru, body.noru .ru2 { display: none !important; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.grades { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grades button { border: 2px solid var(--line); background: var(--sheet); border-radius: 14px; padding: 6px; font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+.grades button small { display: block; font-family: var(--f-body); font-weight: 400; font-size: .8rem; color: var(--ink-soft); }
+.grades button[aria-pressed="true"] { border-color: var(--sun); background: #fff3d6; box-shadow: inset 0 -4px 0 var(--sun); }
+.wbtn small { display: block; font-family: var(--f-body); font-weight: 400; font-size: .8rem; line-height: 1.2; }
+.lru { margin: -4px 0 0; text-align: center; font-family: var(--f-display); font-weight: 700; font-size: 1.35rem; line-height: 1.1; }
+.sru { margin: 0; text-align: center; font-size: 1.02rem; line-height: 1.35; }
+.sru b { color: var(--berry); }
 .sub { margin: 6px 0 0; color: var(--ink-soft); }
 .sound { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
 .sound[aria-pressed="false"] { color: var(--ink-soft); }
@@ -77,7 +84,14 @@ nav.modes button[aria-current="true"] { border-color: var(--pond); background: v
 /* picture scenes: always a white card so the painted pictures look right in light and dark mode */
 .scn { --it: 46px; background: #fff; color: #1e2b3a; border-radius: 16px; border: 2px solid var(--line); padding: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; min-height: 120px; }
 .game .scn { --it: 40px; min-height: 0; padding: 8px; }
-@media (max-width: 560px) { .scn { --it: 34px; } .game .scn { --it: 28px; } }
+.scn.lots { --it: 32px; } .game .scn.lots { --it: 30px; }
+@media (max-width: 560px) { .scn { --it: 34px; } .game .scn { --it: 28px; } .scn.lots, .game .scn.lots { --it: 23px; } }
+.grp.ten { max-width: calc(10 * var(--it) + 40px); }
+.pairs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pair { border: 2px dashed #3c9a3e; background: #f0f9ec; border-radius: 12px; padding: 4px; display: grid; gap: 2px; align-content: start; }
+.pair.one { border-color: #d6457a; background: #ffe0e8; }
+.halves { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.halves .grp { border: 3px dashed #1b78b5; border-radius: 14px; padding: 6px; max-width: calc(5 * var(--it) + 34px); }
 .grp { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: calc(5 * var(--it) + 16px); }
 .grp.big { max-width: calc(5 * var(--it) * 1.35 + 16px); }
 .grp.big .it { width: calc(var(--it) * 1.35); height: calc(var(--it) * 1.35); }
@@ -115,6 +129,7 @@ nav.modes button[aria-current="true"] { border-color: var(--pond); background: v
 .balloon { width: 96px; height: 150px; }
 .balloon svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .balloon span { position: absolute; left: 0; right: 0; top: 42px; text-align: center; font-family: var(--f-display); font-weight: 800; font-size: 1.18rem; line-height: 1; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); padding: 0 6px; }
+.balloon span.long { font-size: .95rem; top: 45px; }
 .balloon.popped { pointer-events: none; animation: pop .35s ease-out forwards; }
 @keyframes pop { 40% { transform: var(--pos) scale(1.25); opacity: 1; } 100% { transform: var(--pos) scale(1.6); opacity: 0; } }
 .bit { position: absolute; width: 10px; height: 10px; border-radius: 3px; pointer-events: none; animation: fly .7s ease-out forwards; }
@@ -135,12 +150,15 @@ nav.modes button[aria-current="true"] { border-color: var(--pond); background: v
 @keyframes sinkf { to { transform: translateY(24px) scale(.6); opacity: 0; } }
 .ripple { position: absolute; width: 20px; height: 8px; border: 3px solid rgba(255,255,255,.85); border-radius: 50%; pointer-events: none; animation: rip .8s ease-out forwards; }
 @keyframes rip { to { transform: scale(6); opacity: 0; } }
-.msg { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: rgba(255,255,255,.92); color: #1e2b3a; border-radius: 999px; padding: 4px 16px; font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; z-index: 4; pointer-events: none; }
+.msg { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: rgba(255,255,255,.92); color: #1e2b3a; border-radius: 999px; padding: 4px 16px; font-family: var(--f-display); font-weight: 800; font-size: 1.2rem; line-height: 1.25; text-align: center; width: max-content; max-width: 94%; z-index: 4; pointer-events: none; }
 @media (max-width: 560px) {
-  .balloon { width: 82px; height: 130px; } .balloon span { font-size: 1rem; top: 36px; }
+  .balloon { width: 82px; height: 130px; } .balloon span { font-size: 1rem; top: 36px; } .balloon span.long { font-size: .8rem; top: 38px; }
   .pad { width: 88px; height: 62px; } .pad span { min-width: 40px; height: 40px; font-size: 1.3rem; }
   #frog { width: 92px; height: 74px; }
 }
+
+/* short laptop screens: picture, question and answers fit together */
+@media (max-height: 720px) and (min-width: 561px) { #view { gap: 9px; } .game .scn { --it: 36px; } .game .scn svg { max-height: 122px; } .game .scn.lots { --it: 28px; } }
 
 /* finish */
 .finish { text-align: center; display: grid; gap: 10px; justify-items: center; }
@@ -153,52 +171,69 @@ nav.modes button[aria-current="true"] { border-color: var(--pond); background: v
   <header>
     <div>
       <h1>Math <span>Word</span> Hop</h1>
-      <p class="sub">Grade 1 math words with pictures: count, add, take away and compare.</p>
+      <p class="sub">English math words <span class="ru">· Математика на английском, 1–2 класс</span></p>
     </div>
-    <a class="back-all" href="../">&larr; All games</a>
+    <div class="tools">
+      <button class="sound" id="ruBtn" aria-pressed="true"></button>
+      <a class="back-all" href="../">&larr; All games</a>
 <style>.back-all{font-weight:700;font-size:15px;color:var(--pond);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--pond)}</style>
     <button class="sound" id="soundBtn" aria-pressed="true">🔊 Sound on</button>
+    </div>
   </header>
+  <div class="grades" id="grades" role="group" aria-label="Grade">
+    <button data-g="1">Grade 1 <span class="ru">· 1 класс</span><small>numbers to 10 <span class="ru">· числа до 10</span></small></button>
+    <button data-g="2">Grade 2 <span class="ru">· 2 класс</span><small>bigger numbers <span class="ru">· числа больше 10</span></small></button>
+  </div>
   <nav class="modes" id="modes" aria-label="Games">
-    <button data-m="learn">📖 Learn<small>the 10 words</small></button>
-    <button data-m="pop">🎈 Balloon Pop<small>pop the missing word</small></button>
-    <button data-m="hop">🐸 Frog Hop<small>hop to the answer</small></button>
+    <button data-m="learn">📖 Learn<small>10 words <span class="ru">· Учим слова</span></small></button>
+    <button data-m="pop">🎈 Balloon Pop<small>find the word <span class="ru">· Найди слово</span></small></button>
+    <button data-m="hop">🐸 Frog Hop<small>hop to the answer <span class="ru">· Прыгай на ответ</span></small></button>
   </nav>
   <main id="view" aria-live="polite"></main>
 </div>
 
 <script type="application/json" id="content">
 {
-  "items": [["carrot", "carrot", "carrots"], ["frog", "frog", "frogs"], ["ladybird", "ladybird", "ladybirds"],
-            ["butterfly", "butterfly", "butterflies"], ["bee", "bee", "bees"], ["mouse", "mouse", "mice"], ["rabbit", "rabbit", "rabbits"]],
-  "words": [
-    ["howmany", "How many?", "How many", {"k": "count", "n": 4, "it": "ladybird"}, "4 ladybirds",
-     "How many ladybirds? Count them: one, two, three, four. There are four ladybirds."],
-    ["add", "Add", "add", {"k": "add", "a": 3, "b": 2, "it": "carrot"}, "3 + 2 = 5",
-     "Add means put more with them. Three carrots add two carrots makes five carrots."],
-    ["together", "Together", "together", {"k": "tog", "a": 2, "b": 3, "it": "frog"}, "2 and 3 together make 5",
-     "Together means all of them in one group. Two frogs and three frogs make five frogs together."],
-    ["takeaway", "Take away", "take away", {"k": "take", "a": 5, "b": 2, "it": "rabbit"}, "5 − 2 = 3",
-     "Take away means some go away. Five rabbits take away two rabbits leaves three rabbits."],
-    ["more", "More than", "more", {"k": "rows", "a": 6, "b": 3, "it": "bee", "mark": "top"}, "6 is more than 3",
-     "More than means a bigger number. Six bees are more than three bees."],
-    ["fewer", "Fewer", "fewer", {"k": "rows", "a": 5, "b": 2, "it": "mouse", "mark": "bottom"}, "2 is fewer than 5",
-     "Fewer means not as many. Two mice are fewer than five mice."],
-    ["less", "Less", "less", {"k": "towers", "a": 2, "b": 6, "mark": "a"}, "2 is less than 6",
-     "Less means a smaller number. Two is less than six."],
-    ["same", "Same", "same", {"k": "rows", "a": 4, "b": 4, "it": "butterfly", "mark": "both"}, "4 and 4 are the same",
-     "Same means just as many. Both rows have four butterflies. They are the same."],
-    ["equal", "Equal", "equal", {"k": "balance", "a": 2, "b": 2, "c": 4}, "2 + 2 = 4",
-     "Equal means the same amount on both sides. Two add two is equal to four. We write it with the equals sign."],
-    ["difference", "Difference", "difference", {"k": "diff", "a": 6, "b": 4, "it": "carrot"}, "6 − 4 = 2",
-     "The difference is how many more one group has. Six carrots and four carrots. The difference is two."]
+  "items": [
+    ["carrot", "carrot", "carrots", ["морковка", "морковки", "морковок"]],
+    ["frog", "frog", "frogs", ["лягушка", "лягушки", "лягушек"]],
+    ["ladybird", "ladybird", "ladybirds", ["божья коровка", "божьи коровки", "божьих коровок"]],
+    ["butterfly", "butterfly", "butterflies", ["бабочка", "бабочки", "бабочек"]],
+    ["bee", "bee", "bees", ["пчела", "пчелы", "пчёл"]],
+    ["mouse", "mouse", "mice", ["мышка", "мышки", "мышек"]],
+    ["rabbit", "rabbit", "rabbits", ["кролик", "кролика", "кроликов"]]
   ],
+  "words": [
+    ["howmany", "How many?", "How many", {"k": "count", "n": 4, "it": "ladybird"}, "4 ladybirds", "How many ladybirds? Count them: one, two, three, four. There are four ladybirds.", "Сколько?", "4 божьи коровки", "Сколько божьих коровок? Посчитай: одна, две, три, четыре. Всего четыре божьи коровки."],
+    ["add", "Add", "add", {"k": "add", "a": 3, "b": 2, "it": "carrot"}, "3 + 2 = 5", "Add means put more with them. Three carrots and two more carrots make five carrots.", "Прибавить", "3 плюс 2 равно 5", "Add — это «прибавить», положить ещё. Три морковки и ещё две морковки — будет пять морковок."],
+    ["together", "Together", "together", {"k": "tog", "a": 2, "b": 3, "it": "frog"}, "2 and 3 together make 5", "Together means all of them in one group. Two frogs and three frogs make five frogs together.", "Вместе", "2 и 3 вместе — 5", "Together — это «вместе», все в одной группе. Две лягушки и три лягушки — вместе пять лягушек."],
+    ["takeaway", "Take away", "take away", {"k": "take", "a": 5, "b": 2, "it": "rabbit"}, "5 − 2 = 3", "Take away means some go away. Five rabbits take away two rabbits leaves three rabbits.", "Отнять", "5 минус 2 равно 3", "Take away — это «отнять», убрать. Было пять кроликов, два ушли. Осталось три кролика."],
+    ["more", "More than", "more", {"k": "rows", "a": 6, "b": 3, "it": "bee", "mark": "top"}, "6 is more than 3", "More than means a bigger number. Six bees are more than three bees.", "Больше, чем", "6 больше, чем 3", "More than — это «больше, чем». Шесть пчёл — это больше, чем три пчелы."],
+    ["fewer", "Fewer", "fewer", {"k": "rows", "a": 5, "b": 2, "it": "mouse", "mark": "bottom"}, "2 mice are fewer than 5 mice", "Fewer means not as many. Two mice are fewer than five mice.", "Меньше (предметов)", "2 мышки — меньше, чем 5 мышек", "Fewer — это «меньше». Так говорят о том, что можно посчитать по одному. Две мышки — это меньше, чем пять мышек."],
+    ["less", "Less", "less", {"k": "towers", "a": 2, "b": 6, "mark": "a"}, "2 is less than 6", "Less means a smaller number. Two is less than six.", "Меньше (число)", "2 меньше, чем 6", "Less — тоже «меньше», но когда мы сравниваем числа. Два меньше, чем шесть."],
+    ["same", "Same", "same", {"k": "rows", "a": 4, "b": 4, "it": "butterfly", "mark": "both"}, "4 and 4 are the same", "Same means just as many. Both rows have four butterflies. They are the same.", "Одинаково", "4 и 4 — одинаково", "Same — это «одинаково», столько же. В обоих рядах по четыре бабочки."],
+    ["equal", "Equal", "equal", {"k": "balance", "a": 2, "b": 2, "c": 4}, "2 + 2 = 4", "Equal means the same amount on both sides. Two add two is equal to four. We write it with the equals sign.", "Равно", "2 плюс 2 равно 4", "Equal — это «равно»: слева и справа одинаковое количество. Два плюс два равно четырём. Мы пишем знак «=»."],
+    ["difference", "Difference", "difference", {"k": "diff", "a": 6, "b": 4, "it": "carrot"}, "6 − 4 = 2", "The difference is how many more one group has. Six carrots and four carrots. The difference is two.", "Разность", "6 минус 4 равно 2", "Difference — это «разность»: на сколько в одной группе больше. Шесть морковок и четыре морковки. Разность равна двум."],
+    ["sum", "Sum", "sum", {"k": "add", "a": 7, "b": 5, "it": "carrot"}, "7 + 5 = 12", "The sum is the answer when we add. Seven add five is twelve. The sum is twelve.", "Сумма", "7 плюс 5 равно 12", "Sum — это «сумма», ответ при сложении. Семь плюс пять — двенадцать. Сумма равна двенадцати."],
+    ["double", "Double", "double", {"k": "rows", "a": 6, "b": 6, "it": "frog", "mark": "both"}, "Double 6 is 12", "Double means two times the same number. Six and six make twelve. Double six is twelve.", "Удвоить", "6 и ещё 6 — будет 12", "Double — это «удвоить», взять число два раза. Шесть и ещё шесть — двенадцать."],
+    ["half", "Half", "half", {"k": "half", "n": 10, "it": "bee"}, "Half of 10 is 5", "Half means one of two equal parts. Half of ten is five.", "Половина", "Половина от 10 — это 5", "Half — это «половина», одна из двух равных частей. Половина от десяти — пять."],
+    ["tens", "Tens", "tens", {"k": "blocks", "n": [30], "hi": "tens", "show": true}, "3 tens = 30", "A ten is a group of ten ones. Three tens make thirty.", "Десятки", "3 десятка = 30", "Tens — это «десятки». Один десяток — это десять единиц. Три десятка — это тридцать."],
+    ["ones", "Ones", "ones", {"k": "blocks", "n": [24], "hi": "ones", "show": true}, "24 = 2 tens and 4 ones", "Ones are the single blocks. Two tens and four ones make twenty-four.", "Единицы", "24 = 2 десятка и 4 единицы", "Ones — это «единицы», отдельные кубики. Два десятка и четыре единицы — двадцать четыре."],
+    ["even", "Even", "even", {"k": "pairs", "n": 8, "it": "butterfly"}, "8 is even", "An even number makes pairs, with none left over. Eight is an even number.", "Чётное", "8 — чётное число", "Even — это «чётное». У каждого есть пара, никто не остался один. Восемь — чётное число."],
+    ["odd", "Odd", "odd", {"k": "pairs", "n": 7, "it": "ladybird"}, "7 is odd", "An odd number has one left over when we make pairs. Seven is an odd number.", "Нечётное", "7 — нечётное число", "Odd — это «нечётное». Когда мы делаем пары, один остаётся без пары. Семь — нечётное число."]
+  ],
+  "g1": ["howmany", "add", "together", "takeaway", "more", "fewer", "less", "same", "equal", "difference"],
+  "g2": ["sum", "difference", "takeaway", "less", "double", "half", "tens", "ones", "even", "odd"],
   "tpl": {
     "add": "{a} add {b}. How many altogether?",
     "tog": "{a} and {b} together. How many is that?",
     "take": "{a} take away {b}. How many are left?",
     "diff": "What is the difference between {a} and {b}?",
-    "eq": "{a} add {b} is equal to what number?"
+    "eq": "{a} add {b} is equal to what number?",
+    "sum": "What is the sum of {a} and {b}?",
+    "dbl": "What is double {a}?",
+    "half": "What is half of {a}?",
+    "ten": "{a} tens and {b} ones. What number is it?"
   },
   "fixed": {
     "intro_pop": "Look at the picture. Pop the balloon with the missing word!",
@@ -213,16 +248,17 @@ nav.modes button[aria-current="true"] { border-color: var(--pond); background: v
     "hop_1": "Great hop!",
     "hop_2": "Ribbit! Well done!",
     "oops": "Oops! Try again.",
-    "splash": "Splash! Try again."
+    "splash": "Splash! Try again.",
+    "q_even": "Count the pairs. Is it even or odd?"
   }
 }
 </script>
 
 <script>
 const D = JSON.parse(document.getElementById('content').textContent);
-const ITEMS = Object.fromEntries(D.items.map(([id, s, p]) => [id, { s, p }]));
+const ITEMS = Object.fromEntries(D.items.map(([id, s, p, ru]) => [id, { s, p, ru }]));
 const IT_IDS = D.items.map(x => x[0]);
-const WORDS = D.words.map(([id, label, fill, scene, cap, sent]) => ({ id, label, fill, scene, cap, sent }));
+const WORDS = D.words.map(([id, label, fill, scene, cap, sent, ru, capRu, sentRu]) => ({ id, label, fill, scene, cap, sent, ru, capRu, sentRu }));
 const W = Object.fromEntries(WORDS.map(w => [w.id, w]));
 const $ = s => document.querySelector(s);
 const view = $('#view');
@@ -240,6 +276,18 @@ const soundBtn = $('#soundBtn');
 function showSound() { soundBtn.setAttribute('aria-pressed', soundOn); soundBtn.textContent = soundOn ? '🔊 Sound on' : '🔇 Sound off'; }
 soundBtn.onclick = () => { soundOn = !soundOn; localStorage.setItem('mathwordhop-sound', soundOn ? 'on' : 'off'); if (!soundOn) hush(); showSound(); };
 showSound();
+/* Russian help can be hidden for a challenge */
+let ruOn = localStorage.getItem('mathwordhop-ru') !== 'off';
+const ruBtn = $('#ruBtn');
+function showRu() { document.body.classList.toggle('noru', !ruOn); ruBtn.setAttribute('aria-pressed', ruOn); ruBtn.textContent = ruOn ? 'Русский: да' : 'Русский: нет'; }
+ruBtn.onclick = () => { ruOn = !ruOn; localStorage.setItem('mathwordhop-ru', ruOn ? 'on' : 'off'); showRu(); };
+showRu();
+/* 1 пчела, 2 пчелы, 5 пчёл */
+const ruForm = (n, f) => n % 10 === 1 && n % 100 !== 11 ? f[0] : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? f[1] : f[2];
+const ruMany = (n, it) => n + ' ' + ruForm(n, ITEMS[it].ru);
+const TEN = ['десяток', 'десятка', 'десятков'], ONE = ['единица', 'единицы', 'единиц'];
+let grade = localStorage.getItem('mathwordhop-grade') === '2' ? 2 : 1;
+const words = () => D['g' + grade].map(id => W[id]);
 let audio = null, sayTok = 0, sayDone = null;
 function hush() { sayTok++; if (audio) { audio.pause(); audio = null; } if (sayDone) { const d = sayDone; sayDone = null; d(); } }  // a cut-off clip still counts as finished
 function say(id) {   // recorded Kokoro clips only (no robot voice): a missing clip just stays quiet
@@ -292,6 +340,26 @@ function balance(a, b, c) {
     ${pile(80, left)}${right}${q}
     <text x="160" y="40" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="34" fill="#1b78b5">=</text></svg>`;
 }
+function blocks(n, hi) {   // tens as rods of ten, ones as single cubes; returns [svg, width]
+  const c = 13, t = Math.floor(n / 10), o = n % 10, oc = Math.ceil(o / 5), ox = 18 + t * (c + 6), w = (o ? ox + oc * (c + 4) : t * (c + 6) + 6) + 6, base = 142;
+  const cube = (x, y, f) => `<rect x="${x}" y="${y}" width="${c}" height="${c}" rx="2" fill="${f}" stroke="#fff" stroke-width="1.2"/>`;
+  const box = (x, y, bw, bh) => `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="#fff6e0" stroke="#e99a1c" stroke-width="2.5"/>`;
+  let s = '';
+  if (hi === 'tens') s += box(2, 5, t * (c + 6) + 6, base);
+  if (hi === 'ones' && o) s += box(ox - 6, base - Math.min(5, o) * (c + 2) - 3, oc * (c + 4) + 8, Math.min(5, o) * (c + 2) + 8);
+  for (let i = 0; i < t; i++) for (let k = 0; k < 10; k++) s += cube(8 + i * (c + 6), base - (k + 1) * c, '#56a3e8');
+  for (let i = 0; i < o; i++) s += cube(ox + Math.floor(i / 5) * (c + 4), base - (i % 5 + 1) * (c + 2) + 2, '#f2994a');
+  return [s, w];
+}
+function blockScene(ns, hi, showN) {
+  let x = 0, s = '';
+  ns.forEach(n => { const [b, w] = blocks(n, hi); s += `<g transform="translate(${x} 0)">${b}${showN ? `<text x="${w / 2}" y="174" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="26" fill="#1e2b3a">${n}</text>` : ''}</g>`; x += w + 40; });
+  return `<svg viewBox="0 0 ${x - 40} ${showN ? 180 : 150}" role="img" aria-label="${ns.map(n => `${Math.floor(n / 10)} tens and ${n % 10} ones`).join(', and ')}">${s}</svg>`;
+}
+function bars(a, b) {   // two bars of cubes; the extra cubes are pink
+  const c = 19, bar = (n, y, f) => Array.from({ length: n }, (_, i) => `<rect x="${4 + i * (c + 1) + (i > 9 ? 6 : 0)}" y="${y}" width="${c}" height="27" rx="3" fill="${i >= b ? '#f06a98' : f}"/>`).join('');
+  return `<svg viewBox="0 0 ${Math.max(a, 10) * (c + 1) + 14} 76" role="img" aria-label="a bar of ${a} and a bar of ${b}">${bar(a, 6, '#56a3e8')}${bar(b, 42, '#f2994a')}</svg>`;
+}
 function scene(s) {
   const it = s.it;
   switch (s.k) {
@@ -301,55 +369,72 @@ function scene(s) {
     case 'take': {
       let h = '';
       for (let i = 0; i < s.a; i++) h += i >= s.a - s.b ? pic(it).replace('class="it"', 'class="it gone"') : pic(it);
-      return `<div class="scn" role="img" aria-label="${many(s.a, it)}, ${s.b} going away"><div class="grp" style="max-width:calc(5 * var(--it) + 24px)">${h}</div><span class="away">${s.b} go away ↗</span></div>`;
+      const lots = s.a > 10;
+      return `<div class="scn${lots ? ' lots' : ''}" role="img" aria-label="${many(s.a, it)}, ${s.b} going away"><div class="grp${lots ? ' ten' : ''}"${lots ? '' : ' style="max-width:calc(5 * var(--it) + 24px)"'}>${h}</div><span class="away">${s.b} ${s.b === 1 ? 'goes' : 'go'} away ↗<span class="ru"><br>${s.b} ${s.b === 1 ? 'уходит' : 'уходят'}</span></span></div>`;
     }
     case 'rows': return `<div class="scn" role="img" aria-label="a row of ${many(s.a, it)} and a row of ${many(s.b, it)}"><div class="rows">${row(s.a, it, s.mark === 'top' || s.mark === 'both')}${row(s.b, it, s.mark === 'bottom' || s.mark === 'both')}</div></div>`;
     case 'diff': return `<div class="scn" role="img" aria-label="${many(s.a, it)} and ${many(s.b, it)}, ${s.a - s.b} more in the top row"><div class="rows">${row(s.a, it, false, s.b)}${row(s.b, it, false)}</div></div>`;
+    case 'bars': return `<div class="scn">${bars(s.a, s.b)}</div>`;
+    case 'blocks': return `<div class="scn">${blockScene(s.n, s.hi, s.show)}</div>`;
+    case 'half': return `<div class="scn${s.n > 10 ? ' lots' : ''}" role="img" aria-label="${many(s.n, it)} in two equal groups"><div class="halves">${grp(s.n / 2, it, 'tint')}${grp(s.n / 2, it)}</div></div>`;
+    case 'pairs': return `<div class="scn lots" role="img" aria-label="${many(s.n, it)} in pairs"><div class="pairs">${Array.from({ length: Math.ceil(s.n / 2) }, (_, i) => 2 * i + 1 < s.n ? `<div class="pair">${pic(it).repeat(2)}</div>` : `<div class="pair one">${pic(it)}</div>`).join('')}</div></div>`;
     case 'towers': return `<div class="scn">${towers(s.a, s.b, s.mark)}</div>`;
     case 'balance': return `<div class="scn">${balance(s.a, s.b, s.c)}</div>`;
   }
 }
 
 /* ---------- modes ---------- */
-let loopTok = 0;
+let loopTok = 0, mode = 'learn';
 function setMode(m) {
-  loopTok++; hush();
+  loopTok++; hush(); mode = m;
   document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-current', b.dataset.m === m));
   ({ learn: showLearn, pop: startPop, hop: startHop })[m]();
 }
 document.querySelectorAll('#modes button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+function setGrade(g) {
+  grade = g; localStorage.setItem('mathwordhop-grade', g);
+  document.querySelectorAll('#grades button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.g === g));
+}
+document.querySelectorAll('#grades button').forEach(b => b.onclick = () => { setGrade(+b.dataset.g); setMode(mode); });
 const best = JSON.parse(localStorage.getItem('mathwordhop-best') || '{}');
 
 /* ---------- learn ---------- */
 function showLearn(i = 0, speak = false) {
-  const w = WORDS[i];
-  view.innerHTML = `<p class="tip">Tap a word. Look at the picture and listen.</p>
-    <div class="wordgrid">${WORDS.map((x, j) => `<button class="wbtn" data-i="${j}" aria-pressed="${j === i}">${x.label}</button>`).join('')}</div>
+  const L = words(), w = L[i];
+  view.innerHTML = `<p class="tip">Tap a word. Look and listen. <span class="ru">Нажми на слово. Смотри и слушай.</span></p>
+    <div class="wordgrid">${L.map((x, j) => `<button class="wbtn" data-i="${j}" aria-pressed="${j === i}">${x.label}<small class="ru">${x.ru}</small></button>`).join('')}</div>
     <article class="card">
       <div class="lhead"><h2>${w.label}</h2><button class="hear" id="hearL" aria-label="Hear it">🔊</button></div>
+      <p class="lru ru">${w.ru}</p>
       ${scene(w.scene)}
       <p class="cap">${w.cap}</p>
+      <p class="sru ru">${w.capRu}</p>
       <p class="sent">${w.sent}</p>
+      <p class="sru ru">${w.sentRu}</p>
       <div class="nav2"><button class="btn alt" id="prevL">← Back</button><button class="btn" id="nextL">Next →</button></div>
     </article>`;
   view.querySelectorAll('.wbtn').forEach(b => b.onclick = () => showLearn(+b.dataset.i, true));
   $('#hearL').onclick = () => say('learn_' + w.id);
-  $('#prevL').onclick = () => showLearn((i + WORDS.length - 1) % WORDS.length, true);
-  $('#nextL').onclick = () => showLearn((i + 1) % WORDS.length, true);
+  $('#prevL').onclick = () => showLearn((i + L.length - 1) % L.length, true);
+  $('#nextL').onclick = () => showLearn((i + 1) % L.length, true);
   if (speak) say('learn_' + w.id);
 }
 
 /* ---------- shared game bits ---------- */
 const pairSum = () => { let a, b; do { a = 1 + rnd(7); b = 1 + rnd(6); } while (a + b > 10); return [a, b]; };   // a + b <= 10
 const pairSub = () => { const a = 3 + rnd(8); return [a, 1 + rnd(a - 1)]; };                                    // a 3..10, b < a
+const sum2 = () => { let a, b; do { a = 2 + rnd(9); b = 2 + rnd(9); } while (a + b < 11); return [a, b]; };       // Grade 2: 11..20, each part 2..10
+const sub2 = () => { const [x, b] = sum2(); return [x + b, b]; };                                               // Grade 2: a 11..20, a - b 2..10
+const num2 = () => (2 + rnd(4)) * 10 + 2 + rnd(8);                                                              // 22..59 with at least 2 ones
 function finish(game, stars, total, again) {
+  if (grade === 2) game += '2';
   const prev = best[game] || 0;
   if (stars > prev) { best[game] = stars; localStorage.setItem('mathwordhop-best', JSON.stringify(best)); }
   view.innerHTML = `<div class="card finish">
     <p class="big">⭐ ${stars} / ${total}</p>
-    <p>${stars === total ? 'Perfect! Every answer right first time.' : stars >= total * .7 ? 'Great work!' : 'Good try! Play again to get more stars.'}</p>
-    <p class="tip">Best: ${Math.max(prev, stars)} / ${total}</p>
-    <div class="row-btns"><button class="btn" id="again">Play again</button><button class="btn alt" id="toLearn">Learn the words</button></div></div>`;
+    <p>${stars === total ? 'Perfect! Every answer right first time. <span class="ru"><br>Отлично! Всё правильно с первого раза.</span>' : stars >= total * .7 ? 'Great work! <span class="ru">Молодец!</span>' : 'Good try! Play again to get more stars. <span class="ru"><br>Хорошо! Сыграй ещё раз и собери больше звёзд.</span>'}</p>
+    <p class="tip">Best <span class="ru">· Рекорд</span>: ${Math.max(prev, stars)} / ${total}</p>
+    <div class="row-btns"><button class="btn" id="again">Play again <span class="ru2">· Ещё раз</span></button><button class="btn alt" id="toLearn">Learn the words <span class="ru2">· Учить слова</span></button></div></div>`;
   $('#again').onclick = again;
   $('#toLearn').onclick = () => setMode('learn');
   say(`score_${stars}_${total}`);
@@ -362,34 +447,46 @@ function burst(field, x, y, color) {
     field.appendChild(b); setTimeout(() => b.remove(), 750);
   }
 }
-function flash(field, text) {
+function flash(field, text, ru = '', ms = 1300) {
   field.querySelector('.msg')?.remove();
-  const m = document.createElement('div'); m.className = 'msg'; m.textContent = text; field.appendChild(m); setTimeout(() => m.remove(), 1300);
+  const m = document.createElement('div'); m.className = 'msg'; m.innerHTML = text + (ru ? ` <span class="ru">${ru}</span>` : ''); field.appendChild(m); setTimeout(() => m.remove(), ms);
 }
 
 /* ---------- balloon pop: pop the missing word ---------- */
 const DIS = { howmany: ['add', 'takeaway', 'difference', 'equal'], add: ['takeaway', 'equal', 'same', 'difference'], together: ['difference', 'equal', 'same', 'fewer'],
   takeaway: ['add', 'together', 'equal', 'difference'], more: ['fewer', 'same', 'equal'], fewer: ['more', 'same', 'equal'], less: ['more', 'same', 'equal'],
   same: ['more', 'fewer', 'difference'], equal: ['add', 'takeaway', 'more', 'difference'], difference: ['add', 'together', 'equal', 'same'] };
-function popQ(wid) {
-  const it = pick(IT_IDS), P = ITEMS[it].p;
-  let a, b;
+const DIS2 = { sum: ['difference', 'double', 'half', 'ones'], difference: ['sum', 'double', 'half', 'even'], takeaway: ['sum', 'double', 'half', 'even'], less: ['odd', 'double', 'even', 'sum'],
+  double: ['half', 'sum', 'less', 'odd'], half: ['double', 'sum', 'even', 'tens'], tens: ['ones', 'half', 'odd', 'even'], ones: ['tens', 'half', 'double', 'even'],
+  even: ['odd', 'half', 'less', 'double'], odd: ['even', 'half', 'less', 'double'] };
+function popQ(wid) {   // sent: English with a gap; ru: the same sentence in Russian, the missing word in bold
+  const it = pick(IT_IDS), P = ITEMS[it].p, G = ITEMS[it].ru[2], big = grade === 2;
+  let a, b, n;
   switch (wid) {
-    case 'howmany': { const n = 3 + rnd(7); return { scene: { k: 'count', n, it }, sent: `___ ${P}? There are ${n}.` }; }
-    case 'add': [a, b] = pairSum(); return { scene: { k: 'add', a, b, it }, sent: `${a} ___ ${b} makes ${a + b}.` };
-    case 'together': [a, b] = pairSum(); return { scene: { k: 'tog', a, b, it }, sent: `Put them ___ and there are ${a + b} ${P}.` };
-    case 'takeaway': [a, b] = pairSub(); return { scene: { k: 'take', a, b, it }, sent: `${a} ___ ${b} leaves ${a - b}.` };
-    case 'more': [a, b] = pairSub(); return { scene: { k: 'rows', a, b, it, mark: 'top' }, sent: `The top row has ___ ${P} than the bottom row.` };
-    case 'fewer': [a, b] = pairSub(); return { scene: { k: 'rows', a, b, it, mark: 'bottom' }, sent: `The bottom row has ___ ${P} than the top row.` };
-    case 'less': [b, a] = pairSub(); return { scene: { k: 'towers', a, b, mark: 'a' }, sent: `${a} is ___ than ${b}.` };
-    case 'same': a = 2 + rnd(7); return { scene: { k: 'rows', a, b: a, it, mark: 'both' }, sent: `Both rows have the ___ number of ${P}.` };
-    case 'equal': [a, b] = pairSum(); return { scene: { k: 'balance', a, b, c: a + b }, sent: `${a} + ${b} is ___ to ${a + b}.` };
-    case 'difference': [a, b] = pairSub(); return { scene: { k: 'diff', a, b, it }, sent: `The ___ between ${a} and ${b} is ${a - b}.` };
+    case 'howmany': n = 3 + rnd(7); return { scene: { k: 'count', n, it }, sent: `___ ${P} are there? There are ${n}.`, ru: `<b>Сколько</b> здесь ${G}? Здесь ${ruMany(n, it)}.` };
+    case 'add': [a, b] = pairSum(); return { scene: { k: 'add', a, b, it }, sent: `${a} ___ ${b} makes ${a + b}.`, ru: `${a} <b>прибавить</b> ${b} — будет ${a + b}.` };
+    case 'together': [a, b] = pairSum(); return { scene: { k: 'tog', a, b, it }, sent: `Put them ___ and there are ${a + b} ${P}.`, ru: `Собери <b>вместе</b> — будет ${ruMany(a + b, it)}.` };
+    case 'takeaway': [a, b] = big ? sub2() : pairSub(); return { scene: { k: 'take', a, b, it }, sent: `${a} ___ ${b} leaves ${a - b}.`, ru: `От ${a} <b>отнять</b> ${b} — останется ${a - b}.` };
+    case 'more': [a, b] = pairSub(); return { scene: { k: 'rows', a, b, it, mark: 'top' }, sent: `The top row has ___ ${P} than the bottom row.`, ru: `В верхнем ряду <b>больше</b> ${G}, чем в нижнем.` };
+    case 'fewer': [a, b] = pairSub(); return { scene: { k: 'rows', a, b, it, mark: 'bottom' }, sent: `The bottom row has ___ ${P} than the top row.`, ru: `В нижнем ряду <b>меньше</b> ${G}, чем в верхнем.` };
+    case 'less':
+      if (big) { do { a = num2(); b = num2(); } while (a >= b); return { scene: { k: 'blocks', n: [a, b], show: true }, sent: `${a} is ___ than ${b}.`, ru: `${a} <b>меньше</b>, чем ${b}.` }; }
+      [b, a] = pairSub(); return { scene: { k: 'towers', a, b, mark: 'a' }, sent: `${a} is ___ than ${b}.`, ru: `${a} <b>меньше</b>, чем ${b}.` };
+    case 'same': a = 2 + rnd(7); return { scene: { k: 'rows', a, b: a, it, mark: 'both' }, sent: `Both rows have the ___ number of ${P}.`, ru: `В обоих рядах <b>одинаковое</b> число ${G}.` };
+    case 'equal': [a, b] = pairSum(); return { scene: { k: 'balance', a, b, c: a + b }, sent: `${a} + ${b} is ___ to ${a + b}.`, ru: `${a} + ${b} <b>равно</b> ${a + b}.` };
+    case 'difference': [a, b] = big ? sub2() : pairSub(); return { scene: { k: big ? 'bars' : 'diff', a, b, it }, sent: `The ___ between ${a} and ${b} is ${a - b}.`, ru: `<b>Разность</b> чисел ${a} и ${b} — ${a - b}.` };
+    case 'sum': [a, b] = sum2(); return { scene: { k: 'add', a, b, it }, sent: `The ___ of ${a} and ${b} is ${a + b}.`, ru: `<b>Сумма</b> чисел ${a} и ${b} — ${a + b}.` };
+    case 'double': a = 3 + rnd(8); return { scene: { k: 'rows', a, b: a, it, mark: 'both' }, sent: `${2 * a} is ___ ${a}.`, ru: `${2 * a} — это <b>удвоенное</b> число ${a}.` };
+    case 'half': a = 2 + rnd(9); return { scene: { k: 'half', n: 2 * a, it }, sent: `${a} is ___ of ${2 * a}.`, ru: `${a} — это <b>половина</b> от ${2 * a}.` };
+    case 'tens': n = num2(); a = Math.floor(n / 10); b = n % 10; return { scene: { k: 'blocks', n: [n], hi: 'tens' }, sent: `${n} has ${a} ___ and ${b} ones.`, ru: `В числе ${n} — ${a} <b>${ruForm(a, TEN)}</b> и ${b} ${ruForm(b, ONE)}.` };
+    case 'ones': n = num2(); a = Math.floor(n / 10); b = n % 10; return { scene: { k: 'blocks', n: [n], hi: 'ones' }, sent: `${n} has ${a} tens and ${b} ___.`, ru: `В числе ${n} — ${a} ${ruForm(a, TEN)} и ${b} <b>${ruForm(b, ONE)}</b>.` };
+    case 'even': n = 2 * (2 + rnd(7)); return { scene: { k: 'pairs', n, it }, sent: `${n} is an ___ number.`, ru: `${n} — <b>чётное</b> число: у каждого есть пара.` };
+    case 'odd': n = 2 * (1 + rnd(7)) + 1; return { scene: { k: 'pairs', n, it }, sent: `${n} is an ___ number.`, ru: `${n} — <b>нечётное</b> число: один без пары.` };
   }
 }
 const BCOL = ['#e8476b', '#f2994a', '#3c9a3e', '#1b78b5', '#8e5bd6', '#e0b000'];
 function startPop() {
-  const tok = loopTok, total = 10, order = shuffle(WORDS.map(w => w.id));
+  const tok = loopTok, total = 10, order = shuffle(D['g' + grade]), dis = grade === 2 ? DIS2 : DIS;
   let qi = 0, stars = 0;
   say('intro_pop');
   const next = () => {
@@ -397,14 +494,15 @@ function startPop() {
     if (qi >= total) return finish('pop', stars, total, () => setMode('pop'));
     const wid = order[qi], q = popQ(wid), ans = W[wid].fill;
     let first = true, locked = false;
-    view.innerHTML = `<div class="hud"><span>Balloon ${qi + 1} of ${total}</span><span class="stars">⭐ ${stars}</span></div>
+    view.innerHTML = `<div class="hud"><span>Balloon <span class="ru">· Шарик</span> ${qi + 1} / ${total}</span><span class="stars">⭐ ${stars}</span></div>
       <div class="game">${scene(q.scene)}</div>
       <p class="qtext">${q.sent.replace('___', '<span class="blank-w" id="blank">?</span>')}</p>
+      <p class="sru ru">${q.ru}</p>
       <div class="field sky" id="field"></div>`;
     const field = $('#field');
     if (qi === 0) view.scrollIntoView({ block: 'start', behavior: 'smooth' });
     const n = field.clientWidth > 560 ? 4 : 3;
-    const opts = shuffle([wid, ...shuffle(DIS[wid]).slice(0, n - 1)]);
+    const opts = shuffle([wid, ...shuffle(dis[wid]).slice(0, n - 1)]);
     const speed = (34 + qi * 3) * (REDUCED ? .6 : 1);
     const balloons = opts.map((id, k) => {
       const el = document.createElement('button');
@@ -412,7 +510,7 @@ function startPop() {
       el.setAttribute('aria-label', W[id].fill);
       const col = BCOL[(k + qi) % BCOL.length];
       el.innerHTML = `<svg viewBox="0 0 96 150" aria-hidden="true"><path d="M48 104 Q44 122 52 134 Q58 144 50 150" fill="none" stroke="#8a8a8a" stroke-width="2"/>
-        <ellipse cx="48" cy="52" rx="44" ry="52" fill="${col}"/><ellipse cx="32" cy="30" rx="9" ry="15" fill="#fff" opacity=".35"/><path d="M42 102 L54 102 L48 110 Z" fill="${col}"/></svg><span>${W[id].fill}</span>`;
+        <ellipse cx="48" cy="52" rx="44" ry="52" fill="${col}"/><ellipse cx="32" cy="30" rx="9" ry="15" fill="#fff" opacity=".35"/><path d="M42 102 L54 102 L48 110 Z" fill="${col}"/></svg><span${W[id].fill.length > 9 ? ' class="long"' : ''}>${W[id].fill}</span>`;
       field.appendChild(el);
       const B = { el, id, col, y: field.clientHeight * .45 + k * 55 + rnd(40), v: speed * (0.85 + Math.random() * .3), ph: Math.random() * 6, alive: true };
       el.onclick = () => popIt(B);
@@ -446,14 +544,14 @@ function startPop() {
         if (first) stars++;
         view.querySelector('.stars').textContent = '⭐ ' + stars;
         const bl = $('#blank'); bl.textContent = ans; bl.classList.add('filled');
-        flash(field, first ? '⭐ Pop!' : 'Pop!');
+        flash(field, (first ? '⭐ ' : '') + ans, '= ' + W[wid].ru.toLowerCase(), 2200);
         await Promise.all([sayAll('word_' + wid, pick(['good_1', 'good_2', 'good_3'])), wait(1100)]);
         await wait(300);
         if (tok !== loopTok) return;
         qi++; next();
       } else {
         first = false;
-        flash(field, 'Oops!');
+        flash(field, 'Oops! ' + W[B.id].fill, '= ' + W[B.id].ru.toLowerCase(), 2200);   // show what the wrong word means
         say('oops');
       }
     }
@@ -462,9 +560,9 @@ function startPop() {
 }
 
 /* ---------- frog hop: hop to the lily pad with the answer ---------- */
-function numOpts(ans) {
+function numOpts(ans, max = 10, near = [ans - 1, ans + 1, ans - 2, ans + 2, ans + 3, ans - 3]) {
   const s = new Set([ans]);
-  for (const x of shuffle([ans - 1, ans + 1, ans - 2, ans + 2, ans + 3, ans - 3]).filter(x => x >= 0 && x <= 10)) { if (s.size >= 3) break; s.add(x); }
+  for (const x of shuffle(near).filter(x => x >= 0 && x <= max)) { if (s.size >= 3) break; s.add(x); }
   return shuffle([...s]);
 }
 function compareOpts(a, b, ans) {
@@ -472,24 +570,29 @@ function compareOpts(a, b, ans) {
   return shuffle([a, a > 1 ? a - 1 : a + 1, 'same']);
 }
 function hopQ(type) {
-  const it = pick(IT_IDS);
-  let a, b;
+  const it = pick(IT_IDS), G = ITEMS[it].ru[2], big = grade === 2, max = big ? 20 : 10;
+  let a, b, n;
   switch (type) {
-    case 'count': { const n = 3 + rnd(8); return { scene: { k: 'count', n, it }, cap: 'How many?', clip: 'how_' + it, ans: n, opts: numOpts(n), done: `There are ${n}!` }; }
-    case 'add': [a, b] = pairSum(); return { scene: { k: 'add', a, b, it }, cap: `${a} + ${b} = ?`, clip: `add_${a}_${b}`, ans: a + b, opts: numOpts(a + b) };
-    case 'tog': [a, b] = pairSum(); return { scene: { k: 'tog', a, b, it }, cap: `${a} and ${b} together = ?`, clip: `tog_${a}_${b}`, ans: a + b, opts: numOpts(a + b) };
-    case 'take': [a, b] = pairSub(); return { scene: { k: 'take', a, b, it }, cap: `${a} − ${b} = ?`, clip: `take_${a}_${b}`, ans: a - b, opts: numOpts(a - b) };
-    case 'diff': [a, b] = pairSub(); return { scene: { k: 'diff', a, b, it }, cap: `Difference of ${a} and ${b} = ?`, clip: `diff_${a}_${b}`, ans: a - b, opts: numOpts(a - b) };
-    case 'eq': [a, b] = pairSum(); return { scene: { k: 'balance', a, b, c: null }, cap: `${a} + ${b} = ?`, clip: `eq_${a}_${b}`, ans: a + b, opts: numOpts(a + b) };
+    case 'count': n = 3 + rnd(8); return { scene: { k: 'count', n, it }, cap: 'How many?', ru: `Сколько здесь ${G}?`, clip: 'how_' + it, ans: n, opts: numOpts(n), done: `There are ${n}!` };
+    case 'add': [a, b] = big ? sum2() : pairSum(); return { scene: { k: 'add', a, b, it }, cap: `${a} + ${b} = ?`, ru: `Сколько будет ${a} плюс ${b}?`, clip: `add_${a}_${b}`, ans: a + b, opts: numOpts(a + b, max) };
+    case 'sum': [a, b] = sum2(); return { scene: { k: 'add', a, b, it }, cap: `Sum of ${a} and ${b} = ?`, ru: `Чему равна сумма чисел ${a} и ${b}?`, clip: `sum_${a}_${b}`, ans: a + b, opts: numOpts(a + b, max) };
+    case 'tog': [a, b] = pairSum(); return { scene: { k: 'tog', a, b, it }, cap: `${a} and ${b} together = ?`, ru: `Сколько будет ${a} и ${b} вместе?`, clip: `tog_${a}_${b}`, ans: a + b, opts: numOpts(a + b) };
+    case 'take': [a, b] = big ? sub2() : pairSub(); return { scene: { k: 'take', a, b, it }, cap: `${a} − ${b} = ?`, ru: `Было ${a}, отняли ${b}. Сколько осталось?`, clip: `take_${a}_${b}`, ans: a - b, opts: numOpts(a - b, max) };
+    case 'diff': [a, b] = big ? sub2() : pairSub(); return { scene: { k: big ? 'bars' : 'diff', a, b, it }, cap: `Difference of ${a} and ${b} = ?`, ru: `Чему равна разность чисел ${a} и ${b}?`, clip: `diff_${a}_${b}`, ans: a - b, opts: numOpts(a - b, max) };
+    case 'eq': [a, b] = pairSum(); return { scene: { k: 'balance', a, b, c: null }, cap: `${a} + ${b} = ?`, ru: `${a} плюс ${b} равно какому числу?`, clip: `eq_${a}_${b}`, ans: a + b, opts: numOpts(a + b) };
+    case 'dbl': a = 2 + rnd(9); return { scene: { k: 'rows', a, b: a, it, mark: 'both' }, cap: `Double ${a} = ?`, ru: `Удвой число ${a}. Сколько будет?`, clip: `dbl_${a}`, ans: 2 * a, opts: numOpts(2 * a, 22, [a, 2 * a - 1, 2 * a + 1, 2 * a + 2]) };
+    case 'half': a = 2 + rnd(9); return { scene: { k: 'half', n: 2 * a, it }, cap: `Half of ${2 * a} = ?`, ru: `Сколько будет половина от ${2 * a}?`, clip: `half_${2 * a}`, ans: a, opts: numOpts(a, max, [2 * a, a - 1, a + 1, a + 2]) };
+    case 'ten': n = num2(); a = Math.floor(n / 10); b = n % 10; return { scene: { k: 'blocks', n: [n] }, cap: `${a} tens and ${b} ones = ?`, ru: `${a} ${ruForm(a, TEN)} и ${b} ${ruForm(b, ONE)} — какое это число?`, clip: `ten_${a}_${b}`, ans: n, opts: numOpts(n, 59, [n - 10, n + 10, n - 1, n + 1, b * 10 + a, a + b]) };
+    case 'even': n = 3 + rnd(14); return { scene: { k: 'pairs', n, it }, cap: `${n}: even or odd?`, ru: `${n} — чётное (even) или нечётное (odd) число?`, clip: 'q_even', ans: n % 2 ? 'odd' : 'even', opts: shuffle(['even', 'odd']), done: `${n} is ${n % 2 ? 'odd' : 'even'}!` };
     case 'more': case 'fewer': {
       a = 1 + rnd(10); b = Math.random() < .25 ? a : 1 + rnd(10); if (b === a && Math.random() < .5) b = a < 10 ? a + 1 : a - 1;
       const ans = a === b ? 'same' : type === 'more' ? Math.max(a, b) : Math.min(a, b);
-      return { scene: { k: 'rows', a, b, it }, cap: type === 'more' ? 'Which row has more?' : 'Which row has fewer?', clip: 'q_' + type, ans, opts: compareOpts(a, b, ans), word: type === 'more' ? 'more' : 'fewer' };
+      return { scene: { k: 'rows', a, b, it }, cap: type === 'more' ? 'Which row has more?' : 'Which row has fewer?', ru: `В каком ряду ${type === 'more' ? 'больше' : 'меньше'} ${G}? (same — одинаково)`, clip: 'q_' + type, ans, opts: compareOpts(a, b, ans), done: `The row with ${ans} has ${type}!` };
     }
     case 'less': {
-      a = 1 + rnd(9); b = Math.random() < .2 ? a : 1 + rnd(9);
+      if (big) { a = num2(); do b = num2(); while (b === a); } else { a = 1 + rnd(9); b = Math.random() < .2 ? a : 1 + rnd(9); }
       const ans = a === b ? 'same' : Math.min(a, b);
-      return { scene: { k: 'towers', a, b }, cap: 'Which number is less?', clip: 'q_less', ans, opts: compareOpts(a, b, ans), word: 'less' };
+      return { scene: big ? { k: 'blocks', n: [a, b], show: true } : { k: 'towers', a, b }, cap: 'Which number is less?', ru: 'Какое число меньше? (same — одинаково)', clip: 'q_less', ans, opts: compareOpts(a, b, ans), done: `${ans} is less than ${Math.max(a, b)}!` };
     }
   }
 }
@@ -497,16 +600,18 @@ const LILY = `<svg viewBox="0 0 104 72" aria-hidden="true"><ellipse cx="52" cy="
   <path d="M52 36 L52 6 A50 32 0 1 0 78 10 Z" fill="#4caf50"/><path d="M52 36 L30 20 M52 36 L72 22 M52 36 L22 46 M52 36 L84 48" stroke="#3a8a3d" stroke-width="2"/></svg>`;
 function startHop() {
   const tok = loopTok, total = 10;
-  const types = shuffle(['count', 'add', 'tog', 'take', 'diff', 'eq', 'more', 'fewer', 'less', pick(['add', 'take', 'count', 'more'])]);
+  const types = shuffle(grade === 2 ? ['add', 'sum', 'take', 'diff', 'dbl', 'half', 'ten', 'even', 'less', pick(['ten', 'dbl', 'half', 'even'])]
+    : ['count', 'add', 'tog', 'take', 'diff', 'eq', 'more', 'fewer', 'less', pick(['add', 'take', 'count', 'more'])]);
   let qi = 0, stars = 0;
   const next = () => {
     if (tok !== loopTok) return;
     if (qi >= total) return finish('hop', stars, total, () => setMode('hop'));
     const q = hopQ(types[qi]);
     let first = true, locked = false, paused = false;
-    view.innerHTML = `<div class="hud"><span>Hop ${qi + 1} of ${total}</span><span class="stars">⭐ ${stars}</span></div>
+    view.innerHTML = `<div class="hud"><span>Hop <span class="ru">· Прыжок</span> ${qi + 1} / ${total}</span><span class="stars">⭐ ${stars}</span></div>
       <div class="game">${scene(q.scene)}</div>
       <div class="qbar"><p class="cap">${q.cap}</p><button class="hear" id="hearQ" aria-label="Hear the question">🔊</button></div>
+      <p class="sru ru">${q.ru}</p>
       <div class="field pond" id="field"><div id="frog"><img src="img/frog_big.webp" alt="the frog"></div></div>`;
     const field = $('#field'), frog = $('#frog');
     if (qi === 0) view.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -536,7 +641,7 @@ function startHop() {
       const wF = field.clientWidth;
       for (const P of pads) {
         const pw = P.el.offsetWidth;
-        if (!paused) { P.x += P.v * P.dir * dt; if (P.x > wF + 4) P.x = -pw - 4; if (P.x < -pw - 4) P.x = wF + 4; }
+        if (!paused) { P.x += P.v * P.dir * dt; if (P.x > wF - pw) { P.x = wF - pw; P.dir = -1; } if (P.x < 0) { P.x = 0; P.dir = 1; } }   // turn round at the edge, so every answer can always be seen
         P.y = laneY(P.lane);
         P.el.style.transform = `translate(${P.x}px, ${P.y}px)`;
       }
@@ -557,10 +662,10 @@ function startHop() {
         P.el.classList.add('ok');
         if (first) stars++;
         view.querySelector('.stars').textContent = '⭐ ' + stars;
-        view.querySelector('.cap').textContent = q.ans === 'same' ? 'They are the same!' : q.done ? q.done : q.word ? `${q.ans} is ${q.word}` : q.cap.replace('?', q.ans);
+        view.querySelector('.cap').textContent = q.ans === 'same' ? 'They are the same!' : q.done ? q.done : q.cap.replace('?', q.ans);
         burst(field, P.x + pw / 2, P.y + ph / 2, '#4caf50');
-        flash(field, first ? '⭐ Great hop!' : 'Great hop!');
-        await Promise.all([sayAll(q.ans === 'same' ? 'same' : 'n_' + q.ans, pick(['hop_1', 'hop_2', 'good_1'])), wait(1100)]);
+        flash(field, first ? '⭐ Great hop!' : 'Great hop!', 'Отличный прыжок!');
+        await Promise.all([sayAll(q.ans === 'same' ? 'same' : typeof q.ans === 'string' ? 'word_' + q.ans : 'n_' + q.ans, pick(['hop_1', 'hop_2', 'good_1'])), wait(1100)]);
         await wait(300);
         if (tok !== loopTok) return;
         qi++; next();
@@ -570,7 +675,7 @@ function startHop() {
         frog.classList.add('splash');
         const r = document.createElement('span'); r.className = 'ripple';
         r.style.left = (P.x + pw / 2 - 10) + 'px'; r.style.top = (P.y + ph / 2) + 'px'; field.appendChild(r); setTimeout(() => r.remove(), 850);
-        flash(field, 'Splash!');
+        flash(field, 'Splash! Try again.', 'Бултых! Попробуй ещё раз.', 1800);
         say('splash');
         await wait(800);
         if (tok !== loopTok) return;
@@ -583,6 +688,7 @@ function startHop() {
   next();
 }
 
+setGrade(grade);
 setMode('learn');
 </script>
 
