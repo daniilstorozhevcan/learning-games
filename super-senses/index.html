@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Super Senses · Learning Games</title>
+<meta name="description" content="Science lesson and game about the five senses: tap the sense organs, describe a favourite food, spot dangers, learn to care for the sense organs and play three game levels.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A5E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Super Senses: the five senses for Grade 1-3 Science. A guided lesson in nine
+   steps (Topic 10, Activities 1-4 and Check your progress) and an arcade game
+   where the player taps the sense organ and its message runs to the brain.
+   Always bright: the owner asked for a light beige page, so no dark theme. */
+:root{
+  --bg:#FFF6E4;--card:#fff;--ink:#33222C;--muted:#6E5A64;--line:#F0DDC4;
+  --main:#B02A5B;--main-t:#FCE4EC;--gold:#F2A900;--gold-t:#FFF1CC;
+  --ok:#23803A;--ok-t:#E2F5E6;--bad:#C2410C;--bad-t:#FFE9DC;
+  --eyes:#1769C2;--ears:#C2570A;--nose:#23803A;--tongue:#C92A5E;--skin:#7440CF;
+  --display:"Baloo 2","Comic Sans MS",system-ui,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 var(--body);overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-right,0px)) 48px max(14px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top b{font:800 24px var(--display);color:var(--main);flex:1}
+.pill{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;font-weight:800;font-size:16px;min-height:44px}
+.pill:hover{border-color:var(--main)}
+/* the site adds an "All games" link; it shows on the start page only */
+#home:not([hidden])~.back-all{display:none}
+.btn{border:0;border-radius:16px;padding:12px 24px;font:800 21px var(--display);background:var(--main);color:#fff;box-shadow:0 4px 0 #7d1a3e;min-height:52px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7d1a3e}
+.btn.gold{background:var(--gold);color:#3b2700;box-shadow:0 4px 0 #b57d00}
+.btn:disabled{opacity:.4}
+/* home */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:end;background:#F9C6D6;border-radius:28px;overflow:hidden}
+.hero>div{padding:36px 8px 36px 36px;align-self:center}
+.hero h1{font-size:clamp(42px,7vw,68px);font-weight:800;color:var(--main)}
+.hero p{font-size:20px;margin:8px 0 22px;max-width:24em}
+.hero .go{display:flex;flex-wrap:wrap;gap:14px}
+.hero svg{display:block;width:100%;height:auto;max-height:470px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.lv{border:3px solid var(--line);background:var(--card);border-radius:22px;padding:0 0 14px;overflow:hidden;text-align:left}
+.lv:hover{border-color:var(--main)}
+.lv img{width:100%;height:120px;object-fit:cover;display:block;margin-bottom:10px}
+.lv h3,.lv p{padding:0 16px}
+.lv h3{font-size:24px;color:var(--main)}
+.lv p{font-size:16px;color:var(--muted)}
+.st{color:var(--gold);font-size:22px;letter-spacing:2px;padding:0 16px}
+h2.sec{font-size:30px;margin:30px 0 0}
+.kw{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:4px 24px;margin:10px 0 0;padding:0;list-style:none}
+.kw b{font:800 20px var(--display);color:var(--main)}
+details{margin-top:26px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;font-weight:800;min-height:44px;padding-top:10px}
+details li{overflow-wrap:anywhere}
+/* lesson */
+.steps{display:flex;gap:6px;margin-bottom:12px}
+.steps button{flex:1;height:44px;border:0;background:none;padding:15px 0}
+.steps i{display:block;height:14px;border-radius:9px;background:#EED9BD}
+.steps .done i{background:var(--gold)}
+.steps [aria-current] i{background:var(--main)}
+.stage{background:var(--card);border-radius:26px;padding:22px;border:2px solid var(--line)}
+.stage h2{font-size:clamp(28px,5vw,38px);color:var(--main)}
+.lead{font-size:20px;margin:4px 0 16px;display:flex;gap:10px;align-items:center}
+.spk{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold-t);display:grid;place-items:center}
+.spk svg{width:24px;fill:none;stroke:#7a5200;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.cards5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.sc{border:4px solid var(--c);border-radius:20px;background:#fff;padding:0 0 10px;overflow:hidden;text-align:center;transition:transform .15s;display:flex;flex-direction:column}
+.sc:hover{transform:translateY(-3px)}
+.sc img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.sc b{display:block;font:800 25px/1.3 var(--display);color:var(--c);margin-top:6px}
+.sc span{display:block;padding:0 6px;font-weight:700;font-size:16px;visibility:hidden}
+.sc.on{background:color-mix(in srgb,var(--c) 12%,#fff)}
+.sc.on span{visibility:visible}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.body{display:flex;align-items:flex-end;background:#FDEBD0;border-radius:22px;overflow:hidden}
+.body svg{display:block;width:100%;height:auto;max-height:50vh}
+.org{cursor:pointer;outline:none}
+.org .ring{fill:none;stroke-width:4;stroke-dasharray:7 7;opacity:0}
+.org:hover .ring,.org:focus-visible .ring,.org.hint .ring{opacity:1}
+.org.hint .ring{animation:pulse .7s infinite alternate}
+@keyframes pulse{to{stroke-width:10}}
+/* gold sparkles round the head when a message arrives; no brain is drawn (the owner found it scary) */
+.brain{transform-box:fill-box;transform-origin:center;opacity:0;pointer-events:none}
+.brain.lit{animation:lit 1.1s}
+@keyframes lit{0%{opacity:0;transform:scale(.8)}25%,65%{opacity:1;transform:scale(1.04)}100%{opacity:0}}
+.olist{display:grid;gap:10px}
+.olist button{border:3px solid var(--line);background:#fff;border-radius:16px;padding:10px 16px;text-align:left;font:700 21px/1.3 var(--display);min-height:56px}
+.olist button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.olist em{font-style:normal;color:var(--c);font-weight:800}
+.scene{border-radius:22px;overflow:hidden;margin:0 auto 14px;width:min(100%,max(300px,76vh))}
+.scene svg{display:block;width:100%;height:auto}
+.spot{fill:none;stroke:#FFD43B;stroke-width:7;stroke-dasharray:14 9;animation:spin 8s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ask{font:700 clamp(22px,4vw,28px)/1.3 var(--display);margin:0 0 12px}
+.ask u{text-decoration:none;display:inline-block;min-width:92px;text-align:center;border-bottom:4px solid var(--main);color:var(--main)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:3px solid var(--c,var(--line));background:#fff;border-radius:16px;padding:8px 18px;font:700 20px var(--display);min-height:50px}
+.chip:hover:enabled{background:var(--gold-t)}
+.chip[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.chip.right{background:var(--ok-t);border-color:var(--ok);color:var(--ok)}
+.chip.wrong{background:var(--bad-t);border-color:var(--bad);color:var(--bad)}
+.fb{min-height:30px;margin-top:12px;font-weight:800;font-size:19px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.foods{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.foods button{border:4px solid transparent;background:none;border-radius:18px;padding:4px;font-weight:800;font-size:16px;line-height:1.2}
+.foods img{width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px}
+.foods [aria-pressed=true]{border-color:var(--main);background:var(--main-t)}
+.desc{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;margin-top:16px}
+.desc>b{font:800 20px var(--display);color:var(--c)}
+.desc .chip{padding:4px 14px;font-size:18px;min-height:44px}
+.say{background:var(--gold-t);border-radius:18px;padding:14px 18px;margin-top:16px;display:flex;gap:14px;align-items:center;font:700 21px/1.4 var(--display)}
+.dang{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.dang .pic{position:relative;border-radius:20px;overflow:hidden}
+.dang .pic img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover}
+.boom{position:absolute;right:10%;top:8%;font:800 44px var(--display);color:#fff;background:#D9480F;border-radius:14px;padding:0 16px;transform:rotate(8deg);animation:shake .35s 6 alternate}
+@keyframes shake{to{transform:rotate(-6deg) scale(1.12)}}
+.stack{display:grid;gap:10px}
+.stack .chip{text-align:left;font-size:18px;line-height:1.3}
+.care{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center}
+.care img{width:100%;border-radius:20px;display:block}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.lists div{border-radius:18px;padding:12px 16px;min-height:90px;background:var(--ok-t)}
+.lists div+div{background:var(--bad-t)}
+.lists h3{font-size:24px;color:var(--ok)}.lists div+div h3{color:var(--bad)}
+.lists ul{margin:4px 0 0;padding-left:20px;font-weight:700;font-size:16px}
+.gapt{font:700 clamp(22px,4vw,28px)/2 var(--display)}
+.gap{border:0;border-bottom:4px solid var(--main);background:var(--main-t);border-radius:10px 10px 0 0;min-width:150px;min-height:44px;padding:0 12px;font:800 1em/1.4 var(--display);color:var(--main)}
+.gap.sel{outline:3px solid var(--gold)}
+.gap.right{background:var(--ok-t);border-color:var(--ok);color:var(--ok)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px 60px;max-width:640px}
+.match .chip{width:100%;font-size:22px}
+.end{text-align:center;padding:10px 0}
+.big{font-size:60px;color:var(--gold);line-height:1.1;letter-spacing:6px}
+.end p{font-size:21px;margin:8px 0 18px}
+.end .go{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* game */
+.hud{display:flex;align-items:center;gap:16px;font:800 22px var(--display);margin-bottom:8px;flex-wrap:wrap}
+.hud .h{color:#D6336C;letter-spacing:3px}
+.hud .c{color:var(--ears);margin-left:auto}
+.time{height:12px;border-radius:9px;background:#EED9BD;overflow:hidden;margin-bottom:12px}
+.time i{display:block;height:100%;background:var(--gold);transform-origin:left}
+.play{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:stretch}
+.clue{background:#fff;border-radius:24px;border:3px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.clue img{width:100%;aspect-ratio:1.2;object-fit:cover;display:block}
+.clue img.in{animation:pop .35s}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.clue div{padding:12px 18px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.clue .t{font:700 clamp(22px,3.4vw,30px)/1.25 var(--display)}
+.clue .fb{margin-top:6px;min-height:54px}
+.danger .clue{border-color:#E8590C}.danger .body{background:#FFD9C2}
+.obtn{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.obtn button{border:0;border-radius:16px;background:var(--c);color:#fff;font:800 21px var(--display);min-height:58px;padding:4px}
+.obtn button:hover{filter:brightness(1.1)}
+.obtn .hint{outline:5px solid var(--gold)}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr}.hero>div{padding:24px 22px 4px}.hero svg{max-height:300px}
+  .levels{grid-template-columns:1fr}.lv{display:grid;grid-template-columns:110px 1fr;padding:0;align-items:center}
+  .lv img{height:100%;min-height:104px;margin:0}.lv div{padding:8px 0}
+  .cards5{grid-template-columns:1fr 1fr}.two,.dang{grid-template-columns:1fr}
+  .stage{padding:16px}.body svg{max-height:44vh}
+  .foods{grid-template-columns:repeat(3,1fr)}
+  .desc{grid-template-columns:1fr;gap:4px}.desc>b{margin-top:8px}
+  .care{grid-template-columns:1fr}.care img{max-width:200px;margin:auto}
+  .match{gap:10px}.match .chip{padding:6px 8px;font-size:19px}
+  .play{grid-template-columns:1fr;gap:10px}
+  .clue{display:grid;grid-template-columns:116px 1fr}.clue img{height:100%;aspect-ratio:auto;min-height:116px}
+  .clue .t{font-size:20px}.clue div{padding:8px 12px}.clue .fb{font-size:16px;min-height:48px}
+  .play .body svg{max-height:40vh}
+  .obtn{gap:5px}.obtn button{font-size:16px}.top b{font-size:20px}
+  .btn{padding:10px 18px;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div class="wrap">
+  <div class="top"><button class="pill" id="home" hidden>Home</button><b id="where">Super Senses</b><a class="back-all" href="../">&larr; All games</a>
+<style>.back-all{font-weight:700;font-size:15px;color:var(--main);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;align-self:center}.back-all:hover{border-color:var(--main)}</style>
+    <button class="pill" id="snd" aria-pressed="true">Sound on</button></div>
+  <main id="app"></main>
+</div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- data ---------- */
+const O={
+  eyes:{sense:'sight',verb:'see',ing:'seeing',line:'We <em>see</em> with our <em>eyes</em>',ex:'I can see a rainbow.',img:'rainbow',c:'var(--eyes)'},
+  ears:{sense:'hearing',verb:'hear',ing:'hearing',line:'We <em>hear</em> with our <em>ears</em>',ex:'I can hear a drum.',img:'drum',c:'var(--ears)'},
+  nose:{sense:'smell',verb:'smell',ing:'smelling',line:'We <em>smell</em> with our <em>nose</em>',ex:'I can smell a rose.',img:'rose',c:'var(--nose)'},
+  tongue:{sense:'taste',verb:'taste',ing:'tasting',line:'We <em>taste</em> with our <em>tongue</em>',ex:'I can taste a sour lemon.',img:'lemon',c:'var(--tongue)'},
+  skin:{sense:'touch',verb:'feel',ing:'touching',line:'We <em>feel</em> when we touch with our <em>skin</em>',ex:'I can feel soft fur.',img:'kitten',c:'var(--skin)'}};
+const OK=Object.keys(O);
+const PICS=[
+  {id:'p1',t:'Mia can ___ her sweet lollipop.',a:'tongue',x:222,y:262,r:42},
+  {id:'p2',t:'Mia can ___ music in her earphones.',a:'ears',x:286,y:212,r:36},
+  {id:'p3',t:'Mia can ___ the soft grass under her hand.',a:'skin',x:46,y:470,r:44},
+  {id:'p4',t:'Sam can ___ the flower.',a:'nose',x:642,y:230,r:40},
+  {id:'p5',t:'Sam can ___ the smooth ball.',a:'skin',x:484,y:438,r:54},
+  {id:'p6',t:'Sam can ___ white clouds in the sky.',a:'eyes',x:420,y:52,r:56}];
+const FOODS=[['pizza','pizza'],['strawberry','strawberries'],['icecream','ice cream'],['popcorn','popcorn'],['noodles','noodles'],['burger','a burger'],['chocolate','chocolate'],['crisps','crisps'],['juice','orange juice',1],['bubbletea','bubble tea',1]];
+const DESC=[
+  ['looks','It looks…','eyes',['red','yellow','brown','white','orange','colourful']],
+  ['tastes','It tastes…','tongue',['sweet','salty','sour','spicy','bitter']],
+  ['smells','It smells…','nose',['sweet','fresh','spicy','fruity','delicious']],
+  ['feels','It feels…','skin',['soft','hard','hot','cold','sticky','smooth']],
+  ['sound','Its sound…','ears',['crunch','slurp','sizzle','pop','none']]];
+const SOUNDS={crunch:'It goes crunch!',slurp:'It goes slurp!',sizzle:'It sizzles.',pop:'It goes pop!',none:'It does not make a sound.'};
+const DANG=[
+  {id:'d1',img:'crossing',alt:'A zebra crossing on a busy road',q:'You want to cross the road.',o:['A car could hit you','You could get wet','You could get lost'],a:['eyes','ears'],say:'Look both ways! Your eyes see the cars, and your ears hear them.'},
+  {id:'d2',img:'tree',alt:'A big tree',boom:'CRACK!',q:'You are under a tree. A branch breaks!',o:['The branch could fall on you','The tree could run away','The leaves could be green'],a:['ears','eyes'],say:'Your ears hear the crack, so you can run away.'},
+  {id:'d3',img:'smoke',alt:'Fire and thick smoke',q:'It is night. Smoke comes under your door.',o:['There could be a fire','It could be raining','Dinner could be cold'],a:['nose','eyes'],say:'Your nose smells the smoke, so you can get out and call for help.'},
+  {id:'d4',img:'mould',alt:'Old bread covered in mould',q:'A man takes a bite of old, mouldy bread.',o:['It could make him ill','It could be too loud','It could be too bright'],a:['tongue','eyes','nose'],say:'His tongue tells him it tastes bad, so he stops eating.'}];
+const CARE=[
+  ['hat',1,'Wear a sun hat and sunglasses on sunny days.','eyes and skin'],
+  ['sun',0,'Look straight at the Sun.','eyes'],
+  ['earmuffs',1,'Cover your ears near very loud noise.','ears'],
+  ['headphones',0,'Play very loud music in headphones.','ears'],
+  ['pencil',0,'Put a pencil in your ear or nose.','ears and nose'],
+  ['toothbrush',1,'Brush your teeth and tongue gently.','tongue'],
+  ['soup',0,'Eat soup when it is boiling hot.','tongue'],
+  ['gloves',1,'Use oven gloves to hold hot things.','skin'],
+  ['campfire',0,'Put your hand near a fire.','skin'],
+  ['soap',1,'Wash your hands before you touch your eyes.','eyes'],
+  ['eyetest',1,'Have your eyes tested.','eyes']];
+const KEYS=['feel','hear','see','senses','sense organs','smell','taste','touch'];
+const CL=(o,s)=>s.split('|').map(x=>{const [img,t]=x.split(':');return{img,t,o:[o],id:'g_'+img}});
+const CLUES=[
+  ...CL('eyes','rainbow:the colours of a rainbow|butterfly:the pattern on a butterfly|painting:the stars in a painting|fireworks:the bright lights of fireworks|book:the words in a book'),
+  ...CL('ears','drum:the beat of a drum|guitar:the music of a guitar|phone:the ring of a phone|bird:the song of a bird|whistle:a loud whistle|alarm:an alarm clock ringing'),
+  ...CL('nose','rose:the sweet scent of a rose|lavender:the scent of lavender|onion:the strong smell of onions|cheese:very smelly cheese|baking:the smell of fresh bread|cinnamon:the scent of cinnamon'),
+  ...CL('tongue','lemon:how sour a lemon is|honey:how sweet honey is|crisps:how salty crisps are|chocolate:the flavour of chocolate|coffee:how bitter coffee is'),
+  ...CL('skin','kitten:how soft a kitten is|ice:how cold ice is|cactus:how sharp a cactus is|feather:the tickle of a feather|sandpaper:how rough sandpaper is|hedgehog:how prickly a hedgehog is')];
+const WARN=[
+  ['smoke',['nose'],'There is smoke in the next room. You cannot see it yet.'],
+  ['car',['ears'],'Beep, beep! A car is coming behind you.'],
+  ['traffic',['eyes'],'The traffic light is red. Stop!'],
+  ['campfire',['skin'],'Your hands are too hot near the fire.'],
+  ['tree',['ears'],'Crack! A branch is breaking above you.'],
+  ['mould',['eyes'],'The bread has green and white spots on it.'],
+  ['gloves',['skin'],'Ouch! The baking tray is very hot.'],
+  ['juice',['tongue'],'Yuck! This old juice is much too sour.']].map(([img,o,t])=>({img,o,t,id:'x_'+img}));
+const LV=[
+  {n:'Warm-up',d:'10 messages, no clock.',img:'drum',k:10,s:0},
+  {n:'Quick senses',d:'15 messages. Beat the clock!',img:'butterfly',k:15,s:12},
+  {n:'Danger alert',d:'8 dangers. Stay safe!',img:'campfire',k:8,s:14,danger:1}];
+const CREDITS=/*CREDITS*/[
+  {"name": "alarm", "author": "Sun Ladder", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:2010-07-20_Black_windup_alarm_clock_face.jpg"},
+  {"name": "baking", "author": "Flickr.com user \"FotoDawg\"", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Freshly_baked_bread_loaves.jpg"},
+  {"name": "bird", "author": "Francis C. Franklin", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_with_cocked_head.jpg"},
+  {"name": "book", "author": "NYC Wanderer (Kevin Eng)", "license": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg"},
+  {"name": "bubbletea", "author": "Howief", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Bubble_Tea.png"},
+  {"name": "burger", "author": "Hongreddotbrewhouse", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:RedDot_Burger.jpg"},
+  {"name": "butterfly", "author": "fesoj", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Fesoj_-_Papilio_machaon_(by).jpg"},
+  {"name": "cactus", "author": "André Karwath aka Aka", "license": "CC BY-SA 2.5", "page": "https://commons.wikimedia.org/wiki/File:Echinocactus_grusonii_(aka).jpg"},
+  {"name": "campfire", "author": "Emeldil at English Wikipedia\n\n(Original text: Pavan Srinath)", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Campfire_Pinecone.png"},
+  {"name": "car", "author": "Daniel Lu (User:dllu)", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:White_Toyota_Corolla_sedan_in_San_Jose_California_dllu.jpg"},
+  {"name": "cheese", "author": "Véronique PAGNIER", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Bleu_au_lait_de_ch%C3%A8vre.jpg"},
+  {"name": "chocolate", "author": "Lynnereal", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Three_Bars_(1).jpg"},
+  {"name": "cinnamon", "author": "Simon A. Eugster", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Cinnamomum_verum_spices.jpg"},
+  {"name": "coffee", "author": "Bex Walton", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Latte_and_dark_coffee.jpg"},
+  {"name": "crisps", "author": "Evan-Amos          for those who dont know, this guy wrote this", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg"},
+  {"name": "crossing", "author": "Misterweiss at English Wikipedia", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Abbey_Road_Zebra.jpg"},
+  {"name": "drum", "author": "NPS", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:DrumMozartRegiment.jpg"},
+  {"name": "earmuffs", "author": "Senior Airman Trevor McBride", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:494th_Fighter_Squadron_homecoming_151008-F-ER377-203.jpg"},
+  {"name": "eyetest", "author": "Jeff Dahl", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Snellen_chart.svg"},
+  {"name": "feather", "author": "Wouter Hagens", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Donsvlokje.jpg"},
+  {"name": "fireworks", "author": "Rob Chandler", "license": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:New_Year%27s_Eve_on_Sydney_Harbour.jpg"},
+  {"name": "gloves", "author": "Masterclass", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Oven_gloves_in_use.jpg"},
+  {"name": "guitar", "author": "User:Martin Möller Talk", "license": "CC BY-SA 2.0 de", "page": "https://commons.wikimedia.org/wiki/File:GuitareClassique5.png"},
+  {"name": "hat", "author": "Daniel Atun (Becerra Photographer)", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Young_Woman_in_Sun_Hat.jpg"},
+  {"name": "headphones", "author": "http://muzyczny.pl", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:S%C5%82uchawki_referencyjne_K-701_firmy_AKG.jpg"},
+  {"name": "hedgehog", "author": "Gibe", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Igel.JPG"},
+  {"name": "honey", "author": "Scott Bauer, USDA ARS", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg"},
+  {"name": "ice", "author": "Darren Hester", "license": "CC BY-SA 2.5", "page": "https://commons.wikimedia.org/wiki/File:Ice_cubes_openphoto.jpg"},
+  {"name": "icecream", "author": "Steven Depolo", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Vanilla_Ice_Cream_Cone_at_Camp_Manitoulin.jpg"},
+  {"name": "juice", "author": "rawpixel.com", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Orangejuice.jpg"},
+  {"name": "kitten", "author": "Leijurv", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Juvenile_Ragdoll.jpg"},
+  {"name": "lavender", "author": "User:Fir0002", "license": "GFDL 1.2", "page": "https://commons.wikimedia.org/wiki/File:Single_lavender_flower02.jpg"},
+  {"name": "lemon", "author": "Elena Chochkova", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:P1030323.JPG"},
+  {"name": "mould", "author": "The original uploader was Maestrosync at English Wikipedia.", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Mouldy_bread_alt.jpg"},
+  {"name": "noodles", "author": "Quercus acuta", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg"},
+  {"name": "onion", "author": "Colin", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg"},
+  {"name": "painting", "author": "Vincent van Gogh", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg"},
+  {"name": "pencil", "author": "Original uploader was Dmgerman at en.wikipedia", "license": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Pencils_hb.jpg"},
+  {"name": "phone", "author": "Berthold Werner", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Telefon_BW_2012-02-18_13-44-32.JPG"},
+  {"name": "pizza", "author": "igorovsyannykov", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg"},
+  {"name": "popcorn", "author": "msgohan", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Kettle_Corn.jpg"},
+  {"name": "rainbow", "author": "Eric Rolph at English Wikipedia", "license": "CC BY-SA 2.5", "page": "https://commons.wikimedia.org/wiki/File:Double-alaskan-rainbow.jpg"},
+  {"name": "rose", "author": "Stan Shebs", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Rosa_rubiginosa_1.jpg"},
+  {"name": "sandpaper", "author": "Simon Eugster – Simon / ?! 12:43, 14 May 2008 (UTC)", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Schleifpapier_verschiedene_Sorten.jpg"},
+  {"name": "sheep", "author": "Rob", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Royal_Winter_Fair_Wool_2.jpg"},
+  {"name": "smoke", "author": "© 2005 by Tomasz Sienicki [user: tsca, mail: tomasz.sienicki at gmail.com]", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Ognisko_ubt_0126.jpeg"},
+  {"name": "soap", "author": "Lars Klintwall Malmqvist (Larsklintwallmalmqvist)", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:OCD_handwash.jpg"},
+  {"name": "soup", "author": "Petar Milošević", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Asparagus_soup_(spargelsuppe).jpg"},
+  {"name": "strawberry", "author": "Ivar Leidus", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg"},
+  {"name": "sun", "author": "Matúš Motlo", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:The_Sun_in_white_light.jpg"},
+  {"name": "toothbrush", "author": "Jonas Bergsten", "license": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Toothbrush_20050716_004.jpg"},
+  {"name": "traffic", "author": "Unisouth", "license": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Modern_British_LED_Traffic_Light.jpg"},
+  {"name": "tree", "author": "menergo", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Usamljeni_jasen_-_panoramio_(cropped).jpg"},
+  {"name": "whistle", "author": "Zephyris at English Wikipedia", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Pea_Whistle.jpg"}]/*END*/;
+
+/* ---------- saved progress ---------- */
+const KEY='super-senses-v1';let S={lesson:{},stars:[0,0,0],snd:true};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- sound: recorded Kokoro clips only, plus soft cartoon effects ----------
+   One shared audio element, unlocked by the first tap (needed on iPhone and iPad).
+   A new clip always stops the old one, so two voices never overlap. */
+let AC=null,tok=0;const player=new Audio();
+const ac=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
+function say(...ids){
+  const my=++tok;player.pause();if(!S.snd||!ids.length)return Promise.resolve();
+  return ids.flat().reduce((p,id)=>p.then(()=>new Promise(done=>{
+    if(my!==tok)return done();
+    const end=()=>{clearInterval(w);player.onended=player.onerror=null;done()};
+    const w=setInterval(()=>{if(my!==tok)done(clearInterval(w))},100);
+    player.onended=player.onerror=end;player.src='audio/'+id+'.mp3';
+    const r=player.play();if(r)r.catch(()=>{if(my===tok)end()});
+  })),Promise.resolve());
+}
+function tone(f,t,d,v=.16,type='sine',f2){const a=ac();if(!a||!S.snd)return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.02)}
+function hiss(t,d,v,fr){const a=ac();if(!a||!S.snd)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length)**2;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=fr;g.gain.value=v;s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+t)}
+const FX={
+  good(){tone(660,0,.14);tone(990,.09,.22)},bad(){tone(260,0,.22,.12,'triangle',190)},zip(){tone(300,0,.5,.07,'sine',1200)},
+  win(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.3))},
+  drum(){[0,.28,.56].forEach(t=>{tone(150,t,.24,.35,'sine',60);hiss(t,.06,.15,900)})},
+  guitar(){[196,247,294,392].forEach((f,i)=>tone(f,i*.09,.9,.12,'triangle'))},
+  phone(){for(let i=0;i<10;i++)tone(i%2?880:1100,i*.06,.07,.1,'triangle')},
+  alarm(){for(let i=0;i<12;i++)tone(i%2?1500:1300,i*.05,.05,.07,'triangle')},
+  bird(){[0,.18,.32,.6].forEach(t=>tone(2200,t,.11,.09,'sine',3300))},
+  whistle(){for(let i=0;i<9;i++)tone(i%2?2100:2300,i*.05,.07,.08)},
+  tree(){hiss(0,.12,.7,1400);hiss(.16,.3,.6,700)},car(){tone(420,0,.18,.1,'square');tone(420,.28,.24,.1,'square')}};
+const fx=n=>FX[n]&&FX[n]();
+addEventListener('pointerdown',()=>ac(),{once:true});
+
+/* ---------- the child: shaded drawing with five tappable sense organs ---------- */
+let uid=0;
+function kid(o={}){
+  const p='k'+(++uid),hair=o.hair||'#6B3E1F',hd=o.hairD||'#43240f',sh=o.shirt||'#2F7DD1',sd=o.shirtD||'#1B559B',tap=o.tap;
+  const g=(id,body,ring,hit)=>tap?`<g class="org" data-o="${id}" tabindex="0" role="button" aria-label="${id}">${body}<g stroke="${O[id].c}">${ring}</g><g fill="transparent">${hit}</g></g>`:`<g>${body}</g>`;
+  const limb=(d,w)=>`<path d="${d}" fill="none" stroke="#C98560" stroke-width="${w+3}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="url(#${p}s2)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const hand=(x,y,flip)=>`<g transform="translate(${x} ${y})${flip?' scale(1 -1)':''}">${[['M-15 -8L-21 -44',13],['M-5 -12L-7 -55',13.5],['M6 -12L8 -53',13.5],['M16 -8L22 -42',12.5],['M-18 10L-37 -10',13.5]].map(([d,w])=>limb(d,w).replace(/url\(#\w+\)/,'#F6C6A2')).join('')}<ellipse cx="0" cy="6" rx="24" ry="25" fill="#F6C6A2"/><path d="M-14 -3Q0 8 17 0M-12 14Q-2 4 -8 -8" fill="none" stroke="#DB9A74" stroke-width="2.4" stroke-linecap="round"/></g>`;
+  const eye=x=>`<ellipse cx="${x}" cy="192" rx="17" ry="14.5" fill="#fff"/><circle cx="${x}" cy="193" r="10.5" fill="${o.iris||'#4B7F52'}"/><circle cx="${x}" cy="193" r="5.6" fill="#1b1210"/><circle cx="${x+4}" cy="188.500" r="3.200" fill="#fff"/><path d="M${x-18} 189Q${x} 170 ${x+18} 189" fill="none" stroke="#4a2a18" stroke-width="4" stroke-linecap="round"/><path d="M${x-17} 164Q${x} 153 ${x+17} 163" fill="none" stroke="${hd}" stroke-width="5.500" stroke-linecap="round"/>`;
+  const ear=(x,s)=>`<ellipse cx="${x}" cy="206" rx="17" ry="25" fill="url(#${p}s)"/><path d="M${x+s*5} 192Q${x-s*13} 190 ${x-s*7} 208Q${x-s*4} 220 ${x+s*5} 219" fill="none" stroke="#C97F5B" stroke-width="3.500" stroke-linecap="round"/>`;
+  const ring=(x,y,rx,ry=rx)=>`<ellipse class="ring" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`,hit=(x,y,rx,ry=rx)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+  return `<defs>
+   <radialGradient id="${p}s" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#FFDFC4"/><stop offset=".6" stop-color="#F6C6A2"/><stop offset="1" stop-color="#DE9E78"/></radialGradient>
+   <linearGradient id="${p}s2" gradientUnits="userSpaceOnUse" x1="0" y1="280" x2="0" y2="480"><stop offset="0" stop-color="#F8CDAA"/><stop offset="1" stop-color="#E9AD87"/></linearGradient>
+   <radialGradient id="${p}h" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="${o.hairL||'#A5673A'}"/><stop offset=".55" stop-color="${hair}"/><stop offset="1" stop-color="${hd}"/></radialGradient>
+   <linearGradient id="${p}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${sh}"/><stop offset="1" stop-color="${sd}"/></linearGradient></defs>
+  ${o.long?`<path d="M104 150Q84 250 104 330Q130 352 158 330L242 330Q270 352 296 330Q316 250 296 150Z" fill="url(#${p}h)"/>`:''}
+  <path d="M172 268L172 330Q200 356 228 330L228 268Z" fill="#E3A47E"/>
+  <path d="M170 318Q100 330 76 372L58 505L342 505L324 372Q300 330 230 318Q200 352 170 318Z" fill="url(#${p}t)"/>
+  <path d="M170 318Q200 354 230 318" fill="none" stroke="${sd}" stroke-width="7"/>
+  ${o.left||''}
+  ${g('skin',`${limb('M330 418L366 440L352 330',27)}<path d="M296 352Q340 372 352 424Q338 448 306 446Z" fill="${sd}"/>${hand(350,304)}`,ring(350,286,48,58),hit(350,300,50,70))}
+  ${g('ears',ear(113,1)+ear(287,-1),ring(110,206,25,33)+ring(290,206,25,33),hit(106,206,30,38)+hit(294,206,30,38))}
+  <path d="M116 170Q116 92 200 90Q284 92 284 170Q288 240 246 276Q200 306 154 276Q112 240 116 170Z" fill="url(#${p}s)"/>
+  <ellipse cx="146" cy="234" rx="17" ry="11" fill="#F28B82" opacity=".38"/><ellipse cx="254" cy="234" rx="17" ry="11" fill="#F28B82" opacity=".38"/>
+  <path d="M108 188Q92 60 200 46Q308 60 292 188Q286 152 266 136Q246 152 206 142Q160 156 134 138Q112 156 108 188Z" fill="url(#${p}h)"/>
+  <path d="M130 120Q150 72 200 62M270 124Q262 92 236 76" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="7" stroke-linecap="round"/>
+  ${g('eyes',eye(164)+eye(236),ring(164,190,26,25)+ring(236,190,26,25),hit(164,186,32,28)+hit(236,186,32,28))}
+  ${g('nose',`<path d="M194 200Q184 224 184 230Q188 240 200 238Q212 240 216 230Q216 224 206 200Z" fill="#F2B78F"/><ellipse cx="198" cy="222" rx="6" ry="8" fill="#FFE3CC" opacity=".8"/><ellipse cx="192" cy="234" rx="3.600" ry="2.400" fill="#A65E3E"/><ellipse cx="208" cy="234" rx="3.600" ry="2.400" fill="#A65E3E"/>`,ring(200,224,21,20),hit(200,224,23,18))}
+  ${o.shut?`<path d="M176 262Q200 278 224 262" fill="none" stroke="#A8483F" stroke-width="5" stroke-linecap="round"/><path d="M190 279Q200 283 210 279" fill="none" stroke="#DB9A74" stroke-width="3" stroke-linecap="round"/>`:g('tongue',`<path d="M168 248Q200 256 232 248Q228 280 200 280Q172 280 168 248Z" fill="#7A1F2B"/><path d="M174 250Q200 257 226 250L224 256Q200 262 176 256Z" fill="#fff"/><path d="M182 268Q184 260 200 263Q216 260 218 268Q219 296 200 297Q181 296 182 268Z" fill="#F0688A"/><path d="M200 267V286" stroke="#C93F66" stroke-width="2.400" stroke-linecap="round"/>`,ring(200,272,38,29),hit(200,274,42,30))}
+  ${o.brain===0?'':`<g class="brain" fill="#FFC61A" stroke="#fff" stroke-width="3" stroke-linejoin="round">${[[88,96,1],[312,96,1],[60,150,.7],[340,150,.7],[128,56,.7],[272,56,.7]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 -20L5 -5L20 0L5 5L0 20L-5 5L-20 0L-5 -5Z"/>`).join('')}</g>`}
+  ${o.front||''}<g class="sig" pointer-events="none"></g>`;
+}
+const kidSvg=o=>`<svg viewBox="10 36 400 464" role="group" aria-label="A child with eyes, ears, nose, tongue and skin">${kid(o)}</svg>`;
+/* a message runs from the sense organ to the brain; from the hand it goes up the arm and the neck */
+const NERVE={eyes:['M164 190Q172 140 192 104','M236 190Q228 140 208 104'],ears:['M113 206Q124 128 184 100','M287 206Q276 128 216 100'],nose:['M200 224L200 104'],tongue:['M200 276Q180 190 198 104'],skin:['M350 300L364 438Q318 412 262 372Q206 350 200 318L200 104']};
+function signal(svg,o){return new Promise(done=>{
+  const g=$('.sig',svg),lit=()=>{const b=$('.brain',svg);b.classList.remove('lit');void b.getBoundingClientRect();b.classList.add('lit');g.innerHTML='';done()};
+  g.innerHTML=NERVE[o].map(d=>`<path d="${d}" fill="none" stroke="#FFD43B" stroke-opacity=".65" stroke-width="6" stroke-dasharray="2 11" stroke-linecap="round"/><circle r="10" fill="#FFE066" stroke="#F08C00" stroke-width="4"/>`).join('');
+  if(calm||document.hidden)return setTimeout(lit,250);
+  fx('zip');const ps=$$('path',g),cs=$$('circle',g),T=o==='skin'?1300:900,t0=performance.now();
+  const f=t=>{if(!g.isConnected)return done();const k=Math.min(1,Math.max(0,(t-t0)/T));ps.forEach((p,i)=>{const q=p.getPointAtLength(p.getTotalLength()*k);cs[i].setAttribute('cx',q.x);cs[i].setAttribute('cy',q.y)});k<1?requestAnimationFrame(f):lit()};
+  requestAnimationFrame(f)})}
+function onOrg(root,fn){$$('.org',root).forEach(g=>{g.onclick=()=>fn(g.dataset.o);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(g.dataset.o)}}})}
+
+/* ---------- frame ---------- */
+let gone=()=>{},T=[];
+const later=(f,ms)=>T.push(setTimeout(f,ms));
+function view(title,home){gone();gone=()=>{};T.forEach(clearTimeout);T=[];say();$('#where').textContent=title;$('#home').hidden=!home;app.innerHTML='';scrollTo(0,0)}
+$('#home').onclick=()=>home();
+const paintSnd=()=>{const b=$('#snd');b.textContent=S.snd?'Sound on':'Sound off';b.setAttribute('aria-pressed',S.snd)};
+$('#snd').onclick=()=>{S.snd=!S.snd;save();paintSnd();if(!S.snd)say()};paintSnd();
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const spk='<button class="spk" aria-label="Listen"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/></svg></button>';
+const im=(n,alt='')=>`<img src="img/${n}.jpg" alt="${alt}">`;
+
+function home(){
+  view('Senses',false);
+  app.innerHTML=`<section class="hero"><div><h1>Super Senses</h1><p>See, hear, smell, taste and touch. Learn how your body sends messages to your brain.</p>
+   <div class="go"><button class="btn" id="goL">Start the lesson</button><button class="btn gold" id="goG">Play the game</button></div></div>${kidSvg({tap:1})}</section>
+   <h2 class="sec">The game</h2><div class="levels">${LV.map((l,i)=>`<button class="lv" data-i="${i}">${im(l.img)}<div><h3>${l.n}</h3><p>${l.d}</p><span class="st" aria-label="${S.stars[i]} of 3 stars">${stars(S.stars[i])}</span></div></button>`).join('')}</div>
+   <h2 class="sec">Key words</h2><ul class="kw"><li><b>senses</b> sight, hearing, smell, taste, touch</li><li><b>sense organs</b> eyes, ears, nose, tongue, skin</li><li><b>see</b> use your eyes</li><li><b>hear</b> use your ears</li><li><b>smell</b> use your nose</li><li><b>taste</b> use your tongue</li><li><b>touch</b> put your hand on something</li><li><b>feel</b> know it is hot, cold, soft or hard</li></ul>
+   <details><summary>Photo credits</summary><p>Photos from Wikimedia Commons, cropped to fit.</p><ul id="cr"></ul></details>`;
+  CREDITS.forEach(c=>{const li=document.createElement('li'),a=document.createElement('a');a.href=c.page;a.textContent=c.name;li.append(a,` by ${c.author} (${c.license})`);$('#cr').append(li)});
+  $('#goL').onclick=()=>lesson(0);$('#goG').onclick=()=>game(0);
+  $$('.lv').forEach(b=>b.onclick=()=>game(+b.dataset.i));
+  const svg=$('.hero svg');onOrg(svg,o=>{say('o_'+o);signal(svg,o)});
+}
+
+/* ---------- lesson ---------- */
+const STEP=[
+ ['Our five senses','We have five senses. Tap each picture.',s0],
+ ['Sense organs','We sense things with our sense organs. Tap them on the body.',s1],
+ ['Activity 1: In the garden','What can Mia and Sam see, hear, taste, smell or feel?',s2],
+ ['Activity 2: My favourite food','Choose a food or drink. Then describe it.',s3],
+ ['Activity 3: Senses keep us safe','Find the danger. Then choose the sense.',s4],
+ ['Activity 4: Dos and don’ts','We must care for our sense organs. Do or don’t?',s5],
+ ['Check your progress 1','Complete the sentences with two of the key words.',s6],
+ ['Check your progress 2','Match each sense organ to the way we sense with it.',s7],
+ ['Lesson complete','',s8]];
+function lesson(i){
+  view('Lesson',true);const [t,l,f]=STEP[i];
+  app.innerHTML=`<nav class="steps" aria-label="Lesson steps">${STEP.map((s,j)=>`<button data-j="${j}" aria-label="${s[0]}" title="${s[0]}" class="${S.lesson[j]?'done':''}" ${j===i?'aria-current="step"':''}><i></i></button>`).join('')}</nav>
+   <section class="stage"><h2>${t}</h2>${l?`<div class="lead">${spk}<span>${l}</span></div>`:''}<div id="b"></div></section>
+   <div class="nav"><button class="pill" id="pv" ${i?'':'disabled'}>Back</button>${i<8?'<button class="btn" id="nx">Next</button>':''}</div>`;
+  $$('.steps button').forEach(b=>b.onclick=()=>lesson(+b.dataset.j));
+  $('#pv').onclick=()=>lesson(i-1);if(i<8)$('#nx').onclick=()=>lesson(i+1);
+  if(l)$('.spk').onclick=()=>say('l'+i);
+  say('l'+i);f($('#b'));
+}
+const finish=(i)=>{S.lesson[i]=1;save();$$('.steps button')[i]?.classList.add('done')};
+const praise=()=>pick(['ok1','ok2','ok3']);
+const fb=(el,ok,t)=>{el.className='fb '+(ok?'ok':'bad');el.textContent=t};
+
+function s0(b){
+  b.innerHTML=`<div class="cards5">${OK.map(k=>`<button class="sc" data-o="${k}" style="--c:${O[k].c}">${im(O[k].img)}<b>${O[k].sense}</b><span>${O[k].ex}</span></button>`).join('')}</div>`;
+  $$('.sc',b).forEach(c=>c.onclick=()=>{c.classList.add('on');const k=c.dataset.o;if(k==='ears')fx('drum');later(()=>say('s_'+k),k==='ears'?800:0);if($$('.sc.on',b).length===5)finish(0)});
+}
+function s1(b){
+  b.innerHTML=`<div class="two"><div class="body">${kidSvg({tap:1})}</div><div class="olist">${OK.map(k=>`<button data-o="${k}" style="--c:${O[k].c}">?</button>`).join('')}<div class="fb">Tap the body or a question mark.</div></div></div>`;
+  const svg=$('svg',b),seen=new Set();
+  const go=k=>{const r=$(`.olist [data-o=${k}]`,b);r.innerHTML=O[k].line;r.classList.add('on');say('o_'+k);signal(svg,k);seen.add(k);
+    $('.fb',b).textContent=seen.size<5?'Watch the message run to the brain!':'You found all five sense organs!';if(seen.size===5)finish(1)};
+  onOrg(svg,go);$$('.olist button',b).forEach(x=>x.onclick=()=>go(x.dataset.o));
+}
+function garden(sp){
+  const tree=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#5FA653"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.6}" fill="#7DBE6B"/>`;
+  const cloud=(x,y)=>`<g fill="#fff"><circle cx="${x-28}" cy="${y+6}" r="17"/><circle cx="${x}" cy="${y-4}" r="25"/><circle cx="${x+28}" cy="${y+6}" r="18"/><rect x="${x-44}" y="${y+4}" width="88" height="20" rx="10"/></g>`;
+  const arm=(d,x,y)=>`<path d="${d}" fill="none" stroke="#C98560" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#F0B890" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="${x}" cy="${y}" rx="23" ry="15" fill="#F6C6A2" stroke="#C98560" stroke-width="2"/>`;
+  const mia=kid({brain:0,long:1,hair:'#3B2416',hairD:'#20120a',hairL:'#6d4630',shirt:'#F06C9B',shirtD:'#C2396E',iris:'#6B4423',left:arm('M92 380L52 462',46,470),
+    front:`<path d="M116 222Q120 330 196 400Q280 330 284 222" fill="none" stroke="#fff" stroke-width="4"/><circle cx="116" cy="216" r="9" fill="#fff" stroke="#bbb"/><circle cx="284" cy="216" r="9" fill="#fff" stroke="#bbb"/><path d="M340 304L230 264" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="222" cy="262" r="25" fill="#E03131"/><path d="M222 262m-15 0a15 15 0 0115 -15a11 11 0 0111 11a8 8 0 01-8 8" fill="none" stroke="#FFC9C9" stroke-width="5" stroke-linecap="round"/><path d="M322 312Q336 294 358 300" fill="none" stroke="#C98560" stroke-width="17" stroke-linecap="round"/><path d="M322 312Q336 294 358 300" fill="none" stroke="#F6C6A2" stroke-width="14" stroke-linecap="round"/>`});
+  const sam=kid({brain:0,shut:1,hair:'#A9743C',hairD:'#7a4e22',hairL:'#D9A866',shirt:'#F5B82E',shirtD:'#D18A00',iris:'#3B7DB5',left:`<circle cx="64" cy="444" r="46" fill="#E03131"/><path d="M28 420Q64 440 100 418M30 472Q64 452 98 474M64 398V490" fill="none" stroke="#fff" stroke-width="5"/>${arm('M92 380L78 396',70,402)}`,
+    front:`<path d="M342 306Q290 272 238 236" fill="none" stroke="#3F8F3A" stroke-width="6" stroke-linecap="round"/>${[0,72,144,216,288].map(a=>`<ellipse cx="230" cy="219" rx="8.5" ry="12" fill="#7C4DDB" stroke="#5b33ad" transform="rotate(${a} 230 231)"/>`).join('')}<circle cx="230" cy="231" r="7" fill="#FFD43B"/><path d="M322 314Q336 296 358 302" fill="none" stroke="#C98560" stroke-width="17" stroke-linecap="round"/><path d="M322 314Q336 296 358 302" fill="none" stroke="#F6C6A2" stroke-width="14" stroke-linecap="round"/>`});
+  return `<svg viewBox="0 0 840 510" role="img" aria-label="Mia has a lollipop, earphones and a hand on the grass. Sam has a flower and a red ball."><defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#8CCBF2"/><stop offset="1" stop-color="#DDF2FC"/></linearGradient></defs>
+   <rect width="840" height="510" fill="url(#sky)"/>${cloud(420,50)}${cloud(70,70)}${cloud(780,80)}${tree(20,260,90)}${tree(420,280,80)}${tree(820,270,90)}<rect y="320" width="840" height="190" fill="#8CC76A"/>
+   <svg width="420" height="510" viewBox="0 0 420 510">${mia}</svg><svg x="420" width="420" height="510" viewBox="0 0 420 510">${sam}</svg>
+   <path d="M0 510V492${Array.from({length:60},(_,i)=>`L${i*14+5} ${476+i%3*4}L${i*14+14} 494`).join('')}V510Z" fill="#5FA653"/>
+   ${sp?`<circle class="spot" cx="${sp.x}" cy="${sp.y}" r="${sp.r}"/>`:''}</svg>`;
+}
+function s2(b){
+  let n=0;
+  const draw=()=>{if(!b.isConnected)return;const q=PICS[n];
+    if(!q){finish(2);b.innerHTML=`<div class="scene">${garden()}</div><p class="ask">Now say more! What else can Mia and Sam see, hear, taste, smell or feel?</p><div class="chips"><button class="chip" id="idea">Show ideas</button></div><p class="fb ok" id="ideas" hidden>Sam can hear birds. They can see the trees. They can feel the warm sun on their skin. Sam can see Mia.</p>`;
+      $('#idea').onclick=()=>{$('#ideas').hidden=false};return}
+    b.innerHTML=`<div class="scene">${garden(q)}</div><p class="ask">${q.t.replace('___','<u>?</u>')}</p><div class="chips">${OK.map(k=>`<button class="chip" data-o="${k}" style="--c:${O[k].c}">${O[k].verb}</button>`).join('')}</div><p class="fb" aria-live="polite">${n+1} of ${PICS.length}</p>`;
+    $$('.chip',b).forEach(c=>c.onclick=()=>{
+      if(c.dataset.o===q.a){$$('.chip',b).forEach(x=>x.disabled=true);c.classList.add('right');$('u',b).textContent=c.textContent;fb($('.fb',b),1,O[q.a].line.replace(/<\/?em>/g,'')+'.');fx('good');
+        const t=Date.now();say(q.id).then(()=>later(()=>{n++;draw()},Math.max(700,2200-(Date.now()-t))))}
+      else{c.classList.add('wrong');c.disabled=true;fx('bad');say('try');fb($('.fb',b),0,'Look at the yellow circle and try again.')}});
+  };draw();
+}
+function s3(b){
+  let food=null;const ch={};
+  b.innerHTML=`<div class="foods">${FOODS.map(f=>`<button data-f="${f[0]}" aria-pressed="false">${im(f[0])}${f[1].replace('a ','')}</button>`).join('')}</div>
+   <div class="desc">${DESC.map(([k,l,o,w])=>`<b style="--c:${O[o].c}">${l}</b><div class="chips">${w.map(x=>`<button class="chip" data-k="${k}" data-w="${x}" aria-pressed="false">${x==='none'?'no sound':x}</button>`).join('')}</div>`).join('')}</div>
+   <div class="say">${spk}<span id="txt">Tap your favourite food or drink.</span></div>`;
+  const out=()=>{const p=[];const f=FOODS.find(x=>x[0]===food);if(f)p.push(`My favourite ${f[2]?'drink':'food'} is ${f[1]}.`);DESC.forEach(([k])=>{if(ch[k])p.push(k==='sound'?SOUNDS[ch[k]]:`It ${k} ${ch[k]}.`)});$('#txt').textContent=p.join(' ')||'Tap your favourite food or drink.';if(f&&Object.keys(ch).length===5)finish(3)};
+  $$('[data-f]',b).forEach(x=>x.onclick=()=>{food=x.dataset.f;$$('[data-f]',b).forEach(y=>y.setAttribute('aria-pressed',y===x));say('f_'+food);out()});
+  $$('[data-k]',b).forEach(x=>x.onclick=()=>{const k=x.dataset.k;ch[k]=x.dataset.w;$$(`[data-k=${k}]`,b).forEach(y=>y.setAttribute('aria-pressed',y===x));say(`w_${k}_${ch[k]}`);out()});
+  $('.say .spk',b).onclick=()=>{const l=[];if(food)l.push('f_'+food);DESC.forEach(([k])=>ch[k]&&l.push(`w_${k}_${ch[k]}`));say(l.length?l:'l3')};
+}
+function s4(b){
+  let n=0;
+  const draw=()=>{const d=DANG[n];
+    b.innerHTML=`<div class="dang"><div class="pic">${im(d.img,d.alt)}${d.boom?`<span class="boom">${d.boom}</span>`:''}</div><div><p class="ask">${d.q}</p><p class="ask" style="font-size:20px;margin-bottom:8px" id="q">What is the danger?</p><div class="stack" id="o">${shuffle(d.o).map(t=>`<button class="chip">${t}</button>`).join('')}</div><p class="fb" aria-live="polite">Picture ${n+1} of 4</p><button class="btn" id="more" hidden>${n<3?'Next picture':'Finish'}</button></div></div>`;
+    if(d.boom)fx('tree');
+    const f=$('.fb',b);
+    $$('#o .chip',b).forEach(c=>c.onclick=()=>{
+      if(c.textContent!==d.o[0]){c.classList.add('wrong');c.disabled=true;fx('bad');say('try');return fb(f,0,'Not quite. Try again!')}
+      fx('good');fb(f,1,'Yes! '+d.o[0]+'.');$('#q').textContent='Which of your five senses keeps you safe?';if(n===3)$('#q').textContent='Which sense tells him to stop?';say('l4b');
+      $('#o').className='chips';$('#o').innerHTML=OK.map(k=>`<button class="chip" data-o="${k}" style="--c:${O[k].c}">${O[k].sense}</button>`).join('');
+      $$('#o .chip').forEach(x=>x.onclick=()=>{
+        const k=x.dataset.o;
+        if(!d.a.includes(k)){x.classList.add('wrong');x.disabled=true;fx('bad');say('try');return fb(f,0,'Not this one. Try again!')}
+        $$('#o .chip').forEach(y=>y.disabled=true);x.classList.add('right');fx('good');say(d.id);
+        fb(f,1,(k===d.a[0]?'':`Good idea, ${O[k].sense} can help too. `)+d.say);$('#more').hidden=false})});
+    $('#more').onclick=()=>{if(++n<4){say('l4');draw()}else{finish(4);lesson(5)}};
+  };draw();
+}
+function s5(b){
+  const q=shuffle(CARE);let n=0;
+  b.innerHTML=`<div id="c"></div><div class="lists"><div><h3>Do</h3><ul></ul></div><div><h3>Don’t</h3><ul></ul></div></div>`;
+  const [yes,no]=$$('ul',b);
+  const draw=()=>{const d=q[n];
+    if(!d){finish(5);$('#c').innerHTML='<p class="ask">Your list is ready! Read it aloud. Can you think of one more do and one more don’t?</p>';return}
+    $('#c').innerHTML=`<div class="care">${im(d[0])}<div><p class="ask">${d[2]}</p><div class="chips"><button class="chip" data-v="1" style="--c:var(--ok)">Do</button><button class="chip" data-v="0" style="--c:var(--bad)">Don’t</button></div><p class="fb" aria-live="polite">${n+1} of ${q.length}</p></div></div>`;
+    $$('#c .chip').forEach(c=>c.onclick=()=>{
+      if(+c.dataset.v!==d[1]){c.disabled=true;c.classList.add('wrong');fx('bad');say('try');return fb($('#c .fb'),0,`Think again. Is it safe for your ${d[3]}?`)}
+      $$('#c .chip').forEach(x=>x.disabled=true);c.classList.add('right');fx('good');say(praise());fb($('#c .fb'),1,(d[1]?'Yes! This protects your ':'Right! That can hurt your ')+d[3]+'.');
+      const li=document.createElement('li');li.textContent=d[2];(d[1]?yes:no).append(li);later(()=>{n++;draw()},2000)});
+  };draw();
+}
+function s6(b){
+  const ans=['senses','sense organs'];let sel=0;
+  b.innerHTML=`<p class="gapt">We have five <button class="gap sel" aria-label="gap 1">&nbsp;</button>. Our eyes, ears, nose, tongue and skin are <button class="gap" aria-label="gap 2">&nbsp;</button>.</p><div class="chips" style="margin-top:14px">${KEYS.map(k=>`<button class="chip">${k}</button>`).join('')}</div><p class="fb" aria-live="polite">Tap a gap, then tap a word.</p>`;
+  const G=$$('.gap',b),choose=i=>{sel=i;G.forEach((g,j)=>g.classList.toggle('sel',j===i))};
+  G.forEach((g,i)=>g.onclick=()=>{if(!g.classList.contains('right'))choose(i)});
+  $$('.chip',b).forEach(c=>c.onclick=()=>{
+    if(sel<0)return;
+    if(c.textContent!==ans[sel]){fx('bad');say('try');return fb($('.fb',b),0,sel?'Try again. Which words mean body parts that sense things?':'Try again. Sight, hearing, smell, taste and touch are our five…')}
+    const g=G[sel];g.textContent=ans[sel];g.setAttribute('aria-label',ans[sel]);g.classList.add('right');c.classList.add('right');c.disabled=true;fx('good');
+    const left=G.findIndex(x=>!x.classList.contains('right'));choose(left);say(praise());fb($('.fb',b),1,left<0?'Both sentences are correct!':'Correct! Now the next gap.');if(left<0)finish(6)});
+}
+function s7(b){
+  let sel=null,done=0;const L=OK,R=shuffle(OK);
+  b.innerHTML=`<div class="match">${L.map((k,i)=>`<button class="chip" data-l="${k}">${k}</button><button class="chip" data-r="${R[i]}">${O[R[i]].ing}</button>`).join('')}</div><p class="fb" aria-live="polite">Tap a sense organ, then its match.</p>`;
+  const f=$('.fb',b);
+  $$('[data-l]',b).forEach(x=>x.onclick=()=>{sel=x;$$('[data-l]',b).forEach(y=>y.setAttribute('aria-pressed',y===x))});
+  $$('[data-r]',b).forEach(x=>x.onclick=()=>{
+    if(!sel)return fb(f,0,'First tap a sense organ on the left.');
+    const k=sel.dataset.l;
+    if(x.dataset.r!==k){fx('bad');say('try');return fb(f,0,`Not quite. What do we do with our ${k}?`)}
+    [sel,x].forEach(y=>{y.classList.add('right');y.style.setProperty('--c',O[k].c);y.style.borderColor=y.style.color=O[k].c;y.setAttribute('aria-pressed','false');y.disabled=true});sel=null;done++;fx('good');say('o_'+k);
+    fb(f,1,done<5?O[k].line.replace(/<\/?em>/g,'')+'.':'All five are matched!');if(done===5)finish(7)});
+}
+function s8(b){
+  finish(8);const n=Object.keys(S.lesson).filter(k=>+k<8).length;fx('win');
+  b.innerHTML=`<div class="end"><div class="big">${stars(n>=8?3:n>=5?2:1)}</div><p>You finished ${n} of 8 parts.${n<8?' Tap a pale bar at the top to go back to a part.':' You can name your five senses and care for them!'}</p><div class="go"><button class="btn gold" id="pg">Play the game</button></div></div>`;
+  $('#pg').onclick=()=>game(0);
+}
+
+/* ---------- game ---------- */
+function draw5(k){ /* an even spread of the senses, never the same one three times */
+  const by={};OK.forEach(o=>by[o]=shuffle(CLUES.filter(c=>c.o[0]===o)));const out=[];
+  while(out.length<k)shuffle(OK).forEach(o=>{if(out.length<k&&by[o].length)out.push(by[o].pop())});return out}
+function game(i){
+  const L=LV[i];view(L.n,true);
+  const Q=L.danger?shuffle(WARN):draw5(L.k);let n=0,score=0,combo=0,best=0,hearts=3,right=0,busy=true,missed=false,t0=0,raf=0,cur;
+  app.innerHTML=`<div class="${L.danger?'danger':''}"><div class="hud"><span class="h" id="hh"></span><span id="sc"></span><span class="c" id="cb"></span><span id="nn"></span></div><div class="time" ${L.s?'':'hidden'}><i></i></div>
+   <div class="play"><div class="clue"><img id="ci" alt=""><div><p class="t" id="ct"></p><p class="fb" id="cf" aria-live="polite"></p></div></div><div class="body">${kidSvg({tap:1})}</div></div>
+   <div class="obtn">${OK.map(k=>`<button data-o="${k}" style="--c:${O[k].c}">${k}</button>`).join('')}</div></div>`;
+  const svg=$('.body svg'),bar=$('.time i'),F=$('#cf');
+  Q.forEach(q=>{new Image().src=`img/${q.img}.jpg`});
+  gone=()=>{busy=true;cancelAnimationFrame(raf)};
+  const hud=()=>{$('#hh').textContent='♥'.repeat(hearts)+'♡'.repeat(3-hearts);$('#hh').setAttribute('aria-label',hearts+' lives');$('#sc').textContent=score+' points';$('#cb').textContent=combo>1?combo+' in a row!':'';$('#nn').textContent=Math.min(n+1,Q.length)+' / '+Q.length};
+  const hint=o=>$$('[data-o]').forEach(e=>e.classList.toggle('hint',e.dataset.o===o));
+  const tick=t=>{if(busy||missed)return;const k=Math.max(0,1-(t-t0)/1000/L.s);bar.style.transform=`scaleX(${k})`;if(k<=0)miss('Time is up! ');else raf=requestAnimationFrame(tick)};
+  function next(first){
+    if(n>=Q.length||hearts<=0)return end();
+    cur=Q[n];missed=false;hint();hud();const c=$('#ci');c.src=`img/${cur.img}.jpg`;c.classList.remove('in');void c.offsetWidth;c.classList.add('in');$('#ct').textContent=cur.t;F.className='fb';F.textContent=L.danger?'Which sense organ warns you?':'Which sense organ sends the message?';
+    bar.style.transform='scaleX(1)';busy=false;
+    const go=()=>{if(L.s&&!busy&&!missed&&Q[n]===cur){t0=performance.now();raf=requestAnimationFrame(tick)}};
+    /* the clock starts only after the clue has been read aloud */
+    const my=cur;say(first?[L.danger?'g_danger':'g_start',cur.id]:cur.id).then(()=>{if(my===cur)go()});
+  }
+  function miss(pre){
+    cancelAnimationFrame(raf);missed=true;combo=0;hearts--;hud();fx('bad');const o=cur.o[0];say('o_'+o);
+    fb(F,0,pre+O[o].line.replace(/<\/?em>/g,'')+`. Tap the ${o}.`);hint(o);
+  }
+  function tap(o){
+    if(busy)return;
+    if(!cur.o.includes(o)){if(!missed)miss('Not quite. ');return}
+    busy=true;cancelAnimationFrame(raf);say();hint();
+    if(!missed){right++;combo++;best=Math.max(best,combo);const sp=L.s&&t0?Math.max(0,Math.round(5*(1-(performance.now()-t0)/1000/L.s))):0;score+=10+sp+Math.min(combo-1,5)*2}
+    hud();
+    signal(svg,o).then(()=>{if(!F.isConnected)return;fx('good');fx(cur.img);fb(F,1,(missed?'':'Message received! ')+O[o].line.replace(/<\/?em>/g,'')+'.');n++;t0=0;later(()=>next(),FX[cur.img]?1500:1150)});
+  }
+  function end(){
+    cancelAnimationFrame(raf);const won=hearts>0,st=won?(right===Q.length?3:right>=Q.length-1?2:1):0;S.stars[i]=Math.max(S.stars[i],st);save();
+    if(won)fx('win');later(()=>say(st===3?'g_win':won?'g_good':'g_lose'),won?600:0);
+    app.innerHTML=`<section class="stage end"><h2>${won?(st===3?'You have super senses!':'Well done!'):'Good try!'}</h2><div class="big">${stars(st)}</div><p>${score} points. ${right} of ${Q.length} right the first time.${best>2?` Best run: ${best} in a row.`:''}</p><div class="go"><button class="btn" id="ag">Play again</button>${i<2&&won?`<button class="btn gold" id="nl">Next: ${LV[i+1].n}</button>`:''}</div></section>`;
+    $('#ag').onclick=()=>game(i);if($('#nl'))$('#nl').onclick=()=>game(i+1);
+  }
+  onOrg(svg,tap);$$('.obtn button').forEach(b=>b.onclick=()=>tap(b.dataset.o));next(true);
+}
+home();
+}
+</script>
+
+</body>
+</html>
